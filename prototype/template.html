@@ -330,7 +330,20 @@
     .article-card.flash-target { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); background: var(--primary-soft); }
     .article-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .article-no { font-size: 13.5px; font-weight: 600; color: var(--primary); }
-    .article-text { font-size: var(--art-size, 14.5px); color: var(--ink); white-space: pre-wrap; line-height: 1.82; word-break: break-word; }
+    .article-text { font-size: var(--art-size, 14.5px); color: var(--ink); line-height: 1.85; word-break: break-word; }
+    .art-para { margin: 0 0 0.65em 0; text-indent: 2em; }
+    .art-para:last-child { margin-bottom: 0; }
+    .art-subhead { font-weight: 700; font-size: 1.04em; color: var(--ink); margin: 14px 0 6px; padding-left: 8px; border-left: 3px solid #2563eb; line-height: 1.45; }
+    .art-subhead:first-child { margin-top: 2px; }
+    .art-box-title { font-weight: 700; font-size: 0.98em; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-left: 3px solid #d97706; border-radius: 6px; padding: 5px 10px; margin: 14px 0 8px; line-height: 1.45; }
+    .art-minor-head { font-weight: 700; color: var(--ink); margin: 10px 0 4px; }
+    .art-note { margin: 4px 0 8px; font-size: 0.86em; color: var(--ink-muted); line-height: 1.55; }
+    .art-table-wrap { margin: 8px 0 12px; overflow-x: auto; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); }
+    .art-table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.45; white-space: normal; }
+    .art-table thead th { background: var(--surface-subtle); color: var(--ink-secondary); font-weight: 600; text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .art-table tbody tr:nth-child(even) { background: #fafbfd; }
+    .art-table tbody td { padding: 6px 10px; border-bottom: 1px solid var(--border); color: var(--ink); vertical-align: top; }
+    .art-table tbody tr:last-child td { border-bottom: none; }
     .font-size-group { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden; background: var(--surface); }
     .font-size-group .mini-btn { border: none; border-radius: 0; padding: 3px 7px; font-weight: 600; }
     .font-size-group .mini-btn + .mini-btn { border-left: 1px solid var(--border); }
@@ -407,7 +420,53 @@
     /* 4. 精简居中主页（与 finlex-site 同源视觉语言） */
     .home-view { display: none; flex: 1; overflow-y: auto; background: radial-gradient(circle at 50% 24%, #eff6ff 0%, #f8fafc 46%, #f6f7fb 100%); }
     .app.page-home .home-view { display: flex; flex-direction: column; }
-    .app.page-home .topbar, .app.page-home .workspace, .app.page-home .mobile-nav { display: none !important; }
+    .app.page-home .topbar, .app.page-home .workspace, .app.page-home .mobile-nav, .app.page-home .indicators-view { display: none !important; }
+    .indicators-view { display: none; flex: 1; overflow-y: auto; background: var(--bg); }
+    .app.page-indicators .indicators-view { display: flex; flex-direction: column; }
+    .app.page-indicators .home-view, .app.page-indicators .workspace, .app.page-indicators .mobile-nav, .app.page-indicators .filterbar { display: none !important; }
+    .ind-shell { width: 100%; max-width: 1280px; margin: 0 auto; padding: 18px 20px 36px; display: flex; flex-direction: column; gap: 14px; }
+    .ind-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .ind-head h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); }
+    .ind-head-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-muted); }
+    .ind-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .ind-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 11px 14px; box-shadow: var(--shadow-sm); }
+    .ind-kpi-val { font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .ind-kpi-lbl { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+    .ind-tabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .ind-tab-group { display: inline-flex; gap: 5px; background: #e2e8f0; padding: 3px; border-radius: 10px; }
+    .ind-tab-btn { border: none; background: transparent; color: var(--ink-secondary); padding: 6px 14px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .ind-tab-btn.active { background: var(--surface); color: #b45309; box-shadow: var(--shadow-sm); }
+    .ind-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ind-filters input, .ind-filters select { border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12.5px; padding: 5px 10px; outline: none; }
+    .ind-table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow-x: auto; box-shadow: var(--shadow-sm); }
+    .ind-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .ind-table thead th { position: sticky; top: 0; background: var(--surface-subtle); color: var(--ink-secondary); font-weight: 600; font-size: 11.5px; text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .ind-table tbody tr { border-bottom: 1px solid var(--border); }
+    .ind-table tbody tr:hover { background: #f8fafc; }
+    .ind-table td { padding: 8px 11px; vertical-align: middle; }
+    .ind-val-strong { font-weight: 700; color: var(--ink); }
+    .ind-cell-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+    .nat-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+    .nat-bind { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .nat-exp { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .cmp-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 99px; white-space: nowrap; border: 1px solid transparent; }
+    .cmp-baseline { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .cmp-higher { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .cmp-aligned { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .cmp-lower { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .cmp-national_task { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .cmp-quota { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .cmp-diff_caliber, .cmp-explicit, .cmp-provincial_only, .cmp-regional_endowment, .cmp-uncomparable { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .decomp-grid { display: flex; flex-direction: column; gap: 12px; }
+    .decomp-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; box-shadow: var(--shadow-sm); }
+    .decomp-parent { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    .decomp-parent-title { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .decomp-children { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 2.5px solid #fde68a; }
+    .decomp-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; border-radius: 8px; background: #f8fafc; border: 1px solid var(--border); }
+    .decomp-child-main { display: flex; flex-direction: column; gap: 3px; min-width: 220px; flex: 1; }
+    .decomp-note { font-size: 11.5px; color: var(--ink-secondary); }
+    .ind-cov-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; font-size: 12px; color: var(--ink-secondary); }
+    .ind-cov-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .home-main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 20px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .home-header { text-align: center; margin-bottom: 8px; }
     .home-header h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink); line-height: 1.25; }
@@ -530,6 +589,7 @@
 
         <div class="home-enter-row">
           <button type="button" class="home-enter-btn primary" onclick="enterWorkspace({clearQuery:true})">进入完整工作台 →</button>
+          <button type="button" class="home-enter-btn" onclick="openIndicatorsPage('matrix')">📊 量化指标分析</button>
           <button type="button" class="home-enter-btn" onclick="enterWorkspace({viewMode:'graph',clearQuery:true})">🕸 关联图谱视图</button>
         </div>
 
@@ -563,6 +623,7 @@
 
         <div class="device-controls">
           <button class="toggle-btn" onclick="openHomePage()" title="返回概览主页">🏠 主页</button>
+          <button class="toggle-btn" id="indicatorsNavBtn" onclick="toggleIndicatorsPage()" title="进入独立量化指标对标与分解分析区">📊 量化指标</button>
           <button class="toggle-btn mobile-or-tablet-only" id="filterToggleBtn">筛选</button>
           <button class="toggle-btn desktop-or-tablet-only active" id="drawerToggleBtn">◧ 收起原文</button>
           <button class="toggle-btn" id="complianceBtn" title="查看免责声明与来源">⚖ 合规</button>
@@ -694,6 +755,31 @@
       <button class="mobile-nav-btn" data-pane="detail">📄 章条原文</button>
       <button class="mobile-nav-btn" data-pane="relations">🔗 关联依据</button>
     </nav>
+
+    <section class="indicators-view" id="indicatorsView" aria-label="十五五量化指标分析区">
+      <div class="ind-shell">
+        <div class="ind-head">
+          <div>
+            <h2>📊 十五五量化指标分析区</h2>
+            <p class="ind-head-sub" id="indHeadSub">独立结构化指标库 · 支持单计划台账、国家—地方一致性对标、整体—专项指标分解追踪</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})">📋 返回规划阅读工作台</button>
+          </div>
+        </div>
+        <div class="ind-kpis" id="indKpis"></div>
+        <div class="ind-tabs">
+          <div class="ind-tab-group" id="indTabGroup">
+            <button type="button" class="ind-tab-btn active" data-itab="matrix" onclick="setIndTab('matrix')">⚖ 央地对标矩阵</button>
+            <button type="button" class="ind-tab-btn" data-itab="decomp" onclick="setIndTab('decomp')">🌿 整体 → 专项分解</button>
+            <button type="button" class="ind-tab-btn" data-itab="ledger" onclick="setIndTab('ledger')">📋 指标全景台账</button>
+          </div>
+          <div class="ind-filters" id="indFilters"></div>
+        </div>
+        <div id="indBody"></div>
+        <div class="ind-cov-box" id="indCoverageBox"></div>
+      </div>
+    </section>
   </div>
 
   <div class="modal-backdrop" id="complianceModal" role="dialog" aria-modal="true">
@@ -710,8 +796,10 @@
   </div>
 
   <script src="./data/index.js"></script>
+  <script src="./data/indicators.js"></script>
   <script>
     const DATA = window.FIVEPLAN_INDEX;
+    const IND_DATA = window.FIVEPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [] };
     const NODE_W = 296, NODE_H = 122, COL_GAP = 348, ROW_GAP = 144;
 
     const FRAMEWORK_META = DATA.taxonomy.frameworks;
@@ -1065,7 +1153,7 @@
       return `<span class="pill fw-badge-${fw}">${escapeHTML(FRAMEWORK_SHORT[fw] || fw)}</span>`;
     }
     function filterByFramework(list) { return state.frameworkFilter === "all" ? list : list.filter(d => d.framework === state.frameworkFilter); }
-    function docMatchesDomain(d, domId) { return d.domain === domId || (Array.isArray(d.covered_domains) && d.covered_domains.includes(domId)); }
+    function docMatchesDomain(d, domId) { return d.domain === domId; }
     function filterByDomain(list) { return state.domainFilter === "all" ? list : list.filter(d => docMatchesDomain(d, state.domainFilter)); }
     function filterByTopic(list) { return state.topicFilter === "all" ? list : list.filter(d => d.topic_id === state.topicFilter); }
     function filterByStatus(list) { return state.statusFilter === "all" ? list : list.filter(d => d.status === state.statusFilter); }
@@ -1582,6 +1670,54 @@
         });
       }).join("");
     }
+    function renderArticleBody(rawText, q, doc) {
+      const lines = String(rawText || "").split("\n");
+      const blocks = [];
+      const parseRow = ln => ln.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+      const fmt = s => applyLawTermHighlights(highlightText(s, q), doc);
+      let i = 0;
+      while (i < lines.length) {
+        const ln = lines[i].trim();
+        if (!ln) { i++; continue; }
+        if (ln.startsWith("|") && i + 1 < lines.length && /^\|[\s\-:|]+\|$/.test(lines[i + 1].trim())) {
+          const headers = parseRow(ln);
+          i += 2;
+          const bodyRows = [];
+          while (i < lines.length && lines[i].trim().startsWith("|")) {
+            bodyRows.push(parseRow(lines[i]));
+            i++;
+          }
+          const thead = `<thead><tr>${headers.map(h => `<th>${highlightText(h, q)}</th>`).join("")}</tr></thead>`;
+          const tbody = `<tbody>${bodyRows.map(r => `<tr>${headers.map((_, ci) => `<td>${highlightText(r[ci] || "", q)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+          blocks.push(`<div class="art-table-wrap"><table class="art-table">${thead}${tbody}</table></div>`);
+          continue;
+        }
+        if (/^第[一二三四五六七八九十]+节/.test(ln)) {
+          let titleLine = ln;
+          if (ln.length <= 6 && i + 1 < lines.length) {
+            const nxt = lines[i + 1].trim();
+            if (nxt && nxt.length <= 36 && !/[。！？]$/.test(nxt) && !nxt.startsWith("|")) { titleLine = `${ln} ${nxt}`; i++; }
+          }
+          blocks.push(`<div class="art-subhead">${fmt(titleLine)}</div>`);
+          i++; continue;
+        }
+        if (/^(专栏\s*[\d０-９]+|表\s*[\d０-９]+|图\s*[\d０-９]+)/.test(ln)) {
+          blocks.push(`<div class="art-box-title">${fmt(ln)}</div>`);
+          i++; continue;
+        }
+        if (/^（[一二三四五六七八九十]+）/.test(ln) && ln.length <= 42 && !/[。！？]$/.test(ln)) {
+          blocks.push(`<div class="art-minor-head">${fmt(ln)}</div>`);
+          i++; continue;
+        }
+        if (/^注[:：]/.test(ln)) {
+          blocks.push(`<p class="art-note">${fmt(ln)}</p>`);
+          i++; continue;
+        }
+        blocks.push(`<p class="art-para">${fmt(ln)}</p>`);
+        i++;
+      }
+      return blocks.join("");
+    }
     function toggleTermHighlight() { state.termHighlight = !state.termHighlight; renderDrawer(); }
     function applyArtSize() { document.documentElement.style.setProperty("--art-size", `${state.artSize}px`); }
     function setArtSize(delta) {
@@ -1791,7 +1927,7 @@
               <button class="mini-btn" onclick="copyCitation(${doc.id}, '${escapeHTML(a.no).replace(/'/g, "\\'")}')">📋 复制引用</button>
             </span>
           </div>
-          <div class="article-text">${applyLawTermHighlights(highlightText(a.text, q), doc)}</div>
+          <div class="article-text">${renderArticleBody(a.text, q, doc)}</div>
           ${drawerHTML}
         </div>`;
       }).join("") + (filtered.length > state.articleRenderLimit
@@ -1934,7 +2070,193 @@
       document.getElementById("homeFooterMeta").textContent = `最近构建 ${DATA.meta.built_at || ""} · 支持离线使用 · 仅供参考，正式引用以官方发布文本为准`;
     }
 
-    function applyPageMode() { document.getElementById("appRoot").classList.toggle("page-home", state.pageMode === "home"); syncStateToURL(); }
+    const indState = { tab: "matrix", docFilter: "all", catFilter: "all", natureFilter: "all", diffOnly: false, showLocalOnly: false, query: "" };
+    const DECOMP_TYPE_LABELS = { direct_inherit: "同口径承接", sub_metric: "拆分子指标", caliber_shift: "口径转换", national_task: "约束性任务下达", regional_quota: "总量配额分解" };
+
+    function openIndicatorsPage(tab) {
+      if (tab) indState.tab = tab;
+      state.pageMode = "indicators";
+      closeSearchSuggestions(); closeHomeSuggestions();
+      applyPageMode();
+      renderIndicatorsView();
+    }
+    function toggleIndicatorsPage() {
+      if (state.pageMode === "indicators") enterWorkspace({ clearQuery: false });
+      else openIndicatorsPage();
+    }
+    function setIndTab(tab) {
+      indState.tab = tab;
+      renderIndicatorsView();
+      syncStateToURL();
+    }
+    function jumpFromIndicator(docId, seq) {
+      enterWorkspace({ docId: Number(docId), clearQuery: false });
+      setTimeout(() => jumpToDocArticle(Number(docId), Number(seq || 1)), 80);
+    }
+    function renderIndicatorsView() {
+      const recs = IND_DATA.records || [], canons = IND_DATA.canonical_metrics || [], decomps = IND_DATA.decomposition_links || [];
+      const kpisEl = document.getElementById("indKpis");
+      const bindCnt = recs.filter(r => r.nature === "约束性").length;
+      const docCnt = new Set(recs.map(r => r.doc_id)).size;
+      const natCnt = canons.filter(c => c.is_national).length;
+      if (kpisEl) {
+        kpisEl.innerHTML = `
+          <div class="ind-kpi"><div class="ind-kpi-val">${natCnt}</div><div class="ind-kpi-lbl">国家基准标准指标（20大项）</div></div>
+          <div class="ind-kpi"><div class="ind-kpi-val">${recs.length}</div><div class="ind-kpi-lbl">已核验入库指标（覆盖 ${docCnt} 件文件）</div></div>
+          <div class="ind-kpi"><div class="ind-kpi-val" style="color:#be123c;">${bindCnt}</div><div class="ind-kpi-lbl">约束性指标条数</div></div>
+          <div class="ind-kpi"><div class="ind-kpi-val" style="color:#b45309;">${decomps.length}</div><div class="ind-kpi-lbl">整体 → 地方/专项分解链路</div></div>`;
+      }
+      document.querySelectorAll("#indTabGroup .ind-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.itab === indState.tab));
+
+      const cats = [...new Set(canons.map(c => c.category))];
+      const docsInInd = [...new Map(recs.map(r => [r.doc_id, { id: r.doc_id, name: r.doc_name }])).values()];
+      const fEl = document.getElementById("indFilters");
+      const bodyEl = document.getElementById("indBody");
+      if (!fEl || !bodyEl) return;
+
+      if (indState.tab === "matrix") {
+        fEl.innerHTML = `
+          <select onchange="indState.catFilter=this.value;renderIndicatorsView()">
+            <option value="all">全部大类</option>${cats.map(c => `<option value="${escapeHTML(c)}" ${indState.catFilter === c ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
+          </select>
+          <select onchange="indState.natureFilter=this.value;renderIndicatorsView()">
+            <option value="all" ${indState.natureFilter === "all" ? "selected" : ""}>全部属性</option>
+            <option value="约束性" ${indState.natureFilter === "约束性" ? "selected" : ""}>仅看约束性</option>
+            <option value="预期性" ${indState.natureFilter === "预期性" ? "selected" : ""}>仅看预期性</option>
+          </select>
+          <button type="button" class="toggle-btn ${indState.diffOnly ? "active" : ""}" onclick="indState.diffOnly=!indState.diffOnly;renderIndicatorsView()">仅看差异项</button>
+          <button type="button" class="toggle-btn ${indState.showLocalOnly ? "active" : ""}" onclick="indState.showLocalOnly=!indState.showLocalOnly;renderIndicatorsView()">含地方特色指标</button>`;
+
+        const outlineDocs = docsInInd.filter(x => { const d = docById[x.id]; return d && (d.framework === "national_outline" || d.framework === "provincial_outline" || d.framework === "provincial_special"); });
+        const recByCanonDoc = {};
+        recs.forEach(r => { recByCanonDoc[`${r.canonical_id}__${r.doc_id}`] = r; });
+        let rows = canons.filter(c => (indState.showLocalOnly || c.is_national)
+          && (indState.catFilter === "all" || c.category === indState.catFilter)
+          && (indState.natureFilter === "all" || c.default_nature === indState.natureFilter));
+        if (indState.diffOnly) {
+          rows = rows.filter(c => outlineDocs.some(od => {
+            const r = recByCanonDoc[`${c.id}__${od.id}`];
+            return r && !["baseline", "aligned"].includes(r.cmp_status);
+          }));
+        }
+        const headCols = outlineDocs.map(od => `<th>${escapeHTML(od.name.replace("十五五规划纲要", "纲要").replace("十五五规划", "专项"))}</th>`).join("");
+        const bodyRows = rows.map(c => {
+          const cells = outlineDocs.map(od => {
+            const r = recByCanonDoc[`${c.id}__${od.id}`];
+            if (!r) return `<td style="color:#cbd5e1;">—</td>`;
+            return `<td>
+              <div class="ind-val-strong">${escapeHTML(r.display_target)}</div>
+              <div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
+                <span class="cmp-pill cmp-${r.cmp_status}" title="${escapeHTML(r.note || r.cmp_label)}">${escapeHTML(r.cmp_label)}</span>
+                <button type="button" class="mini-btn" style="padding:1px 5px;font-size:10px;" onclick="jumpFromIndicator(${r.doc_id},${r.article_seq})">原文</button>
+              </div>
+              ${r.base_2025 && r.base_2025 !== "—" ? `<div class="ind-cell-sub">2025基期：${escapeHTML(r.base_2025)}</div>` : ""}
+            </td>`;
+          }).join("");
+          return `<tr>
+            <td><div style="font-weight:600;color:var(--ink);">${escapeHTML(c.name)}</div><div class="ind-cell-sub">${escapeHTML(c.category)} · ${escapeHTML(c.unit)} <span class="nat-pill ${c.default_nature === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(c.default_nature)}</span></div></td>
+            ${cells}
+          </tr>`;
+        }).join("");
+        bodyEl.innerHTML = `<div class="ind-table-wrap"><table class="ind-table"><thead><tr><th style="min-width:220px;">标准指标（共 ${rows.length} 项）</th>${headCols}</tr></thead><tbody>${bodyRows || `<tr><td colspan="${outlineDocs.length + 1}" style="text-align:center;padding:28px;color:var(--ink-muted);">当前筛选条件下无匹配指标。</td></tr>`}</tbody></table></div>`;
+      } else if (indState.tab === "decomp") {
+        fEl.innerHTML = `
+          <select onchange="indState.catFilter=this.value;renderIndicatorsView()">
+            <option value="all">全部大类</option>${cats.map(c => `<option value="${escapeHTML(c)}" ${indState.catFilter === c ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
+          </select>
+          <input type="search" value="${escapeHTML(indState.query)}" placeholder="搜索母指标或分解说明..." oninput="indState.query=this.value;renderIndicatorsView()" />`;
+        const recById = Object.fromEntries(recs.map(r => [r.id, r]));
+        const grouped = new Map();
+        decomps.forEach(dl => {
+          const p = recById[dl.parent_record_id], ch = recById[dl.child_record_id];
+          if (!p || !ch) return;
+          if (indState.catFilter !== "all" && p.category !== indState.catFilter) return;
+          const q = indState.query.trim().toLowerCase();
+          if (q && !`${p.metric_name} ${p.doc_name} ${ch.raw_name} ${ch.doc_name} ${dl.note}`.toLowerCase().includes(q)) return;
+          if (!grouped.has(p.id)) grouped.set(p.id, { parent: p, items: [] });
+          grouped.get(p.id).items.push({ link: dl, child: ch });
+        });
+        const cardsHTML = [...grouped.values()].map(({ parent: p, items }) => `
+          <div class="decomp-card">
+            <div class="decomp-parent">
+              <div>
+                <span class="pill fw-badge-${p.doc_level}" style="margin-right:6px;">${escapeHTML(p.doc_level_short)}</span>
+                <span class="decomp-parent-title">${escapeHTML(p.doc_name)} · ${escapeHTML(p.raw_name)}</span>
+                <span class="nat-pill ${p.nature === "约束性" ? "nat-bind" : "nat-exp"}" style="margin-left:6px;">${escapeHTML(p.nature)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="ind-val-strong" style="font-size:15px;color:#b45309;">目标：${escapeHTML(p.display_target)}</span>
+                <button type="button" class="mini-btn" onclick="jumpFromIndicator(${p.doc_id},${p.article_seq})">定位母指标原文</button>
+              </div>
+            </div>
+            <div class="decomp-children">
+              ${items.map(({ link, child: ch }) => `
+                <div class="decomp-child">
+                  <div class="decomp-child-main">
+                    <div>
+                      <span class="pill fw-badge-${ch.doc_level}" style="margin-right:5px;">${escapeHTML(ch.doc_level_short)}</span>
+                      <strong>${escapeHTML(ch.doc_name)}</strong> · ${escapeHTML(ch.raw_name)}
+                      <span class="cmp-pill cmp-${ch.cmp_status}" style="margin-left:5px;">${escapeHTML(DECOMP_TYPE_LABELS[link.decomp_type] || link.decomp_type)} · ${escapeHTML(ch.cmp_label)}</span>
+                    </div>
+                    <div class="decomp-note">${escapeHTML(link.note)}</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                    <span class="ind-val-strong">${escapeHTML(ch.display_target)}</span>
+                    <button type="button" class="mini-btn primary" onclick="jumpFromIndicator(${ch.doc_id},${ch.article_seq})">定位原文</button>
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>`).join("");
+        bodyEl.innerHTML = `<div class="decomp-grid">${cardsHTML || `<div class="empty-state">暂无匹配的分解链路。</div>`}</div>`;
+      } else {
+        fEl.innerHTML = `
+          <select onchange="indState.docFilter=this.value;renderIndicatorsView()">
+            <option value="all">全部已入库文件</option>${docsInInd.map(x => `<option value="${x.id}" ${String(indState.docFilter) === String(x.id) ? "selected" : ""}>${escapeHTML(x.name)}</option>`).join("")}
+          </select>
+          <select onchange="indState.catFilter=this.value;renderIndicatorsView()">
+            <option value="all">全部大类</option>${cats.map(c => `<option value="${escapeHTML(c)}" ${indState.catFilter === c ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
+          </select>
+          <select onchange="indState.natureFilter=this.value;renderIndicatorsView()">
+            <option value="all" ${indState.natureFilter === "all" ? "selected" : ""}>全部属性</option>
+            <option value="约束性" ${indState.natureFilter === "约束性" ? "selected" : ""}>约束性</option>
+            <option value="预期性" ${indState.natureFilter === "预期性" ? "selected" : ""}>预期性</option>
+          </select>
+          <input type="search" value="${escapeHTML(indState.query)}" placeholder="搜索指标名或备注..." oninput="indState.query=this.value;renderIndicatorsView()" />`;
+        const q = indState.query.trim().toLowerCase();
+        const filtered = recs.filter(r => (indState.docFilter === "all" || String(r.doc_id) === String(indState.docFilter))
+          && (indState.catFilter === "all" || r.category === indState.catFilter)
+          && (indState.natureFilter === "all" || r.nature === indState.natureFilter)
+          && (!q || `${r.raw_name} ${r.metric_name} ${r.doc_name} ${r.note || ""}`.toLowerCase().includes(q)));
+        bodyEl.innerHTML = `<div class="ind-table-wrap"><table class="ind-table"><thead><tr><th>指标名称</th><th>所属文件</th><th>大类</th><th>2025基期</th><th>2030目标</th><th>年均/累计</th><th>属性</th><th>央地对标</th><th>出处</th></tr></thead><tbody>${filtered.map(r => `<tr>
+          <td><div style="font-weight:600;">${escapeHTML(r.raw_name)}</div>${r.note ? `<div class="ind-cell-sub">${escapeHTML(r.note)}</div>` : ""}</td>
+          <td style="white-space:nowrap;"><span class="pill fw-badge-${r.doc_level}" style="margin-right:4px;">${escapeHTML(r.doc_level_short)}</span>${escapeHTML(r.doc_name)}</td>
+          <td style="white-space:nowrap;">${escapeHTML(r.category)}</td>
+          <td>${escapeHTML(r.base_2025 || "—")}</td>
+          <td class="ind-val-strong">${escapeHTML(r.target_2030 || "—")}</td>
+          <td>${escapeHTML(r.annual_or_cum || "—")}</td>
+          <td><span class="nat-pill ${r.nature === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(r.nature)}</span></td>
+          <td><span class="cmp-pill cmp-${r.cmp_status}">${escapeHTML(r.cmp_label)}</span></td>
+          <td><button type="button" class="mini-btn primary" onclick="jumpFromIndicator(${r.doc_id},${r.article_seq})">原文</button></td>
+        </tr>`).join("") || `<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--ink-muted);">暂无匹配指标。</td></tr>`}</tbody></table></div>`;
+      }
+
+      const covEl = document.getElementById("indCoverageBox");
+      if (covEl) {
+        const cov = IND_DATA.coverage_notes || [];
+        const stMap = { complete: "✓ 完整", partial: "◐ 专项样本", missing_table: "⏳ 指标表待补源", omitted: "⚠ 公报删减", pending_ocr: "⏳ 扫描件待补" };
+        covEl.innerHTML = `<strong>数据覆盖与口径说明（${escapeHTML(IND_DATA.cycle_label || "十五五")} · 更新于 ${escapeHTML(IND_DATA.updated_at || "")}）：</strong>` +
+          `<div class="ind-cov-list">${cov.map(c => `<span class="chip" title="${escapeHTML(c.note)}">${escapeHTML(stMap[c.status] || c.status)} · ${escapeHTML(c.doc_name)}</span>`).join("")}</div>`;
+      }
+    }
+
+    function applyPageMode() {
+      const root = document.getElementById("appRoot");
+      root.classList.toggle("page-home", state.pageMode === "home");
+      root.classList.toggle("page-indicators", state.pageMode === "indicators");
+      const indBtn = document.getElementById("indicatorsNavBtn");
+      if (indBtn) indBtn.classList.toggle("active", state.pageMode === "indicators");
+      syncStateToURL();
+    }
     function openHomePage() { state.pageMode = "home"; closeSearchSuggestions(); closeHomeSuggestions(); applyPageMode(); }
     function enterWorkspace(opts = {}) {
       state.pageMode = "workspace"; closeHomeSuggestions();
@@ -1992,7 +2314,10 @@
     function syncStateToURL() {
       if (location.protocol !== "http:" && location.protocol !== "https:") return;
       const p = new URLSearchParams();
-      if (state.pageMode === "workspace") {
+      if (state.pageMode === "indicators") {
+        p.set("mode", "indicators");
+        if (indState.tab !== "matrix") p.set("itab", indState.tab);
+      } else if (state.pageMode === "workspace") {
         if (state.frameworkFilter !== "all") p.set("fw", state.frameworkFilter);
         if (state.domainFilter !== "all") p.set("domain", state.domainFilter);
         if (state.searchQuery.trim()) p.set("q", state.searchQuery.trim());
@@ -2080,7 +2405,9 @@
     syncCascadingDropdowns();
     bindEvents();
     const p = new URLSearchParams(location.search);
-    if (["mode", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
+    if (p.get("mode") === "indicators") {
+      openIndicatorsPage(p.get("itab") || "matrix");
+    } else if (["mode", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
       enterWorkspace({ fw: p.get("fw") || "all", domain: p.get("domain") || "all", query: p.get("q") || "", docId: p.get("doc") ? Number(p.get("doc")) : undefined, viewMode: p.get("view") || "list" });
     } else {
       applyPageMode();

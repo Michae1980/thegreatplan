@@ -142,6 +142,36 @@ def main() -> None:
     if wrapped_docs:
         errors.append(f"PDF hard-wrap detected (avg line < 40 chars): {wrapped_docs}")
 
+    # 8) 独立量化指标库完整性校验
+    ind_js_path = SITE / "data" / "indicators.js"
+    ind_records_cnt = 0
+    ind_decomp_cnt = 0
+    if not ind_js_path.exists():
+        errors.append("Missing site/data/indicators.js")
+    else:
+        ind_raw_js = ind_js_path.read_text(encoding="utf-8")
+        mi = re.search(r"window\.FIVEPLAN_INDICATORS\s*=\s*(\{.*\})\s*;?\s*$", ind_raw_js, re.S)
+        if not mi:
+            errors.append("Failed to parse window.FIVEPLAN_INDICATORS")
+        else:
+            ind_data = json.loads(mi.group(1))
+            cids = {m["id"] for m in ind_data.get("canonical_metrics", [])}
+            recs = ind_data.get("records", [])
+            rids = {r["id"] for r in recs}
+            ind_records_cnt = len(recs)
+            for r in recs:
+                if r["doc_id"] not in doc_ids:
+                    errors.append(f"Indicator {r['id']} references missing doc_id {r['doc_id']}")
+                if r["canonical_id"] not in cids:
+                    errors.append(f"Indicator {r['id']} references missing canonical_id {r['canonical_id']}")
+            decomps = ind_data.get("decomposition_links", [])
+            ind_decomp_cnt = len(decomps)
+            for dl in decomps:
+                if dl["parent_record_id"] not in rids or dl["child_record_id"] not in rids:
+                    errors.append(f"Decomposition {dl['id']} has dangling record reference")
+            if "./data/indicators.js" not in html_txt:
+                errors.append("site/index.html does not load ./data/indicators.js")
+
     report = {
         "site_dir": "site/",
         "documents": len(docs),
@@ -150,6 +180,8 @@ def main() -> None:
         "doc_links": len(links),
         "ft_shards": len(ft_shards),
         "cycles": len(topics),
+        "indicator_records": ind_records_cnt,
+        "indicator_decompositions": ind_decomp_cnt,
         "missing_docs": missing_docs,
         "missing_shards": missing_shards,
         "dangling_links": dangling_links,

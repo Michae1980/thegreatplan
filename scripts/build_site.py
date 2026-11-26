@@ -91,9 +91,9 @@ def build_pwa_assets() -> None:
         "theme_color": "#b45309",
         "icons": [{"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml"}],
     }
-    sw_js = """const CACHE = "fiveplan-v1";
+    sw_js = """const CACHE = "fiveplan-v3";
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./icon.svg"])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./icon.svg"])));
   self.skipWaiting();
 });
 self.addEventListener("activate", e => {
@@ -103,13 +103,13 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+    fetch(e.request).then(res => {
       if (res && res.status === 200 && res.type === "basic") {
         const clone = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, clone));
       }
       return res;
-    }).catch(() => hit))
+    }).catch(() => caches.match(e.request))
   );
 });
 """
@@ -311,25 +311,51 @@ def main() -> None:
         total_articles += len(arts)
         status_full = d.get("status_full", "full" if arts else "archive")
 
+        # 预加载已核验的标准指标库，用于将 PDF 纲要中被压平的十五五主指标表替换为规范 Markdown 表格
+        ind_md_by_doc_seq: dict[tuple[int, int], tuple[str, str]] = {}
+        ind_src_pre = ROOT / "data" / "indicators.json"
+        if ind_src_pre.exists():
+            _ind = json.loads(ind_src_pre.read_text(encoding="utf-8"))
+            _cm = {m["id"]: m for m in _ind.get("canonical_metrics", [])}
+            _grp_recs: dict[tuple[int, int], list[dict]] = defaultdict(list)
+            for _r in _ind.get("indicator_records", []):
+                if _r["doc_id"] in (2, 3, 5):
+                    _grp_recs[(_r["doc_id"], _r["article_seq"])].append(_r)
+            for (_did, _seq), _rlist in _grp_recs.items():
+                lines_md = ["| 类别 | 指标 | 2025年 | 2030年 | 年均/累计 | 属性 |", "| --- | --- | --- | --- | --- | --- |"]
+                for _r in _rlist:
+                    _cat = _cm.get(_r["canonical_id"], {}).get("category", "")
+                    lines_md.append(f"| {_cat} | {_r['raw_name']} | {_r.get('base_2025') or '—'} | {_r.get('target_2030') or '—'} | {_r.get('annual_or_cum') or '—'} | {_r.get('nature') or ''} |")
+                marker = "专栏1" if _did == 2 else ("十五五”经济社会发展主要指标" if _did == 3 else "专栏１")
+                ind_md_by_doc_seq[(_did, _seq)] = (marker, "\n".join(lines_md))
+
         doc_articles_out = []
-        dept_counts: Counter = Counter()
         for a in arts:
             art_no = (a.get("no") or f"第{a['seq']}章").replace("\u3000", " ")
             grp = (a.get("group") or "").replace("\u3000", " ")
             txt = a.get("text") or ""
-            art_dept = a.get("dept") or d["department"]
-            dept_counts[art_dept] += 1
+            if (did, a["seq"]) in ind_md_by_doc_seq:
+                marker, md_tbl = ind_md_by_doc_seq[(did, a["seq"])]
+                m_idx = txt.find(marker)
+                if m_idx >= 0:
+                    # 保留表格后的“注：...”及后续正文（若有）
+                    note_m = re.search(r"\n(注[:：][^\n]+(?:\n④[^\n]+)?)", txt[m_idx:])
+                    tail_note = ("\n" + note_m.group(1).strip()) if note_m else ""
+                    head_title = "专栏1 “十五五”时期经济社会发展主要指标" if did in (2, 5) else "表2 “十五五”经济社会发展主要指标"
+                    txt = txt[:m_idx].rstrip() + f"\n\n{head_title}\n{md_tbl}{tail_note}"
+            # 清理山东等 PDF 残留的孤立页码横线
+            txt = re.sub(r"(?m)^[—–-]\s*$", "", txt).strip()
+            txt = re.sub(r"\n{3,}", "\n\n", txt)
             doc_articles_out.append({
                 "id": did * 100000 + a["seq"],
                 "seq": a["seq"],
                 "no": art_no,
                 "heading": grp,
-                "dept": art_dept,
                 "text": txt,
                 "links": a.get("links") or [],
             })
             if txt:
-                ft_buckets[art_dept].append([did, art_no, grp, txt])
+                ft_buckets[d["department"]].append([did, art_no, grp, txt])
 
         payload = {"id": did, "preamble": d.get("preamble") or [], "articles": doc_articles_out}
         (data_out / "docs" / f"doc_{did}.js").write_text(
@@ -348,11 +374,8 @@ def main() -> None:
             version_level = "upcoming"
             version_note = "官方仅提供扫描版文本，全文待核实补充（档案信息完整）"
 
-        total_dept_chars = sum((d.get("dept_detail") or {}).values()) or 1
+        # 严格单一领域归属：综合类纲要/建议仅归入 comprehensive，专项规划归入具体细分领域
         covered_domains = [d["department"]]
-        for dep_id, chars in sorted((d.get("dept_detail") or {}).items(), key=lambda x: -x[1]):
-            if dep_id not in covered_domains and (dept_counts[dep_id] >= 2 or chars / total_dept_chars >= 0.08):
-                covered_domains.append(dep_id)
 
         summary_txt = make_summary(d.get("preamble"), arts)
         if not summary_txt:
@@ -485,6 +508,105 @@ def main() -> None:
     index_js = "window.FIVEPLAN_INDEX=" + json.dumps(index_payload, ensure_ascii=False, separators=(",", ":")) + ";"
     (data_out / "index.js").write_text(index_js, encoding="utf-8")
 
+    # ---------- 8) 编译独立标准量化指标库 indicators.js ----------
+    ind_src = ROOT / "data" / "indicators.json"
+    ind_stats = {"records": 0, "decompositions": 0}
+    if ind_src.exists():
+        ind_raw = json.loads(ind_src.read_text(encoding="utf-8"))
+        doc_map = {d["id"]: d for d in index_docs}
+        canon_map = {m["id"]: m for m in ind_raw.get("canonical_metrics", [])}
+        records = ind_raw.get("indicator_records", [])
+        # 找出国家基准记录（national_outline）
+        nat_by_canon = {}
+        for r in records:
+            dm = doc_map.get(r["doc_id"])
+            if dm and dm["framework"] == "national_outline":
+                nat_by_canon[r["canonical_id"]] = r
+
+        def eval_compare(rec: dict, canon: dict, nat: dict | None) -> tuple[str, str]:
+            dm = doc_map.get(rec["doc_id"])
+            if dm and dm["framework"] == "national_outline":
+                return "baseline", "国家基准"
+            if not nat:
+                return "provincial_only", "地方/专项特色"
+            qtag = rec.get("qual_tag") or ""
+            if qtag == "diff_caliber":
+                return "diff_caliber", "口径不同"
+            if qtag == "national_task" or rec.get("op") == "task":
+                return "national_task", "承接国家下达"
+            if qtag == "quota" or canon.get("direction") == "quota":
+                return "quota", "总量配额分解"
+            if qtag == "regional_endowment":
+                return "regional_endowment", "禀赋底线目标"
+            if qtag == "above_national_avg":
+                return "higher", "高于全国平均"
+            if qtag == "explicit_target" and (nat.get("qual_tag") == "reasonable_range"):
+                return "explicit", "地方量化落地"
+            if rec.get("op") == "qual" and nat.get("op") == "qual":
+                if qtag and qtag == (nat.get("qual_tag") or ""):
+                    return "aligned", "与国家一致"
+                return "diff_caliber", "表述差异"
+            rv, nv = rec.get("num_val"), nat.get("num_val")
+            if rv is not None and nv is not None:
+                diff = round(rv - nv, 2)
+                direction = canon.get("direction", "higher_better")
+                if abs(diff) < 1e-6:
+                    return "aligned", "与国家一致"
+                better = (diff > 0) if direction == "higher_better" else (diff < 0)
+                sign = "+" if diff > 0 else ""
+                unit = canon.get("unit", "")
+                if direction == "lower_better":
+                    return ("higher", f"严于国家 ({sign}{diff}{unit})") if better else ("lower", f"宽于国家 ({sign}{diff}{unit})")
+                return ("higher", f"高于国家 ({sign}{diff}{unit})") if better else ("lower", f"低于国家 ({sign}{diff}{unit})")
+            return "uncomparable", "待比对"
+
+        enriched_records = []
+        for r in records:
+            dm = doc_map.get(r["doc_id"], {})
+            cm = canon_map.get(r["canonical_id"], {})
+            nat = nat_by_canon.get(r["canonical_id"])
+            cmp_status, cmp_label = eval_compare(r, cm, nat)
+            disp_val = r["target_2030"] if r.get("target_2030") not in ("", "—", None) else r.get("annual_or_cum", "—")
+            enriched_records.append({
+                **r,
+                "doc_name": dm.get("display_title", ""),
+                "doc_level": dm.get("framework", ""),
+                "doc_level_short": dm.get("series_badge", ""),
+                "region": dm.get("region", ""),
+                "metric_name": cm.get("name", r.get("raw_name", "")),
+                "category": cm.get("category", "综合"),
+                "unit": cm.get("unit", ""),
+                "direction": cm.get("direction", "higher_better"),
+                "display_target": disp_val,
+                "cmp_status": cmp_status,
+                "cmp_label": cmp_label,
+            })
+
+        cov_enriched = []
+        for c in ind_raw.get("coverage_notes", []):
+            dm = doc_map.get(c["doc_id"], {})
+            cov_enriched.append({
+                **c,
+                "doc_name": dm.get("display_title", ""),
+                "region": dm.get("region", ""),
+                "doc_level_short": dm.get("series_badge", ""),
+            })
+
+        ind_payload = {
+            "version": ind_raw.get("version", "1.0"),
+            "cycle": ind_raw.get("cycle", "15th"),
+            "cycle_label": ind_raw.get("cycle_label", "十五五"),
+            "period": ind_raw.get("period", "2026—2030"),
+            "updated_at": ind_raw.get("updated_at", ""),
+            "canonical_metrics": ind_raw.get("canonical_metrics", []),
+            "records": enriched_records,
+            "decomposition_links": ind_raw.get("decomposition_links", []),
+            "coverage_notes": cov_enriched,
+        }
+        ind_js = "window.FIVEPLAN_INDICATORS=" + json.dumps(ind_payload, ensure_ascii=False, separators=(",", ":")) + ";"
+        (data_out / "indicators.js").write_text(ind_js, encoding="utf-8")
+        ind_stats = {"records": len(enriched_records), "decompositions": len(ind_payload["decomposition_links"])}
+
     if TEMPLATE.exists():
         shutil.copy2(TEMPLATE, SITE / "index.html")
     build_pwa_assets()
@@ -500,6 +622,8 @@ def main() -> None:
         "ft_shards": len(ft_shards_meta),
         "ft_max_shard_kb": max((s["kb"] for s in ft_shards_meta), default=0),
         "index_js_kb": round(len(index_js.encode("utf-8")) / 1024, 1),
+        "indicator_records": ind_stats["records"],
+        "indicator_decompositions": ind_stats["decompositions"],
     }
     print(json.dumps(stats, ensure_ascii=False, indent=2))
 

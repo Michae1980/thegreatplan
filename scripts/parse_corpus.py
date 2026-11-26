@@ -79,14 +79,16 @@ JIE_RE = re.compile(r"^第([" + CN_NUM + r"]+)节(?:\s+|　+|$)(.*)$")
 BIGNUM_RE = re.compile(r"^([" + CN_NUM + r"]{1,3})、\s*(.+)$")
 STRUCT_LINE_RE = re.compile(
     r"^(第[" + CN_NUM + r"]+[篇章节]|[" + CN_NUM + r"]{1,3}、|（[" + CN_NUM + r"\d]{1,3}）|"
-    r"专栏\s*\d+|表\s*\d+|图\s*\d+|注[:：]|\d{1,2}[.．、])"
+    r"专栏\s*[\d０-９]+|表\s*[\d０-９]+|图\s*[\d０-９]+|注[:：]|\d{1,2}[.．、](?!\d)|——)"
 )
 PUA_CTRL_RE = re.compile(r"[\ue000-\uf8ff\U00100000-\U0010ffff\x00-\x08\x0b\x0c\x0e-\x1f]")
 CJK_SPACE_RE = re.compile(r"(?<=[\u4e00-\u9fff，。；：、（）“”《》！？])\s+(?=[\u4e00-\u9fff，。；：、（）“”《》！？])")
+SENT_END_CHARS = set("。！？：；”）)】》\"'.")
 
 
 def clean_pua(text: str) -> str:
-    return PUA_CTRL_RE.sub("", text or "")
+    # 山东官方 PDF 使用私有区码位 \U001001b0 表示小数点，先还原为半角小数点
+    return PUA_CTRL_RE.sub("", (text or "").replace("\U001001b0", "."))
 
 
 def norm_ws(s: str) -> str:
@@ -94,20 +96,26 @@ def norm_ws(s: str) -> str:
 
 
 def merge_wrapped_lines(text: str) -> str:
-    """合并 PDF / 窄栏 HTML 抽取造成的中文硬换行，保留段落与结构化标题边界。"""
+    """合并 PDF / 窄栏 HTML 抽取造成的中文硬换行与跨页断句，保留段落、Markdown 表格与标题边界。"""
     text = clean_pua(text)
-    raw_lines = [ln.strip() for ln in text.split("\n")]
-    non_empty = [len(ln) for ln in raw_lines if 10 <= len(ln) <= 45 and not STRUCT_LINE_RE.match(ln)]
+    raw_lines = []
+    for ln in text.split("\n"):
+        s = ln.strip()
+        if re.match(r"^[—–-]{1,2}$", s):
+            continue
+        raw_lines.append(s)
+    non_empty = [len(ln) for ln in raw_lines if 10 <= len(ln) <= 45 and not STRUCT_LINE_RE.match(ln) and not ln.startswith("|")]
     typical_wrap = max(18, sorted(non_empty)[int(len(non_empty) * 0.7)] - 3) if len(non_empty) >= 5 else 24
     paras: list[str] = []
     cur = ""
     for ln in raw_lines:
         if not ln:
-            if cur:
+            # 仅当当前段已以句末标点或短标题结束时，空行才触发分段；否则视为 PDF 跨页页码留下的空行，继续拼接
+            if cur and (cur[-1] in SENT_END_CHARS or len(cur) <= 28 or STRUCT_LINE_RE.match(cur)):
                 paras.append(cur)
                 cur = ""
             continue
-        if STRUCT_LINE_RE.match(ln):
+        if ln.startswith("|") or STRUCT_LINE_RE.match(ln):
             if cur:
                 paras.append(cur)
                 cur = ""
@@ -117,12 +125,15 @@ def merge_wrapped_lines(text: str) -> str:
             cur = ln
             continue
         if JIE_RE.match(cur) and len(cur) <= 6:
-            paras.append(cur)
-            cur = ln
+            if len(ln) <= 36 and not ln.endswith(("。", "！", "？")):
+                paras.append(f"{cur} {ln}")
+                cur = ""
+            else:
+                paras.append(cur)
+                cur = ln
             continue
-        # 若刚结束的是独立的“第X节”行，当前行是节标题，保持独立成行不并入下文
         if paras and JIE_RE.match(paras[-1]) and len(paras[-1]) <= 6 and len(cur) <= 32 and not cur.endswith(("。", "！", "？")):
-            paras.append(cur)
+            paras[-1] = f"{paras[-1]} {cur}"
             cur = ln
             continue
         ends_sent = cur[-1] in "。！？：；”"
@@ -168,9 +179,49 @@ def cn2int(s: str) -> int:
     return nums.get(s, 0)
 
 
+def _html_table_to_md(table_html: str) -> str:
+    from html.parser import HTMLParser
+
+    class _TP(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.rows, self.cur, self.cell, self.in_td = [], [], [], False
+        def handle_starttag(self, tag, attrs):
+            if tag == "tr":
+                self.cur = []
+            elif tag in ("td", "th"):
+                self.in_td, self.cell = True, []
+        def handle_endtag(self, tag):
+            if tag in ("td", "th") and self.in_td:
+                self.in_td = False
+                txt = re.sub(r"\s+", " ", "".join(self.cell)).strip().replace("|", "｜")
+                self.cur.append(txt)
+            elif tag == "tr" and any(c for c in self.cur):
+                self.rows.append(self.cur)
+        def handle_data(self, data):
+            if self.in_td:
+                self.cell.append(data)
+
+    p = _TP()
+    p.feed(table_html)
+    rows = p.rows
+    if len(rows) < 2:
+        return "\n".join(" ".join(r) for r in rows)
+    max_cols = max(len(r) for r in rows)
+    if max_cols < 2:
+        return "\n".join(r[0] for r in rows if r)
+    norm = [r + [""] * (max_cols - len(r)) for r in rows]
+    lines = ["| " + " | ".join(norm[0]) + " |", "| " + " | ".join(["---"] * max_cols) + " |"]
+    for r in norm[1:]:
+        lines.append("| " + " | ".join(r) + " |")
+    return "\n" + "\n".join(lines) + "\n"
+
+
 def html_to_text(path: Path) -> str:
     h = path.read_text(encoding="utf-8", errors="ignore")
     h = re.sub(r"<script[^>]*>.*?</script>|<style[^>]*>.*?</style>", "", h, flags=re.S | re.I)
+    # 将 HTML <table> 转为结构化 Markdown 表格，避免拍平乱码
+    h = re.sub(r"<table\b[^>]*>.*?</table>", lambda m: _html_table_to_md(m.group(0)), h, flags=re.S | re.I)
     h = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</h[1-6]>", "\n", h, flags=re.I)
     h = re.sub(r"<[^>]+>", "\n", h)
     h = h.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
@@ -179,14 +230,48 @@ def html_to_text(path: Path) -> str:
     return clean_pua(h)
 
 
+JS_TABLE1_MD = """表1 “十四五”经济社会发展主要指标完成情况
+| 类别 | 指标 | 规划目标 | 完成情况 | 属性 |
+| --- | --- | --- | --- | --- |
+| 经济强 | 1. 地区生产总值增长（%） | 5.5左右 | 5.7 | 预期性 |
+| 经济强 | 2. 全员劳动生产率增长（%） | 5.5左右 | 5.9 | 预期性 |
+| 经济强 | 3. 研发经费投入增长（%） | 6.5左右 | 10左右 | 预期性 |
+| 经济强 | 4. 每万人口高价值发明专利拥有量（件） | 17.17 | 34.2 | 预期性 |
+| 经济强 | 5. 制造业增加值占比（%） | 保持基本稳定 | 33.5 | 预期性 |
+| 经济强 | 6. 高新技术产业产值占规模以上工业产值比重（%） | 48.5 | 52.1 | 预期性 |
+| 经济强 | 7. 数字经济核心产业增加值占地区生产总值比重（%） | ＞10 | 12 | 预期性 |
+| 经济强 | 8. 常住人口城镇化率（%） | ＞75 | 76.2 | 预期性 |
+| 百姓富 | 9. 居民人均可支配收入增长（%） | 5.5左右 | 6 | 预期性 |
+| 百姓富 | 10. 城镇调查失业率（%） | 5.0左右 | 4.6 | 预期性 |
+| 百姓富 | 11. 人均预期寿命（岁） | 80左右 | 80.7 | 预期性 |
+| 百姓富 | 12. 每千人口拥有执业（助理）医师数（人） | 3.9 | 3.9 | 预期性 |
+| 百姓富 | 13. 城乡基本养老保险参保缴费率（%） | ＞90 | ＞90 | 预期性 |
+| 百姓富 | 14. 每千人口拥有3岁以下婴幼儿托位数（个） | 4.5左右 | 4.7 | 预期性 |
+| 百姓富 | 15. 接受上门服务的居家老年人数占比（%） | 18左右 | 18 | 预期性 |
+| 环境美 | 16. 单位地区生产总值能源消耗降低（%） | 【14】 | 【＞14】 | 约束性 |
+| 环境美 | 17. 单位地区生产总值二氧化碳排放降低（%） | 【20.5】 | 【—】 | 约束性 |
+| 环境美 | 18. 非化石能源占一次能源消费比重（%） | 18 | 20 | 约束性 |
+| 环境美 | 19. 地表水达到或好于Ⅲ类水体比例（%） | 87左右 | 94.8 | 约束性 |
+| 环境美 | 20. 地级及以上城市空气质量优良天数比例（%） | 82左右 | 83.8 | 约束性 |
+| 环境美 | 21. 林木覆盖率（%） | 24.1 | 24.12 | 约束性 |
+| 社会文明程度高 | 22. 劳动年龄人口平均受教育年限（年） | 12.3 | ＞12 | 约束性 |
+| 社会文明程度高 | 23. 法治建设满意度 | ＞90 | 92.86 | 预期性 |
+| 社会文明程度高 | 24. 社会文明程度指数 | ＞90 | 91.59 | 预期性 |
+| 安全保障 | 25. 耕地保有量（万亩） | 5977 | 6254.24 | 约束性 |
+| 安全保障 | 26. 粮食综合生产能力（亿斤） | ＞740 | 763 | 约束性 |
+| 安全保障 | 27. 生产安全事故起数和死亡人数下降（%） | 【＞15】 | 【65.34】/【58.27】 | 约束性 |
+| 安全保障 | 28. 群众安全感（%） | ＞95 | 98.95 | 预期性 |"""
+
+
 def clean_lines(text: str) -> list[str]:
     out = []
     for ln in clean_pua(text).split("\n"):
         ln = ln.strip()
-        ln = re.sub(r"^\d{1,3}$", "", ln)          # 纯页码
-        ln = re.sub(r"^[—–-]\s*\d+\s*[—–-]$", "", ln)  # 横线页码
-        ln = re.sub(r"^[IVXivx]+$", "", ln)         # 罗马页码
-        ln = re.sub(r"[.．…]{2,}\s*\d{1,4}\s*$", "", ln)  # 目录点线页码尾巴
+        ln = re.sub(r"^[\d０-９]{1,3}$", "", ln)           # 半角/全角纯页码
+        ln = re.sub(r"^[—–-]\s*[\d０-９]+\s*[—–-]$", "", ln)  # 横线页码
+        ln = re.sub(r"^[—–-]{1,2}$", "", ln)               # 山东等 PDF 孤立页码横线
+        ln = re.sub(r"^[IVXivx]+$", "", ln)               # 罗马页码
+        ln = re.sub(r"[.．…]{2,}\s*[\d０-９]{1,4}\s*$", "", ln)  # 目录点线页码尾巴
         out.append(ln)
     return out
 
@@ -488,12 +573,18 @@ def main() -> None:
         elif region == "河南":
             text = cut(text, r"河南省国民经济和社会发展第十五个五年规划纲要", r"责任编辑|扫一扫在手机打开", nth=2)
         elif region == "广东":
-            text = cut(text, r"广东省人民政府关于印发", r"ICP备案|南方网版权")
+            text = cut(text, r"广东省人民政府关于印发", r"ICP备案|南方网版权|广东南方网络信息科技有限公司")
         elif region == "四川":
             text = cut(text, r"四川省国民经济和社会发展第十五个五年规划纲要", r"相关链接|四川省人民政府网站\s*$|主办单位", nth=2)
         elif region == "上海":
             text = cut(text, r"上海市国民经济和社会发展第十五个五年规划纲要", r"一图读懂|上海市人民政府", nth=2)
         pre, arts = parse_pianzhang(text) if region not in ("浙江", "上海") else parse_bignumber(text)
+        # 江苏第一章表1（十四五指标完成情况）用核验后的规范 Markdown 表格替换压平文本
+        if region == "江苏" and arts:
+            t0 = arts[0]["text"]
+            p_idx = t0.find("表1")
+            if p_idx >= 0:
+                arts[0]["text"] = t0[:p_idx].rstrip() + "\n\n" + JS_TABLE1_MD
         events = []
         if region == "浙江":
             events = [{"date": "2026-01-17", "event": "浙江省第十四届人民代表大会第四次会议通过"}]
@@ -534,7 +625,7 @@ def main() -> None:
 
     # 11. 国务院知识产权规划
     ip_txt = html_to_text(RAW / "plan15_ip_cn.html")
-    ip_txt = cut(ip_txt, r"知识产权是国家发展的战略性资源", r"扫一扫|分享到：|【打印】|相关链接|附件：")
+    ip_txt = cut(ip_txt, r"知识产权是国家发展的战略性资源", r"扫一扫|分享到：|【打印】|相关链接|附件：|京ICP备|网站标识码")
     pre, arts = parse_bignumber(ip_txt)
     add(
         {
