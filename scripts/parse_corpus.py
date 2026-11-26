@@ -37,7 +37,7 @@ CYCLES = [
      "note": "1996年3月八届全国人大四次会议批准"},
     {"id": "10th", "label": "十五", "full": "第十个五年计划", "period": "2001—2005", "status": "done",
      "note": "2001年3月九届全国人大四次会议批准"},
-    {"id": "11th", "label": "十一五", "full": "第十一五个五年规划纲要", "period": "2006—2010", "status": "done",
+    {"id": "11th", "label": "十一五", "full": "第十一个五年规划纲要", "period": "2006—2010", "status": "done",
      "note": "自“十一五”起“计划”改称“规划”；2006年3月十届全国人大四次会议批准"},
     {"id": "12th", "label": "十二五", "full": "第十二个五年规划纲要", "period": "2011—2015", "status": "done",
      "note": "2011年3月十一届全国人大四次会议批准"},
@@ -46,7 +46,7 @@ CYCLES = [
     {"id": "14th", "label": "十四五", "full": "第十四个五年规划和2035年远景目标纲要", "period": "2021—2025", "status": "done",
      "note": "2021年3月十三届全国人大四次会议批准"},
     {"id": "15th", "label": "十五五", "full": "第十五个五年规划（2026—2030年）", "period": "2026—2030", "status": "active",
-     "note": "2025年10月二十届四中全会通过中央建议，2026年3月十届全国人大批准纲要"},
+     "note": "2025年10月二十届四中全会通过中央建议，2026年3月十四届全国人大四次会议批准纲要"},
 ]
 
 # ---------- 文件层级 ----------
@@ -73,10 +73,86 @@ DEPARTMENTS = [
 ]
 
 CN_NUM = "一二三四五六七八九十"
-PIAN_RE = re.compile(r"^第([" + CN_NUM + r"]+)篇\s*(.*)$")
-ZHANG_RE = re.compile(r"^第([" + CN_NUM + r"]+)章\s*(.*)$")
-JIE_RE = re.compile(r"^第([" + CN_NUM + r"]+)节\s*(.*)$")
+PIAN_RE = re.compile(r"^第([" + CN_NUM + r"]+)篇(?:\s+|　+|$)(.*)$")
+ZHANG_RE = re.compile(r"^第([" + CN_NUM + r"]+)章(?:\s+|　+|$)(.*)$")
+JIE_RE = re.compile(r"^第([" + CN_NUM + r"]+)节(?:\s+|　+|$)(.*)$")
 BIGNUM_RE = re.compile(r"^([" + CN_NUM + r"]{1,3})、\s*(.+)$")
+STRUCT_LINE_RE = re.compile(
+    r"^(第[" + CN_NUM + r"]+[篇章节]|[" + CN_NUM + r"]{1,3}、|（[" + CN_NUM + r"\d]{1,3}）|"
+    r"专栏\s*\d+|表\s*\d+|图\s*\d+|注[:：]|\d{1,2}[.．、])"
+)
+PUA_CTRL_RE = re.compile(r"[\ue000-\uf8ff\U00100000-\U0010ffff\x00-\x08\x0b\x0c\x0e-\x1f]")
+CJK_SPACE_RE = re.compile(r"(?<=[\u4e00-\u9fff，。；：、（）“”《》！？])\s+(?=[\u4e00-\u9fff，。；：、（）“”《》！？])")
+
+
+def clean_pua(text: str) -> str:
+    return PUA_CTRL_RE.sub("", text or "")
+
+
+def norm_ws(s: str) -> str:
+    return re.sub(r"[ \t\u3000]+", " ", clean_pua(s)).strip()
+
+
+def merge_wrapped_lines(text: str) -> str:
+    """合并 PDF / 窄栏 HTML 抽取造成的中文硬换行，保留段落与结构化标题边界。"""
+    text = clean_pua(text)
+    raw_lines = [ln.strip() for ln in text.split("\n")]
+    non_empty = [len(ln) for ln in raw_lines if 10 <= len(ln) <= 45 and not STRUCT_LINE_RE.match(ln)]
+    typical_wrap = max(18, sorted(non_empty)[int(len(non_empty) * 0.7)] - 3) if len(non_empty) >= 5 else 24
+    paras: list[str] = []
+    cur = ""
+    for ln in raw_lines:
+        if not ln:
+            if cur:
+                paras.append(cur)
+                cur = ""
+            continue
+        if STRUCT_LINE_RE.match(ln):
+            if cur:
+                paras.append(cur)
+                cur = ""
+            paras.append(ln)
+            continue
+        if not cur:
+            cur = ln
+            continue
+        if JIE_RE.match(cur) and len(cur) <= 6:
+            paras.append(cur)
+            cur = ln
+            continue
+        # 若刚结束的是独立的“第X节”行，当前行是节标题，保持独立成行不并入下文
+        if paras and JIE_RE.match(paras[-1]) and len(paras[-1]) <= 6 and len(cur) <= 32 and not cur.endswith(("。", "！", "？")):
+            paras.append(cur)
+            cur = ln
+            continue
+        ends_sent = cur[-1] in "。！？：；”"
+        if ends_sent and len(cur) < typical_wrap:
+            paras.append(cur)
+            cur = ln
+        elif cur.endswith(("。", "！", "？")) and len(cur) > 60:
+            paras.append(cur)
+            cur = ln
+        else:
+            if re.search(r"[A-Za-z0-9]$", cur) and re.match(r"^[A-Za-z0-9]", ln):
+                cur = cur + " " + ln
+            else:
+                cur = cur + ln
+    if cur:
+        paras.append(cur)
+    cleaned = [CJK_SPACE_RE.sub("", re.sub(r"[ \t\u3000]+", " ", p)).strip() for p in paras if p.strip()]
+    return "\n".join(cleaned)
+
+
+def read_pdf_or_txt(fname: str) -> str:
+    """优先读取同前缀已提取的 .txt（零依赖可复现），否则回退 fitz 提取 PDF。"""
+    txt_fallback = RAW / (Path(fname).stem + ".txt")
+    if txt_fallback.exists():
+        return clean_pua(txt_fallback.read_text(encoding="utf-8", errors="ignore"))
+    import fitz
+    d = fitz.open(RAW / fname)
+    text = "\n".join(pg.get_text("text") for pg in d)
+    d.close()
+    return clean_pua(text)
 
 
 def cn2int(s: str) -> int:
@@ -100,12 +176,12 @@ def html_to_text(path: Path) -> str:
     h = h.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
     h = re.sub(r"[ \t\u3000]+", " ", h)
     h = re.sub(r"\n{2,}", "\n", h)
-    return h
+    return clean_pua(h)
 
 
 def clean_lines(text: str) -> list[str]:
     out = []
-    for ln in text.split("\n"):
+    for ln in clean_pua(text).split("\n"):
         ln = ln.strip()
         ln = re.sub(r"^\d{1,3}$", "", ln)          # 纯页码
         ln = re.sub(r"^[—–-]\s*\d+\s*[—–-]$", "", ln)  # 横线页码
@@ -129,9 +205,8 @@ def cut(text: str, start_pat: str, end_pat: str | None = None, nth: int = 1) -> 
     return body
 
 
-def split_by_pattern(lines: list[str], head_re: re.Pattern, group_re: re.Pattern | None):
-    """通用状态机：按标题行拆分。head_re 命中的行开新单元；group_re 命中的行作为上级分组。
-    返回 (preamble_lines, units)。unit = {"no","title","group","num","lines"}"""
+def split_by_pattern(lines: list[str], head_re: re.Pattern, group_re: re.Pattern | None, key_fn):
+    """通用状态机：按标题行拆分，按规范化章/节编号去重合并（消除目录双空格与折行标题错位）。"""
     preamble, units = [], []
     cur_group, cur_no, cur_title, cur_buf = "", "", "", []
     group_pending = False
@@ -140,20 +215,19 @@ def split_by_pattern(lines: list[str], head_re: re.Pattern, group_re: re.Pattern
         nonlocal cur_no, cur_title, cur_buf
         if cur_no:
             units.append({
-                "no": cur_no, "title": cur_title, "group": cur_group,
+                "no": norm_ws(cur_no), "title": norm_ws(cur_title), "group": norm_ws(cur_group),
                 "text": "\n".join(cur_buf).strip(),
             })
         cur_no, cur_title, cur_buf = "", "", []
 
     for ln in lines:
-        t = ln.strip()
+        t = norm_ws(ln)
         if not t:
             if cur_no:
                 cur_buf.append("")
             continue
         if group_re and group_re.match(t):
             settle()
-            gm = group_re.match(t)
             cur_group = t
             group_pending = True
             continue
@@ -161,7 +235,6 @@ def split_by_pattern(lines: list[str], head_re: re.Pattern, group_re: re.Pattern
         if hm:
             settle()
             cur_no = t
-            # 标题与编号同行（“第三章 总体要求”）或下一行补题
             rest = hm.group(2).strip() if hm.lastindex and hm.lastindex >= 2 else ""
             if rest:
                 cur_title = rest
@@ -179,85 +252,104 @@ def split_by_pattern(lines: list[str], head_re: re.Pattern, group_re: re.Pattern
         else:
             preamble.append(t)
     settle()
-    # 去重合并：HTML/PDF 自带目录会把同一标题列两次，保留正文更长的那份
-    merged: dict[tuple[str, str], dict] = {}
-    order: list[tuple[str, str]] = []
+
+    merged: dict[str, dict] = {}
+    order: list[str] = []
     for u in units:
-        key = (u["no"], u["title"])
+        key = key_fn(u["no"])
         if key not in merged:
             merged[key] = u
             order.append(key)
         else:
-            if len(u["text"]) > len(merged[key]["text"]):
-                merged[key] = u
-    units = [merged[k] for k in order]
+            prev = merged[key]
+            if len(u["text"]) > len(prev["text"]):
+                best_title = prev["title"] if len(prev["title"]) > len(u["title"]) and prev["title"].startswith(u["title"]) else u["title"]
+                best_no = prev["no"] if best_title == prev["title"] and len(prev["no"]) > len(u["no"]) else u["no"]
+                body_text = u["text"]
+                if best_title != u["title"] and best_title.startswith(u["title"]):
+                    tail = best_title[len(u["title"]):].strip()
+                    if tail and body_text.startswith(tail):
+                        body_text = body_text[len(tail):].lstrip()
+                merged[key] = {
+                    "no": best_no, "title": best_title,
+                    "group": u["group"] or prev["group"], "text": body_text,
+                }
+            elif len(u["title"]) > len(prev["title"]) and u["title"].startswith(prev["title"]):
+                prev["title"] = u["title"]
+                prev["no"] = u["no"]
+    units = [merged[k] for k in order if merged[k]["text"].strip()]
     return preamble, units
 
 
 def parse_pianzhang(text: str) -> tuple[str, list[dict]]:
-    """篇-章体：篇为 group，章为单元。兼容同行/分行标题。"""
+    """篇-章体：篇为 group，章为单元。兼容同行/分行标题并合并硬换行。"""
     lines = clean_lines(text)
-    preamble, units = split_by_pattern(lines, ZHANG_RE, PIAN_RE)
+    preamble, units = split_by_pattern(
+        lines, ZHANG_RE, PIAN_RE,
+        key_fn=lambda no: f"ch_{cn2int(re.match(r'^第([' + CN_NUM + r']+)章', no).group(1))}",
+    )
     arts = []
-    seq = 0
     for u in units:
-        seq += 1
         num = cn2int(re.match(r"^第([" + CN_NUM + r"]+)章", u["no"]).group(1))
         arts.append({
             "no": u["no"], "num": num, "sub": "", "title": u["title"],
-            "text": u["text"], "group": u["group"], "path": [u["group"]] if u["group"] else [],
-            "kind": "article",
+            "text": merge_wrapped_lines(u["text"]), "group": u["group"],
+            "path": [u["group"]] if u["group"] else [], "kind": "article",
         })
-    return "\n".join(preamble).strip(), arts
+    return merge_wrapped_lines("\n".join(preamble)), arts
 
 
 def parse_bignumber(text: str) -> tuple[str, list[dict]]:
     """大节体：“一、标题”为单元，小节（一）/1. 保留在正文内。"""
     lines = clean_lines(text)
-    preamble, units = split_by_pattern(lines, BIGNUM_RE, None)
+    preamble, units = split_by_pattern(
+        lines, BIGNUM_RE, None,
+        key_fn=lambda no: f"sec_{cn2int(re.match(r'^([' + CN_NUM + r']{1,3})、', no).group(1))}",
+    )
     arts = []
     for u in units:
         num = cn2int(re.match(r"^([" + CN_NUM + r"]{1,3})、", u["no"]).group(1))
         arts.append({
             "no": u["no"], "num": num, "sub": "", "title": u["title"],
-            "text": u["text"], "group": "", "path": [], "kind": "article",
+            "text": merge_wrapped_lines(u["text"]), "group": "", "path": [], "kind": "article",
         })
-    return "\n".join(preamble).strip(), arts
+    return merge_wrapped_lines("\n".join(preamble)), arts
 
 
 def parse_advice(text: str) -> tuple[str, list[dict]]:
-    """中央/省级建议体：大节为 group，编号段（N）为条目。"""
+    """中央/省级建议体：大节为 group，仅按行首编号段（N）拆条目，避免误切段内并列项。"""
     lines = clean_lines(text)
-    preamble, units = split_by_pattern(lines, BIGNUM_RE, None)
+    preamble, units = split_by_pattern(
+        lines, BIGNUM_RE, None,
+        key_fn=lambda no: f"sec_{cn2int(re.match(r'^([' + CN_NUM + r']{1,3})、', no).group(1))}",
+    )
     arts = []
     for u in units:
-        group = u["no"] + " " + u["title"]
-        # 在大节正文中拆编号段
+        group = u["no"]
         body = u["text"]
-        paras = re.split(r"（(\d{1,2})）", body)
-        # re.split 带捕获组：[前置, 号1, 段1, 号2, 段2, ...]
+        paras = re.split(r"(?:^|\n)\s*（(\d{1,2})）", body)
         lead = paras[0].strip()
         if lead:
             arts.append({
                 "no": u["no"], "num": cn2int(re.match(r"^([" + CN_NUM + r"]{1,3})、", u["no"]).group(1)),
-                "sub": "", "title": u["title"], "text": lead,
+                "sub": "", "title": u["title"], "text": merge_wrapped_lines(lead),
                 "group": "", "path": [], "kind": "head",
             })
         i = 1
         while i + 1 < len(paras):
             pno, ptxt = paras[i], paras[i + 1]
             i += 2
-            ptxt = ptxt.strip()
+            ptxt = merge_wrapped_lines(ptxt)
             if not ptxt:
                 continue
-            # 段首句为标题（“（1）“十四五”时期我国发展取得重大成就。”）
-            tm = re.match(r"^(.{4,45}?。)\s*(.*)$", ptxt, re.S)
+            tm = re.match(r"^(.{4,48}?。)\s*(.*)$", ptxt, re.S)
             title, rest = (tm.group(1), tm.group(2)) if tm else ("", ptxt)
             arts.append({
-                "no": f"{u['no']}-{pno}", "num": int(pno), "sub": "", "title": title.strip("。"),
+                "no": f"（{pno}）{title.strip('。')}" if title else f"{u['no']}-{pno}",
+                "num": int(pno), "sub": "", "title": title.strip("。"),
                 "text": rest.strip() or ptxt, "group": group, "path": [group], "kind": "article",
             })
-    return "\n".join(preamble).strip(), arts
+    return merge_wrapped_lines("\n".join(preamble)), arts
 
 
 def classify_dept(title: str, group: str = "", sample: str = "") -> str:
@@ -274,6 +366,7 @@ def make_doc(idx: int, meta: dict, preamble: str, arts: list[dict], src: dict) -
     dept_votes: dict[str, int] = {}
     for a in arts:
         dd = classify_dept(a.get("title", ""), a.get("group", ""), a.get("text", ""))
+        a["dept"] = dd
         dept_votes[dd] = dept_votes.get(dd, 0) + len(a.get("text", ""))
     doc_dept = meta.get("department") or classify_dept(meta["title"])
     return {
@@ -329,12 +422,12 @@ def main() -> None:
         {"name": "中国政府网（新华社受权发布）", "url": "https://www.gov.cn/zhengce/202510/content_7046050.htm", "collected": "2026-11-26", "note": "全文完整"},
     )
 
-    # 2. 国家纲要（已解析结构）
+    # 2. 国家纲要（已解析结构，补充 PDF 硬换行合并）
     outline15 = json.loads((RAW / "plan15_outline_parsed.json").read_text(encoding="utf-8"))
     arts = [
-        {"no": a["no"], "num": cn2int(re.match(r"^第([" + CN_NUM + r"]+)章", a["no"]).group(1)),
-         "sub": "", "title": a["title"], "text": a["text"], "group": a["group"],
-         "path": [a["group"]] if a["group"] else [], "kind": "article"}
+        {"no": norm_ws(a["no"]), "num": cn2int(re.match(r"^第([" + CN_NUM + r"]+)章", norm_ws(a["no"])).group(1)),
+         "sub": "", "title": norm_ws(a["title"]), "text": merge_wrapped_lines(a["text"]),
+         "group": norm_ws(a["group"]), "path": [norm_ws(a["group"])] if a["group"] else [], "kind": "article"}
         for a in outline15["articles"]
     ]
     add(
@@ -344,52 +437,49 @@ def main() -> None:
             "name": "十五五规划纲要", "publish": "2026-03-13", "effective": "2026",
             "issuer": "国务院编制／全国人民代表大会批准", "doc_no": "",
             "events": [
-                {"date": "2026-03", "event": "全国人民代表大会批准"},
+                {"date": "2026-03", "event": "十四届全国人大四次会议批准"},
                 {"date": "2026-03-13", "event": "新华社受权发布全文"},
             ],
             "file": "plan15_outline.pdf",
         },
-        outline15["preamble"], arts,
+        merge_wrapped_lines(outline15["preamble"]), arts,
         {"name": "国家发展改革委（官方PDF）／中国政府网", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjfzgh/202603/U020260317369114704096.pdf", "collected": "2026-11-26", "note": "140页官方PDF全文提取；gov.cn 发布页 content_7062633.htm"},
     )
 
     # 3-9. 省级纲要
     provincial = [
-        ("江苏", "national-outline-jss", "plan15_js.pdf", "PDF全文",
-         "江苏省国民经济和社会发展第十五个五年规划纲要", "江苏省发展规划条例", "江苏省人民政府",
+        ("江苏", "provincial-outline-jss", "plan15_js.pdf", "PDF全文",
+         "江苏省国民经济和社会发展第十五个五年规划纲要", "", "江苏省人民政府",
          {"name": "江苏省人民政府网（官方PDF）", "url": "https://www.jiangsu.gov.cn/module/download/downfile.jsp?classid=0&filename=61422f09e64048548bc0826a7146d301.pdf", "collected": "2026-11-26", "note": "172页官方PDF全文提取；2026年3月印发"},
          {"publish": "2026-03-31", "effective": "2026"}),
-        ("浙江", "national-outline-zjs", "plan15_zj.html", "HTML全文",
+        ("浙江", "provincial-outline-zjs", "plan15_zj.html", "HTML全文",
          "浙江省国民经济和社会发展第十五个五年规划纲要", "", "浙江省人民政府办公厅",
          {"name": "浙江省人民政府网", "url": "https://www.zj.gov.cn/col/col1229019367/sswfb/gmjjhshfzgh/art/2026/art_7eb9d87b680d45a8a362d7f6015bb725.html", "collected": "2026-11-26", "note": "官方全文页；官方标注本文有删减；2026年1月17日省十四届人大四次会议通过"},
          {"publish": "2026-02-10", "effective": "2026"}),
-        ("山东", "national-outline-sds", "plan15_sd.pdf", "PDF全文",
+        ("山东", "provincial-outline-sds", "plan15_sd.pdf", "PDF全文",
          "山东省国民经济和社会发展第十五个五年规划纲要", "鲁政发〔2026〕2号", "山东省人民政府",
          {"name": "山东省人民政府网（官方PDF）", "url": "http://sthj.shandong.gov.cn/dtxx/hbyw/202604/P020260410564307737918.pdf", "collected": "2026-11-26", "note": "162页官方PDF全文提取；2026年4月8日印发（省十四届人大四次会议批准）"},
          {"publish": "2026-04-08", "effective": "2026"}),
-        ("河南", "national-outline-has", "plan15_ha.html", "HTML全文",
+        ("河南", "provincial-outline-has", "plan15_ha.html", "HTML全文",
          "河南省国民经济和社会发展第十五个五年规划纲要", "", "河南省人民政府办公厅",
          {"name": "河南省人民政府网", "url": "https://www.henan.gov.cn/2026/05-25/3357699.html", "collected": "2026-11-26", "note": "官方全文页"},
          {"publish": "2026-05-25", "effective": "2026"}),
-        ("广东", "national-outline-gds", "plan15_gd_news.html", "HTML全文（媒体转载）",
+        ("广东", "provincial-outline-gds", "plan15_gd_news.html", "HTML全文（媒体转载）",
          "广东省国民经济和社会发展第十五个五年规划纲要", "粤府〔2026〕24号", "广东省人民政府",
          {"name": "南方网（转载官方发布）", "url": "https://news.southcn.com/node_54a44f01a2/2bf8334eac.shtml", "collected": "2026-11-26", "note": "2026年1月29日省十四届人大五次会议批准，2026年3月26日印发；政府官网仅提供扫描版PDF（93MB，无文本层），全文采用南方网转载文本"},
          {"publish": "2026-03-26", "effective": "2026"}),
-        ("四川", "national-outline-scs", "plan15_sc.html", "HTML全文",
+        ("四川", "provincial-outline-scs", "plan15_sc.html", "HTML全文",
          "四川省国民经济和社会发展第十五个五年规划纲要", "", "四川省人民政府",
          {"name": "四川省人民政府网", "url": "https://www.sc.gov.cn/10462/c110462/2026/4/13/194255c7ca3a4e729936691ada7b5b0e.shtml", "collected": "2026-11-26", "note": "2026年2月7日省十四届人大五次会议批准"},
          {"publish": "2026-04-13", "effective": "2026"}),
-        ("上海", "national-outline-shs", "plan15_sh.html", "HTML全文",
+        ("上海", "provincial-outline-shs", "plan15_sh.html", "HTML全文",
          "上海市国民经济和社会发展第十五个五年规划纲要", "", "上海市人民政府",
          {"name": "上海市人民政府网（上海门户）", "url": "https://www.shanghai.gov.cn/nw12344/20260210/86c10a3ea525407e84d4d7354c8fcb4e.html", "collected": "2026-11-26", "note": "2026年2月7日市十六届人大四次会议批准"},
          {"publish": "2026-02-10", "effective": "2026"}),
     ]
     for region, src_id, fname, ftype, title, doc_no, issuer, src, dates in provincial:
         if fname.endswith(".pdf"):
-            import fitz
-            d = fitz.open(RAW / fname)
-            text = "\n".join(pg.get_text("text") for pg in d)
-            d.close()
+            text = read_pdf_or_txt(fname)
         else:
             text = html_to_text(RAW / fname)
         # 正文裁剪

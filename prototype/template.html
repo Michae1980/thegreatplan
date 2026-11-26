@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1e40af" />
+  <meta name="theme-color" content="#b45309" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="五年规划通" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -60,7 +60,7 @@
     .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .brand-badge {
       width: 34px; height: 34px; border-radius: 9px;
-      background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff;
+      background: linear-gradient(135deg, #b45309, #d97706); color: #fff;
       display: grid; place-items: center; font-weight: 700; font-size: 16px; flex-shrink: 0;
     }
     .brand-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
@@ -192,10 +192,12 @@
     .doc-card-title-wrap { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
     .doc-card-series { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
     .series-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 5px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; white-space: nowrap; line-height: 1.4; }
-    .series-pill.lv-constitution { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
-    .series-pill.lv-law { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-    .series-pill.lv-regulation { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-    .series-pill.lv-judicial { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .series-pill.lv-central_advice { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .series-pill.lv-national_outline { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .series-pill.lv-national_special { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .series-pill.lv-provincial_advice { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .series-pill.lv-provincial_outline { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .series-pill.lv-provincial_special { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
     .rev-pill { display: inline-flex; align-items: center; font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 5px; background: #f8fafc; color: var(--ink-muted); border: 1px solid var(--border); white-space: nowrap; line-height: 1.4; }
     .doc-card-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
     .doc-card-meta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11px; color: var(--ink-muted); align-items: center; }
@@ -262,19 +264,21 @@
 
     /* 徽章 */
     .pill { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 6px; border: 1px solid transparent; white-space: nowrap; }
-    .pill.fw-badge-constitution { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
-    .pill.fw-badge-law { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-    .pill.fw-badge-regulation { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-    .pill.fw-badge-judicial { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
-    .dom-civil { background: #ecfdf5; color: #047857; }
-    .dom-admin { background: #eff6ff; color: #1d4ed8; }
-    .dom-econ { background: #fffbeb; color: #b45309; }
-    .dom-social { background: #f5f3ff; color: #6d28d9; }
-    .dom-criminal { background: #fff1f2; color: #be123c; }
-    .dom-procedure { background: #e0f2fe; color: #0369a1; }
-    .dom-env { background: #dcfce7; color: #166534; }
-    .dom-const_rel { background: #ffedd5; color: #9a3412; }
-    .dom-general { background: #f1f5f9; color: #334155; }
+    .pill.fw-badge-central_advice { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .pill.fw-badge-national_outline { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .pill.fw-badge-national_special { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .pill.fw-badge-provincial_advice { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .pill.fw-badge-provincial_outline { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .pill.fw-badge-provincial_special { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .dom-comprehensive { background: #f1f5f9; color: #334155; }
+    .dom-economy { background: #fffbeb; color: #b45309; }
+    .dom-tech_edu { background: #eff6ff; color: #1d4ed8; }
+    .dom-digital { background: #e0f2fe; color: #0369a1; }
+    .dom-livelihood { background: #f5f3ff; color: #6d28d9; }
+    .dom-ecology { background: #dcfce7; color: #166534; }
+    .dom-region_urban { background: #ffedd5; color: #9a3412; }
+    .dom-opening { background: #ecfdf5; color: #047857; }
+    .dom-security { background: #fff1f2; color: #be123c; }
     .st-in_force { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
     .st-upcoming { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
     .type-pill { background: var(--surface-subtle); color: var(--ink-secondary); border-color: var(--border); }
@@ -971,14 +975,14 @@
         if (!rec) {
           rec = map[docId] = {
             unionMask: artMask, neededCount: hitNeeded ? 1 : 0, cooccurCount: hitAll ? 1 : 0, anyCount: 1, count: 1,
-            bestScore: artScore, artNo: artNo || "条文", snippet: `${artNo ? artNo + "：" : ""}${extractSnippet(text, parsed)}`
+            bestScore: artScore, artNo: artNo || "章条", snippet: `${artNo ? artNo + "：" : ""}${extractSnippet(text, parsed)}`
           };
         } else {
           rec.unionMask |= artMask; rec.anyCount++;
           if (hitNeeded) rec.neededCount++;
           if (hitAll) rec.cooccurCount++;
           if (artScore > rec.bestScore) {
-            rec.bestScore = artScore; rec.artNo = artNo || "条文";
+            rec.bestScore = artScore; rec.artNo = artNo || "章条";
             rec.snippet = `${artNo ? artNo + "：" : ""}${extractSnippet(text, parsed)}`;
           }
         }
@@ -1033,7 +1037,7 @@
             if (sumL.includes(ftTerm)) fSumHit = true;
           }
           if (fTitleHit) { score += 78; if (!reason) { reason = "相关文件"; reasonCls = "fuzzy"; } }
-          else if (fSumHit) { score += 24; if (!reason) { reason = "相关案由"; reasonCls = "fuzzy"; } }
+          else if (fSumHit) { score += 24; if (!reason) { reason = "相关主题"; reasonCls = "fuzzy"; } }
         }
         if (ft && ft.count > 0) {
           score += Math.min(58, ft.count * 4) + (ft.cooccurCount ? 22 : 0);
@@ -1061,7 +1065,8 @@
       return `<span class="pill fw-badge-${fw}">${escapeHTML(FRAMEWORK_SHORT[fw] || fw)}</span>`;
     }
     function filterByFramework(list) { return state.frameworkFilter === "all" ? list : list.filter(d => d.framework === state.frameworkFilter); }
-    function filterByDomain(list) { return state.domainFilter === "all" ? list : list.filter(d => d.domain === state.domainFilter); }
+    function docMatchesDomain(d, domId) { return d.domain === domId || (Array.isArray(d.covered_domains) && d.covered_domains.includes(domId)); }
+    function filterByDomain(list) { return state.domainFilter === "all" ? list : list.filter(d => docMatchesDomain(d, state.domainFilter)); }
     function filterByTopic(list) { return state.topicFilter === "all" ? list : list.filter(d => d.topic_id === state.topicFilter); }
     function filterByStatus(list) { return state.statusFilter === "all" ? list : list.filter(d => d.status === state.statusFilter); }
 
@@ -1086,9 +1091,9 @@
       }
       const all = filterByFramework(DATA.documents);
       const pillsEl = document.getElementById("domainPills");
-      const domItems = [{ id: "all", label: "全部部门", cnt: all.length }];
+      const domItems = [{ id: "all", label: "全部领域", cnt: all.length }];
       DATA.taxonomy.domains.forEach(item => {
-        const cnt = all.filter(d => d.domain === item.id).length;
+        const cnt = all.filter(d => docMatchesDomain(d, item.id)).length;
         if (cnt > 0) domItems.push({ id: item.id, label: item.short || item.label, cnt });
       });
       if (!domItems.some(x => x.id === state.domainFilter)) state.domainFilter = "all";
@@ -1544,8 +1549,8 @@
       LAW_TERM_CONFIG.acct.forEach(t => kindMap.set(t, "acct"));
       LAW_TERM_CONFIG.std.forEach(t => {
         kindMap.set(t, "std");
-        const hit = DATA.documents.find(d => (d.display_title || "") === t && (d.framework === "law" || d.framework === "constitution"))
-          || DATA.documents.find(d => (d.title || "").endsWith(t) && d.framework === "law");
+        const hit = DATA.documents.find(d => (d.display_title || "") === t)
+          || DATA.documents.find(d => (d.title || "").endsWith(t));
         stdMap.set(t, hit ? hit.id : null);
       });
       const re = new RegExp(`(${[...kindMap.keys()].sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
@@ -1694,13 +1699,13 @@
               const pairsHTML = (e.pairs || []).slice(0, 4).map(p => {
                 const tSeq = it.dir === "out" ? (p.to_seq || 1) : (p.from_seq || 1);
                 const tLbl = it.dir === "out" ? (p.to_art_no || "条文") : (p.from_art_no || "条文");
-                const desc = it.dir === "out" ? `本法 ${escapeHTML(p.from_art_no)} → 目标 ${escapeHTML(p.to_art_no)}` : `对方 ${escapeHTML(p.from_art_no)} → 本法 ${escapeHTML(p.to_art_no)}`;
+                const desc = it.dir === "out" ? `本件 ${escapeHTML(p.from_art_no)} → 目标 ${escapeHTML(p.to_art_no)}` : `对方 ${escapeHTML(p.from_art_no)} → 本件 ${escapeHTML(p.to_art_no)}`;
                 return `<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;"><span>• ${desc}${p.note ? `（${escapeHTML(p.note)}）` : ""}</span><button class="mini-btn" style="padding:1px 6px;font-size:10.5px;" onclick="jumpToDocArticle(${td.id}, ${tSeq})">定位${escapeHTML(String(tLbl).slice(0, 8))}</button></div>`;
               }).join("");
               return `<div class="rel-card tier-${tCls}" style="${state.selectedEdgeId === e.id ? "border-color:var(--primary);background:var(--primary-soft);" : ""}">
                 <div class="rel-card-top"><strong style="font-size:13px;">${escapeHTML(td.title)}</strong><span class="tier-tag t-${tCls}">${tCls.toUpperCase()} ${REL_KIND_LABELS[e.rel_kind] || e.rel_kind}</span></div>
                 <div class="meta-row" style="margin-top:0;">${renderFrameworkBadge(td)}<span class="pill dom-${td.domain}">${DOMAIN_SHORT[td.domain]}</span><span class="pill st-${td.status}">${STATUS_LABELS[td.status]}</span></div>
-                ${pairsHTML ? `<div class="rel-pairs">${pairsHTML}${e.count > 4 ? `<div>… 共 ${e.count} 处条文关联</div>` : ""}</div>` : ""}
+                ${pairsHTML ? `<div class="rel-pairs">${pairsHTML}${e.count > 4 ? `<div>… 共 ${e.count} 处章条关联</div>` : ""}</div>` : ""}
                 <div class="rel-actions"><button class="mini-btn primary" onclick="jumpToDoc(${td.id})">查看原文</button><button class="mini-btn" onclick="openInGraph(${td.id})">图谱聚焦</button></div>
               </div>`;
             }).join("");
@@ -1711,9 +1716,9 @@
           <div class="hero-card"><div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:4px;">文件衔接全貌</div><h2 class="hero-title">${escapeHTML(d.title)}</h2><div style="font-size:12px;color:var(--ink-secondary);">共 <strong>${allRel.length}</strong> 件关联（依据/承接 ${coreCnt} · 体系衔接 ${citeCnt - coreCnt} · 领域与提及 ${refCnt}）</div></div>
           <div class="strength-filter-bar">
             <button class="strength-btn ${state.strengthFilter === "all" ? "active" : ""}" onclick="setStrengthFilter('all')">全貌 (${allRel.length})</button>
-            <button class="strength-btn ${state.strengthFilter === "strong" ? "active" : ""}" onclick="setStrengthFilter('strong')">配套/解释 (${coreCnt})</button>
-            <button class="strength-btn ${state.strengthFilter === "strong_medium" ? "active" : ""}" onclick="setStrengthFilter('strong_medium')">含条文引用 (${citeCnt})</button>
-            <button class="strength-btn ${state.strengthFilter === "weak" ? "active" : ""}" onclick="setStrengthFilter('weak')">衔接/提及 (${refCnt})</button>
+            <button class="strength-btn ${state.strengthFilter === "strong" ? "active" : ""}" onclick="setStrengthFilter('strong')">依据/承接 (${coreCnt})</button>
+            <button class="strength-btn ${state.strengthFilter === "strong_medium" ? "active" : ""}" onclick="setStrengthFilter('strong_medium')">含体系衔接 (${citeCnt})</button>
+            <button class="strength-btn ${state.strengthFilter === "weak" ? "active" : ""}" onclick="setStrengthFilter('weak')">领域/提及 (${refCnt})</button>
           </div>
           ${groupsHTML || `<div class="empty-state">当前筛选层级下暂无关联文件。</div>`}
         `;
@@ -1752,7 +1757,7 @@
     function renderArticlesList(doc, articles) {
       const box = document.getElementById("articlesContainer"), countEl = document.getElementById("articleMatchCount");
       if (!box) return;
-      if (!articles.length) { box.innerHTML = `<div class="empty-state">本法暂无条文正文。</div>`; return; }
+      if (!articles.length) { box.innerHTML = `<div class="empty-state">本件暂无正文（档案待补充）。</div>`; return; }
       const q = state.inDocQuery.trim(), parsed = parseSearchQuery(q);
       let filtered = articles.map((a, idx) => ({ a, idx }));
       if (parsed.groups.length) {
@@ -1863,7 +1868,9 @@
     function resolveNewsTargetDoc(dq) {
       if (!dq) return null;
       const q = dq.trim().toLowerCase();
-      return DATA.documents.find(d => (d.title || "").toLowerCase() === q) || DATA.documents.find(d => (d.title || "").toLowerCase().includes(q)) || null;
+      return DATA.documents.find(d => (d.display_title || "").toLowerCase() === q || (d.title || "").toLowerCase() === q)
+        || DATA.documents.find(d => (d.display_title || "").toLowerCase().includes(q) || (d.title || "").toLowerCase().includes(q))
+        || null;
     }
     function openHomeNewsItem(idx) {
       const list = (DATA.home_news || []).filter(x => homeNewsCategory === "all" || x.category === homeNewsCategory);
@@ -1898,7 +1905,7 @@
       const linkFmt = (DATA.meta.doc_link_count || 0).toLocaleString("en-US");
       document.getElementById("homeHeroSub").textContent = `中国历次五年计划（规划）文件结构化知识库 · ${all.length.toLocaleString("en-US")} 件文件 · ${artFmt} 章条`;
 
-      stage.innerHTML = `<div class="orbit-news-hub" aria-label="立法与司法动态滚动播报">
+      stage.innerHTML = `<div class="orbit-news-hub" aria-label="规划进程动态滚动播报">
         <div class="news-hub-head">
           <span class="news-hub-title">📢 规划进程动态</span>
           <div class="news-hub-tabs" id="homeNewsTabs">
@@ -2077,6 +2084,9 @@
       enterWorkspace({ fw: p.get("fw") || "all", domain: p.get("domain") || "all", query: p.get("q") || "", docId: p.get("doc") ? Number(p.get("doc")) : undefined, viewMode: p.get("view") || "list" });
     } else {
       applyPageMode();
+    }
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
   </script>
 </body>

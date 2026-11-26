@@ -77,12 +77,21 @@ def main() -> None:
     if unresolved_news:
         errors.append(f"Unresolved home_news doc_query: {unresolved_news}")
 
-    # 5) 术语与品牌一致性（模板不得残留法律域术语）
+    # 5) 术语、样式与前端关键逻辑一致性（不得残留法律域术语与失效过滤器）
     html_txt = index_html.read_text(encoding="utf-8")
-    legacy_terms = ["cnlaw", "CNLAW", "中国法规通", "司法解释", "民法典", "效力层级"]
+    legacy_terms = [
+        "cnlaw", "CNLAW", "中国法规通", "司法解释", "民法典", "效力层级",
+        "本法暂无条文正文", "立法与司法动态", "相关案由", "lv-constitution", "dom-civil",
+        'd.framework === "law"',
+    ]
     for term in legacy_terms:
         if term in html_txt:
             errors.append(f"Legacy term '{term}' remains in index.html")
+    if "serviceWorker.register" not in html_txt:
+        errors.append("Service Worker is not registered in index.html")
+    if "function resolveNewsTargetDoc" in html_txt:
+        if "display_title" not in html_txt.split("function resolveNewsTargetDoc")[1][:320]:
+            errors.append("resolveNewsTargetDoc does not match display_title")
 
     # 6) 期次档案完整性（一五到十五五共 15 期）
     topics = data.get("taxonomy", {}).get("topics", [])
@@ -93,18 +102,45 @@ def main() -> None:
         if want not in labels:
             errors.append(f"Cycle label missing: {want}")
 
-    # 7) 卡片必填字段
+    # 7) 卡片必填字段与正文质量校验（空章、私有区乱码、PDF 硬换行退化）
+    empty_articles = 0
+    pua_hits = 0
+    wrapped_docs = []
+    pua_re = re.compile(r"[\ue000-\uf8ff\U00100000-\U0010ffff]")
     for d in docs:
-        for k in ("framework", "domain", "title", "display_title", "series_badge", "revision_badge",
-                  "pub_date", "issuer", "status", "region", "topic_label", "summary", "source_name", "source_url"):
+        for k in ("framework", "domain", "covered_domains", "title", "display_title", "series_badge",
+                  "revision_badge", "pub_date", "issuer", "status", "region", "topic_label",
+                  "summary", "source_name", "source_url"):
             if k not in d:
                 errors.append(f"doc {d.get('id')} missing field: {k}")
                 break
-
-    # 8) 全文收录的文档必须有章条
-    for d in docs:
-        if d["status"] == "in_force" and d["article_count"] == 0:
-            errors.append(f"doc {d['id']} marked in_force but has 0 articles")
+        if not (d.get("summary") or "").strip():
+            errors.append(f"doc {d.get('id')} has empty summary")
+        if d["status"] == "in_force":
+            if d["article_count"] == 0:
+                errors.append(f"doc {d['id']} marked in_force but has 0 articles")
+            doc_js = (SITE / "data" / "docs" / f"doc_{d['id']}.js").read_text(encoding="utf-8")
+            m2 = re.search(r"window\.__fiveplanDocLoaded\(\d+,(\{.*\})\);", doc_js, re.S)
+            if m2:
+                dj = json.loads(m2.group(1))
+                arts = dj.get("articles") or []
+                total_len, total_nl = 0, 0
+                for a in arts:
+                    txt = (a.get("text") or "").strip()
+                    if not txt:
+                        empty_articles += 1
+                    if pua_re.search(txt):
+                        pua_hits += 1
+                    total_len += len(txt)
+                    total_nl += txt.count("\n")
+                if total_nl > 20 and (total_len / total_nl) < 40:
+                    wrapped_docs.append(d["display_title"])
+    if empty_articles:
+        errors.append(f"Found {empty_articles} empty articles in in_force docs")
+    if pua_hits:
+        errors.append(f"Found {pua_hits} articles containing PUA garbage characters")
+    if wrapped_docs:
+        errors.append(f"PDF hard-wrap detected (avg line < 40 chars): {wrapped_docs}")
 
     report = {
         "site_dir": "site/",
@@ -117,6 +153,8 @@ def main() -> None:
         "missing_docs": missing_docs,
         "missing_shards": missing_shards,
         "dangling_links": dangling_links,
+        "empty_articles": empty_articles,
+        "pua_hits": pua_hits,
         "privacy_leaks": privacy_leaks,
         "errors": len(errors),
         "warnings": len(warnings),
