@@ -1,0 +1,15 @@
+{
+  "name": "五年规划通 · 中国历次五年计划（规划）文件知识库",
+  "short_name": "五年规划通",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f6f1",
+  "theme_color": "#b45309",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

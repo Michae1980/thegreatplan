@@ -1,0 +1,506 @@
+#!/usr/bin/env python3
+"""解析 data/raw/ 下的十五五规划原始文件，生成统一语料 data/plans.json。
+
+文档 schema 与 cnlaw-site 的 docs.json 对齐（level/department/title/name/publish/
+effective/issuer/doc_no/events/preamble/articles/sections/file/id/versions），
+并扩展规划域字段：cycle（期次）、region（地域）、source（来源凭证）。
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+OUT = ROOT / "data" / "plans.json"
+
+# ---------- 期次档案（结构性事实，官方名称与期间） ----------
+CYCLES = [
+    {"id": "1st", "label": "一五", "full": "第一个五年计划", "period": "1953—1957", "status": "done",
+     "note": "1955年7月第一届全国人大二次会议审议通过"},
+    {"id": "2nd", "label": "二五", "full": "第二个五年计划", "period": "1958—1962", "status": "done",
+     "note": "1956年中共八大通过建议"},
+    {"id": "3rd", "label": "三五", "full": "第三个五年计划", "period": "1966—1970", "status": "done",
+     "note": "规划文本未正式完整公开，存目"},
+    {"id": "4th", "label": "四五", "full": "第四个五年计划", "period": "1971—1975", "status": "done",
+     "note": "存目"},
+    {"id": "5th", "label": "五五", "full": "第五个五年计划", "period": "1976—1980", "status": "done",
+     "note": "存目"},
+    {"id": "6th", "label": "六五", "full": "第六个五年计划", "period": "1981—1985", "status": "done",
+     "note": "1982年12月五届全国人大五次会议批准"},
+    {"id": "7th", "label": "七五", "full": "第七个五年计划", "period": "1986—1990", "status": "done",
+     "note": "1986年4月六届全国人大四次会议批准"},
+    {"id": "8th", "label": "八五", "full": "第八个五年计划", "period": "1991—1995", "status": "done",
+     "note": "1991年4月七届全国人大四次会议批准"},
+    {"id": "9th", "label": "九五", "full": "第九个五年计划", "period": "1996—2000", "status": "done",
+     "note": "1996年3月八届全国人大四次会议批准"},
+    {"id": "10th", "label": "十五", "full": "第十个五年计划", "period": "2001—2005", "status": "done",
+     "note": "2001年3月九届全国人大四次会议批准"},
+    {"id": "11th", "label": "十一五", "full": "第十一五个五年规划纲要", "period": "2006—2010", "status": "done",
+     "note": "自“十一五”起“计划”改称“规划”；2006年3月十届全国人大四次会议批准"},
+    {"id": "12th", "label": "十二五", "full": "第十二个五年规划纲要", "period": "2011—2015", "status": "done",
+     "note": "2011年3月十一届全国人大四次会议批准"},
+    {"id": "13th", "label": "十三五", "full": "第十三个五年规划纲要", "period": "2016—2020", "status": "done",
+     "note": "2016年3月十二届全国人大四次会议批准"},
+    {"id": "14th", "label": "十四五", "full": "第十四个五年规划和2035年远景目标纲要", "period": "2021—2025", "status": "done",
+     "note": "2021年3月十三届全国人大四次会议批准"},
+    {"id": "15th", "label": "十五五", "full": "第十五个五年规划（2026—2030年）", "period": "2026—2030", "status": "active",
+     "note": "2025年10月二十届四中全会通过中央建议，2026年3月十届全国人大批准纲要"},
+]
+
+# ---------- 文件层级 ----------
+LEVELS = [
+    {"id": "central_advice", "raw": "中央建议", "label": "中央建议", "short": "中央建议", "rank": 1},
+    {"id": "national_outline", "raw": "国家纲要", "label": "国家纲要", "short": "国家纲要", "rank": 2},
+    {"id": "national_special", "raw": "国家专项规划", "label": "国家专项规划", "short": "国家专项", "rank": 3},
+    {"id": "provincial_advice", "raw": "省级建议", "label": "省级建议", "short": "省级建议", "rank": 4},
+    {"id": "provincial_outline", "raw": "省级纲要", "label": "省级纲要", "short": "省级纲要", "rank": 5},
+    {"id": "provincial_special", "raw": "省级专项规划", "label": "省级专项规划", "short": "省级专项", "rank": 6},
+]
+
+# ---------- 领域板块 ----------
+DEPARTMENTS = [
+    {"id": "comprehensive", "label": "综合与总体", "short": "综合", "kw": ["发展环境", "总体要求", "指导思想", "主要目标", "规划背景", "形势", "发展基础", "规划实施", "保障", "组织", "总体", "战略"]},
+    {"id": "economy", "label": "经济与产业", "short": "经济产业", "kw": ["产业", "工业", "制造", "服务", "市场", "投资", "消费", "金融", "企业", "经济体制", "经营主体", "园区", "内需", "财税", "价格", "民营", "农业", "粮食", "产业链"]},
+    {"id": "tech_edu", "label": "科技与人才", "short": "科技教育", "kw": ["科技", "创新", "教育", "人才", "技术", "知识产权", "研发", "成果转化"]},
+    {"id": "digital", "label": "数字与智能化", "short": "数字智能", "kw": ["数字", "数据", "算力", "人工智能", "智能", "网络", "信息", "智慧", "数智"]},
+    {"id": "livelihood", "label": "民生与人口", "short": "民生人口", "kw": ["就业", "收入", "分配", "社保", "医疗", "卫生", "健康", "人口", "住房", "养老", "托育", "教育公平", "公共文化", "共同富裕", "体育"]},
+    {"id": "ecology", "label": "生态与能源", "short": "生态环境", "kw": ["生态", "环境", "绿色", "低碳", "碳达峰", "碳中和", "污染", "能源", "美丽中国", "环保"]},
+    {"id": "region_urban", "label": "区域与城乡", "short": "区域城乡", "kw": ["区域", "城乡", "城镇化", "乡村", "国土", "海洋", "湾区", "都市", "城市群", "对口"]},
+    {"id": "opening", "label": "开放与合作", "short": "开放合作", "kw": ["开放", "外贸", "外资", "一带一路", "贸易", "自贸", "合作", "外向"]},
+    {"id": "security", "label": "安全与治理", "short": "安全治理", "kw": ["安全", "国防", "军队", "法治", "民主", "治理", "港澳", "台湾", "统一战线", "平安", "应急", "食品药品"]},
+]
+
+CN_NUM = "一二三四五六七八九十"
+PIAN_RE = re.compile(r"^第([" + CN_NUM + r"]+)篇\s*(.*)$")
+ZHANG_RE = re.compile(r"^第([" + CN_NUM + r"]+)章\s*(.*)$")
+JIE_RE = re.compile(r"^第([" + CN_NUM + r"]+)节\s*(.*)$")
+BIGNUM_RE = re.compile(r"^([" + CN_NUM + r"]{1,3})、\s*(.+)$")
+
+
+def cn2int(s: str) -> int:
+    nums = {c: i + 1 for i, c in enumerate("一二三四五六七八九")}
+    nums["十"] = 10
+    if s == "十":
+        return 10
+    if "十" in s:
+        parts = s.split("十")
+        a = nums.get(parts[0], 1) if parts[0] else 1
+        b = nums.get(parts[1], 0) if len(parts) > 1 and parts[1] else 0
+        return a * 10 + b
+    return nums.get(s, 0)
+
+
+def html_to_text(path: Path) -> str:
+    h = path.read_text(encoding="utf-8", errors="ignore")
+    h = re.sub(r"<script[^>]*>.*?</script>|<style[^>]*>.*?</style>", "", h, flags=re.S | re.I)
+    h = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</h[1-6]>", "\n", h, flags=re.I)
+    h = re.sub(r"<[^>]+>", "\n", h)
+    h = h.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+    h = re.sub(r"[ \t\u3000]+", " ", h)
+    h = re.sub(r"\n{2,}", "\n", h)
+    return h
+
+
+def clean_lines(text: str) -> list[str]:
+    out = []
+    for ln in text.split("\n"):
+        ln = ln.strip()
+        ln = re.sub(r"^\d{1,3}$", "", ln)          # 纯页码
+        ln = re.sub(r"^[—–-]\s*\d+\s*[—–-]$", "", ln)  # 横线页码
+        ln = re.sub(r"^[IVXivx]+$", "", ln)         # 罗马页码
+        ln = re.sub(r"[.．…]{2,}\s*\d{1,4}\s*$", "", ln)  # 目录点线页码尾巴
+        out.append(ln)
+    return out
+
+
+def cut(text: str, start_pat: str, end_pat: str | None = None, nth: int = 1) -> str:
+    """裁剪正文：第 nth 次命中起点标记之后到终点标记之前（页面 <title> 与正文常重复同一标题）"""
+    hits = list(re.finditer(start_pat, text))
+    if len(hits) < nth:
+        raise ValueError(f"start pattern not found x{nth}: {start_pat}")
+    m = hits[nth - 1]
+    body = text[m.start():]
+    if end_pat:
+        m2 = re.search(end_pat, body)
+        if m2:
+            body = body[:m2.start()]
+    return body
+
+
+def split_by_pattern(lines: list[str], head_re: re.Pattern, group_re: re.Pattern | None):
+    """通用状态机：按标题行拆分。head_re 命中的行开新单元；group_re 命中的行作为上级分组。
+    返回 (preamble_lines, units)。unit = {"no","title","group","num","lines"}"""
+    preamble, units = [], []
+    cur_group, cur_no, cur_title, cur_buf = "", "", "", []
+    group_pending = False
+
+    def settle():
+        nonlocal cur_no, cur_title, cur_buf
+        if cur_no:
+            units.append({
+                "no": cur_no, "title": cur_title, "group": cur_group,
+                "text": "\n".join(cur_buf).strip(),
+            })
+        cur_no, cur_title, cur_buf = "", "", []
+
+    for ln in lines:
+        t = ln.strip()
+        if not t:
+            if cur_no:
+                cur_buf.append("")
+            continue
+        if group_re and group_re.match(t):
+            settle()
+            gm = group_re.match(t)
+            cur_group = t
+            group_pending = True
+            continue
+        hm = head_re.match(t)
+        if hm:
+            settle()
+            cur_no = t
+            # 标题与编号同行（“第三章 总体要求”）或下一行补题
+            rest = hm.group(2).strip() if hm.lastindex and hm.lastindex >= 2 else ""
+            if rest:
+                cur_title = rest
+                group_pending = False
+            continue
+        if cur_no and (not cur_title) and group_pending:
+            cur_title = t
+            group_pending = False
+            continue
+        if cur_no and (not cur_title):
+            cur_title = t
+            continue
+        if cur_no:
+            cur_buf.append(ln)
+        else:
+            preamble.append(t)
+    settle()
+    # 去重合并：HTML/PDF 自带目录会把同一标题列两次，保留正文更长的那份
+    merged: dict[tuple[str, str], dict] = {}
+    order: list[tuple[str, str]] = []
+    for u in units:
+        key = (u["no"], u["title"])
+        if key not in merged:
+            merged[key] = u
+            order.append(key)
+        else:
+            if len(u["text"]) > len(merged[key]["text"]):
+                merged[key] = u
+    units = [merged[k] for k in order]
+    return preamble, units
+
+
+def parse_pianzhang(text: str) -> tuple[str, list[dict]]:
+    """篇-章体：篇为 group，章为单元。兼容同行/分行标题。"""
+    lines = clean_lines(text)
+    preamble, units = split_by_pattern(lines, ZHANG_RE, PIAN_RE)
+    arts = []
+    seq = 0
+    for u in units:
+        seq += 1
+        num = cn2int(re.match(r"^第([" + CN_NUM + r"]+)章", u["no"]).group(1))
+        arts.append({
+            "no": u["no"], "num": num, "sub": "", "title": u["title"],
+            "text": u["text"], "group": u["group"], "path": [u["group"]] if u["group"] else [],
+            "kind": "article",
+        })
+    return "\n".join(preamble).strip(), arts
+
+
+def parse_bignumber(text: str) -> tuple[str, list[dict]]:
+    """大节体：“一、标题”为单元，小节（一）/1. 保留在正文内。"""
+    lines = clean_lines(text)
+    preamble, units = split_by_pattern(lines, BIGNUM_RE, None)
+    arts = []
+    for u in units:
+        num = cn2int(re.match(r"^([" + CN_NUM + r"]{1,3})、", u["no"]).group(1))
+        arts.append({
+            "no": u["no"], "num": num, "sub": "", "title": u["title"],
+            "text": u["text"], "group": "", "path": [], "kind": "article",
+        })
+    return "\n".join(preamble).strip(), arts
+
+
+def parse_advice(text: str) -> tuple[str, list[dict]]:
+    """中央/省级建议体：大节为 group，编号段（N）为条目。"""
+    lines = clean_lines(text)
+    preamble, units = split_by_pattern(lines, BIGNUM_RE, None)
+    arts = []
+    for u in units:
+        group = u["no"] + " " + u["title"]
+        # 在大节正文中拆编号段
+        body = u["text"]
+        paras = re.split(r"（(\d{1,2})）", body)
+        # re.split 带捕获组：[前置, 号1, 段1, 号2, 段2, ...]
+        lead = paras[0].strip()
+        if lead:
+            arts.append({
+                "no": u["no"], "num": cn2int(re.match(r"^([" + CN_NUM + r"]{1,3})、", u["no"]).group(1)),
+                "sub": "", "title": u["title"], "text": lead,
+                "group": "", "path": [], "kind": "head",
+            })
+        i = 1
+        while i + 1 < len(paras):
+            pno, ptxt = paras[i], paras[i + 1]
+            i += 2
+            ptxt = ptxt.strip()
+            if not ptxt:
+                continue
+            # 段首句为标题（“（1）“十四五”时期我国发展取得重大成就。”）
+            tm = re.match(r"^(.{4,45}?。)\s*(.*)$", ptxt, re.S)
+            title, rest = (tm.group(1), tm.group(2)) if tm else ("", ptxt)
+            arts.append({
+                "no": f"{u['no']}-{pno}", "num": int(pno), "sub": "", "title": title.strip("。"),
+                "text": rest.strip() or ptxt, "group": group, "path": [group], "kind": "article",
+            })
+    return "\n".join(preamble).strip(), arts
+
+
+def classify_dept(title: str, group: str = "", sample: str = "") -> str:
+    hay = title + group + sample[:400]
+    best, best_score = "comprehensive", 0
+    for d in DEPARTMENTS:
+        score = sum(1 for kw in d["kw"] if kw in hay)
+        if score > best_score:
+            best, best_score = d["id"], score
+    return best
+
+
+def make_doc(idx: int, meta: dict, preamble: str, arts: list[dict], src: dict) -> dict:
+    dept_votes: dict[str, int] = {}
+    for a in arts:
+        dd = classify_dept(a.get("title", ""), a.get("group", ""), a.get("text", ""))
+        dept_votes[dd] = dept_votes.get(dd, 0) + len(a.get("text", ""))
+    doc_dept = meta.get("department") or classify_dept(meta["title"])
+    return {
+        "src_id": meta["src_id"],
+        "id": idx,
+        "level": meta["level"],
+        "department": doc_dept,
+        "dept_detail": dept_votes,
+        "title": meta["title"],
+        "name": meta.get("name") or meta["title"],
+        "publish": meta.get("publish") or "",
+        "effective": meta.get("effective") or "",
+        "issuer": meta.get("issuer") or "",
+        "doc_no": meta.get("doc_no") or "",
+        "events": meta.get("events") or [],
+        "cycle": meta.get("cycle", "15th"),
+        "cycle_label": meta.get("cycle_label", "十五五"),
+        "region": meta.get("region", "全国"),
+        "preamble": [preamble] if preamble else [],
+        "articles": arts,
+        "sections": [],
+        "file": meta["file"],
+        "versions": [],
+        "source": src,
+    }
+
+
+def main() -> None:
+    docs: list[dict] = []
+    idx = 1
+
+    def add(meta, preamble, arts, src):
+        nonlocal idx
+        docs.append(make_doc(idx, meta, preamble, arts, src))
+        idx += 1
+
+    # 1. 中央建议
+    advice_txt = (RAW / "plan15_advice.txt").read_text(encoding="utf-8")
+    pre, arts = parse_advice(advice_txt)
+    add(
+        {
+            "src_id": "central-advice-15th", "level": "central_advice",
+            "title": "中共中央关于制定国民经济和社会发展第十五个五年规划的建议",
+            "name": "中央十五五规划建议", "publish": "2025-10-28", "effective": "",
+            "issuer": "中国共产党第二十届中央委员会第四次全体会议", "doc_no": "",
+            "events": [
+                {"date": "2025-10-23", "event": "中国共产党第二十届中央委员会第四次全体会议通过"},
+                {"date": "2025-10-28", "event": "新华社受权发布"},
+            ],
+            "file": "plan15_advice.txt",
+        },
+        pre, arts,
+        {"name": "中国政府网（新华社受权发布）", "url": "https://www.gov.cn/zhengce/202510/content_7046050.htm", "collected": "2026-11-26", "note": "全文完整"},
+    )
+
+    # 2. 国家纲要（已解析结构）
+    outline15 = json.loads((RAW / "plan15_outline_parsed.json").read_text(encoding="utf-8"))
+    arts = [
+        {"no": a["no"], "num": cn2int(re.match(r"^第([" + CN_NUM + r"]+)章", a["no"]).group(1)),
+         "sub": "", "title": a["title"], "text": a["text"], "group": a["group"],
+         "path": [a["group"]] if a["group"] else [], "kind": "article"}
+        for a in outline15["articles"]
+    ]
+    add(
+        {
+            "src_id": "national-outline-15th", "level": "national_outline",
+            "title": "中华人民共和国国民经济和社会发展第十五个五年规划纲要",
+            "name": "十五五规划纲要", "publish": "2026-03-13", "effective": "2026",
+            "issuer": "国务院编制／全国人民代表大会批准", "doc_no": "",
+            "events": [
+                {"date": "2026-03", "event": "全国人民代表大会批准"},
+                {"date": "2026-03-13", "event": "新华社受权发布全文"},
+            ],
+            "file": "plan15_outline.pdf",
+        },
+        outline15["preamble"], arts,
+        {"name": "国家发展改革委（官方PDF）／中国政府网", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjfzgh/202603/U020260317369114704096.pdf", "collected": "2026-11-26", "note": "140页官方PDF全文提取；gov.cn 发布页 content_7062633.htm"},
+    )
+
+    # 3-9. 省级纲要
+    provincial = [
+        ("江苏", "national-outline-jss", "plan15_js.pdf", "PDF全文",
+         "江苏省国民经济和社会发展第十五个五年规划纲要", "江苏省发展规划条例", "江苏省人民政府",
+         {"name": "江苏省人民政府网（官方PDF）", "url": "https://www.jiangsu.gov.cn/module/download/downfile.jsp?classid=0&filename=61422f09e64048548bc0826a7146d301.pdf", "collected": "2026-11-26", "note": "172页官方PDF全文提取；2026年3月印发"},
+         {"publish": "2026-03-31", "effective": "2026"}),
+        ("浙江", "national-outline-zjs", "plan15_zj.html", "HTML全文",
+         "浙江省国民经济和社会发展第十五个五年规划纲要", "", "浙江省人民政府办公厅",
+         {"name": "浙江省人民政府网", "url": "https://www.zj.gov.cn/col/col1229019367/sswfb/gmjjhshfzgh/art/2026/art_7eb9d87b680d45a8a362d7f6015bb725.html", "collected": "2026-11-26", "note": "官方全文页；官方标注本文有删减；2026年1月17日省十四届人大四次会议通过"},
+         {"publish": "2026-02-10", "effective": "2026"}),
+        ("山东", "national-outline-sds", "plan15_sd.pdf", "PDF全文",
+         "山东省国民经济和社会发展第十五个五年规划纲要", "鲁政发〔2026〕2号", "山东省人民政府",
+         {"name": "山东省人民政府网（官方PDF）", "url": "http://sthj.shandong.gov.cn/dtxx/hbyw/202604/P020260410564307737918.pdf", "collected": "2026-11-26", "note": "162页官方PDF全文提取；2026年4月8日印发（省十四届人大四次会议批准）"},
+         {"publish": "2026-04-08", "effective": "2026"}),
+        ("河南", "national-outline-has", "plan15_ha.html", "HTML全文",
+         "河南省国民经济和社会发展第十五个五年规划纲要", "", "河南省人民政府办公厅",
+         {"name": "河南省人民政府网", "url": "https://www.henan.gov.cn/2026/05-25/3357699.html", "collected": "2026-11-26", "note": "官方全文页"},
+         {"publish": "2026-05-25", "effective": "2026"}),
+        ("广东", "national-outline-gds", "plan15_gd_news.html", "HTML全文（媒体转载）",
+         "广东省国民经济和社会发展第十五个五年规划纲要", "粤府〔2026〕24号", "广东省人民政府",
+         {"name": "南方网（转载官方发布）", "url": "https://news.southcn.com/node_54a44f01a2/2bf8334eac.shtml", "collected": "2026-11-26", "note": "2026年1月29日省十四届人大五次会议批准，2026年3月26日印发；政府官网仅提供扫描版PDF（93MB，无文本层），全文采用南方网转载文本"},
+         {"publish": "2026-03-26", "effective": "2026"}),
+        ("四川", "national-outline-scs", "plan15_sc.html", "HTML全文",
+         "四川省国民经济和社会发展第十五个五年规划纲要", "", "四川省人民政府",
+         {"name": "四川省人民政府网", "url": "https://www.sc.gov.cn/10462/c110462/2026/4/13/194255c7ca3a4e729936691ada7b5b0e.shtml", "collected": "2026-11-26", "note": "2026年2月7日省十四届人大五次会议批准"},
+         {"publish": "2026-04-13", "effective": "2026"}),
+        ("上海", "national-outline-shs", "plan15_sh.html", "HTML全文",
+         "上海市国民经济和社会发展第十五个五年规划纲要", "", "上海市人民政府",
+         {"name": "上海市人民政府网（上海门户）", "url": "https://www.shanghai.gov.cn/nw12344/20260210/86c10a3ea525407e84d4d7354c8fcb4e.html", "collected": "2026-11-26", "note": "2026年2月7日市十六届人大四次会议批准"},
+         {"publish": "2026-02-10", "effective": "2026"}),
+    ]
+    for region, src_id, fname, ftype, title, doc_no, issuer, src, dates in provincial:
+        if fname.endswith(".pdf"):
+            import fitz
+            d = fitz.open(RAW / fname)
+            text = "\n".join(pg.get_text("text") for pg in d)
+            d.close()
+        else:
+            text = html_to_text(RAW / fname)
+        # 正文裁剪
+        if region == "浙江":
+            text = cut(text, r"（2026年1月17日浙江省第十四届人民代表大会第四次会议通过）", r"打印|主办:?\s*浙江省人民政府办公厅")
+        elif region == "河南":
+            text = cut(text, r"河南省国民经济和社会发展第十五个五年规划纲要", r"责任编辑|扫一扫在手机打开", nth=2)
+        elif region == "广东":
+            text = cut(text, r"广东省人民政府关于印发", r"ICP备案|南方网版权")
+        elif region == "四川":
+            text = cut(text, r"四川省国民经济和社会发展第十五个五年规划纲要", r"相关链接|四川省人民政府网站\s*$|主办单位", nth=2)
+        elif region == "上海":
+            text = cut(text, r"上海市国民经济和社会发展第十五个五年规划纲要", r"一图读懂|上海市人民政府", nth=2)
+        pre, arts = parse_pianzhang(text) if region not in ("浙江", "上海") else parse_bignumber(text)
+        events = []
+        if region == "浙江":
+            events = [{"date": "2026-01-17", "event": "浙江省第十四届人民代表大会第四次会议通过"}]
+        if region == "山东":
+            events = [{"date": "2026-04-08", "event": "山东省人民政府印发（鲁政发〔2026〕2号）"}]
+        if region == "广东":
+            events = [{"date": "2026-01-29", "event": "广东省第十四届人民代表大会第五次会议批准"}]
+        if region == "四川":
+            events = [{"date": "2026-02-07", "event": "四川省第十四届人民代表大会第五次会议批准"}]
+        if region == "上海":
+            events = [{"date": "2026-02-07", "event": "上海市第十六届人民代表大会第四次会议批准"}]
+        add(
+            {
+                "src_id": src_id, "level": "provincial_outline", "title": title,
+                "name": f"{region}十五五规划纲要", "doc_no": doc_no, "issuer": issuer,
+                "publish": dates["publish"], "effective": dates["effective"],
+                "events": events, "region": region, "file": fname,
+            },
+            pre, arts, src,
+        )
+
+    # 10. 广东省委建议
+    gd_adv = html_to_text(RAW / "plan15_gd_advice.html")
+    gd_adv = cut(gd_adv, r"中共广东省委关于制定广东省国民经济和社会发展第十五个五年规划的建议", r"相关文章|广东省人民政府门户网站\s*$|版权所有", nth=2)
+    pre, arts = parse_advice(gd_adv)
+    add(
+        {
+            "src_id": "provincial-advice-gds", "level": "provincial_advice",
+            "title": "中共广东省委关于制定广东省国民经济和社会发展第十五个五年规划的建议",
+            "name": "广东省委十五五规划建议", "publish": "2025-12-08", "effective": "",
+            "issuer": "中国共产党广东省第十三届委员会第七次全体会议", "doc_no": "",
+            "events": [{"date": "2025-11-27", "event": "中国共产党广东省第十三届委员会第七次全体会议通过"}],
+            "region": "广东", "file": "plan15_gd_advice.html",
+        },
+        pre, arts,
+        {"name": "广东省人民政府门户网站", "url": "https://www.gd.gov.cn/zzzq/gdyw/content/post_4809757.html", "collected": "2026-11-26", "note": "官方全文页"},
+    )
+
+    # 11. 国务院知识产权规划
+    ip_txt = html_to_text(RAW / "plan15_ip_cn.html")
+    ip_txt = cut(ip_txt, r"知识产权是国家发展的战略性资源", r"扫一扫|分享到：|【打印】|相关链接|附件：")
+    pre, arts = parse_bignumber(ip_txt)
+    add(
+        {
+            "src_id": "national-special-ip", "level": "national_special",
+            "title": "知识产权保护和运用“十五五”规划",
+            "name": "知识产权十五五规划", "publish": "2026-07-27", "effective": "2026",
+            "issuer": "国务院", "doc_no": "国发〔2026〕30号",
+            "events": [{"date": "2026-07-27", "event": "国务院印发（国发〔2026〕30号）"}],
+            "department": "tech_edu", "file": "plan15_ip_cn.html",
+        },
+        pre, arts,
+        {"name": "中国政府网（国务院公报2026年第22号）", "url": "https://www.gov.cn/gongbao/2026/issue_12906/202608/content_7077789.html", "collected": "2026-11-26", "note": "公报版官方标注本文有删减；序言明示根据国家十五五规划纲要制定"},
+    )
+
+    # 12. 数字江苏规划
+    jsd_txt = (RAW / "plan15_jsdigital2.txt").read_text(encoding="utf-8")
+    jsd_txt = jsd_txt.replace("一､", "一、").replace("｡", "。")
+    jsd_txt = cut(jsd_txt, r"数字江苏建设“十五五”规划\s*\n建设数字江苏", r"（完）|\Z")
+    pre, arts = parse_bignumber(jsd_txt)
+    add(
+        {
+            "src_id": "provincial-special-jsdigital", "level": "provincial_special",
+            "title": "数字江苏建设“十五五”规划",
+            "name": "数字江苏十五五规划", "publish": "2026-10-28", "effective": "2026",
+            "issuer": "江苏省人民政府办公厅", "doc_no": "苏政办发〔2026〕53号",
+            "events": [{"date": "2026-10-28", "event": "江苏省人民政府办公厅印发（苏政办发〔2026〕53号）"}],
+            "department": "digital", "region": "江苏", "file": "plan15_jsdigital2.txt",
+        },
+        pre, arts,
+        {"name": "江苏省人民政府网（发布）/ 新浪财经（全文转载）", "url": "https://www.jiangsu.gov.cn/art/2026/11/17/art_46144_11861186.html", "collected": "2026-11-26", "note": "政府网页面正文不完整，全文采用新浪财经转载版；序言明示根据《江苏省国民经济和社会发展第十五个五年规划纲要》制定"},
+    )
+
+    # 13. 数字广东规划（档案条目，全文扫描版无法提取）
+    add(
+        {
+            "src_id": "provincial-special-gddigital", "level": "provincial_special",
+            "title": "数字广东建设“十五五”规划",
+            "name": "数字广东十五五规划", "publish": "2026-10-31", "effective": "2026",
+            "issuer": "广东省人民政府", "doc_no": "粤府〔2026〕85号",
+            "events": [{"date": "2026-10-31", "event": "广东省人民政府印发（粤府〔2026〕85号），2026-11-17对外发布"}],
+            "department": "digital", "region": "广东", "file": "plan15_gddigital.pdf",
+        },
+        "", [],
+        {"name": "广东省人民政府公报2026年第25期", "url": "https://www.gd.gov.cn/zwgk/gongbao/2026/25/content/post_4981231.html", "collected": "2026-11-26", "note": "待核实／待补充：官方仅提供扫描版PDF（17页无文本层），全文待补充；档案信息（文号、印发时间、发布机构）完整"},
+    )
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"cycles": CYCLES, "levels": LEVELS, "departments": DEPARTMENTS, "docs": docs}
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # 摘要
+    print(f"生成 {OUT}：{len(docs)} 件文档，{len(CYCLES)} 个期次档案")
+    for d in docs:
+        chars = sum(len(a["text"]) for a in d["articles"])
+        print(f"  [{d['level']:>18}] {d['region']:<4} {d['name']:<14} 章/条数={len(d['articles']):>3} 正文={chars:>7}字 dept={d['department']}")
+
+
+if __name__ == "__main__":
+    main()

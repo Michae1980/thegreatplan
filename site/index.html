@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e40af" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="五年规划通" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>五年规划通 · 中国历次五年计划（规划）文件知识库</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f1f4f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #93c5fd;
+      --strong: #059669;
+      --strong-soft: #ecfdf5;
+      --strong-border: #6ee7b7;
+      --medium: #d97706;
+      --medium-soft: #fffbeb;
+      --medium-border: #fcd34d;
+      --version: #7c3aed;
+      --version-soft: #f5f3ff;
+      --version-border: #c4b5fd;
+      --weak: #e11d48;
+      --weak-soft: #fff1f2;
+      --weak-border: #fda4af;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-ink: #9a3412;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-lg: 13px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.55;
+    }
+    .app { display: flex; flex-direction: column; width: 100%; height: 100dvh; overflow: hidden; }
+
+    /* 1. 顶部主栏与次级筛选栏 */
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; z-index: 20; }
+    .topbar-main { padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff;
+      display: grid; place-items: center; font-weight: 700; font-size: 16px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .brand-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.3; }
+    .brand.brand-clickable { cursor: pointer; border-radius: 9px; padding: 2px 6px 2px 2px; margin: -2px -6px -2px -2px; transition: background 0.14s ease; }
+    .brand.brand-clickable:hover { background: var(--surface-subtle); }
+
+    .hero-search {
+      position: relative; flex: 1; max-width: 580px; min-width: 220px; height: 38px;
+      display: flex; align-items: center; gap: 7px; padding: 0 8px 0 13px;
+      background: #f8fafc; border: 1.5px solid var(--border-strong); border-radius: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hero-search:hover { border-color: #94a3b8; }
+    .hero-search:focus-within { background: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+    .hero-search-icon { font-size: 14px; color: var(--ink-muted); user-select: none; flex-shrink: 0; }
+    .hero-search-input { flex: 1; min-width: 0; border: none; background: transparent; font-size: 13.5px; color: var(--ink); outline: none; padding: 0; }
+    .hero-search-input::placeholder { color: #94a3b8; }
+    .search-clear-btn {
+      border: none; background: #e2e8f0; color: var(--ink-secondary); width: 20px; height: 20px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 13px; line-height: 1; cursor: pointer; flex-shrink: 0;
+    }
+    .search-clear-btn:hover { background: #cbd5e1; color: var(--ink); }
+    .search-suggest-pop {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 11px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14); z-index: 60;
+      display: none; overflow: hidden; max-height: 450px; overflow-y: auto;
+    }
+    .search-suggest-pop.open { display: block; }
+    .suggest-item { padding: 8px 12px; border-bottom: 1px solid var(--border); cursor: pointer; display: flex; flex-direction: column; gap: 3px; transition: background 0.12s ease; }
+    .suggest-item:last-of-type { border-bottom: none; }
+    .suggest-item:hover, .suggest-item.active { background: var(--primary-soft); }
+    .suggest-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .suggest-item-title { font-size: 13px; font-weight: 600; color: var(--ink); min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .suggest-item-title mark, .suggest-item-sub mark { background: #fef08a; padding: 0 2px; border-radius: 3px; color: var(--ink); }
+    .suggest-item-tags { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .suggest-reason { font-size: 10.5px; padding: 1px 6px; border-radius: var(--radius-pill); background: #f1f5f9; color: var(--ink-secondary); border: 1px solid var(--border); white-space: nowrap; }
+    .suggest-reason.fuzzy { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .suggest-reason.hit { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+    .suggest-item-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .suggest-foot { padding: 6px 12px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--ink-muted); }
+    .ft-badge { font-size: 10.5px; color: var(--ink-muted); padding: 2px 8px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+    .ft-badge.ready { color: #047857; background: #ecfdf5; border-color: #a7f3d0; }
+    .device-controls { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .filterbar { padding: 7px 18px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .filterbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .framework-tabs { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 10px; background: #e2e8f0; border: 1px solid var(--border-strong); }
+    .fw-tab { display: inline-flex; align-items: center; gap: 5px; border: none; background: transparent; color: var(--ink-secondary); padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.14s ease; }
+    .fw-tab:hover { color: var(--primary); background: rgba(255,255,255,0.65); }
+    .fw-tab.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+    .fw-tab-cnt { font-size: 10.5px; font-weight: 600; padding: 0 5px; border-radius: 99px; background: rgba(15, 23, 42, 0.08); color: inherit; }
+    .fw-tab.active .fw-tab-cnt { background: var(--primary-soft); color: var(--primary); }
+    .fw-divider { width: 1px; height: 20px; background: var(--border-strong); flex-shrink: 0; }
+
+    .domain-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .domain-pill { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary); padding: 4px 11px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: all 0.14s ease; }
+    .domain-pill:hover { border-color: var(--primary-border); color: var(--primary); }
+    .domain-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25); }
+    .domain-pill-cnt { font-size: 11px; opacity: 0.78; background: rgba(15, 23, 42, 0.06); padding: 0 5px; border-radius: 99px; }
+    .domain-pill.active .domain-pill-cnt { background: rgba(255, 255, 255, 0.22); opacity: 1; }
+
+    .filter-selects { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .select-field { display: inline-flex; align-items: center; gap: 4px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 8px; padding: 3px 8px; }
+    .select-field.active-filter { background: var(--primary-soft); border-color: var(--primary-border); }
+    .select-field label { font-size: 11px; color: var(--ink-muted); user-select: none; white-space: nowrap; }
+    .select-field.active-filter label { color: #1d4ed8; font-weight: 600; }
+    .select-field select { border: none; background: transparent; color: var(--ink); font-size: 12px; font-weight: 500; outline: none; cursor: pointer; padding: 2px 1px; max-width: 170px; }
+    .select-field.active-filter select { color: #1e40af; font-weight: 600; }
+
+    .toggle-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-secondary); padding: 5px 9px; border-radius: 8px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .toggle-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .toggle-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+
+    /* 2. 主工作区：左 34% 目录（上限 540px）+ 可拖拽分隔条 + 右 66% 主阅读区 */
+    .workspace { display: flex; flex: 1; min-height: 0; position: relative; }
+    .canvas-pane { position: relative; display: flex; flex-direction: column; min-width: 280px; min-height: 0; width: var(--left-pane-w, 34%); max-width: var(--left-pane-max, 540px); flex-shrink: 0; background: var(--bg); }
+    .pane-resizer { width: 6px; flex-shrink: 0; cursor: col-resize; background: var(--border); position: relative; z-index: 15; transition: background 0.15s ease; }
+    .pane-resizer:hover, .pane-resizer.dragging { background: var(--primary); }
+    .pane-resizer::after { content: ""; position: absolute; top: 50%; left: 2px; transform: translateY(-50%); width: 2px; height: 34px; border-radius: 2px; background: rgba(100, 116, 139, 0.45); }
+    .pane-resizer:hover::after, .pane-resizer.dragging::after { background: #fff; }
+    .app.drawer-collapsed .canvas-pane { width: 100% !important; max-width: none !important; flex: 1; }
+    .app.drawer-collapsed .pane-resizer, .app.drawer-collapsed .drawer { display: none; }
+    .app.reader-expanded .canvas-pane, .app.reader-expanded .pane-resizer { display: none; }
+    .app.reader-expanded .drawer { border-left: none; }
+    .canvas-pane[data-view="graph"] { background: radial-gradient(circle at 1px 1px, #cbd5e1 1px, transparent 0) 0 0 / 24px 24px, var(--bg); }
+
+    .canvas-subbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 14px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 10; }
+    .view-controls, .right-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .mode-switch { display: inline-flex; padding: 3px; border-radius: 9px; background: var(--surface-subtle); border: 1px solid var(--border); gap: 3px; }
+    .mode-switch-btn { border: none; background: transparent; color: var(--ink-secondary); padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .mode-switch-btn.active { background: var(--surface); color: var(--primary); font-weight: 600; box-shadow: var(--shadow-sm); }
+    .view-badge { font-size: 11px; font-weight: 600; color: #1d4ed8; background: var(--primary-soft); border: 1px solid var(--primary-border); padding: 2px 8px; border-radius: var(--radius-pill); max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .path-finder { display: flex; align-items: center; gap: 4px; font-size: 12px; }
+    .path-finder select { border: 1px solid var(--border-strong); border-radius: 7px; padding: 4px 6px; font-size: 12px; background: var(--surface); color: var(--ink); max-width: 145px; }
+    .zoom-controls { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 7px; background: var(--surface); overflow: hidden; }
+    .zoom-btn { border: none; background: transparent; padding: 4px 8px; font-size: 12px; cursor: pointer; color: var(--ink-secondary); }
+    .zoom-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+    .zoom-val { font-size: 11px; color: var(--ink-muted); padding: 0 5px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); min-width: 42px; text-align: center; }
+    .action-btn { border: 1px solid var(--primary); background: var(--primary); color: #fff; padding: 4px 9px; border-radius: 7px; font-size: 12px; cursor: pointer; }
+    .action-btn.ghost { background: var(--surface); color: var(--ink-secondary); border-color: var(--border-strong); }
+
+    .legend-bar { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 14px; background: rgba(248, 250, 252, 0.96); border-bottom: 1px solid var(--border); font-size: 11.5px; color: var(--ink-secondary); }
+    .canvas-pane[data-view="graph"] .legend-bar { display: flex; }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .graph-tier-pill { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary); padding: 2px 8px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: all 0.14s ease; }
+    .graph-tier-pill:hover { border-color: var(--primary-border); color: var(--primary); }
+    .graph-tier-pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+    .graph-tier-pill .dot { width: 6px; height: 6px; }
+    .graph-cat-select { border: 1px solid var(--border-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 11.5px; padding: 2px 6px; outline: none; cursor: pointer; }
+    .graph-cat-select.active-filter { background: var(--primary-soft); border-color: var(--primary); color: #1e40af; font-weight: 600; }
+
+    .list-scroll, .table-scroll, .graph-scroll { flex: 1; overflow: auto; display: none; }
+    .canvas-pane[data-view="list"] .list-scroll { display: block; padding: 14px 16px 24px; }
+    .canvas-pane[data-view="table"] .table-scroll { display: block; padding: 10px 14px 24px; }
+    .canvas-pane[data-view="graph"] .graph-scroll { display: block; padding: 18px; }
+
+    /* 2A. 卡片列表 */
+    .list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+    .doc-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 12px 14px; box-shadow: var(--shadow-sm); cursor: pointer; display: flex; flex-direction: column; gap: 7px; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease; }
+    .doc-card:hover { transform: translateY(-1px); border-color: var(--primary-border); box-shadow: var(--shadow-md); }
+    .doc-card.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+    .doc-card.st-card-upcoming { border-left: 3.5px solid #2563eb; }
+    .doc-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .doc-card-title-wrap { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .doc-card-series { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .series-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 5px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; white-space: nowrap; line-height: 1.4; }
+    .series-pill.lv-constitution { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .series-pill.lv-law { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .series-pill.lv-regulation { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .series-pill.lv-judicial { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .rev-pill { display: inline-flex; align-items: center; font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 5px; background: #f8fafc; color: var(--ink-muted); border: 1px solid var(--border); white-space: nowrap; line-height: 1.4; }
+    .doc-card-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+    .doc-card-meta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11px; color: var(--ink-muted); align-items: center; }
+    .doc-card-snippet { font-size: 12px; color: var(--ink-secondary); line-height: 1.52; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .doc-card-snippet mark, .ledger-table mark { background: #fef08a; padding: 0 2px; border-radius: 3px; color: var(--ink); }
+    .doc-card-foot { margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--ink-muted); }
+
+    /* 2B. 台账表格 */
+    .ledger-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow-x: auto; box-shadow: var(--shadow-sm); }
+    .ledger-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .ledger-table thead th { position: sticky; top: 0; background: var(--surface-subtle); color: var(--ink-muted); font-weight: 600; font-size: 11.5px; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; z-index: 2; }
+    .ledger-table tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.12s ease; }
+    .ledger-table tbody tr:hover { background: #f8fafc; }
+    .ledger-table tbody tr.selected { background: var(--primary-soft); }
+    .ledger-table td { padding: 7px 10px; vertical-align: middle; }
+    .ledger-title { font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .ledger-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; max-width: 440px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* 2C. 聚焦关联图谱 */
+    .graph-zoom-wrap { transform-origin: top left; transition: transform 0.12s ease; }
+    .graph-stage { position: relative; flex-shrink: 0; }
+    .lane-header { position: absolute; top: 4px; width: 296px; text-align: center; font-size: 12px; font-weight: 600; color: var(--ink-muted); background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 4px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lane-header.focus-center-lane { background: var(--primary-soft); border-color: var(--primary-border); color: #1d4ed8; }
+    .graph-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .edge-path { fill: none; stroke: #94a3b8; stroke-width: 1.5; opacity: 0.3; transition: stroke 0.18s ease, opacity 0.18s ease, stroke-width 0.18s ease; }
+    .edge-path.dashed { stroke-dasharray: 5 4; }
+    .edge-path.dimmed { opacity: 0.08; }
+    .edge-path.highlight-primary { stroke: var(--primary); stroke-width: 2.6; opacity: 1; }
+    .edge-path.highlight-l1 { stroke: #059669; stroke-width: 2.4; opacity: 0.92; }
+    .edge-path.highlight-l2 { stroke: #2563eb; stroke-width: 2.0; opacity: 0.85; }
+    .edge-path.highlight-l3 { stroke: #64748b; stroke-width: 1.5; opacity: 0.65; }
+    .edge-path.highlight-l4 { stroke: #d97706; stroke-width: 1.6; opacity: 0.78; stroke-dasharray: 5 4; }
+    .edge-path.highlight-l5 { stroke: #e11d48; stroke-width: 1.4; opacity: 0.72; stroke-dasharray: 3 4; }
+    .edge-path.highlight-path { stroke: #e11d48; stroke-width: 3.1; opacity: 1; stroke-dasharray: 7 4; }
+
+    .graph-node { position: absolute; width: 296px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 10px 13px; box-shadow: var(--shadow-sm); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.18s ease; user-select: none; z-index: 3; }
+    .graph-node:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--primary); z-index: 8; opacity: 1; }
+    .graph-node.selected { border-color: var(--primary); border-width: 2px; background: var(--primary-soft); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14); z-index: 7; opacity: 1; }
+    .graph-node.rel-l1 { border-color: #cbd5e1; border-left: 3.5px solid #059669; z-index: 5; opacity: 1; }
+    .graph-node.rel-l2 { border-color: #cbd5e1; border-left: 3.5px solid #2563eb; z-index: 5; opacity: 1; }
+    .graph-node.rel-l3 { border-color: #e2e8f0; border-left: 3px solid #94a3b8; z-index: 4; opacity: 0.96; }
+    .graph-node.rel-l4 { border-color: #e2e8f0; border-left: 3px solid #d97706; z-index: 4; opacity: 0.94; }
+    .graph-node.rel-l5 { border-color: #e2e8f0; border-left: 3px dashed #e11d48; z-index: 4; opacity: 0.9; }
+    .graph-node.rel-path { border-color: #e11d48; background: #fff1f2; box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14); z-index: 6; opacity: 1; }
+    .graph-node.dimmed { opacity: 0.18; }
+    .tier-tag { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 5px; border: 1px solid transparent; flex-shrink: 0; white-space: nowrap; }
+    .tier-tag.t-l1 { color: #047857; background: #ecfdf5; border-color: #a7f3d0; }
+    .tier-tag.t-l2 { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+    .tier-tag.t-l3 { color: #475569; background: #f8fafc; border-color: #cbd5e1; }
+    .tier-tag.t-l4 { color: #b45309; background: #fffbeb; border-color: #fde68a; }
+    .tier-tag.t-l5 { color: #be123c; background: #fff1f2; border-color: #fecdd3; }
+    .rel-card.tier-l1 { border-left: 3px solid #059669; }
+    .rel-card.tier-l2 { border-left: 3px solid #2563eb; }
+    .rel-card.tier-l3 { border-left: 3px solid #94a3b8; }
+    .rel-card.tier-l4 { border-left: 3px solid #d97706; }
+    .rel-card.tier-l5 { border-left: 3px dashed #e11d48; }
+    .node-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+    .node-title { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .node-badge { font-size: 10.5px; padding: 1px 6px; border-radius: var(--radius-pill); background: var(--surface-subtle); color: var(--ink-muted); border: 1px solid var(--border); flex-shrink: 0; }
+    .node-sub { font-size: 11px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
+    .node-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.5px; color: var(--ink-muted); }
+    .edge-pill { position: absolute; transform: translate(-50%, -50%); background: var(--surface); border: 1px solid var(--primary-border); border-radius: var(--radius-pill); padding: 2px 9px; font-size: 11px; color: var(--primary); cursor: pointer; box-shadow: var(--shadow-sm); white-space: nowrap; z-index: 9; }
+    .edge-pill:hover, .edge-pill.selected { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+
+    /* 徽章 */
+    .pill { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 6px; border: 1px solid transparent; white-space: nowrap; }
+    .pill.fw-badge-constitution { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .pill.fw-badge-law { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .pill.fw-badge-regulation { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .pill.fw-badge-judicial { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .dom-civil { background: #ecfdf5; color: #047857; }
+    .dom-admin { background: #eff6ff; color: #1d4ed8; }
+    .dom-econ { background: #fffbeb; color: #b45309; }
+    .dom-social { background: #f5f3ff; color: #6d28d9; }
+    .dom-criminal { background: #fff1f2; color: #be123c; }
+    .dom-procedure { background: #e0f2fe; color: #0369a1; }
+    .dom-env { background: #dcfce7; color: #166534; }
+    .dom-const_rel { background: #ffedd5; color: #9a3412; }
+    .dom-general { background: #f1f5f9; color: #334155; }
+    .st-in_force { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .st-upcoming { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .type-pill { background: var(--surface-subtle); color: var(--ink-secondary); border-color: var(--border); }
+    .hit-pill { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+    .doc-version-note { font-size: 11.5px; line-height: 1.45; padding: 5px 8px; border-radius: 7px; border: 1px solid transparent; display: flex; align-items: flex-start; gap: 5px; }
+    .doc-version-note.vn-upcoming { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+    .doc-version-note.vn-info { background: #f0f9ff; border-color: #bae6fd; color: #0369a1; }
+
+    /* 3. 右侧主阅读区 */
+    .drawer { flex: 1; min-width: 380px; background: var(--surface); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .drawer-tabs { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: var(--surface-subtle); padding: 6px 16px 0; gap: 8px; }
+    .drawer-tabs-left { display: flex; align-items: center; gap: 6px; }
+    .drawer-tab { border: none; background: transparent; padding: 9px 16px; font-size: 13.5px; font-weight: 500; color: var(--ink-muted); cursor: pointer; border-bottom: 2px solid transparent; }
+    .drawer-tab.active { color: var(--primary); font-weight: 600; border-bottom-color: var(--primary); background: var(--surface); border-radius: 8px 8px 0 0; }
+    .drawer-history-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 16px; background: #f8fafc; border-bottom: 1px solid var(--border); font-size: 12px; }
+    .history-select { flex: 1; min-width: 150px; max-width: 340px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 11.5px; padding: 3px 8px; outline: none; cursor: pointer; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px 26px 28px; }
+    .drawer-footer { border-top: 1px solid var(--border); background: #f8fafc; padding: 8px 24px; font-size: 11.5px; color: var(--ink-muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .section-label { font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.03em; margin: 16px 0 8px; display: flex; align-items: center; justify-content: space-between; }
+    .hero-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px 18px; }
+    .hero-title { font-size: 18px; font-weight: 600; margin: 0 0 8px; line-height: 1.4; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 6px 14px; font-size: 12.5px; color: var(--ink-secondary); margin-top: 10px; }
+    .meta-grid div strong { color: var(--ink); font-weight: 500; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; align-items: center; }
+    .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; padding: 2px 9px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--border); color: var(--ink-secondary); }
+    .chip a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    .chip a:hover { text-decoration: underline; }
+
+    .overview-strip { margin-top: 10px; padding: 10px 14px; border-radius: var(--radius-md); background: #f8fafc; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .overview-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .overview-label { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); flex-shrink: 0; margin-right: 2px; }
+    .overview-pill { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary); padding: 2px 9px; border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 500; cursor: pointer; }
+    .overview-pill:hover { border-color: var(--primary-border); color: var(--primary); background: var(--primary-soft); }
+    .overview-pill .dot { width: 6px; height: 6px; }
+    .overview-quick { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #cbd5e1; border-left: 2.5px solid #059669; background: var(--surface); color: var(--ink); padding: 2px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 500; cursor: pointer; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .overview-quick:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .overview-framework { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #c7d2fe; border-left: 2.5px solid #4f46e5; background: var(--surface); color: #312e81; padding: 2px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 500; cursor: pointer; }
+    .overview-framework:hover { border-color: #4f46e5; background: #eef2ff; }
+    .framework-banner { background: #eef2ff; border: 1px solid #c7d2fe; color: #312e81; border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 12px; font-size: 12.5px; line-height: 1.55; }
+    .path-banner { background: #fff1f2; border: 1px solid #fda4af; color: #9f1239; border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 12px; font-size: 12.5px; }
+    .warn-banner { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-ink); border-radius: var(--radius-md); padding: 10px 14px; font-size: 12.5px; margin-bottom: 12px; }
+
+    .in-doc-controls { display: grid; grid-template-columns: 1fr 220px; gap: 8px; position: sticky; top: -18px; z-index: 6; background: var(--surface); padding: 10px 0; margin: 0 0 10px; border-bottom: 1px solid var(--border); }
+    .in-doc-search, .toc-select { width: 100%; border: 1px solid var(--border-strong); border-radius: 8px; padding: 7px 11px; font-size: 13px; outline: none; background: var(--surface); color: var(--ink); }
+    .in-doc-search:focus, .toc-select:focus { border-color: var(--primary); }
+
+    .article-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 11px; background: var(--surface); transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+    .article-card.flash-target { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); background: var(--primary-soft); }
+    .article-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .article-no { font-size: 13.5px; font-weight: 600; color: var(--primary); }
+    .article-text { font-size: var(--art-size, 14.5px); color: var(--ink); white-space: pre-wrap; line-height: 1.82; word-break: break-word; }
+    .font-size-group { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden; background: var(--surface); }
+    .font-size-group .mini-btn { border: none; border-radius: 0; padding: 3px 7px; font-weight: 600; }
+    .font-size-group .mini-btn + .mini-btn { border-left: 1px solid var(--border); }
+
+    /* 2D. 领域板块 × 文件层级二维结构矩阵 */
+    .matrix-wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .mx-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .mx-head h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+    .mx-sub { font-size: 12px; color: var(--ink-muted); }
+    .mx-table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow-x: auto; box-shadow: var(--shadow-sm); }
+    .mx-table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 680px; }
+    .mx-table thead th { background: var(--surface-subtle); color: var(--ink-secondary); font-size: 12px; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; }
+    .mx-table thead th:last-child { border-right: none; }
+    .mx-table thead th.mx-col-dept { width: 132px; }
+    .mx-table tbody tr { border-bottom: 1px solid var(--border); }
+    .mx-table tbody tr:last-child { border-bottom: none; }
+    .mx-dept { background: #f8fafc; padding: 10px 12px; vertical-align: top; border-right: 1px solid var(--border); }
+    .mx-dept-btn { border: none; background: transparent; padding: 0; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 4px; width: 100%; }
+    .mx-dept-btn:hover .mx-dept-name { color: var(--primary); }
+    .mx-dept-name { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .mx-dept-cnt { font-size: 11px; color: var(--ink-muted); }
+    .mx-cell { padding: 9px 11px; vertical-align: top; border-right: 1px solid var(--border); transition: background 0.14s ease; }
+    .mx-cell:last-child { border-right: none; }
+    .mx-cell:hover { background: #f8faff; }
+    .mx-cell-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    .mx-count { display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--primary-border); background: var(--primary-soft); color: #1d4ed8; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: var(--radius-pill); cursor: pointer; transition: all 0.14s ease; }
+    .mx-count:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .mx-docs { display: flex; flex-direction: column; gap: 3px; }
+    .mx-doc { border: none; background: transparent; padding: 2px 4px; margin: 0 -4px; border-radius: 5px; text-align: left; font-size: 12px; color: var(--ink-secondary); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+    .mx-doc:hover { background: var(--primary-soft); color: var(--primary); }
+    .mx-doc.selected { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+    .mx-empty { font-size: 11.5px; color: #cbd5e1; user-select: none; }
+    .article-text mark { background: #fef08a; padding: 0 2px; border-radius: 3px; }
+    .hl-std { background: rgba(224, 231, 255, 0.56); color: #3730a3; border-bottom: 1px dashed #818cf8; padding: 0 2px; border-radius: 3px; cursor: pointer; }
+    .hl-std:hover { background: #e0e7ff; border-bottom-style: solid; border-bottom-color: #4f46e5; }
+    .hl-acct { background: rgba(204, 251, 241, 0.52); color: #115e59; padding: 0 2px; border-radius: 3px; }
+    .hl-mech { background: rgba(254, 243, 199, 0.52); color: #78350f; border-bottom: 1px solid #fcd34d; padding: 0 2px; border-radius: 3px; }
+    .term-hl-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11.5px; color: var(--ink-muted); margin: -2px 0 8px; padding: 5px 10px; border-radius: 7px; background: #f8fafc; border: 1px solid var(--border); }
+    .article-head-actions { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .art-link-btn { border: 1px solid var(--border); background: #f8fafc; color: var(--ink-secondary); padding: 2px 8px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .art-link-btn:hover, .art-link-btn.open { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+    .art-links-drawer { margin-top: 10px; padding: 9px 11px; border-radius: 8px; background: #f8fafc; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .art-link-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); border-left-width: 3px; font-size: 12px; line-height: 1.45; }
+    .art-link-row.tl-l1 { border-left-color: #059669; }
+    .art-link-row.tl-l2 { border-left-color: #2563eb; }
+    .art-link-row.tl-l3 { border-left-color: #94a3b8; }
+    .art-link-row.tl-l4 { border-left-color: #d97706; }
+    .art-link-row.tl-l5 { border-left-color: #e11d48; border-left-style: dashed; }
+    .art-link-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .art-link-title { font-weight: 600; color: var(--ink); font-size: 12px; }
+    .art-link-note { color: var(--ink-muted); font-size: 11px; }
+
+    .strength-filter-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--surface-subtle); padding: 4px; border-radius: 10px; border: 1px solid var(--border); margin: 10px 0 12px; }
+    .strength-btn { border: none; background: transparent; padding: 6px 4px; border-radius: 7px; font-size: 11.5px; font-weight: 500; color: var(--ink-secondary); cursor: pointer; }
+    .strength-btn.active { background: var(--surface); color: var(--primary); font-weight: 600; box-shadow: var(--shadow-sm); }
+    .rel-group-title { font-size: 12px; font-weight: 600; color: var(--ink); padding: 5px 9px; border-radius: 7px; background: var(--surface-subtle); margin: 12px 0 8px; display: flex; align-items: center; justify-content: space-between; }
+    .rel-group-title.flash-group { background: var(--primary-soft); color: var(--primary); }
+    .rel-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 8px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+    .rel-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .rel-pairs { background: var(--surface-subtle); border-radius: 7px; padding: 7px 9px; font-size: 11.5px; color: var(--ink-secondary); display: flex; flex-direction: column; gap: 4px; }
+    .rel-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-btn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-secondary); padding: 3px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .mini-btn.primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); font-weight: 600; }
+    .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .empty-state { display: grid; place-items: center; min-height: 180px; color: var(--ink-muted); font-size: 14px; text-align: center; padding: 24px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none; place-items: center; z-index: 100; padding: 16px; }
+    .modal-backdrop.open { display: grid; }
+    .modal-card { background: var(--surface); border-radius: 14px; max-width: 560px; width: 100%; padding: 18px 20px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); max-height: 85vh; overflow-y: auto; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .modal-head h3 { margin: 0; font-size: 16px; }
+
+    /* 4. 精简居中主页（与 finlex-site 同源视觉语言） */
+    .home-view { display: none; flex: 1; overflow-y: auto; background: radial-gradient(circle at 50% 24%, #eff6ff 0%, #f8fafc 46%, #f6f7fb 100%); }
+    .app.page-home .home-view { display: flex; flex-direction: column; }
+    .app.page-home .topbar, .app.page-home .workspace, .app.page-home .mobile-nav { display: none !important; }
+    .home-main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 20px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .home-header { text-align: center; margin-bottom: 8px; }
+    .home-header h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink); line-height: 1.25; }
+    .home-hero-sub { margin: 5px 0 0; font-size: 13.5px; color: var(--ink-muted); }
+
+    .home-news-stage { width: 100%; max-width: 680px; margin: 12px auto 16px; }
+    .orbit-news-hub { width: 100%; height: 276px; border-radius: 15px; background: rgba(255, 255, 255, 0.96); border: 1.5px solid var(--primary-border); box-shadow: 0 10px 28px rgba(37, 99, 235, 0.09); display: flex; flex-direction: column; overflow: hidden; }
+    .news-hub-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 14px 7px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%); flex-shrink: 0; }
+    .news-hub-title { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+    .news-hub-tabs { display: inline-flex; align-items: center; gap: 4px; }
+    .news-tab-btn { border: 1px solid transparent; background: transparent; color: var(--ink-muted); font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px; cursor: pointer; }
+    .news-tab-btn:hover { color: var(--primary); background: var(--primary-soft); }
+    .news-tab-btn.active { color: var(--primary); background: var(--primary-soft); border-color: var(--primary-border); }
+    .news-ticker-viewport { position: relative; flex: 1; overflow: hidden; padding: 4px 12px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 92%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 92%, transparent 100%); }
+    .news-ticker-track { display: flex; flex-direction: column; gap: 7px; animation: newsTickerScroll var(--ticker-dur, 42s) linear infinite; will-change: transform; }
+    .news-ticker-viewport:hover .news-ticker-track, .news-ticker-viewport:focus-within .news-ticker-track { animation-play-state: paused; }
+    @keyframes newsTickerScroll { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+    .news-item { display: flex; flex-direction: column; gap: 2px; padding: 8px 11px; border-radius: 9px; text-align: left; background: #f8fafc; border: 1px solid var(--border); cursor: pointer; color: inherit; }
+    .news-item:hover { background: var(--primary-soft); border-color: var(--primary-border); }
+    .news-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--ink-muted); }
+    .news-item-meta { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .news-tag { font-size: 10px; font-weight: 700; padding: 0 6px; border-radius: 4px; white-space: nowrap; line-height: 1.55; }
+    .news-tag-enacted { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .news-tag-upcoming { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .news-tag-policy { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .news-item-title { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .news-item-sum { font-size: 11.5px; color: var(--ink-secondary); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .news-hub-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 14px; border-top: 1px solid var(--border); background: #f8fafc; font-size: 11px; color: var(--ink-muted); flex-shrink: 0; }
+    .news-hub-foot-btn { border: none; background: transparent; color: var(--primary); font-size: 11px; font-weight: 600; cursor: pointer; padding: 0; }
+    .news-hub-foot-btn:hover { text-decoration: underline; }
+
+    .home-search-wrap { position: relative; width: 100%; max-width: 680px; margin: 0 auto 12px; text-align: left; }
+    .home-search-box { display: flex; align-items: center; height: 46px; background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 12px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); overflow: hidden; }
+    .home-search-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.14), 0 8px 22px rgba(15, 23, 42, 0.08); }
+    .home-search-input { flex: 1; min-width: 0; border: none; background: transparent; font-size: 14.5px; color: var(--ink); outline: none; padding: 0 12px 0 15px; height: 100%; }
+    .home-search-input::placeholder { color: #94a3b8; }
+    .home-search-scope { border: none; border-left: 1px solid var(--border); background: #f8fafc; color: var(--ink-secondary); font-size: 12px; font-weight: 600; height: 100%; padding: 0 10px; outline: none; cursor: pointer; flex-shrink: 0; }
+    .home-search-btn { border: none; background: var(--primary); color: #fff; height: 100%; padding: 0 18px; font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+    .home-search-btn:hover { background: #1d4ed8; }
+    .home-hot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-bottom: 16px; }
+    .home-hot-chip { border: 1px solid var(--border); background: rgba(255, 255, 255, 0.85); color: var(--ink-muted); padding: 2px 10px; border-radius: var(--radius-pill); font-size: 11.5px; cursor: pointer; }
+    .home-hot-chip:hover { border-color: var(--primary-border); color: var(--primary); background: var(--primary-soft); }
+    .home-enter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px; }
+    .home-enter-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); padding: 7px 16px; border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-sm); }
+    .home-enter-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .home-enter-btn.primary { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .home-enter-btn.primary:hover { background: #1d4ed8; color: #fff; }
+
+    .home-brief { width: 100%; max-width: 680px; margin: 0 auto 14px; padding: 12px 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.72); border: 1px solid var(--border); font-size: 12px; color: var(--ink-secondary); line-height: 1.68; text-align: left; }
+    .home-brief-lead { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .home-brief-lead span.brief-stat { font-weight: 500; font-size: 11.5px; color: var(--ink-muted); }
+    .home-brief-lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .home-brief-link { border: none; background: transparent; padding: 0; margin: 0; font-size: inherit; font-weight: 700; color: var(--primary); cursor: pointer; }
+    .home-brief-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+    .home-brief-link.lv-reg { color: #047857; }
+    .home-brief-link.lv-jud { color: #6d28d9; }
+    .home-footer { width: 100%; max-width: 680px; margin: 4px auto 0; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-size: 11.5px; color: var(--ink-muted); text-align: center; }
+    .home-footer-link { border: none; background: transparent; color: var(--ink-secondary); font-size: 11.5px; cursor: pointer; padding: 0 4px; text-decoration: underline; text-underline-offset: 2px; }
+    .home-footer-link:hover { color: var(--primary); }
+
+    /* 三端响应式 */
+    .mobile-or-tablet-only { display: none; }
+    .desktop-or-tablet-only { display: inline-flex; }
+    .mobile-nav { display: none; }
+    .app.mode-mobile .desktop-or-tablet-only { display: none; }
+    .app.mode-mobile .topbar-main { padding: 8px 12px; gap: 8px; flex-wrap: wrap; }
+    .app.mode-mobile .hero-search { order: 3; flex: 1 1 100%; max-width: none; height: 36px; }
+    .app.mode-mobile .hero-search .ft-badge { display: none; }
+    .app.mode-mobile .mobile-or-tablet-only { display: inline-flex; }
+    .app.mode-mobile .filterbar { display: none; padding: 8px 12px; gap: 8px; }
+    .app.mode-mobile.filters-open .filterbar { display: flex; flex-direction: column; align-items: stretch; }
+    .app.mode-mobile .path-finder, .app.mode-mobile .legend-bar, .app.mode-mobile .view-badge { display: none; }
+    .app.mode-mobile .workspace { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    .app.mode-mobile .pane-resizer { display: none; }
+    .app.mode-mobile .canvas-pane, .app.mode-mobile .drawer { width: 100% !important; max-width: none !important; min-width: 0; flex: 1; min-height: 0; border-left: none; }
+    .app.mode-mobile .drawer-tabs { display: none; }
+    .app.mode-mobile[data-mobile-pane="browse"] .drawer { display: none; }
+    .app.mode-mobile[data-mobile-pane="detail"] .canvas-pane, .app.mode-mobile[data-mobile-pane="relations"] .canvas-pane { display: none; }
+    .app.mode-mobile .mobile-nav { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border-top: 1px solid var(--border); padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px)); gap: 4px; z-index: 25; }
+    .mobile-nav-btn { border: none; background: transparent; color: var(--ink-muted); padding: 8px 4px; border-radius: 9px; font-size: 12px; font-weight: 500; cursor: pointer; }
+    .mobile-nav-btn.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+    @media (max-width: 880px) {
+      .home-main { justify-content: flex-start; padding: 20px 14px 28px; }
+      .home-header h1 { font-size: 24px; }
+      .orbit-news-hub { height: 248px; }
+      .home-brief { padding: 11px 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app mode-desktop page-home" id="appRoot" data-mobile-pane="browse">
+    <section class="home-view" id="homeView" aria-label="五年规划通主页">
+      <div class="home-main">
+        <div class="home-header">
+          <h1>五年规划通</h1>
+          <p class="home-hero-sub" id="homeHeroSub">中国历次五年计划（规划）文件结构化知识库</p>
+        </div>
+
+        <div class="home-news-stage" id="homeRadialStage" aria-label="规划进程动态滚动播报"></div>
+
+        <div class="home-search-wrap" id="homeSearchWrap" role="search">
+          <div class="home-search-box">
+            <input class="home-search-input" id="homeSearchInput" type="search" autocomplete="off" placeholder="检索规划文件、领域板块或章条（如 十五五 现代化产业体系 / 粤港澳大湾区 / 碳达峰）..." />
+            <button class="search-clear-btn" id="homeSearchClearBtn" type="button" title="清空搜索" style="display:none;margin-right:6px;">×</button>
+            <select class="home-search-scope" id="homeSearchScope" aria-label="检索文件层级范围">
+              <option value="all">全库</option>
+              <option value="central_advice">中央建议</option>
+              <option value="national_outline">国家纲要</option>
+              <option value="national_special">国家专项规划</option>
+              <option value="provincial_advice">省级建议</option>
+              <option value="provincial_outline">省级纲要</option>
+              <option value="provincial_special">省级专项规划</option>
+            </select>
+            <button class="home-search-btn" id="homeSearchBtn" type="button" title="进入工作台检索">🔍</button>
+          </div>
+          <div class="search-suggest-pop" id="homeSuggestPop" role="listbox" aria-label="主页模糊检索建议"></div>
+        </div>
+
+        <div class="home-hot-row" id="homeHotRow"></div>
+
+        <div class="home-enter-row">
+          <button type="button" class="home-enter-btn primary" onclick="enterWorkspace({clearQuery:true})">进入完整工作台 →</button>
+          <button type="button" class="home-enter-btn" onclick="enterWorkspace({viewMode:'graph',clearQuery:true})">🕸 关联图谱视图</button>
+        </div>
+
+        <div class="home-brief" id="homeBrief" aria-label="数据库收录说明"></div>
+
+        <footer class="home-footer">
+          <span id="homeFooterMeta">支持离线使用 · 仅供参考</span>
+          <span>·</span>
+          <button type="button" class="home-footer-link" id="homeComplianceBtn">合规边界与来源</button>
+        </footer>
+      </div>
+    </section>
+
+    <header class="topbar">
+      <div class="topbar-main">
+        <div class="brand brand-clickable" onclick="openHomePage()" title="返回主页">
+          <div class="brand-badge">规</div>
+          <div>
+            <div class="brand-title">五年规划通</div>
+            <div class="brand-sub" id="statsSubtitle">正在加载规划结构化索引...</div>
+          </div>
+        </div>
+
+        <div class="hero-search" id="heroSearchWrap" role="search">
+          <span class="hero-search-icon" aria-hidden="true">🔍</span>
+          <input class="hero-search-input" id="searchInput" type="search" autocomplete="off" placeholder="全库检索规划名称、文号、地区或章条正文..." />
+          <button class="search-clear-btn" id="searchClearBtn" type="button" title="清空搜索" style="display:none">×</button>
+          <span class="ft-badge" id="ftBadge" title="聚焦搜索框自动按当前领域载入正文分片">正文按需索引</span>
+          <div class="search-suggest-pop" id="searchSuggestPop" role="listbox" aria-label="模糊检索建议"></div>
+        </div>
+
+        <div class="device-controls">
+          <button class="toggle-btn" onclick="openHomePage()" title="返回概览主页">🏠 主页</button>
+          <button class="toggle-btn mobile-or-tablet-only" id="filterToggleBtn">筛选</button>
+          <button class="toggle-btn desktop-or-tablet-only active" id="drawerToggleBtn">◧ 收起原文</button>
+          <button class="toggle-btn" id="complianceBtn" title="查看免责声明与来源">⚖ 合规</button>
+        </div>
+      </div>
+
+      <div class="filterbar">
+        <div class="filterbar-left">
+          <div class="framework-tabs" id="frameworkTabs" role="tablist" aria-label="按文件层级切换"></div>
+          <span class="fw-divider" aria-hidden="true"></span>
+          <div class="domain-pills" id="domainPills" role="group" aria-label="按领域板块筛选"></div>
+        </div>
+        <div class="filter-selects">
+          <div class="select-field" id="topicField">
+            <label for="topicSelect">期次</label>
+            <select id="topicSelect"></select>
+          </div>
+          <div class="select-field" id="statusField">
+            <label for="statusSelect">收录</label>
+            <select id="statusSelect"></select>
+          </div>
+          <div class="select-field" id="sortField">
+            <label for="sortSelect">排序</label>
+            <select id="sortSelect">
+              <option value="taxonomy">层级权威序</option>
+              <option value="degree">关联热度</option>
+              <option value="cited">被引最多</option>
+              <option value="date">最新生效/公布</option>
+              <option value="articles">章条体量</option>
+            </select>
+          </div>
+          <button class="toggle-btn" id="resetBtn">重置</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-pane" id="canvasPane" data-view="list">
+        <div class="canvas-subbar">
+          <div class="view-controls">
+            <div class="mode-switch" role="tablist">
+              <button class="mode-switch-btn active" id="listModeBtn">📋 卡片列表</button>
+              <button class="mode-switch-btn" id="tableModeBtn">📑 台账表格</button>
+              <button class="mode-switch-btn" id="graphModeBtn">🕸 聚焦图谱</button>
+            </div>
+            <span class="view-badge" id="viewBadge"></span>
+            <button class="toggle-btn" id="focusOnlyBtn" style="display:none">🌐 全库结构矩阵</button>
+            <button class="toggle-btn" id="shareViewBtn">🔗 分享视图</button>
+          </div>
+          <div class="right-controls" id="graphControls" style="display:none">
+            <div class="path-finder">
+              <select id="pathStart" aria-label="起点文件"></select>
+              <span>→</span>
+              <select id="pathEnd" aria-label="终点文件"></select>
+              <button class="action-btn" id="findPathBtn">查路径</button>
+              <button class="action-btn ghost" id="clearPathBtn" style="display:none">清除</button>
+            </div>
+            <div class="zoom-controls">
+              <button class="zoom-btn" id="zoomOutBtn" title="缩小">−</button>
+              <span class="zoom-val" id="zoomVal">100%</span>
+              <button class="zoom-btn" id="zoomInBtn" title="放大">+</button>
+              <button class="zoom-btn" id="zoomFitBtn" title="适应">适应</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <div class="legend" id="graphLegendFilters"></div>
+          <span id="layoutHint" style="color:var(--ink-muted)"></span>
+        </div>
+
+        <div class="list-scroll" id="listScroll"><div class="list-grid" id="listGrid"></div></div>
+        <div class="table-scroll" id="tableScroll">
+          <div class="ledger-wrap">
+            <table class="ledger-table">
+              <thead><tr><th>规划名称</th><th>层级 / 领域</th><th>期次 · 地区</th><th>文号</th><th>发布日</th><th>收录</th><th>章条 / 衔接</th><th>操作</th></tr></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="graph-scroll" id="graphScroll">
+          <div class="matrix-wrap" id="matrixView" style="display:none"></div>
+          <div class="graph-zoom-wrap" id="zoomWrap">
+            <div class="graph-stage" id="graphStage">
+              <div id="laneLayer"></div>
+              <svg class="graph-svg" id="graphSvg">
+                <defs>
+                  <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8" /></marker>
+                  <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb" /></marker>
+                  <marker id="arrow-l1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669" /></marker>
+                  <marker id="arrow-l2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb" /></marker>
+                  <marker id="arrow-l3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b" /></marker>
+                  <marker id="arrow-l4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706" /></marker>
+                  <marker id="arrow-l5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e11d48" /></marker>
+                </defs>
+                <g id="edgeLayer"></g>
+              </svg>
+              <div id="nodeLayer"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="pane-resizer" id="paneResizer" title="左右拖动调整目录与原文比例（双击还原）"></div>
+
+      <aside class="drawer">
+        <div class="drawer-tabs">
+          <div class="drawer-tabs-left">
+            <button class="drawer-tab active" data-tab="detail">章条原文与元数据</button>
+            <button class="drawer-tab" data-tab="relations">关联网络与依据分级</button>
+          </div>
+          <button class="toggle-btn desktop-or-tablet-only" id="readerExpandBtn" style="margin-bottom:5px;" title="全屏专注阅读原文">⤢ 专注阅读</button>
+        </div>
+        <div class="drawer-history-bar">
+          <button type="button" class="mini-btn" id="navBackBtn" onclick="goBackDoc()" disabled>← 返回</button>
+          <select class="history-select" id="recentDocsSelect" onchange="jumpToRecentDoc(this.value)"><option value="">🕒 最近浏览（0 份）</option></select>
+          <button type="button" class="mini-btn primary" id="comparePrevBtn" onclick="checkRelationWithPrevDoc()" style="display:none">⇄ 查与上份关联</button>
+        </div>
+        <div class="drawer-body" id="drawerBody"></div>
+        <div class="drawer-footer">
+          <span>本站内容整理自公开规划文件资料，仅供参考，正式引用请以官方发布文本为准。</span>
+          <button class="mini-btn" id="footerComplianceBtn">合规边界</button>
+        </div>
+      </aside>
+    </main>
+
+    <nav class="mobile-nav" aria-label="移动端切换">
+      <button class="mobile-nav-btn active" data-pane="browse">📋 目录 / 图谱</button>
+      <button class="mobile-nav-btn" data-pane="detail">📄 章条原文</button>
+      <button class="mobile-nav-btn" data-pane="relations">🔗 关联依据</button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="complianceModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>免责声明、合规边界与信息来源</h3>
+        <button class="mini-btn" id="closeModalBtn">关闭</button>
+      </div>
+      <div class="warn-banner"><strong>免责声明：</strong>本站为研究性规划文件检索与关联阅读工具，内容整理自政府网站与官方媒体公开渠道，仅供参考，不构成决策依据；正式引用请以各发布机关官方文本为准。</div>
+      <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;"><strong>收录范围：</strong>历次五年计划（规划）的国家与地方文件，覆盖中央建议、国家纲要、国家专项规划、省级建议、省级纲要与省级专项规划六个层级；当前测试数据以“十五五”（2026—2030）期次为主。</p>
+      <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;"><strong>主要来源：</strong>中国政府网（gov.cn）、国家发展改革委、各省人民政府门户网站及新华社受权发布文本；个别扫描版文件无法提取全文的，在详情页标注“档案待补”。</p>
+      <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;"><strong>标准引用格式：</strong><code>《规划文件名称》（文号）章节名</code>，每条章条右侧均提供一键复制按钮。</p>
+    </div>
+  </div>
+
+  <script src="./data/index.js"></script>
+  <script>
+    const DATA = window.FIVEPLAN_INDEX;
+    const NODE_W = 296, NODE_H = 122, COL_GAP = 348, ROW_GAP = 144;
+
+    const FRAMEWORK_META = DATA.taxonomy.frameworks;
+    const FRAMEWORK_SHORT = Object.fromEntries(FRAMEWORK_META.map(x => [x.id, x.short || x.label]));
+    const DOMAIN_LABELS = Object.fromEntries(DATA.taxonomy.domains.map(x => [x.id, x.label]));
+    const DOMAIN_SHORT = Object.fromEntries(DATA.taxonomy.domains.map(x => [x.id, x.short || x.label]));
+    const STATUS_LABELS = Object.fromEntries(DATA.taxonomy.statuses.map(x => [x.id, x.label]));
+    const TOPIC_LABELS = Object.fromEntries(DATA.taxonomy.topics.map(x => [x.id, x.label]));
+    const REL_KIND_LABELS = { basis: "编制依据", carries: "承接贯彻", aligns: "规划衔接", deploys: "部署落实", mentions: "正文提及" };
+    const TIER_SHORT_LABELS = { l1: "L1 依据", l2: "L2 承接", l3: "L3 衔接", l4: "L4 衔接", l5: "L5 提及" };
+
+    const docById = Object.fromEntries(DATA.documents.map(d => [d.id, d]));
+    const inDegreeMap = {};
+    DATA.doc_links.forEach(e => { inDegreeMap[e.to_doc_id] = (inDegreeMap[e.to_doc_id] || 0) + 1; });
+    const docArticlesCache = {};
+    const docLoadCallbacks = {};
+
+    // 按领域板块分片的按需全文检索引擎
+    const FT_SHARDS = (DATA.meta && Array.isArray(DATA.meta.ft_shards)) ? DATA.meta.ft_shards : [];
+    const ftLoadedIds = new Set();
+    const ftLoadingIds = new Set();
+    let fulltextRows = [];
+    let fulltextHitMap = {};
+
+    function updateFtBadge() {
+      const badge = document.getElementById("ftBadge");
+      if (!badge || !FT_SHARDS.length) return;
+      if (ftLoadedIds.size >= FT_SHARDS.length) {
+        badge.textContent = `✓ ${fulltextRows.length.toLocaleString("en-US")} 章正文已就绪`;
+        badge.classList.add("ready");
+      } else if (ftLoadingIds.size > 0) {
+        badge.textContent = `载入正文分片 ${ftLoadedIds.size}/${FT_SHARDS.length}...`;
+      } else if (ftLoadedIds.size > 0) {
+        badge.textContent = `✓ 已载入 ${fulltextRows.length.toLocaleString("en-US")} 章正文`;
+        badge.classList.add("ready");
+      }
+    }
+
+    window.__fiveplanFtShardLoaded = function(shardId, rows) {
+      ftLoadingIds.delete(shardId);
+      if (!ftLoadedIds.has(shardId)) {
+        ftLoadedIds.add(shardId);
+        if (Array.isArray(rows)) for (let i = 0; i < rows.length; i++) fulltextRows.push(rows[i]);
+      }
+      updateFtBadge();
+      if (state.searchQuery.trim()) {
+        updateView(false, { keepSelected: true });
+        const pop = document.getElementById("searchSuggestPop");
+        if (pop && pop.classList.contains("open")) renderSearchSuggestions(state.searchQuery);
+      }
+      const hInp = document.getElementById("homeSearchInput");
+      const hPop = document.getElementById("homeSuggestPop");
+      if (hInp && hPop && hPop.classList.contains("open") && hInp.value.trim()) {
+        renderHomeSuggestions(hInp.value);
+      }
+    };
+
+    function ensureFulltextLoaded(domainScope = state.domainFilter) {
+      const targets = FT_SHARDS.filter(sh => !domainScope || domainScope === "all" || sh.domain === domainScope);
+      let started = false;
+      targets.forEach(sh => {
+        if (ftLoadedIds.has(sh.id) || ftLoadingIds.has(sh.id)) return;
+        ftLoadingIds.add(sh.id);
+        started = true;
+        const s = document.createElement("script");
+        s.src = `./data/${sh.file}`;
+        s.onerror = () => { ftLoadingIds.delete(sh.id); updateFtBadge(); };
+        document.body.appendChild(s);
+      });
+      if (started) updateFtBadge();
+    }
+
+    window.__fiveplanDocLoaded = function(docId, payload) {
+      docArticlesCache[docId] = payload || { preamble: [], articles: [] };
+      const cbs = docLoadCallbacks[docId] || [];
+      delete docLoadCallbacks[docId];
+      cbs.forEach(fn => fn(docArticlesCache[docId]));
+    };
+
+    function loadDocPayload(docId, cb) {
+      if (docArticlesCache[docId]) { cb(docArticlesCache[docId]); return; }
+      if (!docLoadCallbacks[docId]) {
+        docLoadCallbacks[docId] = [cb];
+        const s = document.createElement("script");
+        s.src = `./data/docs/doc_${docId}.js`;
+        s.onerror = () => {
+          docArticlesCache[docId] = { preamble: [], articles: [] };
+          const cbs = docLoadCallbacks[docId] || [];
+          delete docLoadCallbacks[docId];
+          cbs.forEach(fn => fn(docArticlesCache[docId]));
+        };
+        document.body.appendChild(s);
+      } else {
+        docLoadCallbacks[docId].push(cb);
+      }
+    }
+
+    const state = {
+      pageMode: "home",
+      frameworkFilter: "all",
+      domainFilter: "all",
+      topicFilter: "all",
+      statusFilter: "all",
+      sortMode: "taxonomy",
+      searchQuery: "",
+      viewMode: "list",
+      focusOnly: true,
+      graphTierFilter: "all",
+      graphTypeFilter: "all",
+      selectedDocId: null,
+      selectedEdgeId: null,
+      activeTab: "detail",
+      strengthFilter: "all",
+      inDocQuery: "",
+      onlyLinkedArticles: false,
+      termHighlight: true,
+      artSize: (() => { try { const v = Number(localStorage.getItem("fiveplan_art_size")); return (v >= 13 && v <= 19) ? v : 14.5; } catch (e) { return 14.5; } })(),
+      expandedArtLinks: new Set(),
+      articleRenderLimit: 80,
+      listRenderLimit: 120,
+      zoom: 1.0,
+      activePath: null,
+      activeFrameworkRel: null,
+      navHistory: [],
+      navIndex: -1,
+      recentDocIds: [],
+      filtersOpen: false,
+      drawerOpen: true,
+      readerExpanded: false,
+      customLeftPct: null,
+      mobilePane: "browse"
+    };
+
+    let currentView = { matchedDocs: [], coreIds: new Set(), visibleDocs: [], visibleEdges: [], positions: {}, lanes: [], stageW: 900, stageH: 420 };
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // 规划文件简称与实务同义词词典
+    const SEARCH_SYNONYMS = {
+      "纲要": ["十五五规划纲要", "国民经济和社会发展第十五个五年规划纲要"],
+      "国家纲要": ["十五五规划纲要", "国民经济和社会发展第十五个五年规划纲要"],
+      "中央建议": ["中央十五五规划建议", "中共中央关于制定国民经济和社会发展第十五个五年规划的建议"],
+      "四中全会": ["中央十五五规划建议"],
+      "知识产权规划": ["知识产权十五五规划"],
+      "数字江苏": ["数字江苏十五五规划"],
+      "数字广东": ["数字广东十五五规划"],
+      "数智广东": ["数字广东十五五规划"],
+      "强富美高": ["江苏十五五规划纲要"],
+      "走在前挑大梁": ["山东十五五规划纲要"],
+      "八八战略": ["浙江十五五规划纲要"],
+      "成渝双城": ["四川十五五规划纲要"],
+      "五个中心": ["上海十五五规划纲要"]
+    };
+
+    // 规划主题与核心战略概念家族词典
+    const FUZZY_TOPIC_HINTS = {
+      "人工智能": ["人工智能+", "算力", "算法", "具身智能", "智能经济"],
+      "新质生产力": ["科技创新", "产业创新", "战略性新兴产业", "未来产业"],
+      "现代化产业": ["现代化产业体系", "先进制造业", "产业链", "实体经济"],
+      "共同富裕": ["收入分配", "中等收入群体", "橄榄型分配", "民生保障"],
+      "碳达峰": ["碳达峰碳中和", "新型能源体系", "绿色低碳", "美丽中国"],
+      "统一大市场": ["全国统一大市场", "市场准入", "营商环境"],
+      "大湾区": ["粤港澳大湾区", "广东十五五规划纲要"],
+      "乡村振兴": ["农业农村现代化", "粮食安全", "和美乡村"],
+      "新型城镇化": ["区域协调", "城市群", "都市圈", "县域经济"],
+      "数字中国": ["数字经济", "数据要素", "数智化", "算力网络"],
+      "高水平开放": ["一带一路", "自贸试验区", "外贸外资", "制度型开放"],
+      "国家安全": ["平安中国", "公共安全", "社会治理", "国防"]
+    };
+
+    let activeSuggestList = [], activeSuggestIdx = -1;
+    let homeSuggestList = [], homeSuggestIdx = -1;
+    let _cachedQueryRaw = null, _cachedQueryParsed = null;
+
+    function parseSearchQuery(rawQuery) {
+      const raw = String(rawQuery || "").trim();
+      if (raw === _cachedQueryRaw && _cachedQueryParsed) return _cachedQueryParsed;
+      if (!raw) {
+        _cachedQueryRaw = "";
+        _cachedQueryParsed = { raw: "", groups: [], allMask: 0, flatVariants: [], highlightRegex: null, expandedHints: [] };
+        return _cachedQueryParsed;
+      }
+      const tokens = raw.split(/\s+/).filter(Boolean).slice(0, 10);
+      const groups = [], expandedHints = [], allVariantSet = new Set();
+      tokens.forEach(tok => {
+        const lower = tok.toLowerCase();
+        const vSet = new Set([lower]);
+        if (SEARCH_SYNONYMS[lower]) {
+          SEARCH_SYNONYMS[lower].forEach(s => vSet.add(s.toLowerCase()));
+          expandedHints.push(`${tok}→${SEARCH_SYNONYMS[lower][0]}`);
+        }
+        const variants = [...vSet];
+        variants.forEach(v => allVariantSet.add(v));
+        groups.push({ raw: tok, variants });
+      });
+      const flatVariants = [...allVariantSet].sort((a, b) => b.length - a.length);
+      const highlightRegex = flatVariants.length
+        ? new RegExp(`(${flatVariants.map(v => escapeHTML(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi")
+        : null;
+      _cachedQueryRaw = raw;
+      _cachedQueryParsed = { raw, groups, allMask: groups.length ? ((1 << groups.length) - 1) : 0, flatVariants, highlightRegex, expandedHints };
+      return _cachedQueryParsed;
+    }
+
+    function getMatchMask(hayLower, groups) {
+      let mask = 0;
+      for (let g = 0; g < groups.length; g++) {
+        const vs = groups[g].variants;
+        for (let k = 0; k < vs.length; k++) {
+          if (hayLower.includes(vs[k])) { mask |= (1 << g); break; }
+        }
+      }
+      return mask;
+    }
+    function countBits(n) { let c = 0; while (n) { n &= (n - 1); c++; } return c; }
+    function highlightText(text, q) {
+      const safe = escapeHTML(text);
+      if (!q) return safe;
+      const parsed = parseSearchQuery(q);
+      return parsed.highlightRegex ? safe.replace(parsed.highlightRegex, "<mark>$1</mark>") : safe;
+    }
+    function hasValidDocNo(d) { return Boolean(d.doc_no && d.doc_no !== "待核实"); }
+    function getBigrams(str) {
+      const s = String(str || "").toLowerCase().replace(/[\s《》—\-（）()·]/g, "");
+      const set = new Set();
+      if (s.length <= 1) { if (s) set.add(s); return set; }
+      for (let i = 0; i < s.length - 1; i++) set.add(s.slice(i, i + 2));
+      return set;
+    }
+    function extractSnippet(text, q) {
+      const parsed = typeof q === "string" ? parseSearchQuery(q) : q;
+      const lower = text.toLowerCase();
+      let bestIdx = -1, matchLen = 0;
+      const vs = parsed && parsed.flatVariants ? parsed.flatVariants : [];
+      for (let i = 0; i < vs.length; i++) {
+        const idx = lower.indexOf(vs[i]);
+        if (idx >= 0 && (bestIdx < 0 || idx < bestIdx)) { bestIdx = idx; matchLen = vs[i].length; }
+      }
+      if (bestIdx < 0) return text.slice(0, 96) + (text.length > 96 ? "…" : "");
+      const start = Math.max(0, bestIdx - 26), end = Math.min(text.length, bestIdx + matchLen + 58);
+      return (start > 0 ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
+    }
+
+    function computeFulltextHits(parsed, metaMaskByDoc) {
+      const map = {};
+      if (!parsed || !parsed.groups.length || !fulltextRows.length) return map;
+      const groups = parsed.groups, allMask = parsed.allMask;
+      for (let i = 0; i < fulltextRows.length; i++) {
+        const [docId, artNo, heading, text] = fulltextRows[i];
+        const textL = text.toLowerCase();
+        const artMask = getMatchMask(`${(artNo || "").toLowerCase()} ${(heading || "").toLowerCase()} ${textL}`, groups);
+        if (!artMask) continue;
+        const metaMask = metaMaskByDoc[docId] || 0;
+        const neededBodyMask = (allMask & (~metaMask)) || allMask;
+        const hitNeeded = (artMask & neededBodyMask) === neededBodyMask;
+        const hitAll = artMask === allMask;
+        const artScore = (hitAll ? 100 : 0) + (hitNeeded ? 50 : 0) + countBits(artMask & neededBodyMask) * 10 + countBits(artMask);
+        let rec = map[docId];
+        if (!rec) {
+          rec = map[docId] = {
+            unionMask: artMask, neededCount: hitNeeded ? 1 : 0, cooccurCount: hitAll ? 1 : 0, anyCount: 1, count: 1,
+            bestScore: artScore, artNo: artNo || "条文", snippet: `${artNo ? artNo + "：" : ""}${extractSnippet(text, parsed)}`
+          };
+        } else {
+          rec.unionMask |= artMask; rec.anyCount++;
+          if (hitNeeded) rec.neededCount++;
+          if (hitAll) rec.cooccurCount++;
+          if (artScore > rec.bestScore) {
+            rec.bestScore = artScore; rec.artNo = artNo || "条文";
+            rec.snippet = `${artNo ? artNo + "：" : ""}${extractSnippet(text, parsed)}`;
+          }
+        }
+      }
+      Object.values(map).forEach(rec => { rec.count = rec.neededCount > 0 ? rec.neededCount : rec.anyCount; });
+      return map;
+    }
+
+    function getDocSnippet(d, q) {
+      if (q && fulltextHitMap[d.id]) return fulltextHitMap[d.id].snippet;
+      return d.summary || `发布机构：${d.issuer} · 发布日：${d.pub_date}`;
+    }
+
+    function computeFuzzySuggestions(rawQuery, limit = 8, scopeAll = false) {
+      const q = String(rawQuery || "").trim();
+      if (!q) return { items: [], total: 0 };
+      const qLower = q.toLowerCase();
+      const parsed = parseSearchQuery(q);
+      const qBigrams = getBigrams(q);
+      const fuzzyTerms = new Set();
+      Object.entries(FUZZY_TOPIC_HINTS).forEach(([k, arr]) => {
+        const kl = k.toLowerCase();
+        if (qLower.includes(kl) || (qLower.length >= 2 && kl.includes(qLower))) {
+          arr.forEach(t => fuzzyTerms.add(t.toLowerCase()));
+        }
+      });
+
+      const pool = scopeAll ? DATA.documents : filterByDomain(filterByFramework(DATA.documents));
+      const out = [];
+      for (let i = 0; i < pool.length; i++) {
+        const d = pool[i];
+        const titleL = (d.title || "").toLowerCase();
+        const dispL = (d.display_title || "").toLowerCase();
+        const docNoL = hasValidDocNo(d) ? d.doc_no.toLowerCase() : "";
+        const sumL = (d.summary || "").toLowerCase();
+        const ft = fulltextHitMap[d.id];
+        let score = 0, reason = "", reasonCls = "";
+
+        const titleMask = getMatchMask(`${titleL} ${dispL} ${docNoL}`, parsed.groups);
+        if (titleL.includes(qLower) || dispL.includes(qLower)) {
+          score += 170;
+          if (dispL === qLower) score += 50;
+          reason = "标题匹配";
+        } else if (titleMask > 0) {
+          score += countBits(titleMask) * 85 + (titleMask === parsed.allMask ? 45 : 0);
+          reason = "标题匹配";
+        }
+        if (fuzzyTerms.size > 0) {
+          let fTitleHit = false, fSumHit = false;
+          for (const ftTerm of fuzzyTerms) {
+            if (titleL.includes(ftTerm) || dispL.includes(ftTerm)) { fTitleHit = true; break; }
+            if (sumL.includes(ftTerm)) fSumHit = true;
+          }
+          if (fTitleHit) { score += 78; if (!reason) { reason = "相关文件"; reasonCls = "fuzzy"; } }
+          else if (fSumHit) { score += 24; if (!reason) { reason = "相关案由"; reasonCls = "fuzzy"; } }
+        }
+        if (ft && ft.count > 0) {
+          score += Math.min(58, ft.count * 4) + (ft.cooccurCount ? 22 : 0);
+          if (!reason) { reason = `正文 ${ft.count} 条`; reasonCls = "hit"; }
+        }
+        if (sumL.includes(qLower)) { score += 36; if (!reason) reason = "摘要匹配"; }
+        if (qBigrams.size > 0 && score < 80) {
+          const tBigrams = getBigrams(d.display_title || d.title);
+          let overlap = 0;
+          qBigrams.forEach(bg => { if (tBigrams.has(bg)) overlap++; });
+          const ratio = overlap / qBigrams.size;
+          if (ratio >= 0.45) { score += Math.round(ratio * 60); if (!reason) { reason = "模糊匹配"; reasonCls = "fuzzy"; } }
+        }
+        if (score <= 0) continue;
+        if (d.authority_rank <= 2) score += 22;
+        else if (d.authority_rank <= 3) score += 8;
+        out.push({ doc: d, score, reason: reason || "相关匹配", reasonCls, snippet: getDocSnippet(d, q) });
+      }
+      out.sort((a, b) => b.score - a.score || a.doc.authority_rank - b.doc.authority_rank || b.doc.total_degree - a.doc.total_degree);
+      return { items: out.slice(0, limit), total: out.length };
+    }
+
+    function renderFrameworkBadge(d) {
+      const fw = d.framework || "law";
+      return `<span class="pill fw-badge-${fw}">${escapeHTML(FRAMEWORK_SHORT[fw] || fw)}</span>`;
+    }
+    function filterByFramework(list) { return state.frameworkFilter === "all" ? list : list.filter(d => d.framework === state.frameworkFilter); }
+    function filterByDomain(list) { return state.domainFilter === "all" ? list : list.filter(d => d.domain === state.domainFilter); }
+    function filterByTopic(list) { return state.topicFilter === "all" ? list : list.filter(d => d.topic_id === state.topicFilter); }
+    function filterByStatus(list) { return state.statusFilter === "all" ? list : list.filter(d => d.status === state.statusFilter); }
+
+    function setFrameworkFilter(val) {
+      state.frameworkFilter = val; state.listRenderLimit = 120;
+      syncCascadingDropdowns(); updateView(true);
+    }
+    function setDomainFilter(val) {
+      state.domainFilter = val; state.listRenderLimit = 120;
+      if (state.searchQuery.trim() || ftLoadedIds.size > 0) ensureFulltextLoaded(val);
+      syncCascadingDropdowns(); updateView(true);
+    }
+
+    function syncCascadingDropdowns() {
+      const fwTabsEl = document.getElementById("frameworkTabs");
+      if (fwTabsEl) {
+        fwTabsEl.innerHTML = `<button type="button" class="fw-tab ${state.frameworkFilter === "all" ? "active" : ""}" onclick="setFrameworkFilter('all')"><span>全部</span><span class="fw-tab-cnt">${DATA.documents.length}</span></button>` +
+          FRAMEWORK_META.map(fw => {
+            const cnt = DATA.documents.filter(d => d.framework === fw.id).length;
+            return `<button type="button" class="fw-tab ${state.frameworkFilter === fw.id ? "active" : ""}" onclick="setFrameworkFilter('${fw.id}')"><span>${escapeHTML(fw.short)}</span><span class="fw-tab-cnt">${cnt}</span></button>`;
+          }).join("");
+      }
+      const all = filterByFramework(DATA.documents);
+      const pillsEl = document.getElementById("domainPills");
+      const domItems = [{ id: "all", label: "全部部门", cnt: all.length }];
+      DATA.taxonomy.domains.forEach(item => {
+        const cnt = all.filter(d => d.domain === item.id).length;
+        if (cnt > 0) domItems.push({ id: item.id, label: item.short || item.label, cnt });
+      });
+      if (!domItems.some(x => x.id === state.domainFilter)) state.domainFilter = "all";
+      pillsEl.innerHTML = domItems.map(item => `<button type="button" class="domain-pill ${state.domainFilter === item.id ? "active" : ""}" onclick="setDomainFilter('${item.id}')"><span>${escapeHTML(item.label)}</span><span class="domain-pill-cnt">${item.cnt}</span></button>`).join("");
+
+      const afterDom = filterByDomain(all);
+      const topSel = document.getElementById("topicSelect");
+      topSel.innerHTML = `<option value="all">全部（${afterDom.length}）</option>`;
+      // 期次选择器始终列出全部期次档案（空期次标“待收录”，支撑历次五年计划的完整导航）
+      DATA.taxonomy.topics.forEach(item => {
+        const cnt = afterDom.filter(d => d.topic_id === item.id).length;
+        topSel.add(new Option(cnt > 0 ? `${item.label}（${cnt}）` : `${item.label}（待收录）`, item.id));
+      });
+      if (![...topSel.options].some(o => o.value === state.topicFilter)) state.topicFilter = "all";
+      topSel.value = state.topicFilter;
+      document.getElementById("topicField").classList.toggle("active-filter", state.topicFilter !== "all");
+
+      const afterTop = filterByTopic(afterDom);
+      const stSel = document.getElementById("statusSelect");
+      stSel.innerHTML = `<option value="all">全部（${afterTop.length}）</option>`;
+      DATA.taxonomy.statuses.forEach(item => {
+        const cnt = afterTop.filter(d => d.status === item.id).length;
+        if (cnt > 0) stSel.add(new Option(`${item.label}（${cnt}）`, item.id));
+      });
+      if (![...stSel.options].some(o => o.value === state.statusFilter)) state.statusFilter = "all";
+      stSel.value = state.statusFilter;
+      document.getElementById("statusField").classList.toggle("active-filter", state.statusFilter !== "all");
+    }
+
+    // 上位纲要：国家纲要统领体系文件
+    const FRAMEWORK_GROUPS = (() => {
+      const outlineDoc = DATA.documents.find(d => d.framework === "national_outline");
+      if (!outlineDoc) return [];
+      const kids = DATA.documents.filter(d => ["provincial_outline", "provincial_special", "national_special"].includes(d.framework));
+      return [{
+        key: "outline_15th",
+        umbrellaDoc: outlineDoc,
+        childDocs: kids,
+        childIds: new Set(kids.map(d => d.id)),
+        desc: "各省规划纲要与各级专项规划依据《国家纲要》编制衔接，纳入统一衔接的国家规划体系",
+        frameworkFilter: "all"
+      }];
+    })();
+    function getUmbrellaForDoc(docId) {
+      const id = Number(docId);
+      for (const g of FRAMEWORK_GROUPS) if (g.childIds.has(id)) return { umbrellaDoc: g.umbrellaDoc, group: g };
+      return null;
+    }
+    function getUmbrellaGroupForDoc(docId) { return FRAMEWORK_GROUPS.find(g => g.umbrellaDoc.id === Number(docId)) || null; }
+    function filterUmbrellaChildren(groupKey) {
+      const g = FRAMEWORK_GROUPS.find(x => x.key === groupKey);
+      if (!g) return;
+      state.viewMode = "list"; state.readerExpanded = false; state.frameworkFilter = g.frameworkFilter;
+      state.domainFilter = "all"; state.topicFilter = "all"; state.statusFilter = "all"; state.searchQuery = "";
+      document.getElementById("searchInput").value = ""; document.getElementById("searchClearBtn").style.display = "none";
+      syncCascadingDropdowns(); applySplitRatio(); updateView(false);
+    }
+
+    function getDirectEdges(docId, pool = DATA.doc_links) {
+      const upstream = [], downstream = [];
+      pool.forEach(e => {
+        if (e.from_doc_id === docId && docById[e.to_doc_id]) upstream.push({ doc: docById[e.to_doc_id], edge: e, dir: "out" });
+        else if (e.to_doc_id === docId && docById[e.from_doc_id]) downstream.push({ doc: docById[e.from_doc_id], edge: e, dir: "in" });
+      });
+      return { upstream, downstream };
+    }
+    function classifyEdgeVisual(edge) { return (edge.tier || "L3").toLowerCase(); }
+
+    function findShortestPath(startId, endId) {
+      startId = Number(startId); endId = Number(endId);
+      if (startId === endId) return { nodeIds: new Set([startId]), edgeIds: new Set(), orderedDocIds: [startId] };
+      const adj = {};
+      DATA.doc_links.forEach(e => {
+        (adj[e.from_doc_id] = adj[e.from_doc_id] || []).push({ nxt: e.to_doc_id, edgeId: e.id });
+        (adj[e.to_doc_id] = adj[e.to_doc_id] || []).push({ nxt: e.from_doc_id, edgeId: e.id });
+      });
+      const q = [{ id: startId, nodes: [startId], edges: [] }], visited = new Set([startId]);
+      while (q.length) {
+        const cur = q.shift();
+        for (const item of (adj[cur.id] || [])) {
+          if (visited.has(item.nxt)) continue;
+          const nn = [...cur.nodes, item.nxt], ne = [...cur.edges, item.edgeId];
+          if (item.nxt === endId) return { nodeIds: new Set(nn), edgeIds: new Set(ne), orderedDocIds: nn };
+          visited.add(item.nxt); q.push({ id: item.nxt, nodes: nn, edges: ne });
+        }
+      }
+      return null;
+    }
+
+    function updateView(autoFit = false, opts = {}) {
+      let matched = filterByTopic(filterByStatus(filterByDomain(filterByFramework(DATA.documents))));
+      const q = state.searchQuery.trim();
+      const parsedQ = parseSearchQuery(q);
+      const hasQ = parsedQ.groups.length > 0;
+      const metaMaskByDoc = {}, titleScoreByDoc = {};
+      if (hasQ) {
+        matched.forEach(d => {
+          const titleHay = `${d.title} ${d.display_title || ""} ${hasValidDocNo(d) ? d.doc_no : ""}`.toLowerCase();
+          const metaHay = `${titleHay} ${d.issuer || ""} ${d.summary || ""}`.toLowerCase();
+          metaMaskByDoc[d.id] = getMatchMask(metaHay, parsedQ.groups);
+          titleScoreByDoc[d.id] = countBits(getMatchMask(titleHay, parsedQ.groups));
+        });
+      }
+      fulltextHitMap = hasQ ? computeFulltextHits(parsedQ, metaMaskByDoc) : {};
+      if (hasQ) {
+        matched = matched.filter(d => ((metaMaskByDoc[d.id] || 0) | (fulltextHitMap[d.id]?.unionMask || 0)) === parsedQ.allMask);
+      }
+
+      const docDateKey = d => (d.effective_date !== "待核实" ? d.effective_date : (d.pub_date !== "待核实" ? d.pub_date : "0000-00-00"));
+      matched = matched.slice().sort((a, b) => {
+        if (hasQ) {
+          const dt = (titleScoreByDoc[b.id] || 0) - (titleScoreByDoc[a.id] || 0);
+          if (dt) return dt;
+          const dc = (fulltextHitMap[b.id]?.cooccurCount || 0) - (fulltextHitMap[a.id]?.cooccurCount || 0);
+          if (dc) return dc;
+          const dn = (fulltextHitMap[b.id]?.count || 0) - (fulltextHitMap[a.id]?.count || 0);
+          if (dn) return dn;
+        }
+        if (state.sortMode === "degree") return b.total_degree - a.total_degree || a.authority_rank - b.authority_rank || a.id - b.id;
+        if (state.sortMode === "cited") return (inDegreeMap[b.id] || 0) - (inDegreeMap[a.id] || 0) || b.total_degree - a.total_degree || a.authority_rank - b.authority_rank || a.id - b.id;
+        if (state.sortMode === "date") return docDateKey(b).localeCompare(docDateKey(a)) || a.authority_rank - b.authority_rank;
+        if (state.sortMode === "articles") return b.article_count - a.article_count || a.authority_rank - b.authority_rank;
+        return a.authority_rank - b.authority_rank || b.total_degree - a.total_degree || docDateKey(b).localeCompare(docDateKey(a)) || a.id - b.id;
+      });
+
+      const coreIds = new Set(matched.map(d => d.id));
+      if (matched.length > 0) {
+        const topDoc = matched[0];
+        if (opts.fromSearch && hasQ) {
+          if (state.selectedDocId !== topDoc.id) { state.selectedDocId = topDoc.id; state.expandedArtLinks.clear(); state.articleRenderLimit = 80; }
+          state.inDocQuery = fulltextHitMap[state.selectedDocId] ? q : "";
+        } else if (!opts.keepSelected && (!state.selectedDocId || !coreIds.has(state.selectedDocId))) {
+          state.selectedDocId = topDoc.id;
+        }
+      }
+
+      const isGraph = state.viewMode === "graph";
+      const isMatrix = isGraph && !state.focusOnly;
+      document.getElementById("canvasPane").dataset.view = state.viewMode;
+      document.getElementById("listModeBtn").classList.toggle("active", state.viewMode === "list");
+      document.getElementById("tableModeBtn").classList.toggle("active", state.viewMode === "table");
+      document.getElementById("graphModeBtn").classList.toggle("active", isGraph);
+      const focusBtn = document.getElementById("focusOnlyBtn");
+      focusBtn.style.display = isGraph ? "inline-flex" : "none";
+      focusBtn.classList.toggle("active", isMatrix);
+      focusBtn.textContent = isMatrix ? "◎ 回到聚焦图谱" : "🌐 全库结构矩阵";
+      document.getElementById("graphControls").style.display = (isGraph && state.focusOnly) ? "flex" : "none";
+
+      const matchedIds = new Set(matched.map(d => d.id));
+      const totalArtHits = Object.entries(fulltextHitMap).reduce((s, [did, x]) => s + (matchedIds.has(Number(did)) ? x.count : 0), 0);
+      const hitNote = hasQ && fulltextRows.length ? ` · 正文 ${totalArtHits} 条` : "";
+      const synNote = parsedQ.expandedHints.length ? ` · 已扩展 ${parsedQ.expandedHints.slice(0, 2).join("、")}` : "";
+      document.getElementById("statsSubtitle").textContent = `${matched.length}/${DATA.meta.document_count} 件规划文件${hitNote}${synNote}`;
+
+      currentView.matchedDocs = matched;
+      currentView.coreIds = coreIds;
+      if (state.viewMode === "list") {
+        document.getElementById("viewBadge").textContent = `卡片：${matched.length} 部`;
+        renderListView(matched);
+      } else if (state.viewMode === "table") {
+        document.getElementById("viewBadge").textContent = `台账：${matched.length} 行`;
+        renderTableView(matched);
+      } else if (isMatrix) {
+        document.getElementById("zoomWrap").style.display = "none";
+        document.getElementById("matrixView").style.display = "flex";
+        renderMatrixView(matched);
+      } else {
+        document.getElementById("matrixView").style.display = "none";
+        document.getElementById("zoomWrap").style.display = "block";
+        computeGraphLayout(matched, coreIds);
+        if (autoFit) fitViewToCanvas(); else applyZoom();
+        renderGraphView();
+        syncPathSelectors(matched);
+      }
+      renderDrawer();
+      syncStateToURL();
+    }
+
+    function renderListView(docs) {
+      const grid = document.getElementById("listGrid");
+      if (!docs.length) { grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">当前筛选条件下暂无匹配规划文件，请放宽条件或清空搜索词（当前测试数据以“十五五”期次为主）。</div>`; return; }
+      const q = state.searchQuery.trim();
+      const slice = docs.slice(0, state.listRenderLimit);
+      grid.innerHTML = slice.map(d => {
+        const ft = fulltextHitMap[d.id];
+        const snippet = getDocSnippet(d, q);
+        return `
+          <article class="doc-card ${d.status === "upcoming" ? "st-card-upcoming" : ""} ${d.id === state.selectedDocId ? "selected" : ""}" onclick="selectDoc(${d.id})">
+            <div class="doc-card-head">
+              <div class="doc-card-title-wrap">
+                <div class="doc-card-series">
+                  <span class="series-pill lv-${d.framework}">${escapeHTML(d.series_badge)}</span>
+                  ${d.revision_badge ? `<span class="rev-pill">${escapeHTML(d.revision_badge)}</span>` : ""}
+                </div>
+                <div class="doc-card-title" title="${escapeHTML(d.title)}">${highlightText(d.display_title || d.title, q)}</div>
+              </div>
+              <span class="pill st-${d.status}">${STATUS_LABELS[d.status] || d.status}</span>
+            </div>
+            <div class="doc-card-meta">
+              <span class="pill dom-${d.domain}">${DOMAIN_SHORT[d.domain] || d.domain}</span>
+              ${hasValidDocNo(d) ? `<span class="chip" style="padding:1px 6px;">${highlightText(d.doc_no, q)}</span>` : ""}
+              ${ft ? `<span class="pill hit-pill">正文命中 ${ft.count} 章</span>` : ""}
+            </div>
+            ${d.version_note ? `<div class="doc-version-note vn-${d.version_level || "info"}"><span>${d.version_level === "upcoming" ? "🕒" : "ℹ"}</span><span>${escapeHTML(d.version_note)}</span></div>` : ""}
+            <div class="doc-card-snippet">${highlightText(snippet, q)}</div>
+            <div class="doc-card-foot">
+              <span>${escapeHTML(d.topic_label)} · ${escapeHTML(d.region || "")} · ${d.article_count} 章 · 衔接 ${d.total_degree}</span>
+              <button class="mini-btn primary" onclick="event.stopPropagation(); openInGraph(${d.id})">🕸 聚焦图谱</button>
+            </div>
+          </article>
+        `;
+      }).join("") + (docs.length > state.listRenderLimit
+        ? `<div style="grid-column:1/-1;text-align:center;margin:10px 0;"><button class="toggle-btn active" onclick="expandMoreDocs()">展开更多文件（剩余 ${docs.length - state.listRenderLimit} 件）</button></div>`
+        : "");
+    }
+    function expandMoreDocs() { state.listRenderLimit += 160; renderListView(currentView.matchedDocs); }
+
+    function renderTableView(docs) {
+      const tbody = document.getElementById("tableBody");
+      if (!docs.length) { tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:36px;color:var(--ink-muted);">暂无匹配规划文件。</td></tr>`; return; }
+      const q = state.searchQuery.trim();
+      tbody.innerHTML = docs.slice(0, 400).map(d => {
+        const ft = fulltextHitMap[d.id];
+        return `<tr class="${d.id === state.selectedDocId ? "selected" : ""}" onclick="selectDoc(${d.id})">
+          <td><div class="ledger-title" title="${escapeHTML(d.title)}">${highlightText(d.display_title || d.title, q)}${ft ? ` <span class="pill hit-pill">正文 ${ft.count}</span>` : ""}</div><div class="ledger-sub">${highlightText(getDocSnippet(d, q), q)}</div></td>
+          <td style="white-space:nowrap;">${renderFrameworkBadge(d)} <span class="pill dom-${d.domain}">${DOMAIN_SHORT[d.domain]}</span></td>
+          <td style="white-space:nowrap;color:var(--ink-secondary);">${escapeHTML(d.topic_label)} · ${escapeHTML(d.region || "全国")}</td>
+          <td style="white-space:nowrap;color:var(--ink-secondary);">${hasValidDocNo(d) ? highlightText(d.doc_no, q) : "—"}</td>
+          <td style="white-space:nowrap;color:var(--ink-muted);">${d.pub_date !== "待核实" ? escapeHTML(d.pub_date) : "—"}</td>
+          <td style="white-space:nowrap;"><span class="pill st-${d.status}">${STATUS_LABELS[d.status]}</span></td>
+          <td style="white-space:nowrap;color:var(--ink-muted);">${d.article_count} 章 / ${d.total_degree} 衔接</td>
+          <td style="white-space:nowrap;"><button class="mini-btn primary" onclick="event.stopPropagation(); openInGraph(${d.id})">图谱</button></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function setGraphTierFilter(val) { state.graphTierFilter = (state.graphTierFilter === val && val !== "all") ? "all" : val; updateView(true); }
+    function setGraphTypeFilter(val) { state.graphTypeFilter = val; updateView(true); }
+    function resetGraphLocalFilters() { state.graphTierFilter = "all"; state.graphTypeFilter = "all"; updateView(true); }
+
+    function renderGraphLegendBar(relItems) {
+      const el = document.getElementById("graphLegendFilters");
+      if (!el) return;
+      const TIER_DEF = [
+        { id: "l1", label: "L1 依据", color: "#059669" },
+        { id: "l2", label: "L2 承接", color: "#2563eb" },
+        { id: "l3", label: "L3 衔接", color: "#64748b" },
+        { id: "l4", label: "L4 领域", color: "#d97706" },
+        { id: "l5", label: "L5 提及", color: "#e11d48" }
+      ];
+      const uniq = new Map(), tierSets = { l1: new Set(), l2: new Set(), l3: new Set(), l4: new Set(), l5: new Set() };
+      relItems.forEach(it => { uniq.set(it.doc.id, it.doc); const tk = classifyEdgeVisual(it.edge); if (tierSets[tk]) tierSets[tk].add(it.doc.id); });
+      const pillsHTML = [
+        `<button type="button" class="graph-tier-pill ${state.graphTierFilter === "all" ? "active" : ""}" onclick="setGraphTierFilter('all')">全部 ${uniq.size}</button>`,
+        ...TIER_DEF.filter(t => tierSets[t.id].size > 0).map(t => `<button type="button" class="graph-tier-pill ${state.graphTierFilter === t.id ? "active" : ""}" onclick="setGraphTierFilter('${t.id}')"><span class="dot" style="background:${t.color}"></span>${t.label} ${tierSets[t.id].size}</button>`)
+      ].join("");
+      const lvOpts = [`<option value="all">全部层级</option>`].concat(FRAMEWORK_META.map(fw => `<option value="${fw.id}" ${state.graphTypeFilter === fw.id ? "selected" : ""}>${fw.label}</option>`)).join("");
+      const hasLocal = state.graphTierFilter !== "all" || state.graphTypeFilter !== "all";
+      el.innerHTML = `${pillsHTML}<select class="graph-cat-select ${state.graphTypeFilter !== "all" ? "active-filter" : ""}" onchange="setGraphTypeFilter(this.value)">${lvOpts}</select>${hasLocal ? `<button type="button" class="mini-btn" onclick="resetGraphLocalFilters()">清除</button>` : ""}`;
+    }
+
+    function drillMatrixCell(domainId, fwId) {
+      state.frameworkFilter = fwId || "all";
+      state.domainFilter = domainId || "all";
+      state.viewMode = "list";
+      state.listRenderLimit = 120;
+      syncCascadingDropdowns();
+      applySplitRatio();
+      updateView(false);
+    }
+
+    function renderMatrixView(docs) {
+      const el = document.getElementById("matrixView");
+      if (!el) return;
+      const legendEl = document.getElementById("graphLegendFilters");
+      if (legendEl) {
+        legendEl.innerHTML = `<span class="legend-item" style="font-weight:600;color:var(--ink);">领域板块 × 文件层级二维矩阵</span>` +
+          FRAMEWORK_META.map(fw => `<span class="pill fw-badge-${fw.id}">${escapeHTML(fw.short)} ${docs.filter(d => d.framework === fw.id).length}</span>`).join("");
+      }
+      document.getElementById("viewBadge").textContent = `结构矩阵：${docs.length} 部`;
+      document.getElementById("layoutHint").textContent = "点击数字下钻至对应卡片列表 · 点击文件名直达右侧原文";
+      if (!docs.length) { el.innerHTML = `<div class="empty-state">当前筛选条件下暂无可展示的文件矩阵。</div>`; return; }
+
+      const byCell = {};
+      docs.forEach(d => {
+        const key = `${d.domain}__${d.framework}`;
+        (byCell[key] = byCell[key] || []).push(d);
+      });
+      Object.values(byCell).forEach(arr => {
+        arr.sort((a, b) => (inDegreeMap[b.id] || 0) - (inDegreeMap[a.id] || 0) || a.authority_rank - b.authority_rank || b.total_degree - a.total_degree);
+      });
+
+      const domRows = DATA.taxonomy.domains.filter(dom => state.domainFilter === "all" || dom.id === state.domainFilter);
+      const headCols = FRAMEWORK_META.map(fw => {
+        const cnt = docs.filter(d => d.framework === fw.id).length;
+        return `<th><span class="pill fw-badge-${fw.id}" style="margin-right:5px;">${escapeHTML(fw.short)}</span><span style="font-weight:500;color:var(--ink-muted);">${cnt} 部</span></th>`;
+      }).join("");
+
+      const bodyRows = domRows.map(dom => {
+        const domTotal = docs.filter(d => d.domain === dom.id).length;
+        if (domTotal === 0 && (state.frameworkFilter !== "all" || state.searchQuery.trim())) return "";
+        const cells = FRAMEWORK_META.map(fw => {
+          const list = byCell[`${dom.id}__${fw.id}`] || [];
+          if (!list.length) return `<td class="mx-cell"><span class="mx-empty">—</span></td>`;
+          const topItems = list.slice(0, 3).map(d => {
+            const cited = inDegreeMap[d.id] || 0;
+            const titleHint = cited > 0 ? `${d.title}（与 ${cited} 件文件存在衔接）` : d.title;
+            return `<button type="button" class="mx-doc ${d.id === state.selectedDocId ? "selected" : ""}" title="${escapeHTML(titleHint)}" onclick="selectDoc(${d.id})">${escapeHTML(d.display_title || d.title)}</button>`;
+          }).join("");
+          return `<td class="mx-cell"><div class="mx-cell-head"><button type="button" class="mx-count" title="查看该分类全部 ${list.length} 件文件" onclick="drillMatrixCell('${dom.id}','${fw.id}')">${list.length} 件 →</button></div><div class="mx-docs">${topItems}</div></td>`;
+        }).join("");
+        return `<tr><td class="mx-dept"><button type="button" class="mx-dept-btn" onclick="drillMatrixCell('${dom.id}','${state.frameworkFilter}')"><span class="mx-dept-name">${escapeHTML(dom.short || dom.label)}</span><span class="mx-dept-cnt">共 ${domTotal} 部</span></button></td>${cells}</tr>`;
+      }).join("");
+
+      el.innerHTML = `<div class="mx-head"><h3>全库规划体系结构矩阵（领域 × 层级）</h3><span class="mx-sub">每个单元格按「衔接频次」优先展示体系核心文件，点击数量可一键下钻</span></div><div class="mx-table-wrap"><table class="mx-table"><thead><tr><th class="mx-col-dept">领域板块</th>${headCols}</tr></thead><tbody>${bodyRows}</tbody></table></div>`;
+    }
+
+    function computeGraphLayout(matched, coreIds) {
+      const selId = state.selectedDocId || (matched[0] && matched[0].id);
+      if (!selId || !docById[selId]) { currentView.visibleDocs = []; currentView.visibleEdges = []; return; }
+      const rel = getDirectEdges(selId, DATA.doc_links);
+      const allRel = [...rel.upstream, ...rel.downstream];
+      const byScore = (a, b) => (b.edge.score || 60) - (a.edge.score || 60) || (b.edge.count || 0) - (a.edge.count || 0);
+      const matchLocal = it => (state.graphTierFilter === "all" || classifyEdgeVisual(it.edge) === state.graphTierFilter) && (state.graphTypeFilter === "all" || it.doc.framework === state.graphTypeFilter);
+      if (allRel.length && !allRel.some(matchLocal)) { state.graphTierFilter = "all"; state.graphTypeFilter = "all"; }
+      renderGraphLegendBar(allRel);
+
+      const leftIds = [], rightIds = [], seen = new Set([selId]);
+      const MAX_SIDE = 12;
+      rel.upstream.filter(matchLocal).sort(byScore).forEach(it => { if (leftIds.length < MAX_SIDE && !seen.has(it.doc.id)) { seen.add(it.doc.id); leftIds.push(it.doc.id); } });
+      rel.downstream.filter(matchLocal).sort(byScore).forEach(it => { if (rightIds.length < MAX_SIDE && !seen.has(it.doc.id)) { seen.add(it.doc.id); rightIds.push(it.doc.id); } });
+
+      const activeIds = new Set([selId, ...leftIds, ...rightIds]);
+      const visibleDocs = DATA.documents.filter(d => activeIds.has(d.id));
+      const visibleEdges = DATA.doc_links.filter(e => (e.from_doc_id === selId || e.to_doc_id === selId) && activeIds.has(e.from_doc_id) && activeIds.has(e.to_doc_id) && (state.graphTierFilter === "all" || classifyEdgeVisual(e) === state.graphTierFilter));
+
+      const cols = [];
+      if (leftIds.length) cols.push({ label: `直接依据 / 引用目标 · ${leftIds.length}`, ids: leftIds, isCenter: false });
+      cols.push({ label: "当前聚焦文件", ids: [selId], isCenter: true });
+      if (rightIds.length) cols.push({ label: `专项规划 / 承接文件 / 正文提及 · ${rightIds.length}`, ids: rightIds, isCenter: false });
+
+      const scroller = document.getElementById("graphScroll");
+      const availW = Math.max(760, (scroller ? scroller.clientWidth : 960) - 40);
+      const padX = 28;
+      const stageW = Math.max(availW, cols.length * NODE_W + Math.max(0, cols.length - 1) * 96 + padX * 2);
+      const gapX = cols.length > 1 ? Math.floor((stageW - padX * 2 - cols.length * NODE_W) / (cols.length - 1)) : 0;
+      const maxRows = Math.max(1, ...cols.map(c => c.ids.length));
+      const stageH = Math.max(400, 56 + maxRows * ROW_GAP + 40);
+      const positions = {}, lanes = [];
+      cols.forEach((col, cIdx) => {
+        const x = cols.length === 1 ? Math.max(padX, Math.floor((stageW - NODE_W) / 2)) : padX + cIdx * (NODE_W + gapX);
+        lanes.push({ x, label: col.label, isFocusCenter: col.isCenter });
+        col.ids.forEach((did, rIdx) => { positions[did] = { x, y: 54 + rIdx * ROW_GAP }; });
+      });
+
+      document.getElementById("viewBadge").textContent = `聚焦：${docById[selId].display_title || docById[selId].title}`;
+      document.getElementById("layoutHint").textContent = `展示 ${visibleDocs.length - 1} 件直接关联文件与 ${visibleEdges.length} 条衔接边（点击边胶囊查章条明细）`;
+      currentView.visibleDocs = visibleDocs; currentView.visibleEdges = visibleEdges;
+      currentView.positions = positions; currentView.lanes = lanes;
+      currentView.stageW = stageW; currentView.stageH = stageH;
+    }
+
+    function computeCurve(fromPos, toPos) {
+      const right = toPos.x > fromPos.x;
+      const x1 = right ? fromPos.x + NODE_W : fromPos.x, y1 = fromPos.y + NODE_H / 2;
+      const x2 = right ? toPos.x : toPos.x + NODE_W, y2 = toPos.y + NODE_H / 2;
+      const c = Math.min(Math.abs(x2 - x1) * 0.42, 160);
+      return { d: `M ${x1} ${y1} C ${right ? x1 + c : x1 - c} ${y1}, ${right ? x2 - c : x2 + c} ${y2}, ${x2} ${y2}`, mx: (x1 + x2) / 2, my: (y1 + y2) / 2 };
+    }
+
+    function renderGraphView() {
+      const stage = document.getElementById("graphStage"), laneLayer = document.getElementById("laneLayer"), edgeLayer = document.getElementById("edgeLayer"), nodeLayer = document.getElementById("nodeLayer");
+      stage.style.width = `${currentView.stageW}px`; stage.style.height = `${currentView.stageH}px`;
+      document.getElementById("graphSvg").setAttribute("viewBox", `0 0 ${currentView.stageW} ${currentView.stageH}`);
+      laneLayer.innerHTML = currentView.lanes.map(l => `<div class="lane-header ${l.isFocusCenter ? "focus-center-lane" : ""}" style="left:${l.x}px">${escapeHTML(l.label)}</div>`).join("");
+      edgeLayer.innerHTML = ""; nodeLayer.innerHTML = "";
+      if (!currentView.visibleDocs.length) { nodeLayer.innerHTML = `<div class="empty-state">暂无可展示节点。</div>`; return; }
+
+      const selId = state.selectedDocId;
+      const direct = getDirectEdges(selId, currentView.visibleEdges);
+      const neighborTier = {};
+      [...direct.upstream, ...direct.downstream].forEach(it => { const t = classifyEdgeVisual(it.edge); if (!neighborTier[it.doc.id] || t < neighborTier[it.doc.id]) neighborTier[it.doc.id] = t; });
+
+      currentView.visibleEdges.forEach(e => {
+        const fp = currentView.positions[e.from_doc_id], tp = currentView.positions[e.to_doc_id];
+        if (!fp || !tp) return;
+        const vis = classifyEdgeVisual(e);
+        const cls = `edge-path ${(vis === "l4" || vis === "l5") ? "dashed " : ""}${state.selectedEdgeId === e.id ? "highlight-primary" : `highlight-${vis}`}`;
+        const curve = computeCurve(fp, tp);
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", curve.d); path.setAttribute("class", cls);
+        path.setAttribute("marker-end", state.selectedEdgeId === e.id ? "url(#arrow-primary)" : `url(#arrow-${vis})`);
+        edgeLayer.appendChild(path);
+
+        const pill = document.createElement("button");
+        pill.className = `edge-pill ${state.selectedEdgeId === e.id ? "selected" : ""}`;
+        pill.style.left = `${curve.mx}px`; pill.style.top = `${curve.my}px`;
+        pill.textContent = `${vis.toUpperCase()} ${REL_KIND_LABELS[e.rel_kind] || e.rel_kind}${e.count > 1 ? ` (${e.count})` : ""}`;
+        pill.onclick = ev => { ev.stopPropagation(); state.selectedEdgeId = e.id; state.activeTab = "relations"; renderGraphView(); renderDrawer(); };
+        nodeLayer.appendChild(pill);
+      });
+
+      currentView.visibleDocs.forEach(d => {
+        const pos = currentView.positions[d.id];
+        if (!pos) return;
+        const nTier = neighborTier[d.id];
+        const card = document.createElement("div");
+        card.className = `graph-node ${d.id === selId ? "selected" : (nTier ? `rel-${nTier}` : "")}`;
+        card.style.left = `${pos.x}px`; card.style.top = `${pos.y}px`;
+        card.innerHTML = `
+          <div class="node-head">
+            <div class="node-title" title="${escapeHTML(d.title)}">${escapeHTML(d.display_title || d.title)}</div>
+            ${d.id !== selId && nTier ? `<span class="tier-tag t-${nTier}">${TIER_SHORT_LABELS[nTier]}</span>` : `<span class="node-badge">${d.article_count}条</span>`}
+          </div>
+          <div class="node-sub">${escapeHTML(hasValidDocNo(d) ? d.doc_no : d.issuer)}</div>
+          <div class="node-foot">
+            <span>${renderFrameworkBadge(d)} <span class="pill dom-${d.domain}">${DOMAIN_SHORT[d.domain]}</span></span>
+            <span class="pill st-${d.status}">${STATUS_LABELS[d.status]}</span>
+          </div>
+        `;
+        card.onclick = () => { state.selectedDocId = d.id; recordDocVisit(d.id); state.selectedEdgeId = null; updateView(true, { keepSelected: true }); };
+        nodeLayer.appendChild(card);
+      });
+    }
+
+    // 正文三层柔和语义标亮引擎
+    const LAW_TERM_CONFIG = {
+      legend: ["关联文件（点击跳转）", "战略目标与核心概念", "重点任务与制度机制"],
+      std: [
+        "十五五规划纲要", "中央十五五规划建议", "知识产权十五五规划", "数字江苏十五五规划", "数字广东十五五规划",
+        "江苏十五五规划纲要", "浙江十五五规划纲要", "山东十五五规划纲要", "河南十五五规划纲要",
+        "广东十五五规划纲要", "四川十五五规划纲要", "上海十五五规划纲要", "广东省委十五五规划建议"
+      ],
+      acct: [
+        "中国式现代化", "社会主义现代化", "新质生产力", "高质量发展", "新发展格局", "新发展理念",
+        "共同富裕", "基本实现社会主义现代化", "现代化产业体系", "科技自立自强", "数字中国",
+        "美丽中国", "健康中国", "平安中国", "农业强国", "制造强国", "质量强国", "航天强国",
+        "交通强国", "网络强国", "海洋强国", "贸易强国", "金融强国", "教育强国", "科技强国", "人才强国",
+        "文化强国", "体育强国", "知识产权强国", "粤港澳大湾区", "全国统一大市场", "碳达峰碳中和",
+        "实体经济", "数字经济", "人工智能+", "战略性新兴产业", "未来产业", "银发经济", "民营经济"
+      ],
+      mech: [
+        "规划衔接", "指标体系", "重大工程", "重大项目", "重大战略", "专项行动", "行动方案",
+        "试点示范", "先行先试", "要素市场化配置", "营商环境", "制度型开放", "双循环",
+        "新型举国体制", "教育科技人才一体发展", "城乡融合发展", "区域协调发展", "主体功能区",
+        "耕地红线", "生态保护红线", "碳排放双控", "能耗双控", "零基预算", "转移支付",
+        "监测评估", "实施机制", "考核评价", "督导落实", "纵向传导", "横向协同"
+      ]
+    };
+    const LAW_TERM_ENGINE = (() => {
+      const kindMap = new Map(), stdMap = new Map();
+      LAW_TERM_CONFIG.mech.forEach(t => kindMap.set(t, "mech"));
+      LAW_TERM_CONFIG.acct.forEach(t => kindMap.set(t, "acct"));
+      LAW_TERM_CONFIG.std.forEach(t => {
+        kindMap.set(t, "std");
+        const hit = DATA.documents.find(d => (d.display_title || "") === t && (d.framework === "law" || d.framework === "constitution"))
+          || DATA.documents.find(d => (d.title || "").endsWith(t) && d.framework === "law");
+        stdMap.set(t, hit ? hit.id : null);
+      });
+      const re = new RegExp(`(${[...kindMap.keys()].sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
+      return { kindMap, stdMap, re };
+    })();
+
+    function applyLawTermHighlights(html, doc) {
+      if (!state.termHighlight || !doc) return html;
+      const selfTitle = (doc.display_title || "").trim();
+      const parts = html.split(/(<[^>]+>)/g);
+      let skipDepth = 0;
+      return parts.map(part => {
+        if (!part) return "";
+        if (part.startsWith("<")) {
+          if (/^<(a|mark)\b/i.test(part)) skipDepth++;
+          else if (/^<\/(a|mark)>/i.test(part)) skipDepth = Math.max(0, skipDepth - 1);
+          return part;
+        }
+        if (skipDepth > 0) return part;
+        return part.replace(LAW_TERM_ENGINE.re, m => {
+          const kind = LAW_TERM_ENGINE.kindMap.get(m);
+          if (kind === "std") {
+            const tid = LAW_TERM_ENGINE.stdMap.get(m);
+            if (!tid || tid === doc.id || selfTitle === m) return m;
+            return `<span class="hl-std" role="button" tabindex="0" title="点击跳转《${escapeHTML(docById[tid].title)}》" onclick="jumpToDoc(${tid})">${m}</span>`;
+          }
+          if (kind === "acct") return `<span class="hl-acct">${m}</span>`;
+          return `<span class="hl-mech">${m}</span>`;
+        });
+      }).join("");
+    }
+    function toggleTermHighlight() { state.termHighlight = !state.termHighlight; renderDrawer(); }
+    function applyArtSize() { document.documentElement.style.setProperty("--art-size", `${state.artSize}px`); }
+    function setArtSize(delta) {
+      state.artSize = Math.max(13, Math.min(19, +(state.artSize + delta).toFixed(1)));
+      try { localStorage.setItem("fiveplan_art_size", String(state.artSize)); } catch (e) {}
+      applyArtSize();
+      renderDrawer();
+    }
+
+    function renderDrawer() {
+      const body = document.getElementById("drawerBody");
+      document.querySelectorAll(".drawer-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === state.activeTab));
+      const d = docById[state.selectedDocId] || currentView.matchedDocs[0] || DATA.documents[0];
+      if (!d) { body.innerHTML = `<div class="empty-state">请选择一件规划文件查看详情。</div>`; return; }
+      if (state.navHistory.length === 0) recordDocVisit(d.id); else renderNavHistoryBar();
+
+      let pathBanner = "";
+      if (state.activePath) {
+        const chain = state.activePath.orderedDocIds.map(id => `<button class="mini-btn" onclick="jumpToDoc(${id})">${escapeHTML(docById[id]?.display_title || id)}</button>`).join(" → ");
+        pathBanner = `<div class="path-banner"><strong>文件衔接路径（${state.activePath.orderedDocIds.length - 1} 跳）：</strong><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;">${chain}</div></div>`;
+      }
+
+      const fwParent = getUmbrellaForDoc(d.id);
+      const fwGroup = getUmbrellaGroupForDoc(d.id);
+      const relNow = getDirectEdges(d.id, DATA.doc_links);
+      const allRel = [...relNow.upstream, ...relNow.downstream].sort((a, b) => (b.edge.score || 60) - (a.edge.score || 60) || (b.edge.count || 0) - (a.edge.count || 0));
+
+      if (state.activeTab === "detail") {
+        const tierBuckets = { L1: [], L2: [], L3: [], L4: [], L5: [] };
+        allRel.forEach(it => { const tk = classifyEdgeVisual(it.edge).toUpperCase(); if (tierBuckets[tk]) tierBuckets[tk].push(it); });
+        const TIER_META = [
+          { key: "L1", label: "L1 依据", color: "#059669" }, { key: "L2", label: "L2 承接", color: "#2563eb" },
+          { key: "L3", label: "L3 衔接", color: "#64748b" }, { key: "L4", label: "L4 领域", color: "#d97706" },
+          { key: "L5", label: "L5 提及", color: "#e11d48" }
+        ];
+        const tierPills = TIER_META.filter(t => tierBuckets[t.key].length).map(t => `<button type="button" class="overview-pill" onclick="openRelationsTier('${t.key}')"><span class="dot" style="background:${t.color}"></span>${t.label} ${tierBuckets[t.key].length}</button>`).join("");
+        const quickItems = [...tierBuckets.L1, ...tierBuckets.L2].slice(0, 3);
+        const quickRow = quickItems.length ? `<div class="overview-row"><span class="overview-label">核心关联直达</span>${quickItems.map(it => `<button type="button" class="overview-quick" title="${escapeHTML(it.doc.title)}" onclick="jumpToDoc(${it.doc.id})">${escapeHTML(it.doc.display_title || it.doc.title)}</button>`).join("")}</div>` : "";
+        const fwRow = fwParent
+          ? `<div class="overview-row"><span class="overview-label">上位总纲</span><button type="button" class="overview-framework" onclick="jumpToDoc(${fwParent.umbrellaDoc.id})">🏛 ${escapeHTML(fwParent.umbrellaDoc.display_title)}</button><span style="font-size:11px;color:var(--ink-muted)">上位纲要 · 衔接关系已上图</span></div>`
+          : (fwGroup ? `<div class="overview-row"><span class="overview-label">纲要统领</span><span style="font-size:11.5px;color:var(--ink-secondary)">统一衔接的国家规划体系，统领 <strong>${fwGroup.childDocs.length}</strong> 件地方与专项文件</span><button type="button" class="mini-btn" onclick="filterUmbrellaChildren('${fwGroup.key}')">查看体系文件</button></div>` : "");
+        const overviewStrip = (allRel.length || fwRow) ? `<div class="overview-strip">${allRel.length ? `<div class="overview-row"><span class="overview-label">全貌速览</span>${tierPills}</div>` : ""}${quickRow}${fwRow}</div>` : "";
+
+        body.innerHTML = `
+          ${pathBanner}
+          ${d.version_note ? `<div class="doc-version-note vn-${d.version_level || "info"}" style="margin-bottom:12px;padding:10px 14px;font-size:12.5px;"><span>${d.version_level === "upcoming" ? "🕒" : "ℹ"}</span><div><strong>版本与时效：</strong>${escapeHTML(d.version_note)}</div></div>` : ""}
+          <div class="hero-card">
+            <h2 class="hero-title">${escapeHTML(d.title)}</h2>
+            <div class="meta-row">
+              ${renderFrameworkBadge(d)}
+              <span class="pill dom-${d.domain}">${DOMAIN_LABELS[d.domain]}</span>
+              <span class="pill st-${d.status}">${STATUS_LABELS[d.status]}</span>
+              <span class="chip">期次：${escapeHTML(d.topic_label)}</span><span class="chip">地区：${escapeHTML(d.region || "全国")}</span>
+            </div>
+            <div class="meta-grid">
+              <div>文号：<strong>${escapeHTML(d.doc_no)}</strong></div>
+              <div>发布机构：<strong>${escapeHTML(d.issuer)}</strong></div>
+              <div>发布日期：<strong>${escapeHTML(d.pub_date)}</strong></div>
+              <div>规划期：<strong>${escapeHTML(d.effective_date !== "待核实" ? d.effective_date : "—")}</strong></div>
+            </div>
+            <div class="meta-row">
+              <span class="chip">来源：<a href="${escapeHTML(d.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(d.source_name)} ↗</a></span>
+              <button class="mini-btn primary" onclick="openInGraph(${d.id})">🕸 在图谱中聚焦</button>
+              <button class="mini-btn" onclick="copyCitation(${d.id}, '')">📋 复制标准引用</button>
+            </div>
+          </div>
+          ${overviewStrip}
+          <div class="section-label">
+            <span>正文章条（共 ${d.article_count} 章）</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:400;">
+              <span id="articleMatchCount"></span>
+              <span class="font-size-group" title="调节正文字号（当前 ${state.artSize}px）"><button type="button" class="mini-btn" onclick="setArtSize(-1)" ${state.artSize <= 13 ? "disabled" : ""}>A−</button><button type="button" class="mini-btn" onclick="setArtSize(1)" ${state.artSize >= 19 ? "disabled" : ""}>A＋</button></span>
+              <button type="button" class="mini-btn ${state.termHighlight ? "primary" : ""}" onclick="toggleTermHighlight()">${state.termHighlight ? "✨ 术语标亮：开" : "✨ 术语标亮：关"}</button>
+              <button type="button" class="mini-btn" id="onlyLinkedArtsBtn" style="display:none" onclick="toggleOnlyLinkedArticles()"></button>
+            </span>
+          </div>
+          ${state.termHighlight ? `<div class="term-hl-legend"><span>术语标亮：</span><span><span class="hl-std" style="cursor:default;">关联文件</span>（点击跳转）</span><span><span class="hl-acct">战略目标与核心概念</span></span><span><span class="hl-mech">重点任务与制度机制</span></span></div>` : ""}
+          <div class="in-doc-controls">
+            <input class="in-doc-search" id="inDocSearchInput" type="search" value="${escapeHTML(state.inDocQuery)}" placeholder="在本文件章条中检索关键词..." />
+            <select class="toc-select" id="articleTocSelect"><option value="">目录跳转...</option></select>
+          </div>
+          <div id="articlesContainer"><div class="empty-state" style="min-height:120px;">正在加载正文章条...</div></div>
+        `;
+        document.getElementById("inDocSearchInput").oninput = e => { state.inDocQuery = e.target.value; state.articleRenderLimit = 80; renderArticlesList(d, (docArticlesCache[d.id]?.articles) || []); };
+        loadDocPayload(d.id, payload => {
+          if (state.selectedDocId === d.id && state.activeTab === "detail") {
+            populateArticleToc(d, payload.articles || []);
+            renderArticlesList(d, payload.articles || []);
+          }
+        });
+      } else {
+        const coreCnt = allRel.filter(x => (x.edge.score || 60) >= 80).length;
+        const citeCnt = allRel.filter(x => (x.edge.score || 60) >= 65).length;
+        const refCnt = allRel.filter(x => (x.edge.score || 60) < 65).length;
+        const filtered = allRel.filter(x => {
+          const sc = x.edge.score || 60;
+          if (state.strengthFilter === "strong") return sc >= 80;
+          if (state.strengthFilter === "strong_medium") return sc >= 65;
+          if (state.strengthFilter === "weak") return sc < 65;
+          return true;
+        });
+        const groups = {
+          L1: { title: "L1 编制依据（序言明示“根据……编制／制定”）", items: [] },
+          L2: { title: "L2 承接贯彻（上级精神与部署落地）", items: [] },
+          L3: { title: "L3 规划衔接（体系上下衔接关系）", items: [] },
+          L4: { title: "L4 同领域制度衔接", items: [] },
+          L5: { title: "L5 正文一般提及", items: [] }
+        };
+        filtered.forEach(it => { const tk = (it.edge.tier || "L3").toUpperCase(); (groups[tk] || groups.L3).items.push(it); });
+        const groupsHTML = Object.entries(groups).map(([tk, grp]) => {
+          if (!grp.items.length) return "";
+          return `<div class="rel-group-title" id="rel-group-${tk}"><span>${grp.title}</span><span class="pill type-pill">${grp.items.length}</span></div>` +
+            grp.items.map(it => {
+              const td = it.doc, e = it.edge, tCls = classifyEdgeVisual(e);
+              const pairsHTML = (e.pairs || []).slice(0, 4).map(p => {
+                const tSeq = it.dir === "out" ? (p.to_seq || 1) : (p.from_seq || 1);
+                const tLbl = it.dir === "out" ? (p.to_art_no || "条文") : (p.from_art_no || "条文");
+                const desc = it.dir === "out" ? `本法 ${escapeHTML(p.from_art_no)} → 目标 ${escapeHTML(p.to_art_no)}` : `对方 ${escapeHTML(p.from_art_no)} → 本法 ${escapeHTML(p.to_art_no)}`;
+                return `<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;"><span>• ${desc}${p.note ? `（${escapeHTML(p.note)}）` : ""}</span><button class="mini-btn" style="padding:1px 6px;font-size:10.5px;" onclick="jumpToDocArticle(${td.id}, ${tSeq})">定位${escapeHTML(String(tLbl).slice(0, 8))}</button></div>`;
+              }).join("");
+              return `<div class="rel-card tier-${tCls}" style="${state.selectedEdgeId === e.id ? "border-color:var(--primary);background:var(--primary-soft);" : ""}">
+                <div class="rel-card-top"><strong style="font-size:13px;">${escapeHTML(td.title)}</strong><span class="tier-tag t-${tCls}">${tCls.toUpperCase()} ${REL_KIND_LABELS[e.rel_kind] || e.rel_kind}</span></div>
+                <div class="meta-row" style="margin-top:0;">${renderFrameworkBadge(td)}<span class="pill dom-${td.domain}">${DOMAIN_SHORT[td.domain]}</span><span class="pill st-${td.status}">${STATUS_LABELS[td.status]}</span></div>
+                ${pairsHTML ? `<div class="rel-pairs">${pairsHTML}${e.count > 4 ? `<div>… 共 ${e.count} 处条文关联</div>` : ""}</div>` : ""}
+                <div class="rel-actions"><button class="mini-btn primary" onclick="jumpToDoc(${td.id})">查看原文</button><button class="mini-btn" onclick="openInGraph(${td.id})">图谱聚焦</button></div>
+              </div>`;
+            }).join("");
+        }).join("");
+
+        body.innerHTML = `
+          ${pathBanner}
+          <div class="hero-card"><div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:4px;">文件衔接全貌</div><h2 class="hero-title">${escapeHTML(d.title)}</h2><div style="font-size:12px;color:var(--ink-secondary);">共 <strong>${allRel.length}</strong> 件关联（依据/承接 ${coreCnt} · 体系衔接 ${citeCnt - coreCnt} · 领域与提及 ${refCnt}）</div></div>
+          <div class="strength-filter-bar">
+            <button class="strength-btn ${state.strengthFilter === "all" ? "active" : ""}" onclick="setStrengthFilter('all')">全貌 (${allRel.length})</button>
+            <button class="strength-btn ${state.strengthFilter === "strong" ? "active" : ""}" onclick="setStrengthFilter('strong')">配套/解释 (${coreCnt})</button>
+            <button class="strength-btn ${state.strengthFilter === "strong_medium" ? "active" : ""}" onclick="setStrengthFilter('strong_medium')">含条文引用 (${citeCnt})</button>
+            <button class="strength-btn ${state.strengthFilter === "weak" ? "active" : ""}" onclick="setStrengthFilter('weak')">衔接/提及 (${refCnt})</button>
+          </div>
+          ${groupsHTML || `<div class="empty-state">当前筛选层级下暂无关联文件。</div>`}
+        `;
+      }
+    }
+
+    function setStrengthFilter(val) { state.strengthFilter = val; renderDrawer(); }
+    function openRelationsTier(tierKey) {
+      state.activeTab = "relations"; state.strengthFilter = "all"; renderDrawer();
+      setTimeout(() => { const el = document.getElementById(`rel-group-${tierKey}`); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.add("flash-group"); setTimeout(() => el.classList.remove("flash-group"), 1400); } }, 40);
+    }
+
+    function populateArticleToc(doc, articles) {
+      const sel = document.getElementById("articleTocSelect");
+      if (!sel) return;
+      sel.innerHTML = `<option value="">目录跳转（${articles.length} 条）</option>`;
+      const seenGroups = new Set();
+      articles.forEach((a, idx) => {
+        if (a.heading && !seenGroups.has(a.heading)) {
+          seenGroups.add(a.heading);
+          sel.add(new Option(`§ ${a.heading.slice(0, 18)}（${a.no}）`, String(idx)));
+        } else if (articles.length <= 120 || idx % 20 === 0) {
+          sel.add(new Option(`${a.no}`, String(idx)));
+        }
+      });
+      sel.onchange = e => {
+        if (e.target.value === "") return;
+        const idx = Number(e.target.value);
+        if (idx >= state.articleRenderLimit) state.articleRenderLimit = idx + 30;
+        renderArticlesList(doc, articles);
+        const card = document.getElementById(`art-card-${idx}`);
+        if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("flash-target"); setTimeout(() => card.classList.remove("flash-target"), 1600); }
+      };
+    }
+
+    function renderArticlesList(doc, articles) {
+      const box = document.getElementById("articlesContainer"), countEl = document.getElementById("articleMatchCount");
+      if (!box) return;
+      if (!articles.length) { box.innerHTML = `<div class="empty-state">本法暂无条文正文。</div>`; return; }
+      const q = state.inDocQuery.trim(), parsed = parseSearchQuery(q);
+      let filtered = articles.map((a, idx) => ({ a, idx }));
+      if (parsed.groups.length) {
+        filtered = filtered.filter(x => getMatchMask(`${x.a.no || ""} ${x.a.heading || ""} ${x.a.text || ""}`.toLowerCase(), parsed.groups) !== 0);
+      }
+      const linkedTotal = articles.filter(a => Array.isArray(a.links) && a.links.length > 0).length;
+      const linkedBtn = document.getElementById("onlyLinkedArtsBtn");
+      if (linkedBtn) {
+        if (linkedTotal > 0 && articles.length >= 6) {
+          linkedBtn.style.display = "inline-flex"; linkedBtn.classList.toggle("primary", state.onlyLinkedArticles);
+          linkedBtn.textContent = `${state.onlyLinkedArticles ? "✓ " : "🔗 "}仅看有关联（${linkedTotal}）`;
+        } else linkedBtn.style.display = "none";
+      }
+      if (state.onlyLinkedArticles && linkedTotal > 0) filtered = filtered.filter(x => x.a.links && x.a.links.length > 0);
+      if (countEl) countEl.textContent = (parsed.groups.length || state.onlyLinkedArticles) ? `显示 ${filtered.length}/${articles.length} 条` : "";
+
+      const slice = filtered.slice(0, state.articleRenderLimit);
+      box.innerHTML = slice.map(({ a, idx }) => {
+        const aLinks = Array.isArray(a.links) ? a.links : [];
+        const isOpen = state.expandedArtLinks.has(a.id);
+        const drawerHTML = (isOpen && aLinks.length) ? `<div class="art-links-drawer">${aLinks.slice(0, 6).map(lk => {
+          const td = docById[lk.doc_id]; if (!td) return "";
+          const tCls = (lk.tier || "L3").toLowerCase();
+          return `<div class="art-link-row tl-${tCls}"><div class="art-link-main"><div class="art-link-title"><span class="tier-tag t-${tCls}" style="margin-right:5px;">${lk.tier || "L3"}</span>${escapeHTML(td.display_title || td.title)} <span style="font-weight:400;color:var(--ink-muted);">${escapeHTML(lk.target_art_no || "")}</span></div>${lk.note ? `<div class="art-link-note">${escapeHTML(lk.note)}</div>` : ""}</div><button type="button" class="mini-btn primary" onclick="jumpToDocArticle(${td.id}, ${lk.target_seq || 1})">定位</button></div>`;
+        }).join("")}</div>` : "";
+        return `<div class="article-card" id="art-card-${idx}">
+          <div class="article-head">
+            <span class="article-no">${highlightText(a.no || `第${a.seq}条`, q)}${a.heading ? ` · ${highlightText(a.heading, q)}` : ""}</span>
+            <span class="article-head-actions">
+              ${aLinks.length ? `<button type="button" class="art-link-btn ${isOpen ? "open" : ""}" onclick="toggleArtLinks(${doc.id}, ${a.id})">🔗 关联 ${aLinks.length}</button>` : ""}
+              <button class="mini-btn" onclick="copyCitation(${doc.id}, '${escapeHTML(a.no).replace(/'/g, "\\'")}')">📋 复制引用</button>
+            </span>
+          </div>
+          <div class="article-text">${applyLawTermHighlights(highlightText(a.text, q), doc)}</div>
+          ${drawerHTML}
+        </div>`;
+      }).join("") + (filtered.length > state.articleRenderLimit
+        ? `<div style="text-align:center;margin:10px 0;"><button class="toggle-btn active" onclick="expandMoreArticles(${doc.id})">展开更多章条（剩余 ${filtered.length - state.articleRenderLimit} 章）</button></div>` : "");
+    }
+    function toggleArtLinks(docId, artId) { if (state.expandedArtLinks.has(artId)) state.expandedArtLinks.delete(artId); else state.expandedArtLinks.add(artId); renderArticlesList(docById[docId], docArticlesCache[docId]?.articles || []); }
+    function toggleOnlyLinkedArticles() { state.onlyLinkedArticles = !state.onlyLinkedArticles; state.articleRenderLimit = 80; renderArticlesList(docById[state.selectedDocId], docArticlesCache[state.selectedDocId]?.articles || []); }
+    function expandMoreArticles(docId) { state.articleRenderLimit += 120; renderArticlesList(docById[docId], docArticlesCache[docId]?.articles || []); }
+
+    async function copyCitation(docId, artNo) {
+      const d = docById[docId]; if (!d) return;
+      const cite = `《${d.title}》${hasValidDocNo(d) ? `（${d.doc_no}）` : ""}${artNo || ""}`;
+      try { await navigator.clipboard.writeText(cite); alert(`已复制标准引用：\n${cite}`); } catch (e) { window.prompt("复制标准引用：", cite); }
+    }
+
+    function recordDocVisit(docId, opts = {}) {
+      const id = Number(docId); if (!id || !docById[id]) return;
+      if (!opts.keepRecentOrder) state.recentDocIds = [id, ...state.recentDocIds.filter(x => x !== id)].slice(0, 15);
+      if (!opts.fromBack && state.navHistory[state.navIndex] !== id) {
+        state.navHistory = state.navHistory.slice(0, state.navIndex + 1); state.navHistory.push(id);
+        if (state.navHistory.length > 40) state.navHistory.shift(); state.navIndex = state.navHistory.length - 1;
+      }
+      renderNavHistoryBar();
+    }
+    function renderNavHistoryBar() {
+      const backBtn = document.getElementById("navBackBtn"), sel = document.getElementById("recentDocsSelect"), cmp = document.getElementById("comparePrevBtn");
+      backBtn.disabled = !(state.navIndex > 0 && docById[state.navHistory[state.navIndex - 1]]);
+      const recent = state.recentDocIds.filter(id => docById[id]);
+      sel.innerHTML = `<option value="">🕒 最近浏览（${recent.length} 份）</option>` + recent.map((id, i) => `<option value="${id}">${i + 1}. ${id === state.selectedDocId ? "[当前] " : ""}${escapeHTML(docById[id].display_title || docById[id].title)}</option>`).join("");
+      cmp.style.display = recent.length > 1 ? "inline-flex" : "none";
+    }
+    function goBackDoc() { if (state.navIndex <= 0) return; state.navIndex--; const id = state.navHistory[state.navIndex]; state.selectedDocId = id; recordDocVisit(id, { fromBack: true, keepRecentOrder: true }); updateView(state.viewMode === "graph", { keepSelected: true }); }
+    function jumpToRecentDoc(v) { const id = Number(v); if (id && docById[id]) jumpToDoc(id); }
+    function checkRelationWithPrevDoc() {
+      const prevId = state.navHistory[state.navIndex - 1] || state.recentDocIds.find(id => id !== state.selectedDocId);
+      if (!prevId || !state.selectedDocId) return;
+      const res = findShortestPath(prevId, state.selectedDocId);
+      if (!res) { alert("两件文件之间暂未收录直接或间接衔接路径。"); return; }
+      state.activePath = res; state.activeTab = "relations"; renderDrawer();
+    }
+    function selectDoc(id) { state.selectedDocId = id; recordDocVisit(id); state.inDocQuery = (state.searchQuery.trim() && fulltextHitMap[id]) ? state.searchQuery.trim() : ""; state.articleRenderLimit = 80; state.expandedArtLinks.clear(); updateView(false, { keepSelected: true }); if (window.innerWidth <= 680) setMobilePane("detail"); }
+    function jumpToDoc(id) { state.selectedDocId = id; recordDocVisit(id); state.inDocQuery = ""; state.activeTab = "detail"; state.articleRenderLimit = 80; state.expandedArtLinks.clear(); updateView(state.viewMode === "graph", { keepSelected: true }); }
+    function jumpToDocArticle(id, seq) {
+      jumpToDoc(id);
+      loadDocPayload(id, payload => {
+        const arts = payload.articles || [];
+        let idx = arts.findIndex(a => a.seq === seq); if (idx < 0) idx = 0;
+        if (idx >= state.articleRenderLimit) { state.articleRenderLimit = idx + 20; renderArticlesList(docById[id], arts); }
+        setTimeout(() => { const el = document.getElementById(`art-card-${idx}`); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash-target"); setTimeout(() => el.classList.remove("flash-target"), 1800); } }, 60);
+      });
+    }
+    function openInGraph(id) { state.selectedDocId = id; recordDocVisit(id); state.viewMode = "graph"; state.focusOnly = true; applySplitRatio(); updateView(true, { keepSelected: true }); }
+
+    function syncPathSelectors(pool) {
+      const sSel = document.getElementById("pathStart"), eSel = document.getElementById("pathEnd");
+      const list = pool.slice(0, 120);
+      sSel.innerHTML = ""; eSel.innerHTML = "";
+      list.forEach(d => { sSel.add(new Option(d.display_title || d.title, d.id)); eSel.add(new Option(d.display_title || d.title, d.id)); });
+      if (state.selectedDocId && list.some(d => d.id === state.selectedDocId)) sSel.value = String(state.selectedDocId);
+    }
+    function fitViewToCanvas() { const sc = document.getElementById("graphScroll"); state.zoom = +Math.max(0.72, Math.min(1.04, Math.max(320, sc.clientWidth - 36) / currentView.stageW)).toFixed(2); applyZoom(); }
+    function applyZoom() { const w = document.getElementById("zoomWrap"); w.style.transform = `scale(${state.zoom})`; w.style.width = `${currentView.stageW * state.zoom}px`; w.style.height = `${currentView.stageH * state.zoom}px`; document.getElementById("zoomVal").textContent = `${Math.round(state.zoom * 100)}%`; }
+
+    function applySplitRatio() {
+      const ws = document.querySelector(".workspace"); if (!ws) return;
+      if (state.customLeftPct != null) { ws.style.setProperty("--left-pane-w", `${state.customLeftPct}%`); ws.style.setProperty("--left-pane-max", "none"); }
+      else if (state.viewMode === "graph") { ws.style.setProperty("--left-pane-w", "50%"); ws.style.setProperty("--left-pane-max", "none"); }
+      else { ws.style.setProperty("--left-pane-w", "34%"); ws.style.setProperty("--left-pane-max", "540px"); }
+    }
+    function setMobilePane(pane) { state.mobilePane = pane; document.getElementById("appRoot").dataset.mobilePane = pane; document.querySelectorAll(".mobile-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.pane === pane)); if (pane === "detail" || pane === "relations") { state.activeTab = pane; renderDrawer(); } }
+
+    // 首页动态与检索
+    let homeNewsCategory = "all";
+    function resolveNewsTargetDoc(dq) {
+      if (!dq) return null;
+      const q = dq.trim().toLowerCase();
+      return DATA.documents.find(d => (d.title || "").toLowerCase() === q) || DATA.documents.find(d => (d.title || "").toLowerCase().includes(q)) || null;
+    }
+    function openHomeNewsItem(idx) {
+      const list = (DATA.home_news || []).filter(x => homeNewsCategory === "all" || x.category === homeNewsCategory);
+      const it = list[idx]; if (!it) return;
+      if (it.doc_query) { const t = resolveNewsTargetDoc(it.doc_query); if (t) { enterWorkspace({ docId: t.id, clearQuery: true }); return; } }
+      if (it.url) window.open(it.url, "_blank", "noopener,noreferrer");
+    }
+    function setHomeNewsFilter(cat) {
+      homeNewsCategory = cat;
+      document.querySelectorAll("#homeNewsTabs .news-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      renderHomeNewsTicker(cat);
+    }
+    function renderHomeNewsTicker(cat = "all") {
+      const track = document.getElementById("homeNewsTrack"); if (!track) return;
+      const list = (DATA.home_news || []).filter(x => cat === "all" || x.category === cat);
+      if (!list.length) { track.style.animation = "none"; track.innerHTML = `<div style="padding:24px;text-align:center;font-size:12px;color:var(--ink-muted);">暂无该分类动态</div>`; return; }
+      const once = list.map((it, i) => {
+        const isDoc = Boolean(it.doc_query && resolveNewsTargetDoc(it.doc_query));
+        const tagCls = it.category === "enacted" ? "news-tag-enacted" : (it.category === "upcoming" ? "news-tag-upcoming" : "news-tag-policy");
+        return `<button type="button" class="news-item" onclick="openHomeNewsItem(${i})"><div class="news-item-top"><span class="news-item-meta"><span class="news-tag ${tagCls}">${escapeHTML(it.tag)}</span><span>${escapeHTML(it.source)} · ${escapeHTML(it.date)}</span></span><span style="color:var(--primary);font-weight:600;flex-shrink:0;">${isDoc ? "站内直达 →" : "官方原文 ↗"}</span></div><div class="news-item-title">${escapeHTML(it.title)}</div><div class="news-item-sum">${escapeHTML(it.summary)}</div></button>`;
+      }).join("");
+      track.innerHTML = once + once;
+      track.style.setProperty("--ticker-dur", `${Math.max(18, list.length * 4.2)}s`);
+      track.style.animation = "none"; void track.offsetHeight; track.style.animation = "";
+    }
+
+    function renderHomePage() {
+      const stage = document.getElementById("homeRadialStage"); if (!stage) return;
+      const all = DATA.documents;
+      const cnt = fw => all.filter(d => d.framework === fw).length;
+      const artFmt = (DATA.meta.article_count || 0).toLocaleString("en-US");
+      const linkFmt = (DATA.meta.doc_link_count || 0).toLocaleString("en-US");
+      document.getElementById("homeHeroSub").textContent = `中国历次五年计划（规划）文件结构化知识库 · ${all.length.toLocaleString("en-US")} 件文件 · ${artFmt} 章条`;
+
+      stage.innerHTML = `<div class="orbit-news-hub" aria-label="立法与司法动态滚动播报">
+        <div class="news-hub-head">
+          <span class="news-hub-title">📢 规划进程动态</span>
+          <div class="news-hub-tabs" id="homeNewsTabs">
+            <button type="button" class="news-tab-btn active" data-cat="all" onclick="setHomeNewsFilter('all')">全部</button>
+            <button type="button" class="news-tab-btn" data-cat="enacted" onclick="setHomeNewsFilter('enacted')">规划进程</button>
+            <button type="button" class="news-tab-btn" data-cat="upcoming" onclick="setHomeNewsFilter('upcoming')">待补充档案</button>
+            <button type="button" class="news-tab-btn" data-cat="policy" onclick="setHomeNewsFilter('policy')">官方来源</button>
+          </div>
+        </div>
+        <div class="news-ticker-viewport"><div class="news-ticker-track" id="homeNewsTrack"></div></div>
+        <div class="news-hub-foot"><span>悬停暂停 · 点击直达站内文件或官方平台</span><button type="button" class="news-hub-foot-btn" onclick="enterWorkspace({clearQuery:true})">浏览全库 →</button></div>
+      </div>`;
+      renderHomeNewsTicker("all");
+
+      const hots = (DATA.hot_queries && DATA.hot_queries.length ? DATA.hot_queries : ["十五五 现代化产业体系", "人工智能+ 行动", "粤港澳大湾区", "新质生产力", "共同富裕", "碳达峰"]);
+      document.getElementById("homeHotRow").innerHTML = hots.map(q => `<button type="button" class="home-hot-chip" onclick="submitHomeSearch('${q}')">${escapeHTML(q)}</button>`).join("");
+
+      const cycleCnt = (DATA.taxonomy.topics || []).length;
+      document.getElementById("homeBrief").innerHTML = `
+        <div class="home-brief-lead"><span>数据库收录概览</span><span class="brief-stat">覆盖 ${cycleCnt} 个规划期次档案 · ${linkFmt} 组四级衔接关联</span></div>
+        <ul class="home-brief-lines">
+          <li><button type="button" class="home-brief-link" onclick="enterWorkspace({fw:'central_advice',clearQuery:true})">中央建议（${cnt("central_advice")} 件）</button> 与 <button type="button" class="home-brief-link" onclick="enterWorkspace({fw:'national_outline',clearQuery:true})">国家纲要（${cnt("national_outline")} 件）</button>：二十届四中全会《建议》与国家《纲要》全文，是全部规划文件的编制总依据。</li>
+          <li><button type="button" class="home-brief-link lv-reg" onclick="enterWorkspace({fw:'national_special',clearQuery:true})">国家专项规划（${cnt("national_special")} 件）</button>：国务院印发的领域专项规划，序言明示根据国家《纲要》制定。</li>
+          <li><button type="button" class="home-brief-link lv-jud" onclick="enterWorkspace({fw:'provincial_outline',clearQuery:true})">省级纲要（${cnt("provincial_outline")} 件）</button> 与 <button type="button" class="home-brief-link" onclick="enterWorkspace({fw:'provincial_special',clearQuery:true})">省级专项与建议（${(cnt("provincial_special") + cnt("provincial_advice"))} 件）</button>：承接国家部署的地方规划体系样本，当前收录粤、苏、浙、鲁、豫、川、沪等地文件。</li>
+        </ul>`;
+      document.getElementById("homeFooterMeta").textContent = `最近构建 ${DATA.meta.built_at || ""} · 支持离线使用 · 仅供参考，正式引用以官方发布文本为准`;
+    }
+
+    function applyPageMode() { document.getElementById("appRoot").classList.toggle("page-home", state.pageMode === "home"); syncStateToURL(); }
+    function openHomePage() { state.pageMode = "home"; closeSearchSuggestions(); closeHomeSuggestions(); applyPageMode(); }
+    function enterWorkspace(opts = {}) {
+      state.pageMode = "workspace"; closeHomeSuggestions();
+      if (opts.fw !== undefined) state.frameworkFilter = opts.fw;
+      if (opts.domain !== undefined) state.domainFilter = opts.domain;
+      if (opts.viewMode) state.viewMode = opts.viewMode;
+      if (opts.query !== undefined) {
+        state.searchQuery = String(opts.query || "").trim();
+        document.getElementById("searchInput").value = state.searchQuery;
+        document.getElementById("searchClearBtn").style.display = state.searchQuery ? "inline-flex" : "none";
+        if (state.searchQuery) ensureFulltextLoaded(state.domainFilter);
+      } else if (opts.clearQuery) {
+        state.searchQuery = ""; state.inDocQuery = "";
+        document.getElementById("searchInput").value = ""; document.getElementById("searchClearBtn").style.display = "none";
+      }
+      if (opts.docId && docById[Number(opts.docId)]) { state.selectedDocId = Number(opts.docId); recordDocVisit(state.selectedDocId); state.activeTab = "detail"; }
+      applyPageMode(); syncCascadingDropdowns(); applySplitRatio();
+      updateView(state.viewMode === "graph", { fromSearch: Boolean(opts.query), keepSelected: Boolean(opts.docId) });
+    }
+
+    function renderSuggestHTML(items, total, q, pickFn, submitFn) {
+      if (!items.length) return `<div class="suggest-foot"><span>未命中标题，按回车可进入全库 ${DATA.meta.article_count.toLocaleString("en-US")} 条正文检索。</span></div>`;
+      return items.map((it, i) => `<div class="suggest-item" data-idx="${i}" onmousedown="event.preventDefault(); ${pickFn}(${it.doc.id})"><div class="suggest-item-top"><span class="suggest-item-title">${highlightText(it.doc.title, q)}</span><span class="suggest-item-tags">${renderFrameworkBadge(it.doc)}<span class="pill dom-${it.doc.domain}">${DOMAIN_SHORT[it.doc.domain]}</span><span class="suggest-reason ${it.reasonCls}">${escapeHTML(it.reason)}</span></span></div><div class="suggest-item-sub">${highlightText(it.snippet, q)}</div></div>`).join("") +
+        `<div class="suggest-foot"><span>语义联想前 ${items.length} 条（共 ${total} 部相关 · ↑↓ 选择，回车直达）</span><button type="button" class="mini-btn primary" onmousedown="event.preventDefault(); ${submitFn}()">查看全部 →</button></div>`;
+    }
+    function renderSearchSuggestions(q) {
+      const pop = document.getElementById("searchSuggestPop"); if (!pop) return;
+      if (!q.trim()) { closeSearchSuggestions(); return; }
+      const { items, total } = computeFuzzySuggestions(q, 8, false);
+      activeSuggestList = items; activeSuggestIdx = -1;
+      pop.innerHTML = renderSuggestHTML(items, total, q, "pickSearchSuggestion", "closeSearchSuggestions");
+      pop.classList.add("open");
+    }
+    function closeSearchSuggestions() { document.getElementById("searchSuggestPop")?.classList.remove("open"); activeSuggestIdx = -1; }
+    function pickSearchSuggestion(id) { closeSearchSuggestions(); state.selectedDocId = Number(id); recordDocVisit(id); updateView(false, { keepSelected: true }); }
+
+    function renderHomeSuggestions(q) {
+      const pop = document.getElementById("homeSuggestPop"); if (!pop) return;
+      if (!q.trim()) { closeHomeSuggestions(); return; }
+      const { items, total } = computeFuzzySuggestions(q, 8, true);
+      homeSuggestList = items; homeSuggestIdx = -1;
+      pop.innerHTML = renderSuggestHTML(items, total, q, "pickHomeSuggestion", "submitHomeSearch");
+      pop.classList.add("open");
+    }
+    function closeHomeSuggestions() { document.getElementById("homeSuggestPop")?.classList.remove("open"); homeSuggestIdx = -1; }
+    function pickHomeSuggestion(id) { const q = document.getElementById("homeSearchInput").value.trim(); enterWorkspace({ docId: id, query: q, viewMode: "list" }); }
+    function submitHomeSearch(forced) {
+      const inp = document.getElementById("homeSearchInput");
+      const q = (forced !== undefined ? forced : inp.value).trim();
+      if (forced !== undefined) inp.value = q;
+      const fw = document.getElementById("homeSearchScope").value;
+      enterWorkspace({ fw, domain: "all", query: q, viewMode: "list" });
+    }
+
+    function syncStateToURL() {
+      if (location.protocol !== "http:" && location.protocol !== "https:") return;
+      const p = new URLSearchParams();
+      if (state.pageMode === "workspace") {
+        if (state.frameworkFilter !== "all") p.set("fw", state.frameworkFilter);
+        if (state.domainFilter !== "all") p.set("domain", state.domainFilter);
+        if (state.searchQuery.trim()) p.set("q", state.searchQuery.trim());
+        if (state.selectedDocId) p.set("doc", state.selectedDocId);
+        if (state.viewMode !== "list") p.set("view", state.viewMode);
+        if (!p.toString()) p.set("mode", "workspace");
+      }
+      try { history.replaceState(null, "", p.toString() ? `?${p.toString()}` : location.pathname); } catch (e) {}
+    }
+
+    function bindEvents() {
+      const sInp = document.getElementById("searchInput"), sClr = document.getElementById("searchClearBtn");
+      let tmr = null;
+      sInp.onfocus = () => { ensureFulltextLoaded(state.domainFilter); if (sInp.value.trim()) renderSearchSuggestions(sInp.value); };
+      sInp.oninput = e => {
+        ensureFulltextLoaded(state.domainFilter);
+        state.searchQuery = e.target.value; sClr.style.display = state.searchQuery ? "inline-flex" : "none";
+        if (!state.searchQuery.trim()) { state.inDocQuery = ""; closeSearchSuggestions(); }
+        clearTimeout(tmr); tmr = setTimeout(() => { updateView(false); if (state.searchQuery.trim()) renderSearchSuggestions(state.searchQuery); }, 110);
+      };
+      sInp.onkeydown = e => {
+        if (e.key === "Escape") closeSearchSuggestions();
+        else if (e.key === "Enter") { e.preventDefault(); closeSearchSuggestions(); updateView(state.viewMode === "graph", { fromSearch: true }); }
+      };
+      sClr.onclick = () => { state.searchQuery = ""; state.inDocQuery = ""; sInp.value = ""; sClr.style.display = "none"; closeSearchSuggestions(); updateView(false); };
+
+      const hInp = document.getElementById("homeSearchInput"), hClr = document.getElementById("homeSearchClearBtn");
+      let hTmr = null;
+      hInp.oninput = e => {
+        const v = e.target.value; hClr.style.display = v ? "inline-flex" : "none";
+        if (!v.trim()) { closeHomeSuggestions(); return; }
+        clearTimeout(hTmr); hTmr = setTimeout(() => renderHomeSuggestions(v), 100);
+      };
+      hInp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); submitHomeSearch(); } else if (e.key === "Escape") closeHomeSuggestions(); };
+      hClr.onclick = () => { hInp.value = ""; hClr.style.display = "none"; closeHomeSuggestions(); };
+      document.getElementById("homeSearchBtn").onclick = () => submitHomeSearch();
+
+      document.getElementById("topicSelect").onchange = e => { state.topicFilter = e.target.value; syncCascadingDropdowns(); updateView(false); };
+      document.getElementById("statusSelect").onchange = e => { state.statusFilter = e.target.value; updateView(false); };
+      document.getElementById("sortSelect").onchange = e => { state.sortMode = e.target.value; updateView(false); };
+      document.getElementById("resetBtn").onclick = () => { state.frameworkFilter = "all"; state.domainFilter = "all"; state.topicFilter = "all"; state.statusFilter = "all"; state.sortMode = "taxonomy"; state.searchQuery = ""; sInp.value = ""; sClr.style.display = "none"; syncCascadingDropdowns(); updateView(false); };
+
+      document.getElementById("listModeBtn").onclick = () => { state.viewMode = "list"; state.readerExpanded = false; applySplitRatio(); updateView(false); };
+      document.getElementById("tableModeBtn").onclick = () => { state.viewMode = "table"; state.readerExpanded = false; applySplitRatio(); updateView(false); };
+      document.getElementById("graphModeBtn").onclick = () => { state.viewMode = "graph"; state.readerExpanded = false; applySplitRatio(); updateView(state.focusOnly); };
+      document.getElementById("focusOnlyBtn").onclick = () => { state.focusOnly = !state.focusOnly; updateView(state.focusOnly); };
+      document.getElementById("zoomOutBtn").onclick = () => { state.zoom = Math.max(0.35, +(state.zoom - 0.1).toFixed(2)); applyZoom(); };
+      document.getElementById("zoomInBtn").onclick = () => { state.zoom = Math.min(1.25, +(state.zoom + 0.1).toFixed(2)); applyZoom(); };
+      document.getElementById("zoomFitBtn").onclick = () => fitViewToCanvas();
+      document.getElementById("findPathBtn").onclick = () => {
+        const res = findShortestPath(document.getElementById("pathStart").value, document.getElementById("pathEnd").value);
+        if (!res) { alert("未找到两件文件之间的连通衔接路径。"); return; }
+        state.activePath = res; state.activeTab = "relations"; document.getElementById("clearPathBtn").style.display = "inline-block"; renderDrawer();
+      };
+      document.getElementById("clearPathBtn").onclick = () => { state.activePath = null; document.getElementById("clearPathBtn").style.display = "none"; renderDrawer(); };
+      document.getElementById("shareViewBtn").onclick = async () => { try { await navigator.clipboard.writeText(location.href); alert("已复制当前视图链接"); } catch (e) {} };
+
+      document.querySelectorAll(".drawer-tab").forEach(b => b.onclick = () => { state.activeTab = b.dataset.tab; renderDrawer(); });
+      document.getElementById("drawerToggleBtn").onclick = () => { state.drawerOpen = !state.drawerOpen; document.getElementById("appRoot").classList.toggle("drawer-collapsed", !state.drawerOpen); document.getElementById("drawerToggleBtn").textContent = state.drawerOpen ? "◧ 收起原文" : "◧ 展开原文"; };
+      document.getElementById("readerExpandBtn").onclick = () => { state.readerExpanded = !state.readerExpanded; document.getElementById("appRoot").classList.toggle("reader-expanded", state.readerExpanded); document.getElementById("readerExpandBtn").textContent = state.readerExpanded ? "⤡ 还原分栏" : "⤢ 专注阅读"; };
+      document.getElementById("filterToggleBtn").onclick = () => { state.filtersOpen = !state.filtersOpen; document.getElementById("appRoot").classList.toggle("filters-open", state.filtersOpen); };
+      document.querySelectorAll(".mobile-nav-btn").forEach(b => b.onclick = () => setMobilePane(b.dataset.pane));
+
+      const modal = document.getElementById("complianceModal");
+      document.getElementById("complianceBtn").onclick = () => modal.classList.add("open");
+      document.getElementById("homeComplianceBtn").onclick = () => modal.classList.add("open");
+      document.getElementById("footerComplianceBtn").onclick = () => modal.classList.add("open");
+      document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("open");
+      modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+
+      const resizer = document.getElementById("paneResizer"), ws = document.querySelector(".workspace");
+      let drag = false;
+      resizer.onmousedown = e => { e.preventDefault(); drag = true; resizer.classList.add("dragging"); };
+      window.addEventListener("mousemove", e => { if (!drag) return; const r = ws.getBoundingClientRect(); state.customLeftPct = Math.round(Math.max(22, Math.min(68, ((e.clientX - r.left) / r.width) * 100)) * 10) / 10; applySplitRatio(); });
+      window.addEventListener("mouseup", () => { if (!drag) return; drag = false; resizer.classList.remove("dragging"); });
+      resizer.ondblclick = () => { state.customLeftPct = null; applySplitRatio(); };
+
+      const checkMobile = () => document.getElementById("appRoot").classList.toggle("mode-mobile", window.innerWidth <= 680);
+      window.addEventListener("resize", checkMobile);
+      checkMobile();
+    }
+
+    applyArtSize();
+    renderHomePage();
+    syncCascadingDropdowns();
+    bindEvents();
+    const p = new URLSearchParams(location.search);
+    if (["mode", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
+      enterWorkspace({ fw: p.get("fw") || "all", domain: p.get("domain") || "all", query: p.get("q") || "", docId: p.get("doc") ? Number(p.get("doc")) : undefined, viewMode: p.get("view") || "list" });
+    } else {
+      applyPageMode();
+    }
+  </script>
+</body>
+</html>
