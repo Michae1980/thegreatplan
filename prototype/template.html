@@ -834,9 +834,13 @@
     const REL_KIND_LABELS = { basis: "编制依据", carries: "承接贯彻", aligns: "规划衔接", deploys: "部署落实", mentions: "正文提及" };
     const TIER_SHORT_LABELS = { l1: "L1 依据", l2: "L2 承接", l3: "L3 衔接", l4: "L4 衔接", l5: "L5 提及" };
 
+    const HIERARCHICAL_REL_KINDS = new Set(["basis", "carries", "aligns"]);
     const docById = Object.fromEntries(DATA.documents.map(d => [d.id, d]));
     const inDegreeMap = {};
-    DATA.doc_links.forEach(e => { inDegreeMap[e.to_doc_id] = (inDegreeMap[e.to_doc_id] || 0) + 1; });
+    DATA.doc_links.forEach(e => {
+      const citedId = HIERARCHICAL_REL_KINDS.has(e.rel_kind) ? e.from_doc_id : e.to_doc_id;
+      inDegreeMap[citedId] = (inDegreeMap[citedId] || 0) + 1;
+    });
     const docArticlesCache = {};
     const docLoadCallbacks = {};
 
@@ -1266,8 +1270,16 @@
     function getDirectEdges(docId, pool = DATA.doc_links) {
       const upstream = [], downstream = [];
       pool.forEach(e => {
-        if (e.from_doc_id === docId && docById[e.to_doc_id]) upstream.push({ doc: docById[e.to_doc_id], edge: e, dir: "out" });
-        else if (e.to_doc_id === docId && docById[e.from_doc_id]) downstream.push({ doc: docById[e.from_doc_id], edge: e, dir: "in" });
+        const isHier = HIERARCHICAL_REL_KINDS.has(e.rel_kind);
+        if (isHier) {
+          // 明确引用/指导上下级关系（L1 编制依据 / L2 承接贯彻 / L3 规划衔接）：
+          // 左侧（upstream）= 上位/被引用/指导文件（from_doc_id），右侧（downstream）= 下位/被指导/承接文件（to_doc_id），箭头统一从左指向右。
+          if (e.to_doc_id === docId && docById[e.from_doc_id]) upstream.push({ doc: docById[e.from_doc_id], edge: e, dir: "in" });
+          else if (e.from_doc_id === docId && docById[e.to_doc_id]) downstream.push({ doc: docById[e.to_doc_id], edge: e, dir: "out" });
+        } else {
+          if (e.from_doc_id === docId && docById[e.to_doc_id]) upstream.push({ doc: docById[e.to_doc_id], edge: e, dir: "out" });
+          else if (e.to_doc_id === docId && docById[e.from_doc_id]) downstream.push({ doc: docById[e.from_doc_id], edge: e, dir: "in" });
+        }
       });
       return { upstream, downstream };
     }
@@ -1542,9 +1554,9 @@
       const visibleEdges = DATA.doc_links.filter(e => (e.from_doc_id === selId || e.to_doc_id === selId) && activeIds.has(e.from_doc_id) && activeIds.has(e.to_doc_id) && (state.graphTierFilter === "all" || classifyEdgeVisual(e) === state.graphTierFilter));
 
       const cols = [];
-      if (leftIds.length) cols.push({ label: `直接依据 / 引用目标 · ${leftIds.length}`, ids: leftIds, isCenter: false });
+      if (leftIds.length) cols.push({ label: `上位指导 / 被引用依据 · ${leftIds.length}`, ids: leftIds, isCenter: false });
       cols.push({ label: "当前聚焦文件", ids: [selId], isCenter: true });
-      if (rightIds.length) cols.push({ label: `专项规划 / 承接文件 / 正文提及 · ${rightIds.length}`, ids: rightIds, isCenter: false });
+      if (rightIds.length) cols.push({ label: `下位承接 / 被指导文件 · ${rightIds.length}`, ids: rightIds, isCenter: false });
 
       const scroller = document.getElementById("graphScroll");
       const availW = Math.max(760, (scroller ? scroller.clientWidth : 960) - 40);
@@ -1561,7 +1573,7 @@
       });
 
       document.getElementById("viewBadge").textContent = `聚焦：${docById[selId].display_title || docById[selId].title}`;
-      document.getElementById("layoutHint").textContent = `展示 ${visibleDocs.length - 1} 件直接关联文件与 ${visibleEdges.length} 条衔接边（点击边胶囊查章条明细）`;
+      document.getElementById("layoutHint").textContent = `流向规则：左（上位/被引用）→ 右（下位/被指导）· 共 ${visibleDocs.length - 1} 件关联与 ${visibleEdges.length} 条边`;
       currentView.visibleDocs = visibleDocs; currentView.visibleEdges = visibleEdges;
       currentView.positions = positions; currentView.lanes = lanes;
       currentView.stageW = stageW; currentView.stageH = stageH;
@@ -1855,10 +1867,13 @@
           return `<div class="rel-group-title" id="rel-group-${tk}"><span>${grp.title}</span><span class="pill type-pill">${grp.items.length}</span></div>` +
             grp.items.map(it => {
               const td = it.doc, e = it.edge, tCls = classifyEdgeVisual(e);
+              const isHier = HIERARCHICAL_REL_KINDS.has(e.rel_kind);
               const pairsHTML = (e.pairs || []).slice(0, 4).map(p => {
                 const tSeq = it.dir === "out" ? (p.to_seq || 1) : (p.from_seq || 1);
                 const tLbl = it.dir === "out" ? (p.to_art_no || "条文") : (p.from_art_no || "条文");
-                const desc = it.dir === "out" ? `本件 ${escapeHTML(p.from_art_no)} → 目标 ${escapeHTML(p.to_art_no)}` : `对方 ${escapeHTML(p.from_art_no)} → 本件 ${escapeHTML(p.to_art_no)}`;
+                const desc = isHier
+                  ? (it.dir === "out" ? `本件（上位）${escapeHTML(p.from_art_no)} → 下位 ${escapeHTML(p.to_art_no)}` : `上位 ${escapeHTML(p.from_art_no)} → 本件（下位）${escapeHTML(p.to_art_no)}`)
+                  : (it.dir === "out" ? `本件 ${escapeHTML(p.from_art_no)} → 目标 ${escapeHTML(p.to_art_no)}` : `对方 ${escapeHTML(p.from_art_no)} → 本件 ${escapeHTML(p.to_art_no)}`);
                 return `<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;"><span>• ${desc}${p.note ? `（${escapeHTML(p.note)}）` : ""}</span><button class="mini-btn" style="padding:1px 6px;font-size:10.5px;" onclick="jumpToDocArticle(${td.id}, ${tSeq})">定位${escapeHTML(String(tLbl).slice(0, 8))}</button></div>`;
               }).join("");
               return `<div class="rel-card tier-${tCls}" style="${state.selectedEdgeId === e.id ? "border-color:var(--primary);background:var(--primary-soft);" : ""}">
