@@ -424,7 +424,7 @@
     .indicators-view { display: none; flex: 1; overflow-y: auto; background: var(--bg); }
     .app.page-indicators .indicators-view { display: flex; flex-direction: column; }
     .app.page-indicators .home-view, .app.page-indicators .workspace, .app.page-indicators .mobile-nav, .app.page-indicators .filterbar { display: none !important; }
-    .ind-shell { width: 100%; max-width: 1280px; margin: 0 auto; padding: 18px 20px 36px; display: flex; flex-direction: column; gap: 14px; }
+    .ind-shell { width: 100%; max-width: 1380px; margin: 0 auto; padding: 18px 20px 36px; display: flex; flex-direction: column; gap: 12px; }
     .ind-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
     .ind-head h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); }
     .ind-head-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-muted); }
@@ -436,20 +436,38 @@
     .ind-tab-group { display: inline-flex; gap: 5px; background: #e2e8f0; padding: 3px; border-radius: 10px; }
     .ind-tab-btn { border: none; background: transparent; color: var(--ink-secondary); padding: 6px 14px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .ind-tab-btn.active { background: var(--surface); color: #b45309; box-shadow: var(--shadow-sm); }
-    .ind-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .ind-filters input, .ind-filters select { border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12.5px; padding: 5px 10px; outline: none; }
-    .ind-table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow-x: auto; box-shadow: var(--shadow-sm); }
-    .ind-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    .ind-table thead th { position: sticky; top: 0; background: var(--surface-subtle); color: var(--ink-secondary); font-weight: 600; font-size: 11.5px; text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    .ind-table tbody tr { border-bottom: 1px solid var(--border); }
-    .ind-table tbody tr:hover { background: #f8fafc; }
-    .ind-table td { padding: 8px 11px; vertical-align: middle; }
+    .ind-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .ind-filters input, .ind-filters select { border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12.5px; padding: 5px 9px; outline: none; }
+    .ind-region-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm); }
+    .ind-region-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .ind-region-lbl { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); margin-right: 4px; white-space: nowrap; }
+    .ind-preset-btn { border: 1px solid var(--border-strong); background: #f8fafc; color: var(--ink-secondary); padding: 3px 9px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .ind-preset-btn:hover { border-color: #d97706; color: #b45309; }
+    .ind-preset-btn.active { background: #fffbeb; border-color: #d97706; color: #b45309; }
+    .ind-reg-chip { border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary); padding: 2px 9px; border-radius: var(--radius-pill); font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.12s ease; }
+    .ind-reg-chip:hover { border-color: var(--primary-border); color: var(--primary); }
+    .ind-reg-chip.on { background: var(--primary-soft); border-color: var(--primary); color: #1d4ed8; font-weight: 600; }
+    .ind-table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: auto; max-height: 68vh; box-shadow: var(--shadow-sm); }
+    .ind-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+    .ind-table thead th { position: sticky; top: 0; z-index: 5; background: var(--surface-subtle); color: var(--ink-secondary); font-weight: 600; font-size: 11.5px; text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .ind-table tbody tr td { border-bottom: 1px solid var(--border); padding: 8px 11px; vertical-align: middle; background: var(--surface); }
+    .ind-table tbody tr:hover td { background: #f8fafc; }
+    .ind-matrix-table th.col-sticky-1, .ind-matrix-table td.col-sticky-1 { position: sticky; left: 0; z-index: 4; width: 224px; min-width: 224px; max-width: 224px; border-right: 1px solid var(--border); }
+    .ind-matrix-table th.col-sticky-2, .ind-matrix-table td.col-sticky-2 { position: sticky; left: 224px; z-index: 4; width: 146px; min-width: 146px; max-width: 146px; background: #fffdf7; border-right: 2px solid #fde68a; }
+    .ind-matrix-table tbody tr:hover td.col-sticky-2 { background: #fef9e7; }
+    .ind-matrix-table thead th.col-sticky-1, .ind-matrix-table thead th.col-sticky-2 { z-index: 7; background: var(--surface-subtle); }
+    .ind-matrix-table thead th.col-sticky-2 { background: #fef3c7; color: #92400e; }
+    .ind-col-stat { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; font-size: 10px; font-weight: 500; }
+    .ind-col-stat span { padding: 0 4px; border-radius: 4px; background: rgba(15,23,42,0.05); }
+    .ind-val-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
     .ind-val-strong { font-weight: 700; color: var(--ink); }
     .ind-cell-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+    .ind-src-link { border: none; background: transparent; color: var(--ink-muted); font-size: 10.5px; cursor: pointer; padding: 0 2px; opacity: 0.72; }
+    .ind-src-link:hover { color: var(--primary); opacity: 1; text-decoration: underline; }
     .nat-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
     .nat-bind { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
     .nat-exp { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-    .cmp-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 99px; white-space: nowrap; border: 1px solid transparent; }
+    .cmp-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 99px; white-space: nowrap; border: 1px solid transparent; }
     .cmp-baseline { background: #fffbeb; color: #b45309; border-color: #fde68a; }
     .cmp-higher { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
     .cmp-aligned { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
@@ -457,16 +475,21 @@
     .cmp-national_task { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
     .cmp-quota { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
     .cmp-diff_caliber, .cmp-explicit, .cmp-provincial_only, .cmp-regional_endowment, .cmp-uncomparable { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
-    .decomp-grid { display: flex; flex-direction: column; gap: 12px; }
-    .decomp-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; box-shadow: var(--shadow-sm); }
-    .decomp-parent { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
-    .decomp-parent-title { font-size: 14.5px; font-weight: 700; color: var(--ink); }
-    .decomp-children { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 2.5px solid #fde68a; }
-    .decomp-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; border-radius: 8px; background: #f8fafc; border: 1px solid var(--border); }
-    .decomp-child-main { display: flex; flex-direction: column; gap: 3px; min-width: 220px; flex: 1; }
-    .decomp-note { font-size: 11.5px; color: var(--ink-secondary); }
-    .ind-cov-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; font-size: 12px; color: var(--ink-secondary); }
-    .ind-cov-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .decomp-subtabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .decomp-grid { display: flex; flex-direction: column; gap: 10px; }
+    .decomp-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px 15px; box-shadow: var(--shadow-sm); }
+    .decomp-parent { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; user-select: none; }
+    .decomp-card.open .decomp-parent { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    .decomp-parent-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .decomp-children { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 8px; padding-left: 12px; border-left: 2.5px solid #fde68a; }
+    .decomp-child { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #f8fafc; border: 1px solid var(--border); }
+    .decomp-child-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+    .decomp-note { font-size: 11.5px; color: var(--ink-secondary); line-height: 1.45; }
+    .ind-cov-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; font-size: 12px; color: var(--ink-secondary); }
+    .ind-cov-box summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ind-cov-box summary::-webkit-details-marker { display: none; }
+    .ind-cov-groups { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .ind-cov-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .home-main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 20px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .home-header { text-align: center; margin-bottom: 8px; }
     .home-header h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink); line-height: 1.25; }
@@ -2070,8 +2093,21 @@
       document.getElementById("homeFooterMeta").textContent = `最近构建 ${DATA.meta.built_at || ""} · 支持离线使用 · 仅供参考，正式引用以官方发布文本为准`;
     }
 
-    const indState = { tab: "matrix", docFilter: "all", catFilter: "all", natureFilter: "all", diffOnly: false, showLocalOnly: false, query: "" };
+    const indState = {
+      tab: "matrix", docFilter: "all", levelFilter: "all", cmpFilter: "all", catFilter: "all", natureFilter: "all",
+      diffOnly: false, showLocalOnly: false, compact: true, query: "",
+      selectedDocIds: null, preset: "complete",
+      decompScope: "all", expandedDecompIds: new Set(["nat_06", "nat_04", "nat_20", "nat_15"]),
+      ledgerSort: "default", ledgerLimit: 50
+    };
     const DECOMP_TYPE_LABELS = { direct_inherit: "同口径承接", sub_metric: "拆分子指标", caliber_shift: "口径转换", national_task: "约束性任务下达", regional_quota: "总量配额分解" };
+    const IND_REGION_PRESETS = [
+      { id: "complete", label: "完整指标表", match: (d, covMap) => d.framework === "provincial_outline" && covMap[d.id] === "complete" },
+      { id: "yrd", label: "长三角（苏浙皖）", match: d => ["江苏", "浙江", "安徽"].includes(d.region) && d.framework === "provincial_outline" },
+      { id: "jjj", label: "京津冀鲁", match: d => ["北京", "河北", "山东"].includes(d.region) && d.framework === "provincial_outline" },
+      { id: "midwest", label: "中西部（湘渝陕）", match: d => ["湖南", "重庆", "陕西"].includes(d.region) && d.framework === "provincial_outline" },
+      { id: "all", label: "全部已入库省市", match: d => d.framework === "provincial_outline" || d.framework === "provincial_special" }
+    ];
 
     function openIndicatorsPage(tab) {
       if (tab) indState.tab = tab;
@@ -2086,8 +2122,38 @@
     }
     function setIndTab(tab) {
       indState.tab = tab;
+      indState.ledgerLimit = 50;
       renderIndicatorsView();
       syncStateToURL();
+    }
+    function setIndPreset(presetId) {
+      const recs = IND_DATA.records || [];
+      const covMap = Object.fromEntries((IND_DATA.coverage_notes || []).map(c => [c.doc_id, c.status]));
+      const allProvDocs = [...new Map(recs.map(r => [r.doc_id, docById[r.doc_id]])).values()].filter(d => d && (d.framework === "provincial_outline" || d.framework === "provincial_special"));
+      const preset = IND_REGION_PRESETS.find(p => p.id === presetId) || IND_REGION_PRESETS[0];
+      indState.preset = preset.id;
+      indState.selectedDocIds = new Set(allProvDocs.filter(d => preset.match(d, covMap)).map(d => d.id));
+      renderIndicatorsView();
+    }
+    function toggleIndDoc(docId) {
+      if (!indState.selectedDocIds) setIndPreset("complete");
+      const id = Number(docId);
+      if (indState.selectedDocIds.has(id)) {
+        if (indState.selectedDocIds.size > 1) indState.selectedDocIds.delete(id);
+      } else {
+        indState.selectedDocIds.add(id);
+      }
+      indState.preset = "custom";
+      renderIndicatorsView();
+    }
+    function toggleDecompCard(parentId) {
+      if (indState.expandedDecompIds.has(parentId)) indState.expandedDecompIds.delete(parentId);
+      else indState.expandedDecompIds.add(parentId);
+      renderIndicatorsView();
+    }
+    function setAllDecompOpen(open, ids) {
+      indState.expandedDecompIds = open ? new Set(ids) : new Set();
+      renderIndicatorsView();
     }
     function jumpFromIndicator(docId, seq) {
       enterWorkspace({ docId: Number(docId), clearQuery: false });
@@ -2095,14 +2161,17 @@
     }
     function renderIndicatorsView() {
       const recs = IND_DATA.records || [], canons = IND_DATA.canonical_metrics || [], decomps = IND_DATA.decomposition_links || [];
+      const cov = IND_DATA.coverage_notes || [];
+      const covMap = Object.fromEntries(cov.map(c => [c.doc_id, c.status]));
       const kpisEl = document.getElementById("indKpis");
       const bindCnt = recs.filter(r => r.nature === "约束性").length;
       const docCnt = new Set(recs.map(r => r.doc_id)).size;
+      const provCnt = new Set(recs.filter(r => r.doc_level === "provincial_outline").map(r => r.doc_id)).size;
       const natCnt = canons.filter(c => c.is_national).length;
       if (kpisEl) {
         kpisEl.innerHTML = `
           <div class="ind-kpi"><div class="ind-kpi-val">${natCnt}</div><div class="ind-kpi-lbl">国家基准标准指标（20大项）</div></div>
-          <div class="ind-kpi"><div class="ind-kpi-val">${recs.length}</div><div class="ind-kpi-lbl">已核验入库指标（覆盖 ${docCnt} 件文件）</div></div>
+          <div class="ind-kpi"><div class="ind-kpi-val">${recs.length}</div><div class="ind-kpi-lbl">已核验指标（${docCnt} 件文件 · ${provCnt} 省市）</div></div>
           <div class="ind-kpi"><div class="ind-kpi-val" style="color:#be123c;">${bindCnt}</div><div class="ind-kpi-lbl">约束性指标条数</div></div>
           <div class="ind-kpi"><div class="ind-kpi-val" style="color:#b45309;">${decomps.length}</div><div class="ind-kpi-lbl">整体 → 地方/专项分解链路</div></div>`;
       }
@@ -2115,6 +2184,17 @@
       if (!fEl || !bodyEl) return;
 
       if (indState.tab === "matrix") {
+        const natDoc = docsInInd.find(x => docById[x.id]?.framework === "national_outline");
+        const provDocs = docsInInd.filter(x => {
+          const d = docById[x.id];
+          return d && (d.framework === "provincial_outline" || d.framework === "provincial_special");
+        });
+        if (!indState.selectedDocIds) {
+          indState.selectedDocIds = new Set(provDocs.filter(x => covMap[x.id] === "complete" && docById[x.id]?.framework === "provincial_outline").map(x => x.id));
+        }
+        const activeProvDocs = provDocs.filter(x => indState.selectedDocIds.has(x.id));
+        const outlineDocs = [...(natDoc ? [natDoc] : []), ...activeProvDocs];
+
         fEl.innerHTML = `
           <select onchange="indState.catFilter=this.value;renderIndicatorsView()">
             <option value="all">全部大类</option>${cats.map(c => `<option value="${escapeHTML(c)}" ${indState.catFilter === c ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
@@ -2125,109 +2205,191 @@
             <option value="预期性" ${indState.natureFilter === "预期性" ? "selected" : ""}>仅看预期性</option>
           </select>
           <button type="button" class="toggle-btn ${indState.diffOnly ? "active" : ""}" onclick="indState.diffOnly=!indState.diffOnly;renderIndicatorsView()">仅看差异项</button>
-          <button type="button" class="toggle-btn ${indState.showLocalOnly ? "active" : ""}" onclick="indState.showLocalOnly=!indState.showLocalOnly;renderIndicatorsView()">含地方特色指标</button>`;
+          <button type="button" class="toggle-btn ${indState.showLocalOnly ? "active" : ""}" onclick="indState.showLocalOnly=!indState.showLocalOnly;renderIndicatorsView()">含地方特色</button>
+          <button type="button" class="toggle-btn ${indState.compact ? "active" : ""}" onclick="indState.compact=!indState.compact;renderIndicatorsView()">${indState.compact ? "紧凑视图" : "详细视图"}</button>`;
 
-        const outlineDocs = docsInInd.filter(x => { const d = docById[x.id]; return d && (d.framework === "national_outline" || d.framework === "provincial_outline" || d.framework === "provincial_special"); });
         const recByCanonDoc = {};
         recs.forEach(r => { recByCanonDoc[`${r.canonical_id}__${r.doc_id}`] = r; });
         let rows = canons.filter(c => (indState.showLocalOnly || c.is_national)
           && (indState.catFilter === "all" || c.category === indState.catFilter)
           && (indState.natureFilter === "all" || c.default_nature === indState.natureFilter));
         if (indState.diffOnly) {
-          rows = rows.filter(c => outlineDocs.some(od => {
+          rows = rows.filter(c => activeProvDocs.some(od => {
             const r = recByCanonDoc[`${c.id}__${od.id}`];
             return r && !["baseline", "aligned"].includes(r.cmp_status);
           }));
         }
-        const headCols = outlineDocs.map(od => `<th>${escapeHTML(od.name.replace("十五五规划纲要", "纲要").replace("十五五规划", "专项"))}</th>`).join("");
+
+        const regionBarHTML = `<div class="ind-region-bar">
+          <div class="ind-region-row">
+            <span class="ind-region-lbl">快速分组：</span>
+            ${IND_REGION_PRESETS.map(p => `<button type="button" class="ind-preset-btn ${indState.preset === p.id ? "active" : ""}" onclick="setIndPreset('${p.id}')">${escapeHTML(p.label)}</button>`).join("")}
+            <span style="margin-left:auto;font-size:11px;color:var(--ink-muted);">已选 <strong>${activeProvDocs.length}</strong>/${provDocs.length} 个地方文件（左两列已冻结，横向滑动对照）</span>
+          </div>
+          <div class="ind-region-row">
+            <span class="ind-region-lbl">自选省市：</span>
+            ${provDocs.map(pd => {
+              const on = indState.selectedDocIds.has(pd.id);
+              const shortName = pd.name.replace("十五五规划纲要", "").replace("十五五规划", "专项");
+              const isPartial = covMap[pd.id] === "partial";
+              return `<button type="button" class="ind-reg-chip ${on ? "on" : ""}" onclick="toggleIndDoc(${pd.id})" title="${escapeHTML(pd.name)}${isPartial ? "（正文核心指标）" : "（完整指标表）"}">${on ? "✓ " : ""}${escapeHTML(shortName)}${isPartial ? "*" : ""}</button>`;
+            }).join("")}
+          </div>
+        </div>`;
+
+        const headCols = outlineDocs.map((od, idx) => {
+          const isNat = idx === 0 && natDoc && od.id === natDoc.id;
+          const shortLbl = isNat ? "🏛 国家纲要（基准）" : od.name.replace("十五五规划纲要", "纲要").replace("十五五规划", "专项");
+          let statHTML = "";
+          if (!isNat) {
+            const docRecs = rows.map(c => recByCanonDoc[`${c.id}__${od.id}`]).filter(Boolean);
+            const hi = docRecs.filter(r => r.cmp_status === "higher").length;
+            const eq = docRecs.filter(r => r.cmp_status === "aligned").length;
+            const lo = docRecs.filter(r => r.cmp_status === "lower").length;
+            statHTML = `<div class="ind-col-stat">${hi ? `<span style="color:#047857;">高${hi}</span>` : ""}${eq ? `<span style="color:#1d4ed8;">平${eq}</span>` : ""}${lo ? `<span style="color:#be123c;">低${lo}</span>` : ""}<span>${docRecs.length}项</span></div>`;
+          } else {
+            statHTML = `<div class="ind-col-stat"><span style="color:#92400e;">2030全国基准</span></div>`;
+          }
+          return `<th class="${isNat ? "col-sticky-2" : ""}" style="min-width:136px;">${escapeHTML(shortLbl)}${statHTML}</th>`;
+        }).join("");
+
         const bodyRows = rows.map(c => {
-          const cells = outlineDocs.map(od => {
+          const cells = outlineDocs.map((od, idx) => {
+            const isNat = idx === 0 && natDoc && od.id === natDoc.id;
             const r = recByCanonDoc[`${c.id}__${od.id}`];
-            if (!r) return `<td style="color:#cbd5e1;">—</td>`;
-            return `<td>
-              <div class="ind-val-strong">${escapeHTML(r.display_target)}</div>
-              <div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
-                <span class="cmp-pill cmp-${r.cmp_status}" title="${escapeHTML(r.note || r.cmp_label)}">${escapeHTML(r.cmp_label)}</span>
-                <button type="button" class="mini-btn" style="padding:1px 5px;font-size:10px;" onclick="jumpFromIndicator(${r.doc_id},${r.article_seq})">原文</button>
+            const cls = isNat ? ` class="col-sticky-2"` : "";
+            if (!r) return `<td${cls} style="color:#cbd5e1;">—</td>`;
+            return `<td${cls}>
+              <div class="ind-val-row">
+                <span class="ind-val-strong">${escapeHTML(r.display_target)}</span>
+                <button type="button" class="ind-src-link" title="跳转原文对应章节" onclick="jumpFromIndicator(${r.doc_id},${r.article_seq})">原文↗</button>
               </div>
-              ${r.base_2025 && r.base_2025 !== "—" ? `<div class="ind-cell-sub">2025基期：${escapeHTML(r.base_2025)}</div>` : ""}
+              <div style="margin-top:3px;">
+                <span class="cmp-pill cmp-${r.cmp_status}" title="${escapeHTML(r.note || r.cmp_label)}">${escapeHTML(r.cmp_label)}</span>
+              </div>
+              ${(!indState.compact && r.base_2025 && r.base_2025 !== "—") ? `<div class="ind-cell-sub">基期 ${escapeHTML(r.base_2025)}</div>` : ""}
             </td>`;
           }).join("");
           return `<tr>
-            <td><div style="font-weight:600;color:var(--ink);">${escapeHTML(c.name)}</div><div class="ind-cell-sub">${escapeHTML(c.category)} · ${escapeHTML(c.unit)} <span class="nat-pill ${c.default_nature === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(c.default_nature)}</span></div></td>
+            <td class="col-sticky-1"><div style="font-weight:600;color:var(--ink);line-height:1.35;">${escapeHTML(c.name)}</div><div class="ind-cell-sub">${escapeHTML(c.category)} · ${escapeHTML(c.unit)} <span class="nat-pill ${c.default_nature === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(c.default_nature)}</span></div></td>
             ${cells}
           </tr>`;
         }).join("");
-        bodyEl.innerHTML = `<div class="ind-table-wrap"><table class="ind-table"><thead><tr><th style="min-width:220px;">标准指标（共 ${rows.length} 项）</th>${headCols}</tr></thead><tbody>${bodyRows || `<tr><td colspan="${outlineDocs.length + 1}" style="text-align:center;padding:28px;color:var(--ink-muted);">当前筛选条件下无匹配指标。</td></tr>`}</tbody></table></div>`;
+        bodyEl.innerHTML = `${regionBarHTML}<div class="ind-table-wrap" style="margin-top:10px;"><table class="ind-table ind-matrix-table"><thead><tr><th class="col-sticky-1">标准指标（共 ${rows.length} 项）</th>${headCols}</tr></thead><tbody>${bodyRows || `<tr><td colspan="${outlineDocs.length + 1}" style="text-align:center;padding:28px;color:var(--ink-muted);">当前筛选条件下无匹配指标。</td></tr>`}</tbody></table></div>`;
       } else if (indState.tab === "decomp") {
+        const recById = Object.fromEntries(recs.map(r => [r.id, r]));
+        const specialCnt = decomps.filter(dl => ["national_special", "provincial_special"].includes(recById[dl.child_record_id]?.doc_level)).length;
+        const provCntD = decomps.filter(dl => recById[dl.child_record_id]?.doc_level === "provincial_outline").length;
+        const quotaCnt = decomps.filter(dl => ["regional_quota", "national_task"].includes(dl.decomp_type)).length;
         fEl.innerHTML = `
           <select onchange="indState.catFilter=this.value;renderIndicatorsView()">
             <option value="all">全部大类</option>${cats.map(c => `<option value="${escapeHTML(c)}" ${indState.catFilter === c ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
           </select>
-          <input type="search" value="${escapeHTML(indState.query)}" placeholder="搜索母指标或分解说明..." oninput="indState.query=this.value;renderIndicatorsView()" />`;
-        const recById = Object.fromEntries(recs.map(r => [r.id, r]));
+          <input type="search" value="${escapeHTML(indState.query)}" placeholder="搜索母指标、地区或分解说明..." oninput="indState.query=this.value;renderIndicatorsView()" />`;
         const grouped = new Map();
         decomps.forEach(dl => {
           const p = recById[dl.parent_record_id], ch = recById[dl.child_record_id];
           if (!p || !ch) return;
+          if (indState.decompScope === "special" && !["national_special", "provincial_special"].includes(ch.doc_level)) return;
+          if (indState.decompScope === "provincial" && ch.doc_level !== "provincial_outline") return;
+          if (indState.decompScope === "quota" && !["regional_quota", "national_task"].includes(dl.decomp_type)) return;
           if (indState.catFilter !== "all" && p.category !== indState.catFilter) return;
           const q = indState.query.trim().toLowerCase();
           if (q && !`${p.metric_name} ${p.doc_name} ${ch.raw_name} ${ch.doc_name} ${dl.note}`.toLowerCase().includes(q)) return;
           if (!grouped.has(p.id)) grouped.set(p.id, { parent: p, items: [] });
           grouped.get(p.id).items.push({ link: dl, child: ch });
         });
-        const cardsHTML = [...grouped.values()].map(({ parent: p, items }) => `
-          <div class="decomp-card">
-            <div class="decomp-parent">
-              <div>
-                <span class="pill fw-badge-${p.doc_level}" style="margin-right:6px;">${escapeHTML(p.doc_level_short)}</span>
+        const parentIds = [...grouped.keys()];
+        const forceOpen = Boolean(indState.query.trim() || indState.decompScope !== "all" || indState.catFilter !== "all");
+        const subbarHTML = `<div class="decomp-subtabs">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="ind-preset-btn ${indState.decompScope === "all" ? "active" : ""}" onclick="indState.decompScope='all';renderIndicatorsView()">全部链路 (${decomps.length})</button>
+            <button type="button" class="ind-preset-btn ${indState.decompScope === "special" ? "active" : ""}" onclick="indState.decompScope='special';renderIndicatorsView()">国家 → 部委与地方专项 (${specialCnt})</button>
+            <button type="button" class="ind-preset-btn ${indState.decompScope === "provincial" ? "active" : ""}" onclick="indState.decompScope='provincial';renderIndicatorsView()">国家 → 省级纲要承接 (${provCntD})</button>
+            <button type="button" class="ind-preset-btn ${indState.decompScope === "quota" ? "active" : ""}" onclick="indState.decompScope='quota';renderIndicatorsView()">约束性配额与任务 (${quotaCnt})</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="mini-btn" onclick='setAllDecompOpen(true, ${JSON.stringify(parentIds)})'>展开全部 (${parentIds.length})</button>
+            <button type="button" class="mini-btn" onclick="setAllDecompOpen(false, [])">收起全部</button>
+          </div>
+        </div>`;
+        const cardsHTML = [...grouped.values()].map(({ parent: p, items }) => {
+          const isOpen = forceOpen || indState.expandedDecompIds.has(p.id);
+          return `<div class="decomp-card ${isOpen ? "open" : ""}">
+            <div class="decomp-parent" onclick="toggleDecompCard('${p.id}')">
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+                <span style="color:var(--ink-muted);font-size:11px;">${isOpen ? "▾" : "▸"}</span>
+                <span class="pill fw-badge-${p.doc_level}">${escapeHTML(p.doc_level_short)}</span>
                 <span class="decomp-parent-title">${escapeHTML(p.doc_name)} · ${escapeHTML(p.raw_name)}</span>
-                <span class="nat-pill ${p.nature === "约束性" ? "nat-bind" : "nat-exp"}" style="margin-left:6px;">${escapeHTML(p.nature)}</span>
+                <span class="nat-pill ${p.nature === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(p.nature)}</span>
+                <span class="chip" style="padding:1px 7px;font-size:11px;">${items.length} 条分解</span>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="ind-val-strong" style="font-size:15px;color:#b45309;">目标：${escapeHTML(p.display_target)}</span>
-                <button type="button" class="mini-btn" onclick="jumpFromIndicator(${p.doc_id},${p.article_seq})">定位母指标原文</button>
+              <div style="display:flex;align-items:center;gap:8px;" onclick="event.stopPropagation()">
+                <span class="ind-val-strong" style="font-size:14.5px;color:#b45309;">目标：${escapeHTML(p.display_target)}</span>
+                <button type="button" class="mini-btn" onclick="jumpFromIndicator(${p.doc_id},${p.article_seq})">母指标原文</button>
               </div>
             </div>
-            <div class="decomp-children">
+            ${isOpen ? `<div class="decomp-children">
               ${items.map(({ link, child: ch }) => `
                 <div class="decomp-child">
                   <div class="decomp-child-main">
                     <div>
-                      <span class="pill fw-badge-${ch.doc_level}" style="margin-right:5px;">${escapeHTML(ch.doc_level_short)}</span>
-                      <strong>${escapeHTML(ch.doc_name)}</strong> · ${escapeHTML(ch.raw_name)}
-                      <span class="cmp-pill cmp-${ch.cmp_status}" style="margin-left:5px;">${escapeHTML(DECOMP_TYPE_LABELS[link.decomp_type] || link.decomp_type)} · ${escapeHTML(ch.cmp_label)}</span>
+                      <span class="pill fw-badge-${ch.doc_level}" style="margin-right:4px;">${escapeHTML(ch.doc_level_short)}</span>
+                      <strong>${escapeHTML(ch.doc_name.replace("十五五规划纲要", "纲要").replace("十五五规划", "专项"))}</strong> · ${escapeHTML(ch.raw_name)}
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:2px;">
+                      <span class="cmp-pill cmp-${ch.cmp_status}">${escapeHTML(DECOMP_TYPE_LABELS[link.decomp_type] || link.decomp_type)} · ${escapeHTML(ch.cmp_label)}</span>
+                      <span class="ind-val-strong" style="font-size:12.5px;">${escapeHTML(ch.display_target)}</span>
                     </div>
                     <div class="decomp-note">${escapeHTML(link.note)}</div>
                   </div>
-                  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-                    <span class="ind-val-strong">${escapeHTML(ch.display_target)}</span>
-                    <button type="button" class="mini-btn primary" onclick="jumpFromIndicator(${ch.doc_id},${ch.article_seq})">定位原文</button>
-                  </div>
+                  <button type="button" class="mini-btn primary" onclick="jumpFromIndicator(${ch.doc_id},${ch.article_seq})">原文</button>
                 </div>`).join("")}
-            </div>
-          </div>`).join("");
-        bodyEl.innerHTML = `<div class="decomp-grid">${cardsHTML || `<div class="empty-state">暂无匹配的分解链路。</div>`}</div>`;
+            </div>` : ""}
+          </div>`;
+        }).join("");
+        bodyEl.innerHTML = `${subbarHTML}<div class="decomp-grid">${cardsHTML || `<div class="empty-state">暂无匹配的分解链路。</div>`}</div>`;
       } else {
         fEl.innerHTML = `
-          <select onchange="indState.docFilter=this.value;renderIndicatorsView()">
-            <option value="all">全部已入库文件</option>${docsInInd.map(x => `<option value="${x.id}" ${String(indState.docFilter) === String(x.id) ? "selected" : ""}>${escapeHTML(x.name)}</option>`).join("")}
+          <select onchange="indState.levelFilter=this.value;indState.docFilter='all';indState.ledgerLimit=50;renderIndicatorsView()">
+            <option value="all">全部层级</option>
+            <option value="national_outline" ${indState.levelFilter === "national_outline" ? "selected" : ""}>国家纲要</option>
+            <option value="national_special" ${indState.levelFilter === "national_special" ? "selected" : ""}>国家专项</option>
+            <option value="provincial_outline" ${indState.levelFilter === "provincial_outline" ? "selected" : ""}>省级纲要</option>
+            <option value="provincial_special" ${indState.levelFilter === "provincial_special" ? "selected" : ""}>省级专项</option>
           </select>
-          <select onchange="indState.catFilter=this.value;renderIndicatorsView()">
+          <select onchange="indState.docFilter=this.value;indState.ledgerLimit=50;renderIndicatorsView()">
+            <option value="all">全部已入库文件</option>${docsInInd.filter(x => indState.levelFilter === "all" || docById[x.id]?.framework === indState.levelFilter).map(x => `<option value="${x.id}" ${String(indState.docFilter) === String(x.id) ? "selected" : ""}>${escapeHTML(x.name)}</option>`).join("")}
+          </select>
+          <select onchange="indState.catFilter=this.value;indState.ledgerLimit=50;renderIndicatorsView()">
             <option value="all">全部大类</option>${cats.map(c => `<option value="${escapeHTML(c)}" ${indState.catFilter === c ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
           </select>
-          <select onchange="indState.natureFilter=this.value;renderIndicatorsView()">
-            <option value="all" ${indState.natureFilter === "all" ? "selected" : ""}>全部属性</option>
-            <option value="约束性" ${indState.natureFilter === "约束性" ? "selected" : ""}>约束性</option>
-            <option value="预期性" ${indState.natureFilter === "预期性" ? "selected" : ""}>预期性</option>
+          <select onchange="indState.cmpFilter=this.value;indState.ledgerLimit=50;renderIndicatorsView()">
+            <option value="all">全部对标结论</option>
+            <option value="higher" ${indState.cmpFilter === "higher" ? "selected" : ""}>高于国家</option>
+            <option value="aligned" ${indState.cmpFilter === "aligned" ? "selected" : ""}>与国家一致</option>
+            <option value="lower" ${indState.cmpFilter === "lower" ? "selected" : ""}>低于国家</option>
+            <option value="national_task" ${indState.cmpFilter === "national_task" ? "selected" : ""}>国家下达任务</option>
+            <option value="diff_caliber" ${indState.cmpFilter === "diff_caliber" ? "selected" : ""}>口径差异</option>
           </select>
-          <input type="search" value="${escapeHTML(indState.query)}" placeholder="搜索指标名或备注..." oninput="indState.query=this.value;renderIndicatorsView()" />`;
+          <select onchange="indState.ledgerSort=this.value;renderIndicatorsView()">
+            <option value="default" ${indState.ledgerSort === "default" ? "selected" : ""}>按标准指标序</option>
+            <option value="doc" ${indState.ledgerSort === "doc" ? "selected" : ""}>按所属文件序</option>
+            <option value="val_desc" ${indState.ledgerSort === "val_desc" ? "selected" : ""}>按目标值降序</option>
+          </select>
+          <input type="search" value="${escapeHTML(indState.query)}" placeholder="搜索指标名或备注..." oninput="indState.query=this.value;indState.ledgerLimit=50;renderIndicatorsView()" />`;
         const q = indState.query.trim().toLowerCase();
-        const filtered = recs.filter(r => (indState.docFilter === "all" || String(r.doc_id) === String(indState.docFilter))
+        let filtered = recs.filter(r => (indState.levelFilter === "all" || r.doc_level === indState.levelFilter)
+          && (indState.docFilter === "all" || String(r.doc_id) === String(indState.docFilter))
           && (indState.catFilter === "all" || r.category === indState.catFilter)
           && (indState.natureFilter === "all" || r.nature === indState.natureFilter)
+          && (indState.cmpFilter === "all" || r.cmp_status === indState.cmpFilter)
           && (!q || `${r.raw_name} ${r.metric_name} ${r.doc_name} ${r.note || ""}`.toLowerCase().includes(q)));
-        bodyEl.innerHTML = `<div class="ind-table-wrap"><table class="ind-table"><thead><tr><th>指标名称</th><th>所属文件</th><th>大类</th><th>2025基期</th><th>2030目标</th><th>年均/累计</th><th>属性</th><th>央地对标</th><th>出处</th></tr></thead><tbody>${filtered.map(r => `<tr>
+        if (indState.ledgerSort === "doc") filtered = filtered.slice().sort((a, b) => a.doc_id - b.doc_id || a.id.localeCompare(b.id));
+        else if (indState.ledgerSort === "val_desc") filtered = filtered.slice().sort((a, b) => (b.num_val ?? -1e9) - (a.num_val ?? -1e9));
+        const slice = filtered.slice(0, indState.ledgerLimit);
+        bodyEl.innerHTML = `<div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><span>共匹配 <strong>${filtered.length}</strong> / ${recs.length} 条核验指标</span><span>当前显示前 ${slice.length} 条</span></div>
+          <div class="ind-table-wrap"><table class="ind-table"><thead><tr><th>指标名称</th><th>所属文件</th><th>大类</th><th>2025基期</th><th>2030目标</th><th>年均/累计</th><th>属性</th><th>央地对标</th><th>出处</th></tr></thead><tbody>${slice.map(r => `<tr>
           <td><div style="font-weight:600;">${escapeHTML(r.raw_name)}</div>${r.note ? `<div class="ind-cell-sub">${escapeHTML(r.note)}</div>` : ""}</td>
           <td style="white-space:nowrap;"><span class="pill fw-badge-${r.doc_level}" style="margin-right:4px;">${escapeHTML(r.doc_level_short)}</span>${escapeHTML(r.doc_name)}</td>
           <td style="white-space:nowrap;">${escapeHTML(r.category)}</td>
@@ -2237,15 +2399,22 @@
           <td><span class="nat-pill ${r.nature === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(r.nature)}</span></td>
           <td><span class="cmp-pill cmp-${r.cmp_status}">${escapeHTML(r.cmp_label)}</span></td>
           <td><button type="button" class="mini-btn primary" onclick="jumpFromIndicator(${r.doc_id},${r.article_seq})">原文</button></td>
-        </tr>`).join("") || `<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--ink-muted);">暂无匹配指标。</td></tr>`}</tbody></table></div>`;
+        </tr>`).join("") || `<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--ink-muted);">暂无匹配指标。</td></tr>`}</tbody></table></div>
+        ${filtered.length > indState.ledgerLimit ? `<div style="text-align:center;margin-top:10px;"><button type="button" class="toggle-btn active" onclick="indState.ledgerLimit+=80;renderIndicatorsView()">展开更多（剩余 ${filtered.length - indState.ledgerLimit} 条）</button></div>` : ""}`;
       }
 
       const covEl = document.getElementById("indCoverageBox");
       if (covEl) {
-        const cov = IND_DATA.coverage_notes || [];
-        const stMap = { complete: "✓ 完整", partial: "◐ 专项样本", missing_table: "⏳ 指标表待补源", omitted: "⚠ 公报删减", pending_ocr: "⏳ 扫描件待补" };
-        covEl.innerHTML = `<strong>数据覆盖与口径说明（${escapeHTML(IND_DATA.cycle_label || "十五五")} · 更新于 ${escapeHTML(IND_DATA.updated_at || "")}）：</strong>` +
-          `<div class="ind-cov-list">${cov.map(c => `<span class="chip" title="${escapeHTML(c.note)}">${escapeHTML(stMap[c.status] || c.status)} · ${escapeHTML(c.doc_name)}</span>`).join("")}</div>`;
+        const completeList = cov.filter(c => c.status === "complete");
+        const partialList = cov.filter(c => c.status === "partial");
+        const pendingList = cov.filter(c => !["complete", "partial"].includes(c.status));
+        const stMap = { complete: "✓ 完整", partial: "◐ 正文核心", missing_table: "⏳ 官网未附表", omitted: "⚠ 公报删减", pending_ocr: "⏳ 扫描件待补" };
+        covEl.innerHTML = `<details><summary><span>📌 数据覆盖与口径说明（${escapeHTML(IND_DATA.cycle_label || "十五五")} · 完整表 ${completeList.length} 件 / 正文提取 ${partialList.length} 件 / 待补源 ${pendingList.length} 件）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">点击展开明细 ▾</span></summary>
+          <div class="ind-cov-groups">
+            <div><strong>✓ 完整指标表（${completeList.length}）：</strong><div class="ind-cov-list">${completeList.map(c => `<span class="chip" title="${escapeHTML(c.note)}">${escapeHTML(c.doc_name)}</span>`).join("")}</div></div>
+            <div><strong>◐ 正文提取核心指标（${partialList.length}）：</strong><div class="ind-cov-list">${partialList.map(c => `<span class="chip" title="${escapeHTML(c.note)}">${escapeHTML(c.doc_name)}</span>`).join("")}</div></div>
+            <div><strong>⏳ 待补源 / 删减 / 扫描件（${pendingList.length}）：</strong><div class="ind-cov-list">${pendingList.map(c => `<span class="chip" title="${escapeHTML(c.note)}">${escapeHTML(stMap[c.status] || c.status)} · ${escapeHTML(c.doc_name)}</span>`).join("")}</div></div>
+          </div></details>`;
       }
     }
 
