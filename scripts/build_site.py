@@ -262,6 +262,17 @@ def main() -> None:
                             f"体系依据：{ol['name']}承接{adv['name']}编制",
                             art_pair(ol, f"体系依据：同省规划纲要承接《{adv['title']}》编制"))
 
+        # 国家纲要 → 国家级专项（仅补录未通过序言明示命中的档案待补件）
+        for sp in by_level.get("national_special", []):
+            if national_outline and (national_outline["id"], sp["id"]) not in edges:
+                note = ("待核实：扫描版全文未提取，依据国家级专项规划属性承接国家纲要"
+                        if sp["status_full"] == "archive"
+                        else f"体系依据：国家级专项规划承接《{national_outline['name']}》")
+                upsert_edge(national_outline["id"], sp["id"], "basis", "L1", 90, note,
+                            {"from_art_no": "档案" if sp["status_full"] == "archive" else "序言",
+                             "from_seq": 0 if sp["status_full"] == "archive" else 1,
+                             "to_art_no": "全文", "to_seq": 1, "note": note})
+
         # 省级纲要 → 省级专项（仅补录未通过序言明示命中的档案待补件）
         for sp in by_level.get("provincial_special", []):
             ol = by_region_outline.get(sp.get("region"))

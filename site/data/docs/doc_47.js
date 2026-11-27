@@ -1,0 +1,1 @@
+window.__fiveplanDocLoaded&&window.__fiveplanDocLoaded(47,{"id":47,"preamble":[],"articles":[]});

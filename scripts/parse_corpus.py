@@ -7,6 +7,7 @@ effective/issuer/doc_no/events/preamble/articles/sections/file/id/versions），
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 from pathlib import Path
@@ -220,11 +221,17 @@ def _html_table_to_md(table_html: str) -> str:
 def html_to_text(path: Path) -> str:
     h = path.read_text(encoding="utf-8", errors="ignore")
     h = re.sub(r"<script[^>]*>.*?</script>|<style[^>]*>.*?</style>", "", h, flags=re.S | re.I)
-    # 将 HTML <table> 转为结构化 Markdown 表格，避免拍平乱码
-    h = re.sub(r"<table\b[^>]*>.*?</table>", lambda m: _html_table_to_md(m.group(0)), h, flags=re.S | re.I)
-    h = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</h[1-6]>", "\n", h, flags=re.I)
-    h = re.sub(r"<[^>]+>", "\n", h)
-    h = h.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+    # 仅将纯数据表格转为 Markdown 表格，跳过页面布局外层 <table>
+    def _repl_table(m):
+        s = m.group(0)
+        if len(s) > 30000 or "<table" in s[6:].lower() or "第一篇" in s or "第一章" in s:
+            return s
+        return _html_table_to_md(s)
+    h = re.sub(r"<table\b[^>]*>.*?</table>", _repl_table, h, flags=re.S | re.I)
+    h = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</h[1-6]>|</section>|</article>|</tr>", "\n", h, flags=re.I)
+    h = re.sub(r"<[^>]+>", "", h)
+    h = html.unescape(h)
+    h = h.replace("\u200b", "").replace("\ufeff", "").replace("\u2002", " ").replace("\u2003", " ").replace("\xa0", " ")
     h = re.sub(r"[ \t\u3000]+", " ", h)
     h = re.sub(r"\n{2,}", "\n", h)
     return clean_pua(h)
@@ -271,7 +278,7 @@ def clean_lines(text: str) -> list[str]:
         ln = re.sub(r"^[—–-]\s*[\d０-９]+\s*[—–-]$", "", ln)  # 横线页码
         ln = re.sub(r"^[—–-]{1,2}$", "", ln)               # 山东等 PDF 孤立页码横线
         ln = re.sub(r"^[IVXivx]+$", "", ln)               # 罗马页码
-        ln = re.sub(r"[.．…]{2,}\s*[\d０-９]{1,4}\s*$", "", ln)  # 目录点线页码尾巴
+        ln = re.sub(r"[.．…·]{2,}\s*[\d０-９]{1,4}\s*$", "", ln)  # 目录点线页码尾巴
         out.append(ln)
     return out
 
@@ -366,9 +373,48 @@ def split_by_pattern(lines: list[str], head_re: re.Pattern, group_re: re.Pattern
     return preamble, units
 
 
-def parse_pianzhang(text: str) -> tuple[str, list[dict]]:
-    """篇-章体：篇为 group，章为单元。兼容同行/分行标题并合并硬换行。"""
+def parse_pianzhang(text: str, per_pian: bool = False) -> tuple[str, list[dict]]:
+    """篇-章体：篇为 group，章为单元。per_pian=True 适配各篇独立从第一章起编的文本（如北京）。"""
     lines = clean_lines(text)
+    if per_pian:
+        preamble, arts = [], []
+        cur_g, cur_no, cur_ti, cur_buf = "", "", "", []
+        seq = 0
+        def _flush():
+            nonlocal cur_no, cur_ti, cur_buf, seq
+            if cur_no and "\n".join(cur_buf).strip():
+                seq += 1
+                arts.append({
+                    "no": norm_ws(cur_no), "num": seq, "sub": "", "title": norm_ws(cur_ti),
+                    "text": merge_wrapped_lines("\n".join(cur_buf)), "group": norm_ws(cur_g),
+                    "path": [norm_ws(cur_g)] if cur_g else [], "kind": "article",
+                })
+            cur_no, cur_ti, cur_buf = "", "", []
+        for ln in lines:
+            t = norm_ws(ln)
+            if not t:
+                if cur_no:
+                    cur_buf.append("")
+                continue
+            if PIAN_RE.match(t):
+                _flush()
+                cur_g = t
+                continue
+            hm = ZHANG_RE.match(t)
+            if hm:
+                _flush()
+                cur_no = t
+                cur_ti = hm.group(2).strip()
+                continue
+            if cur_no and not cur_ti:
+                cur_ti = t
+                continue
+            if cur_no:
+                cur_buf.append(ln)
+            else:
+                preamble.append(t)
+        _flush()
+        return merge_wrapped_lines("\n".join(preamble)), arts
     preamble, units = split_by_pattern(
         lines, ZHANG_RE, PIAN_RE,
         key_fn=lambda no: f"ch_{cn2int(re.match(r'^第([' + CN_NUM + r']+)章', no).group(1))}",
@@ -671,6 +717,178 @@ def main() -> None:
         "", [],
         {"name": "广东省人民政府公报2026年第25期", "url": "https://www.gd.gov.cn/zwgk/gongbao/2026/25/content/post_4981231.html", "collected": "2026-11-26", "note": "待核实／待补充：官方仅提供扫描版PDF（17页无文本层），全文待补充；档案信息（文号、印发时间、发布机构）完整"},
     )
+
+    # ---------- 14-23. 第一批国家级与部委行业“十五五”专项规划 ----------
+    def norm_sp_txt(s: str) -> str:
+        s = re.sub(r"([一二三四五六七八九十]{1,2})\s*\n\s*、", r"\1、", s)
+        s = re.sub(r"([一二三四五六七八九十]{1,2}、)\s+", r"\1", s)
+        s = re.sub(r"(?<!\n)(一、总体要求)", r"\n\1", s)
+        return s
+
+    batch1_html = [
+        ("national-special-city-update", "城市更新“十五五”规划", "城市更新十五五规划", "国发〔2026〕12号",
+         "国务院", "2026-05-22", "region_urban", "plan15_sp_city_update.html",
+         r"城市是现代化建设的重要载体", r"附件：|扫一扫|网站标识码",
+         {"name": "国家发展改革委（国家级专项规划专栏）", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407863.html", "collected": "2026-11-26", "note": "国务院2026年5月22日印发（国发〔2026〕12号）；序言明示根据国家十五五规划纲要制定"}),
+        ("national-special-employment", "实施就业优先战略“十五五”规划", "就业优先十五五规划", "国发〔2026〕16号",
+         "国务院", "2026-06-11", "livelihood", "plan15_sp_employment.html",
+         r"就业是最基本的民生", r"附件：|扫一扫|网站标识码",
+         {"name": "国家发展改革委（国家级专项规划专栏）", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407864.html", "collected": "2026-11-26", "note": "国务院2026年6月11日印发（国发〔2026〕16号）；序言明示根据国家十五五规划纲要制定"}),
+        ("national-special-education", "教育发展“十五五”规划", "教育发展十五五规划", "",
+         "国务院", "2026-06-22", "tech_edu", "plan15_sp_education.html",
+         r"为加快建设教育强国", r"附件：|扫一扫|网站标识码",
+         {"name": "国家发展改革委（国家级专项规划专栏）", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407868.html", "collected": "2026-11-26", "note": "国务院2026年6月22日印发（官方标注本文有删减）；序言明示根据国家十五五规划纲要制定"}),
+        ("national-special-health", "国民健康“十五五”规划", "国民健康十五五规划", "",
+         "国务院", "2026-07-07", "livelihood", "plan15_sp_health.html",
+         r"为实施健康优先发展战略", r"附件：|扫一扫|网站标识码",
+         {"name": "国家发展改革委（国家级专项规划专栏）", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407866.html", "collected": "2026-11-26", "note": "国务院2026年7月7日印发（官方标注本文有删减）；序言明示根据国家十五五规划纲要制定"}),
+        ("national-special-agri", "加快农业农村现代化“十五五”规划", "农业农村现代化十五五规划", "",
+         "国务院", "2026-05-26", "economy", "plan15_sp_agri.html",
+         r"农业农村现代化关系中国式现代化全局", r"机关子站|直属单位网站|扫一扫|分享到|【打印】|承办单位|网站识别码|京公网安备|网站保留所有权|相关链接|附件：|（来源：|主办单位",
+         {"name": "农业农村部（转载国务院印发）", "url": "https://jdjcs.moa.gov.cn/zcwj/202609/t20260917_6487744.htm", "collected": "2026-11-26", "note": "国务院2026年5月26日印发（官方标注本文有删减）；序言明示根据国家十五五规划纲要制定"}),
+    ]
+    for src_id, title, name, doc_no, issuer, pub, dept, fname, s_pat, e_pat, src in batch1_html:
+        txt = html_to_text(RAW / fname)
+        txt = norm_sp_txt(cut(txt, s_pat, e_pat))
+        pre, arts = parse_bignumber(txt)
+        add(
+            {
+                "src_id": src_id, "level": "national_special", "title": title, "name": name,
+                "publish": pub, "effective": "2026", "issuer": issuer, "doc_no": doc_no,
+                "events": [{"date": pub, "event": f"{issuer}印发{f'（{doc_no}）' if doc_no else ''}"}],
+                "department": dept, "file": fname,
+            },
+            pre, arts, src,
+        )
+
+    batch1_pdf = [
+        ("national-special-energy", "新型能源体系建设“十五五”规划", "新型能源体系十五五规划", "发改能源〔2026〕884号",
+         "国家发展改革委、国家能源局", "2026-06-13", "ecology", "plan15_sp_energy.txt",
+         {"name": "国家发展改革委（官方PDF）", "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202606/t20260625_1406079.html", "collected": "2026-11-26", "note": "17页官方PDF全文提取；序言明示根据国家十五五规划纲要制定，含能源主要指标专栏"}),
+        ("national-special-power", "新型电力系统建设“十五五”规划", "新型电力系统十五五规划", "发改能源〔2026〕942号",
+         "国家发展改革委、国家能源局", "2026-08-03", "ecology", "plan15_sp_power.txt",
+         {"name": "国家发展改革委（官方PDF）", "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202608/t20260803_1406883.html", "collected": "2026-11-26", "note": "18页官方PDF全文提取；序言明示依据《国家纲要》和《新型能源体系建设“十五五”规划》编制"}),
+        ("national-special-renew", "可再生能源发展“十五五”规划", "可再生能源十五五规划", "发改能源〔2026〕1067号",
+         "国家发展改革委、国家能源局", "2026-07-23", "ecology", "plan15_sp_renew.txt",
+         {"name": "国家发展改革委（官方PDF）", "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202607/t20260723_1406641.html", "collected": "2026-11-26", "note": "22页官方PDF全文提取；序言明示根据国家十五五规划纲要制定，含可再生能源主要目标专栏"}),
+        ("national-special-sme", "促进中小企业发展“十五五”规划", "中小企业发展十五五规划", "",
+         "工业和信息化部、国家发展改革委、科技部、财政部等十部门", "2026-09-23", "economy", "plan15_sp_sme.txt",
+         {"name": "福建省工信厅（转载十部门官方PDF）", "url": "https://gxt.fujian.gov.cn/jdhy/zxzcfg/gjzcfg/202609/t20260923_7217236.htm", "collected": "2026-11-26", "note": "17页官方PDF全文提取；工信部、发改委、科技部、财政部等十部门联合印发"}),
+    ]
+    for src_id, title, name, doc_no, issuer, pub, dept, fname, src in batch1_pdf:
+        txt = norm_sp_txt((RAW / fname).read_text(encoding="utf-8", errors="ignore"))
+        pre, arts = parse_bignumber(txt)
+        add(
+            {
+                "src_id": src_id, "level": "national_special", "title": title, "name": name,
+                "publish": pub, "effective": "2026", "issuer": issuer, "doc_no": doc_no,
+                "events": [{"date": pub, "event": f"{issuer}印发{f'（{doc_no}）' if doc_no else ''}"}],
+                "department": dept, "file": fname,
+            },
+            pre, arts, src,
+        )
+
+    # 23. 工业绿色低碳发展“十五五”规划（中国政府网 PDF 为扫描件无文本层，先建档案条目）
+    add(
+        {
+            "src_id": "national-special-ind-green", "level": "national_special",
+            "title": "工业绿色低碳发展“十五五”规划",
+            "name": "工业绿色低碳十五五规划", "publish": "2026-07-31", "effective": "2026",
+            "issuer": "工业和信息化部", "doc_no": "工信部规〔2026〕169号",
+            "events": [{"date": "2026-07-31", "event": "工业和信息化部印发（工信部规〔2026〕169号）"}],
+            "department": "economy", "file": "plan15_sp_ind_green.pdf",
+        },
+        "", [],
+        {"name": "中国政府网／黑龙江省政府网", "url": "https://www.hlj.gov.cn/hljzqc/c100116/202607/c00_31963387.shtml", "collected": "2026-11-26", "note": "待核实／待补充：中国政府网所附PDF（14页）为扫描件无文本层，档案信息完整，正文待补充"},
+    )
+
+    # ---------- 24-31. 第二批重点省市“十五五”规划纲要（全文收录） ----------
+    focus_prov = [
+        ("北京", "provincial-outline-bjs", "plan15_bj.pdf", "北京市国民经济和社会发展第十五个五年规划纲要",
+         "", "北京市人民政府", "2026-04-08", True, r"第一篇\s*锚定发展目标", None, 2,
+         [{"date": "2026-01-29", "event": "北京市第十六届人民代表大会第四次会议批准"}],
+         {"name": "北京市人民政府网（官方PDF）", "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202604/t20260407_4576089.html", "collected": "2026-11-26", "note": "162页官方PDF全文提取；2026年1月29日市十六届人大四次会议批准"},),
+        ("湖北", "provincial-outline-hbs", "plan15_hb.html", "湖北省国民经济和社会发展第十五个五年规划纲要",
+         "", "湖北省人民政府", "2026-04-23", False, r"目\s*录", r"编辑：|责编：|扫一扫在手机上查看", 1,
+         [{"date": "2026-04-23", "event": "湖北省人民政府门户网站公布全文"}],
+         {"name": "湖北省人民政府门户网站", "url": "https://www.hubei.gov.cn/zwgk/hbyw/hbywqb/202604/t20260423_5920799.shtml", "collected": "2026-11-26", "note": "官方全文页"},),
+        ("福建", "provincial-outline-fjs", "plan15_fj.html", "福建省国民经济和社会发展第十五个五年规划纲要",
+         "", "福建省人民政府", "2026-03-20", False, r"目\s*录", r"//免责声明//|地址：|主办单位：|福建投资促进网", 1,
+         [{"date": "2026-01-31", "event": "福建省第十四届人民代表大会第四次会议批准"}],
+         {"name": "福建省商务厅（福建投资促进网）", "url": "https://fdi.swt.fujian.gov.cn/regulations-show-29943.html", "collected": "2026-11-26", "note": "2026年1月31日省十四届人大四次会议批准，2026年3月20日公布全文"},),
+        ("湖南", "provincial-outline-hns", "plan15_hn.pdf", "湖南省国民经济和社会发展第十五个五年规划纲要",
+         "湘政发〔2026〕4号", "湖南省人民政府", "2026-03-26", False, r"目\s*录", None, 1,
+         [{"date": "2026-02-07", "event": "湖南省第十四届人民代表大会第四次会议批准"}, {"date": "2026-03-26", "event": "湖南省人民政府印发（湘政发〔2026〕4号）"}],
+         {"name": "湖南省人民政府（上交所地方债披露官方PDF）", "url": "https://www.hunan.gov.cn/hnszf/xxgk/wjk/szfwj/202604/t20260412_33952633.html", "collected": "2026-11-26", "note": "181页官方PDF全文提取；2026年2月7日省十四届人大四次会议批准，湘政发〔2026〕4号印发"},),
+        ("安徽", "provincial-outline-ahs", "plan15_ah.html", "安徽省国民经济和社会发展第十五个五年规划纲要",
+         "皖政〔2026〕18号", "安徽省人民政府", "2026-03-26", False, r"安徽省国民经济和社会发展\s*第十五个五年规划纲要", r"扫一扫在手机打开当前页|文件下载|皖政〔2026〕18号\.doc|网站使用帮助", 1,
+         [{"date": "2026-02-09", "event": "安徽省第十四届人民代表大会第四次会议批准"}, {"date": "2026-03-14", "event": "安徽省人民政府印发（皖政〔2026〕18号）"}],
+         {"name": "安徽省人民政府网", "url": "https://www.ah.gov.cn/public/1681/565524281.html", "collected": "2026-11-26", "note": "官方全文页；2026年2月9日省十四届人大四次会议批准，皖政〔2026〕18号印发"},),
+        ("河北", "provincial-outline-hes", "plan15_he.html", "河北省国民经济和社会发展第十五个五年规划纲要",
+         "", "河北省人民政府", "2026-04-28", False, r"目\s*录", r"首页\s*｜\s*关于本站|冀ICP备", 1,
+         [{"date": "2026-04-28", "event": "河北省人民政府网站公布全文"}],
+         {"name": "河北省审计厅（转载河北省人民政府网站）", "url": "http://sjt.hebei.gov.cn/m/c/i/357677", "collected": "2026-11-26", "note": "官方全文页"},),
+        ("重庆", "provincial-outline-cqs", "plan15_cq.html", "重庆市国民经济和社会发展第十五个五年规划纲要",
+         "渝府发〔2026〕7号", "重庆市人民政府", "2026-02-12", False, r"第一篇\s*承前启后", r"附件：名词解释|附件\s*\n\s*名\s*词\s*解\s*释|重庆市文学艺术界联合会", 2,
+         [{"date": "2026-02-12", "event": "重庆市人民政府印发（渝府发〔2026〕7号）"}],
+         {"name": "重庆市人民政府（重庆文联官网全文转载）", "url": "http://www.cqwl.org/web/article/2026/02/26/1476645218500632576/web/content_1476645218500632576.html", "collected": "2026-11-26", "note": "重庆市第六届人民代表大会第四次会议批准，渝府发〔2026〕7号印发"},),
+        ("陕西", "provincial-outline-sns", "plan15_sn.html", "陕西省国民经济和社会发展第十五个五年规划纲要",
+         "", "陕西省人民政府", "2026-04-02", False, r"（2026年1月31日陕西省第十四届人民代表大会第四次会议批准）", r"精彩推荐|更多推荐|下拉更多推荐|©\s*CNWEST", 1,
+         [{"date": "2026-01-31", "event": "陕西省第十四届人民代表大会第四次会议批准"}, {"date": "2026-04-02", "event": "陕西省人民政府印发"}],
+         {"name": "西部网（转载陕西日报官方全文）", "url": "http://m.cnwest.com/sxxw/a/2026/04/16/23336675.html", "collected": "2026-11-26", "note": "2026年1月31日省十四届人大四次会议批准，2026年4月2日省政府印发"},),
+    ]
+    for region, src_id, fname, title, doc_no, issuer, pub, per_pian, s_pat, e_pat, nth, events, src in focus_prov:
+        raw_txt = read_pdf_or_txt(fname) if fname.endswith(".pdf") else html_to_text(RAW / fname)
+        pre_extra = ""
+        if region == "北京":
+            m_pre = re.search(r"序\s*言(.*?)目\s*录", raw_txt, re.S)
+            if m_pre:
+                pre_extra = merge_wrapped_lines(m_pre.group(1))
+        body_txt = cut(raw_txt, s_pat, e_pat, nth=nth)
+        pre, arts = parse_pianzhang(body_txt, per_pian=per_pian)
+        if pre_extra:
+            pre = pre_extra
+        add(
+            {
+                "src_id": src_id, "level": "provincial_outline", "department": "comprehensive",
+                "title": title, "name": f"{region}十五五规划纲要", "doc_no": doc_no,
+                "issuer": issuer, "publish": pub, "effective": "2026",
+                "events": events, "region": region, "file": fname,
+            },
+            pre, arts, src,
+        )
+
+    # ---------- 32-47. 其余16省区市“十五五”规划纲要（档案卡片占位，确保全国31省市完整覆盖） ----------
+    archive_prov = [
+        ("天津", "provincial-outline-tjs", "天津市国民经济和社会发展第十五个五年规划纲要", "天津市人民政府", "https://www.tj.gov.cn/"),
+        ("辽宁", "provincial-outline-lns", "辽宁省国民经济和社会发展第十五个五年规划纲要", "辽宁省人民政府", "https://www.ln.gov.cn/"),
+        ("吉林", "provincial-outline-jls", "吉林省国民经济和社会发展第十五个五年规划纲要", "吉林省人民政府", "https://www.jl.gov.cn/"),
+        ("黑龙江", "provincial-outline-hljs", "黑龙江省国民经济和社会发展第十五个五年规划纲要", "黑龙江省人民政府", "https://www.hlj.gov.cn/"),
+        ("山西", "provincial-outline-sxs", "山西省国民经济和社会发展第十五个五年规划纲要", "山西省人民政府", "https://www.shanxi.gov.cn/"),
+        ("内蒙古", "provincial-outline-nmg", "内蒙古自治区国民经济和社会发展第十五个五年规划纲要", "内蒙古自治区人民政府", "https://www.nmg.gov.cn/"),
+        ("江西", "provincial-outline-jxs", "江西省国民经济和社会发展第十五个五年规划纲要", "江西省人民政府", "https://www.jiangxi.gov.cn/"),
+        ("广西", "provincial-outline-gxz", "广西壮族自治区国民经济和社会发展第十五个五年规划纲要", "广西壮族自治区人民政府", "https://www.gxzf.gov.cn/"),
+        ("海南", "provincial-outline-his", "海南省国民经济和社会发展第十五个五年规划纲要", "海南省人民政府", "https://www.hainan.gov.cn/"),
+        ("贵州", "provincial-outline-gzs", "贵州省国民经济和社会发展第十五个五年规划纲要", "贵州省人民政府", "https://www.guizhou.gov.cn/"),
+        ("云南", "provincial-outline-yns", "云南省国民经济和社会发展第十五个五年规划纲要", "云南省人民政府", "https://www.yn.gov.cn/"),
+        ("西藏", "provincial-outline-xzz", "西藏自治区国民经济和社会发展第十五个五年规划纲要", "西藏自治区人民政府", "https://www.xizang.gov.cn/"),
+        ("甘肃", "provincial-outline-gss", "甘肃省国民经济和社会发展第十五个五年规划纲要", "甘肃省人民政府", "https://www.gansu.gov.cn/"),
+        ("青海", "provincial-outline-qhs", "青海省国民经济和社会发展第十五个五年规划纲要", "青海省人民政府", "https://www.qinghai.gov.cn/"),
+        ("宁夏", "provincial-outline-nxz", "宁夏回族自治区国民经济和社会发展第十五个五年规划纲要", "宁夏回族自治区人民政府", "https://www.nx.gov.cn/"),
+        ("新疆", "provincial-outline-xjz", "新疆维吾尔自治区国民经济和社会发展第十五个五年规划纲要", "新疆维吾尔自治区人民政府", "https://www.xinjiang.gov.cn/"),
+    ]
+    for region, src_id, title, issuer, url in archive_prov:
+        add(
+            {
+                "src_id": src_id, "level": "provincial_outline", "department": "comprehensive",
+                "title": title, "name": f"{region}十五五规划纲要", "doc_no": "",
+                "issuer": issuer, "publish": "2026", "effective": "2026",
+                "events": [{"date": "2026", "event": f"{region}“十五五”规划纲要建档（非重点省市，全文待后续按需补充）"}],
+                "region": region, "file": "",
+            },
+            "", [],
+            {"name": f"{issuer}门户网站", "url": url, "collected": "2026-11-26", "note": "非重点省市档案占位：待后续按需补充全文；已纳入全国31省市完整台账"},
+        )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = {"cycles": CYCLES, "levels": LEVELS, "departments": DEPARTMENTS, "docs": docs}
