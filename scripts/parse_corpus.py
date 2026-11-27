@@ -890,6 +890,79 @@ def main() -> None:
             {"name": f"{issuer}门户网站", "url": url, "collected": "2026-11-26", "note": "非重点省市档案占位：待后续按需补充全文；已纳入全国31省市完整台账"},
         )
 
+    # ---------- 48-58. 第二批国家级与部委行业“十五五”专项规划（11件全文，补齐数字/开放/安全等全部9领域） ----------
+    batch2_html = [
+        ("national-special-emergency", "现代化应急体系建设“十五五”规划", "现代化应急体系十五五规划", "国发〔2026〕15号",
+         "国务院", "2026-05-30", "security", "plan15_sp_emergency.html",
+         r"为扎实做好安全生产", r"附件：|排行榜|扫一扫",
+         {"name": "国家发展改革委（国家级专项规划专栏）", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407861.html", "collected": "2026-11-26", "note": "国务院2026年5月30日印发（国发〔2026〕15号）；序言明示根据国家十五五规划纲要制定"}),
+        ("national-special-beautiful", "美丽中国建设“十五五”规划", "美丽中国建设十五五规划", "国发〔2026〕20号",
+         "国务院", "2026-06-21", "ecology", "plan15_sp_beautiful.html",
+         r"“十五五”时期是美丽中国建设", r"附件：|排行榜|扫一扫",
+         {"name": "国家发展改革委（国家级专项规划专栏）", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407867.html", "collected": "2026-11-26", "note": "国务院2026年6月21日印发（国发〔2026〕20号）；序言明示根据国家十五五规划纲要制定"}),
+        ("national-special-carbon", "“十五五”碳达峰行动方案", "十五五碳达峰行动方案", "国发〔2026〕22号",
+         "国务院", "2026-07-05", "ecology", "plan15_sp_carbon.html",
+         r"“十五五”时期是实现碳达峰的关键期", r"温馨提示|主办单位|扫一扫|网站标识码",
+         {"name": "生态环境部（转载国务院印发）", "url": "https://www.mee.gov.cn/zcwj/gwywj/202607/t20260714_1161655.shtml", "collected": "2026-11-26", "note": "国务院2026年7月5日印发（国发〔2026〕22号）；含2030年碳达峰与新能源核心约束性及预期性量化目标"}),
+        ("national-special-tourism", "旅游强国建设“十五五”规划", "旅游强国建设十五五规划", "文旅资源发〔2026〕42号",
+         "文化和旅游部（国务院同意）", "2026-07-06", "economy", "plan15_sp_tourism.html",
+         r"为贯彻落实党中央、国务院决策部署，加快建设旅游强国", r"责任编辑|新华网版权|纠错|分享到",
+         {"name": "新华网（转载文化和旅游部印发全文）", "url": "https://www.xinhuanet.com/culture/20260713/7017938c7be547eab43109bdd495bd0f/c.html", "collected": "2026-11-26", "note": "国务院同意，文旅部2026年7月6日印发（文旅资源发〔2026〕42号）；含2030年国内及入境旅游量化目标"}),
+        ("national-special-disability", "残疾人保障和发展“十五五”规划", "残疾人保障发展十五五规划", "残工委发〔2026〕4号",
+         "国务院残疾人工作委员会", "2026-07-01", "livelihood", "plan15_sp_disability.html",
+         r"残疾人是推进中国式现代化的重要力量", r"附件：|排行榜|扫一扫",
+         {"name": "国家发展改革委（国家级专项规划专栏）", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407872.html", "collected": "2026-11-26", "note": "国务院同意，2026年7月1日印发（残工委发〔2026〕4号）；序言明示根据国家十五五规划纲要制定"}),
+        ("national-special-cdc", "疾病预防控制“十五五”规划", "疾病预防控制十五五规划", "国疾控规财发〔2026〕17号",
+         "国家疾控局等部门（国务院批复）", "2026-07-21", "livelihood", "plan15_sp_cdc.html",
+         r"为推动疾控事业高质量发展", r"附件：|排行榜|扫一扫",
+         {"name": "国家发展改革委（国家级专项规划专栏）", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407871.html", "collected": "2026-11-26", "note": "国务院批复同意（国函〔2026〕69号），2026年7月21日印发"}),
+        ("national-special-tcm", "中医药振兴发展“十五五”规划", "中医药振兴发展十五五规划", "国中医药规财发〔2026〕8号",
+         "国家中医药局、国家发展改革委（国务院批复）", "2026-07-16", "livelihood", "plan15_sp_tcm.html",
+         r"为贯彻落实党中央、国务院关于中医药工作的决策部署", r"附件：|排行榜|扫一扫",
+         {"name": "国家发展改革委（国家级专项规划专栏）", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407869.html", "collected": "2026-11-26", "note": "国务院批复同意（国函〔2026〕71号），2026年7月16日印发"}),
+        ("national-special-transport-hub", "综合交通枢纽发展“十五五”规划", "综合交通枢纽十五五规划", "交规划发〔2026〕118号",
+         "交通运输部、国家发展改革委、财政部等八部门", "2026-10-23", "region_urban", "plan15_sp_transport_hub.html",
+         r"为贯彻落实党中央、国务院|根据《中华人民共和国国民经济和社会发展第十五个五年规划纲要》", r"相关文档|联系我们|主办单位:交通运输部",
+         {"name": "交通运输部官网", "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202610/t20261023_4226569.html", "collected": "2026-11-26", "note": "交通运输部、发改委、财政部等八部门2026年10月23日联合印发（交规划发〔2026〕118号）"}),
+    ]
+    for src_id, title, name, doc_no, issuer, pub, dept, fname, s_pat, e_pat, src in batch2_html:
+        txt = html_to_text(RAW / fname)
+        txt = norm_sp_txt(cut(txt, s_pat, e_pat))
+        pre, arts = parse_bignumber(txt)
+        add(
+            {
+                "src_id": src_id, "level": "national_special", "title": title, "name": name,
+                "publish": pub, "effective": "2026", "issuer": issuer, "doc_no": doc_no,
+                "events": [{"date": pub, "event": f"{issuer}印发（{doc_no}）"}],
+                "department": dept, "file": fname,
+            },
+            pre, arts, src,
+        )
+
+    batch2_pdf = [
+        ("national-special-sports", "体育强国建设“十五五”规划", "体育强国建设十五五规划", "体发字〔2026〕1号",
+         "国家体育总局（国务院同意）", "2026-07-08", "livelihood", "plan15_sp_sports.txt",
+         {"name": "国家体育总局／国家发展改革委", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407873.html", "collected": "2026-11-26", "note": "17页官方PDF全文提取；国务院同意，体育总局2026年7月8日印发（体发字〔2026〕1号）"}),
+        ("national-special-service-trade", "服务贸易发展“十五五”规划", "服务贸易发展十五五规划", "商服贸发〔2026〕212号",
+         "商务部、中央宣传部、中央网信办等八部门", "2026-11-19", "opening", "plan15_sp_service_trade.txt",
+         {"name": "商务部（武汉市商务局转载官方PDF）", "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202611/t20261127_2885692.shtml", "collected": "2026-11-26", "note": "24页官方PDF全文提取；商务部等八部门2026年11月19日印发（商服贸发〔2026〕212号），填补开放合作领域国家专项"}),
+        ("national-special-ict", "信息通信行业发展“十五五”规划", "信息通信行业十五五规划", "工信部规〔2026〕188号",
+         "工业和信息化部", "2026-08-12", "digital", "plan15_sp_ict.txt",
+         {"name": "工业和信息化部（国家科技成果网转载官方PDF）", "url": "https://www.ncsti.gov.cn/zcfg/zcwj/202609/t20260908_255522.html", "collected": "2026-11-26", "note": "20页官方PDF全文提取；工信部2026年8月12日印发（工信部规〔2026〕188号），含信息通信发展主要指标专栏"}),
+    ]
+    for src_id, title, name, doc_no, issuer, pub, dept, fname, src in batch2_pdf:
+        txt = norm_sp_txt((RAW / fname).read_text(encoding="utf-8", errors="ignore"))
+        pre, arts = parse_bignumber(txt)
+        add(
+            {
+                "src_id": src_id, "level": "national_special", "title": title, "name": name,
+                "publish": pub, "effective": "2026", "issuer": issuer, "doc_no": doc_no,
+                "events": [{"date": pub, "event": f"{issuer}印发（{doc_no}）"}],
+                "department": dept, "file": fname,
+            },
+            pre, arts, src,
+        )
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = {"cycles": CYCLES, "levels": LEVELS, "departments": DEPARTMENTS, "docs": docs}
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
