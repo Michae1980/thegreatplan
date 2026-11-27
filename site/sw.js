@@ -1,6 +1,6 @@
-const CACHE = "fiveplan-v3";
+const CACHE = "fiveplan-v4";
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./icon.svg"])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./data/macro.js", "./icon.svg"])));
   self.skipWaiting();
 });
 self.addEventListener("activate", e => {

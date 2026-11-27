@@ -420,10 +420,12 @@
     /* 4. 精简居中主页（与 finlex-site 同源视觉语言） */
     .home-view { display: none; flex: 1; overflow-y: auto; background: radial-gradient(circle at 50% 24%, #eff6ff 0%, #f8fafc 46%, #f6f7fb 100%); }
     .app.page-home .home-view { display: flex; flex-direction: column; }
-    .app.page-home .topbar, .app.page-home .workspace, .app.page-home .mobile-nav, .app.page-home .indicators-view { display: none !important; }
-    .indicators-view { display: none; flex: 1; overflow-y: auto; background: var(--bg); }
+    .app.page-home .topbar, .app.page-home .workspace, .app.page-home .mobile-nav, .app.page-home .indicators-view, .app.page-home .macro-view { display: none !important; }
+    .indicators-view, .macro-view { display: none; flex: 1; overflow-y: auto; background: var(--bg); }
     .app.page-indicators .indicators-view { display: flex; flex-direction: column; }
-    .app.page-indicators .home-view, .app.page-indicators .workspace, .app.page-indicators .mobile-nav, .app.page-indicators .filterbar { display: none !important; }
+    .app.page-indicators .home-view, .app.page-indicators .workspace, .app.page-indicators .mobile-nav, .app.page-indicators .filterbar, .app.page-indicators .macro-view { display: none !important; }
+    .app.page-macro .macro-view { display: flex; flex-direction: column; }
+    .app.page-macro .home-view, .app.page-macro .workspace, .app.page-macro .mobile-nav, .app.page-macro .filterbar, .app.page-macro .indicators-view { display: none !important; }
     .ind-shell { width: 100%; max-width: 1380px; margin: 0 auto; padding: 18px 20px 36px; display: flex; flex-direction: column; gap: 12px; }
     .ind-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
     .ind-head h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); }
@@ -589,6 +591,41 @@
     .evo-caliber_upgraded { background: #fffbeb; color: #b45309; border-color: #fde68a; }
     .evo-added_15th { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
     .evo-retired_14th { background: #f5f5f4; color: #57534e; border-color: #d6d3d1; }
+    /* 跨期同位纵向节点与连线 */
+    .edge-path.edge-counterpart { stroke: #b45309; stroke-width: 2.0; stroke-dasharray: 6 4; opacity: 0.88; }
+    .graph-node.rel-counterpart { border-color: #fcd34d; border-top: 3.5px solid #b45309; background: #fffdf7; z-index: 5; opacity: 0.96; }
+    .graph-node.rel-counterpart:hover { border-color: #b45309; background: #fffbeb; opacity: 1; }
+    .edge-pill.counterpart { border-color: #fcd34d; background: #fffbeb; color: #92400e; font-weight: 600; }
+    .edge-pill.counterpart:hover { background: #b45309; border-color: #b45309; color: #fff; }
+    .tier-tag.t-cp { color: #92400e; background: #fffbeb; border-color: #fcd34d; }
+    /* 独立宏观统计模块 */
+    .macro-split { display: grid; grid-template-columns: 310px 1fr; gap: 14px; align-items: start; }
+    .macro-ind-list { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 8px; max-height: 68vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow-sm); }
+    .macro-ind-btn { border: 1px solid transparent; background: transparent; border-radius: 8px; padding: 8px 10px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: all 0.12s ease; }
+    .macro-ind-btn:hover { background: #f8fafc; border-color: var(--border); }
+    .macro-ind-btn.active { background: #fffbeb; border-color: #fcd34d; }
+    .macro-ind-name { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .macro-ind-meta { font-size: 11px; color: var(--ink-muted); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .macro-chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; }
+    .macro-chart-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .macro-chart-title { font-size: 17px; font-weight: 700; color: var(--ink); margin: 0; }
+    .macro-stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
+    .macro-stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px; }
+    .macro-stat-val { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .macro-stat-lbl { font-size: 11px; color: var(--ink-muted); }
+    .macro-svg-wrap { width: 100%; overflow-x: auto; background: #fafbfd; border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px 4px; }
+    .macro-note-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 10px 13px; font-size: 12px; color: var(--ink-secondary); line-height: 1.6; display: flex; flex-direction: column; gap: 4px; }
+    .macro-plan-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 99px; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; white-space: nowrap; }
+    .macro-gen-badge { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 500; padding: 1px 7px; border-radius: 99px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; white-space: nowrap; }
+    .macro-q-badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 99px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; white-space: nowrap; }
+    .macro-live-badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 99px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; white-space: nowrap; }
+    .macro-period-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 9px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; box-shadow: var(--shadow-sm); }
+    .macro-period-lbl { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); margin-right: 4px; white-space: nowrap; }
+    .macro-period-btn { border: 1px solid var(--border-strong); background: #f8fafc; color: var(--ink-secondary); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.12s ease; }
+    .macro-period-btn:hover { border-color: #d97706; color: #b45309; }
+    .macro-period-btn.active { background: #fffbeb; border-color: #d97706; color: #92400e; box-shadow: 0 1px 2px rgba(180,83,9,0.12); }
+    .macro-period-btn.is-empty { opacity: 0.68; font-weight: 500; }
+    @media (max-width: 900px) { .macro-split { grid-template-columns: 1fr; } .macro-ind-list { max-height: 220px; } }
   </style>
 </head>
 <body>
@@ -625,6 +662,7 @@
         <div class="home-enter-row">
           <button type="button" class="home-enter-btn primary" onclick="enterWorkspace({clearQuery:true})">进入完整工作台 →</button>
           <button type="button" class="home-enter-btn" onclick="openIndicatorsPage('matrix')">📊 量化指标分析</button>
+          <button type="button" class="home-enter-btn" onclick="openMacroPage('trend')">📉 宏观经济统计</button>
           <button type="button" class="home-enter-btn" onclick="enterWorkspace({viewMode:'graph',clearQuery:true})">🕸 关联图谱视图</button>
         </div>
 
@@ -659,6 +697,7 @@
         <div class="device-controls">
           <button class="toggle-btn" onclick="openHomePage()" title="返回概览主页">🏠 主页</button>
           <button class="toggle-btn" id="indicatorsNavBtn" onclick="toggleIndicatorsPage()" title="进入独立量化指标对标与分解分析区">📊 量化指标</button>
+          <button class="toggle-btn" id="macroNavBtn" onclick="toggleMacroPage()" title="进入独立宏观经济年度统计与规划对标区">📉 宏观统计</button>
           <button class="toggle-btn mobile-or-tablet-only" id="filterToggleBtn">筛选</button>
           <button class="toggle-btn desktop-or-tablet-only active" id="drawerToggleBtn">◧ 收起原文</button>
           <button class="toggle-btn" id="complianceBtn" title="查看免责声明与来源">⚖ 合规</button>
@@ -816,6 +855,33 @@
         <div class="ind-cov-box" id="indCoverageBox"></div>
       </div>
     </section>
+
+    <section class="macro-view" id="macroView" aria-label="宏观经济统计与规划对标区">
+      <div class="ind-shell">
+        <div class="ind-head">
+          <div>
+            <h2>📉 宏观经济统计区（年度 / 季度）</h2>
+            <p class="ind-head-sub" id="macroHeadSub">国家统计局及部委官方宽口径统计库（规划覆盖 2000—至今）· 支持年度/季度双频切换与历次五年规划区间对标</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="toggle-btn" onclick="openIndicatorsPage('evolution')">📊 切换量化指标分析</button>
+            <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})">📋 返回规划阅读工作台</button>
+          </div>
+        </div>
+        <div class="ind-kpis" id="macroKpis"></div>
+        <div class="macro-period-bar" id="macroPeriodBar"></div>
+        <div class="ind-tabs">
+          <div class="ind-tab-group" id="macroTabGroup">
+            <button type="button" class="ind-tab-btn active" data-mtab="trend" onclick="setMacroTab('trend')">📈 趋势与规划对标</button>
+            <button type="button" class="ind-tab-btn" data-mtab="matrix" onclick="setMacroTab('matrix')">🗺 区间/省际矩阵</button>
+            <button type="button" class="ind-tab-btn" data-mtab="ledger" onclick="setMacroTab('ledger')">📋 统计台账</button>
+          </div>
+          <div class="ind-filters" id="macroFilters"></div>
+        </div>
+        <div id="macroBody"></div>
+        <div class="ind-cov-box" id="macroSourcesBox"></div>
+      </div>
+    </section>
   </div>
 
   <div class="modal-backdrop" id="complianceModal" role="dialog" aria-modal="true">
@@ -825,17 +891,19 @@
         <button class="mini-btn" id="closeModalBtn">关闭</button>
       </div>
       <div class="warn-banner"><strong>免责声明：</strong>本站为研究性规划文件检索与关联阅读工具，内容整理自政府网站与官方媒体公开渠道，仅供参考，不构成决策依据；正式引用请以各发布机关官方文本为准。</div>
-      <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;"><strong>收录范围：</strong>历次五年计划（规划）的国家与地方文件，覆盖中央建议、国家纲要、国家专项规划、省级建议、省级纲要与省级专项规划六个层级；当前测试数据以“十五五”（2026—2030）期次为主。</p>
-      <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;"><strong>主要来源：</strong>中国政府网（gov.cn）、国家发展改革委、各省人民政府门户网站及新华社受权发布文本；个别扫描版文件无法提取全文的，在详情页标注“档案待补”。</p>
+      <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;"><strong>收录范围：</strong>历次五年计划（规划）的国家与地方文件，覆盖中央建议、国家纲要、国家专项规划、省级建议、省级纲要与省级专项规划六个层级；当前测试数据以“十五五”（2026—2030）期次为主，另附十四五对照基座与2020—2025年国家宏观统计测试集。</p>
+      <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;"><strong>主要来源：</strong>中国政府网（gov.cn）、国家发展改革委、国家统计局年度统计公报、各省人民政府门户网站及新华社受权发布文本；个别扫描版文件无法提取全文的，在详情页标注“档案待补”。</p>
       <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;"><strong>标准引用格式：</strong><code>《规划文件名称》（文号）章节名</code>，每条章条右侧均提供一键复制按钮。</p>
     </div>
   </div>
 
   <script src="./data/index.js"></script>
   <script src="./data/indicators.js"></script>
+  <script src="./data/macro.js"></script>
   <script>
     const DATA = window.FIVEPLAN_INDEX;
     const IND_DATA = window.FIVEPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [] };
+    const MACRO_DATA = window.FIVEPLAN_MACRO || { years: [], regions: [], categories: [], indicators: [], sources: {} };
     const NODE_W = 296, NODE_H = 122, COL_GAP = 348, ROW_GAP = 144;
 
     const FRAMEWORK_META = DATA.taxonomy.frameworks;
@@ -947,6 +1015,7 @@
       searchQuery: "",
       viewMode: "list",
       focusOnly: true,
+      showCounterparts: true,
       graphTierFilter: "all",
       graphTypeFilter: "all",
       selectedDocId: null,
@@ -1476,9 +1545,10 @@
 
     function setGraphTierFilter(val) { state.graphTierFilter = (state.graphTierFilter === val && val !== "all") ? "all" : val; updateView(true); }
     function setGraphTypeFilter(val) { state.graphTypeFilter = val; updateView(true); }
+    function toggleGraphCounterparts() { state.showCounterparts = !state.showCounterparts; updateView(true, { keepSelected: true }); }
     function resetGraphLocalFilters() { state.graphTierFilter = "all"; state.graphTypeFilter = "all"; updateView(true); }
 
-    function renderGraphLegendBar(relItems) {
+    function renderGraphLegendBar(relItems, cpCount = 0) {
       const el = document.getElementById("graphLegendFilters");
       if (!el) return;
       const TIER_DEF = [
@@ -1494,9 +1564,12 @@
         `<button type="button" class="graph-tier-pill ${state.graphTierFilter === "all" ? "active" : ""}" onclick="setGraphTierFilter('all')">全部 ${uniq.size}</button>`,
         ...TIER_DEF.filter(t => tierSets[t.id].size > 0).map(t => `<button type="button" class="graph-tier-pill ${state.graphTierFilter === t.id ? "active" : ""}" onclick="setGraphTierFilter('${t.id}')"><span class="dot" style="background:${t.color}"></span>${t.label} ${tierSets[t.id].size}</button>`)
       ].join("");
+      const cpPill = cpCount > 0
+        ? `<button type="button" class="graph-tier-pill ${state.showCounterparts ? "active" : ""}" style="${state.showCounterparts ? "background:#fffbeb;border-color:#b45309;color:#92400e;" : ""}" onclick="toggleGraphCounterparts()" title="显示或隐藏历次同位规划文件（纵向虚线）"><span class="dot" style="background:#b45309"></span>🕰 跨期同位 ${cpCount}</button>`
+        : "";
       const lvOpts = [`<option value="all">全部层级</option>`].concat(FRAMEWORK_META.map(fw => `<option value="${fw.id}" ${state.graphTypeFilter === fw.id ? "selected" : ""}>${fw.label}</option>`)).join("");
       const hasLocal = state.graphTierFilter !== "all" || state.graphTypeFilter !== "all";
-      el.innerHTML = `${pillsHTML}<select class="graph-cat-select ${state.graphTypeFilter !== "all" ? "active-filter" : ""}" onchange="setGraphTypeFilter(this.value)">${lvOpts}</select>${hasLocal ? `<button type="button" class="mini-btn" onclick="resetGraphLocalFilters()">清除</button>` : ""}`;
+      el.innerHTML = `${pillsHTML}${cpPill}<select class="graph-cat-select ${state.graphTypeFilter !== "all" ? "active-filter" : ""}" onchange="setGraphTypeFilter(this.value)">${lvOpts}</select>${hasLocal ? `<button type="button" class="mini-btn" onclick="resetGraphLocalFilters()">清除</button>` : ""}`;
     }
 
     function drillMatrixCell(domainId, fwId) {
@@ -1555,47 +1628,68 @@
       el.innerHTML = `<div class="mx-head"><h3>全库规划体系结构矩阵（领域 × 层级）</h3><span class="mx-sub">每个单元格按「衔接频次」优先展示体系核心文件，点击数量可一键下钻</span></div><div class="mx-table-wrap"><table class="mx-table"><thead><tr><th class="mx-col-dept">领域板块</th>${headCols}</tr></thead><tbody>${bodyRows}</tbody></table></div>`;
     }
 
+    const CYCLE_ORDER_MAP = Object.fromEntries((DATA.taxonomy.topics || []).map((t, i) => [t.id, i]));
+    function getCycleOrder(cyc) { return CYCLE_ORDER_MAP[cyc] ?? 99; }
+
     function computeGraphLayout(matched, coreIds) {
       const selId = state.selectedDocId || (matched[0] && matched[0].id);
-      if (!selId || !docById[selId]) { currentView.visibleDocs = []; currentView.visibleEdges = []; return; }
+      if (!selId || !docById[selId]) { currentView.visibleDocs = []; currentView.visibleEdges = []; currentView.counterpartIds = new Set(); currentView.counterpartEdges = []; return; }
+      const selDoc = docById[selId];
       const rel = getDirectEdges(selId, DATA.doc_links);
       const allRel = [...rel.upstream, ...rel.downstream];
       const byScore = (a, b) => (b.edge.score || 60) - (a.edge.score || 60) || (b.edge.count || 0) - (a.edge.count || 0);
       const matchLocal = it => (state.graphTierFilter === "all" || classifyEdgeVisual(it.edge) === state.graphTierFilter) && (state.graphTypeFilter === "all" || it.doc.framework === state.graphTypeFilter);
       if (allRel.length && !allRel.some(matchLocal)) { state.graphTierFilter = "all"; state.graphTypeFilter = "all"; }
-      renderGraphLegendBar(allRel);
+
+      const rawCps = (Array.isArray(selDoc.counterparts) ? selDoc.counterparts : []).map(c => docById[c.id]).filter(Boolean);
+      renderGraphLegendBar(allRel, rawCps.length);
 
       const leftIds = [], rightIds = [], seen = new Set([selId]);
       const MAX_SIDE = 12;
       rel.upstream.filter(matchLocal).sort(byScore).forEach(it => { if (leftIds.length < MAX_SIDE && !seen.has(it.doc.id)) { seen.add(it.doc.id); leftIds.push(it.doc.id); } });
       rel.downstream.filter(matchLocal).sort(byScore).forEach(it => { if (rightIds.length < MAX_SIDE && !seen.has(it.doc.id)) { seen.add(it.doc.id); rightIds.push(it.doc.id); } });
 
-      const activeIds = new Set([selId, ...leftIds, ...rightIds]);
+      const selOrd = getCycleOrder(selDoc.cycle);
+      const activeCps = state.showCounterparts ? rawCps.filter(d => !seen.has(d.id)) : [];
+      const laterCps = activeCps.filter(d => getCycleOrder(d.cycle) > selOrd).sort((a, b) => getCycleOrder(b.cycle) - getCycleOrder(a.cycle));
+      const earlierCps = activeCps.filter(d => getCycleOrder(d.cycle) < selOrd).sort((a, b) => getCycleOrder(b.cycle) - getCycleOrder(a.cycle));
+      const centerIds = [...laterCps.map(d => d.id), selId, ...earlierCps.map(d => d.id)];
+      const counterpartIds = new Set([...laterCps, ...earlierCps].map(d => d.id));
+      const counterpartEdges = [];
+      for (let i = 0; i < centerIds.length - 1; i++) {
+        const upId = centerIds[i], dnId = centerIds[i + 1];
+        const targetId = upId === selId ? dnId : upId;
+        counterpartEdges.push({ upId, dnId, targetId });
+      }
+
+      const activeIds = new Set([...centerIds, ...leftIds, ...rightIds]);
       const visibleDocs = DATA.documents.filter(d => activeIds.has(d.id));
-      const visibleEdges = DATA.doc_links.filter(e => (e.from_doc_id === selId || e.to_doc_id === selId) && activeIds.has(e.from_doc_id) && activeIds.has(e.to_doc_id) && (state.graphTierFilter === "all" || classifyEdgeVisual(e) === state.graphTierFilter));
+      const visibleEdges = DATA.doc_links.filter(e => (e.from_doc_id === selId || e.to_doc_id === selId) && activeIds.has(e.from_doc_id) && activeIds.has(e.to_doc_id) && !counterpartIds.has(e.from_doc_id) && !counterpartIds.has(e.to_doc_id) && (state.graphTierFilter === "all" || classifyEdgeVisual(e) === state.graphTierFilter));
 
       const cols = [];
-      if (leftIds.length) cols.push({ label: `上位指导 / 被引用依据 · ${leftIds.length}`, ids: leftIds, isCenter: false });
-      cols.push({ label: "当前聚焦文件", ids: [selId], isCenter: true });
-      if (rightIds.length) cols.push({ label: `下位承接 / 被指导文件 · ${rightIds.length}`, ids: rightIds, isCenter: false });
+      if (leftIds.length) cols.push({ label: `上位指导 / 被引用依据 · ${leftIds.length}`, ids: leftIds, isCenter: false, rowGap: ROW_GAP });
+      cols.push({ label: counterpartIds.size ? `当前聚焦（含 ${counterpartIds.size} 件跨期同位）` : "当前聚焦文件", ids: centerIds, isCenter: true, rowGap: counterpartIds.size ? 176 : ROW_GAP });
+      if (rightIds.length) cols.push({ label: `下位承接 / 被指导文件 · ${rightIds.length}`, ids: rightIds, isCenter: false, rowGap: ROW_GAP });
 
       const scroller = document.getElementById("graphScroll");
       const availW = Math.max(760, (scroller ? scroller.clientWidth : 960) - 40);
       const padX = 28;
       const stageW = Math.max(availW, cols.length * NODE_W + Math.max(0, cols.length - 1) * 96 + padX * 2);
       const gapX = cols.length > 1 ? Math.floor((stageW - padX * 2 - cols.length * NODE_W) / (cols.length - 1)) : 0;
-      const maxRows = Math.max(1, ...cols.map(c => c.ids.length));
-      const stageH = Math.max(400, 56 + maxRows * ROW_GAP + 40);
+      const maxColH = Math.max(...cols.map(c => 54 + Math.max(0, c.ids.length - 1) * c.rowGap + NODE_H));
+      const stageH = Math.max(400, maxColH + 44);
       const positions = {}, lanes = [];
       cols.forEach((col, cIdx) => {
         const x = cols.length === 1 ? Math.max(padX, Math.floor((stageW - NODE_W) / 2)) : padX + cIdx * (NODE_W + gapX);
         lanes.push({ x, label: col.label, isFocusCenter: col.isCenter });
-        col.ids.forEach((did, rIdx) => { positions[did] = { x, y: 54 + rIdx * ROW_GAP }; });
+        col.ids.forEach((did, rIdx) => { positions[did] = { x, y: 54 + rIdx * col.rowGap }; });
       });
 
-      document.getElementById("viewBadge").textContent = `聚焦：${docById[selId].display_title || docById[selId].title}`;
-      document.getElementById("layoutHint").textContent = `流向规则：左（上位/被引用）→ 右（下位/被指导）· 共 ${visibleDocs.length - 1} 件关联与 ${visibleEdges.length} 条边`;
+      document.getElementById("viewBadge").textContent = `聚焦：${selDoc.display_title || selDoc.title}`;
+      const cpHint = counterpartIds.size ? ` · 纵向：上（较新）↔ 下（较早）${counterpartIds.size} 件跨期同位` : "";
+      document.getElementById("layoutHint").textContent = `横向：左（上位/被引用）→ 右（下位/被指导）${cpHint} · 共 ${visibleEdges.length} 条引用衔接`;
       currentView.visibleDocs = visibleDocs; currentView.visibleEdges = visibleEdges;
+      currentView.counterpartIds = counterpartIds; currentView.counterpartEdges = counterpartEdges;
       currentView.positions = positions; currentView.lanes = lanes;
       currentView.stageW = stageW; currentView.stageH = stageH;
     }
@@ -1620,7 +1714,9 @@
       const direct = getDirectEdges(selId, currentView.visibleEdges);
       const neighborTier = {};
       [...direct.upstream, ...direct.downstream].forEach(it => { const t = classifyEdgeVisual(it.edge); if (!neighborTier[it.doc.id] || t < neighborTier[it.doc.id]) neighborTier[it.doc.id] = t; });
+      const cpIds = currentView.counterpartIds || new Set();
 
+      // 1) 同构体系横向引用/指导连线
       currentView.visibleEdges.forEach(e => {
         const fp = currentView.positions[e.from_doc_id], tp = currentView.positions[e.to_doc_id];
         if (!fp || !tp) return;
@@ -1640,17 +1736,41 @@
         nodeLayer.appendChild(pill);
       });
 
+      // 2) 跨期同位纵向虚线连线（无上下级箭头，同级对照）
+      (currentView.counterpartEdges || []).forEach(ce => {
+        const up = currentView.positions[ce.upId], dn = currentView.positions[ce.dnId];
+        if (!up || !dn) return;
+        const cx = up.x + NODE_W / 2;
+        const y1 = up.y + NODE_H, y2 = dn.y;
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M ${cx} ${y1} L ${cx} ${y2}`);
+        path.setAttribute("class", "edge-path edge-counterpart");
+        edgeLayer.appendChild(path);
+
+        const pill = document.createElement("button");
+        pill.className = "edge-pill counterpart";
+        pill.style.left = `${cx}px`; pill.style.top = `${(y1 + y2) / 2}px`;
+        pill.textContent = "🕰 跨期同位";
+        pill.title = "同级同领域不同规划期次对照（点击切换聚焦）";
+        pill.onclick = ev => { ev.stopPropagation(); jumpToCounterpart(ce.targetId); };
+        nodeLayer.appendChild(pill);
+      });
+
       currentView.visibleDocs.forEach(d => {
         const pos = currentView.positions[d.id];
         if (!pos) return;
+        const isCp = cpIds.has(d.id);
         const nTier = neighborTier[d.id];
         const card = document.createElement("div");
-        card.className = `graph-node ${d.id === selId ? "selected" : (nTier ? `rel-${nTier}` : "")}`;
+        card.className = `graph-node ${d.id === selId ? "selected" : (isCp ? "rel-counterpart" : (nTier ? `rel-${nTier}` : ""))}`;
         card.style.left = `${pos.x}px`; card.style.top = `${pos.y}px`;
+        const badgeHTML = isCp
+          ? `<span class="tier-tag t-cp">🕰 ${escapeHTML(d.cycle_label)}同位</span>`
+          : (d.id !== selId && nTier ? `<span class="tier-tag t-${nTier}">${TIER_SHORT_LABELS[nTier]}</span>` : `<span class="node-badge">${d.article_count}条</span>`);
         card.innerHTML = `
           <div class="node-head">
             <div class="node-title" title="${escapeHTML(d.title)}">${escapeHTML(d.display_title || d.title)}</div>
-            ${d.id !== selId && nTier ? `<span class="tier-tag t-${nTier}">${TIER_SHORT_LABELS[nTier]}</span>` : `<span class="node-badge">${d.article_count}条</span>`}
+            ${badgeHTML}
           </div>
           <div class="node-sub">${escapeHTML(hasValidDocNo(d) ? d.doc_no : d.issuer)}</div>
           <div class="node-foot">
@@ -1658,7 +1778,10 @@
             <span class="pill st-${d.status}">${STATUS_LABELS[d.status]}</span>
           </div>
         `;
-        card.onclick = () => { state.selectedDocId = d.id; recordDocVisit(d.id); state.selectedEdgeId = null; updateView(true, { keepSelected: true }); };
+        card.onclick = () => {
+          if (isCp) { jumpToCounterpart(d.id); return; }
+          state.selectedDocId = d.id; recordDocVisit(d.id); state.selectedEdgeId = null; updateView(true, { keepSelected: true });
+        };
         nodeLayer.appendChild(card);
       });
     }
@@ -2523,12 +2646,529 @@
       }
     }
 
+    const DEFAULT_MACRO_PERIODS = [
+      { id: "all",  label: "全周期（2000—至今）", short: "全周期", base_year: 2000, start_year: 2000, end_year: 2030, target_key: null },
+      { id: "15th", label: "十五五（2026—2030）", short: "十五五", base_year: 2025, start_year: 2026, end_year: 2030, target_key: "15th" },
+      { id: "14th", label: "十四五（2021—2025）", short: "十四五", base_year: 2020, start_year: 2021, end_year: 2025, target_key: "14th" },
+      { id: "13th", label: "十三五（2016—2020）", short: "十三五", base_year: 2015, start_year: 2016, end_year: 2020, target_key: "13th" },
+      { id: "12th", label: "十二五（2011—2015）", short: "十二五", base_year: 2010, start_year: 2011, end_year: 2015, target_key: "12th" },
+      { id: "11th", label: "十一五（2006—2010）", short: "十一五", base_year: 2005, start_year: 2006, end_year: 2010, target_key: "11th" },
+      { id: "10th", label: "十五（2001—2005）",   short: "十五",   base_year: 2000, start_year: 2001, end_year: 2005, target_key: "10th" }
+    ];
+    const macroState = {
+      tab: "trend",
+      region: "CN",
+      period: "all",
+      freq: "annual",
+      cat: "all",
+      planFilter: "all",
+      query: "",
+      selectedId: (MACRO_DATA.indicators && MACRO_DATA.indicators[0]) ? MACRO_DATA.indicators[0].id : "",
+      chartMode: "auto"
+    };
+
+    function getMacroPeriods() {
+      return (Array.isArray(MACRO_DATA.plan_periods) && MACRO_DATA.plan_periods.length) ? MACRO_DATA.plan_periods : DEFAULT_MACRO_PERIODS;
+    }
+    function getActiveMacroPeriod() {
+      const list = getMacroPeriods();
+      return list.find(p => p.id === macroState.period) || list[0];
+    }
+    function getAllAvailableYears(region) {
+      const ySet = new Set((MACRO_DATA.years || []).map(Number));
+      (MACRO_DATA.indicators || []).forEach(ind => {
+        const vm = ind.values && ind.values[region];
+        if (vm) Object.keys(vm).forEach(k => { if (/^\d{4}$/.test(k)) ySet.add(Number(k)); });
+      });
+      return [...ySet].sort((a, b) => a - b);
+    }
+    function getYearsForPeriod(periodObj, region) {
+      const allY = getAllAvailableYears(region);
+      if (!periodObj || periodObj.id === "all") return allY;
+      return allY.filter(y => y >= periodObj.base_year && y <= periodObj.end_year);
+    }
+    function getQuarterlySeries(ind, region, periodObj) {
+      const qm = ind.quarterly && ind.quarterly[region];
+      if (!qm) return [];
+      const keys = Object.keys(qm).filter(k => /^\d{4}Q[1-4]$/.test(k)).sort();
+      const filtered = (!periodObj || periodObj.id === "all") ? keys : keys.filter(k => {
+        const yr = Number(k.slice(0, 4));
+        return yr >= periodObj.base_year && yr <= periodObj.end_year;
+      });
+      return filtered.map(k => ({ key: k, label: k, val: (qm[k] === null || qm[k] === undefined) ? null : Number(qm[k]), isProgress: k.startsWith("2026") }));
+    }
+    function hasQuarterlyData(ind, region) {
+      const qm = ind && ind.quarterly && ind.quarterly[region];
+      return Boolean(qm && Object.keys(qm).length > 0);
+    }
+    function periodHasAnyData(periodObj, region) {
+      if (periodObj.id === "all") return true;
+      const yrs = getYearsForPeriod(periodObj, region);
+      if (periodObj.id === "15th") {
+        const hasLP = (MACRO_DATA.indicators || []).some(ind => ind.latest_progress && ind.latest_progress[region]);
+        return yrs.length > 0 || hasLP;
+      }
+      return yrs.some(y => y >= periodObj.start_year && y <= periodObj.end_year);
+    }
+    function formatDeltaText(fromVal, toVal, unit, shortPct = false) {
+      if (fromVal === null || fromVal === undefined || toVal === null || toVal === undefined) return "—";
+      const diff = +(Number(toVal) - Number(fromVal)).toFixed(2);
+      const sign = diff > 0 ? "+" : "";
+      if (unit === "%") return `${sign}${diff}${shortPct ? " pct" : " 百分点"}`;
+      return `${sign}${formatMacroNum(diff, unit)}${shortPct ? "" : " " + unit}`;
+    }
+
+    function openMacroPage(tab) {
+      if (tab) macroState.tab = tab;
+      state.pageMode = "macro";
+      closeSearchSuggestions(); closeHomeSuggestions();
+      applyPageMode();
+      renderMacroView();
+    }
+    function toggleMacroPage() {
+      if (state.pageMode === "macro") enterWorkspace({ clearQuery: false });
+      else openMacroPage();
+    }
+    function setMacroTab(tab) {
+      macroState.tab = tab;
+      renderMacroView();
+      syncStateToURL();
+    }
+    function setMacroPeriod(pid) {
+      macroState.period = pid;
+      renderMacroView();
+      syncStateToURL();
+    }
+    function setMacroFreq(freq) {
+      macroState.freq = freq;
+      renderMacroView();
+      syncStateToURL();
+    }
+    function selectMacroIndicator(id, switchToTrend = false) {
+      macroState.selectedId = id;
+      if (switchToTrend) macroState.tab = "trend";
+      renderMacroView();
+      syncStateToURL();
+    }
+    function formatMacroNum(val, unit) {
+      if (val === null || val === undefined || Number.isNaN(val)) return "—";
+      const n = Number(val);
+      if (Math.abs(n) >= 10000 && (unit === "亿元" || unit === "元" || unit === "万人" || unit === "万吨" || unit === "亿美元")) {
+        return n.toLocaleString("en-US", { maximumFractionDigits: 1 });
+      }
+      return Number.isInteger(n) ? String(n) : n.toFixed(unit === "%" && Math.abs(n) < 10 ? 2 : 1).replace(/\.0$/, "");
+    }
+    function renderMacroSVG(ind, periodObj, region, freq) {
+      let points = [];
+      let seriesUnitNote = `单位：${ind.unit}`;
+      if (freq === "quarterly" && hasQuarterlyData(ind, region)) {
+        points = getQuarterlySeries(ind, region, periodObj);
+        if (ind.quarterly_caliber) seriesUnitNote = `季度口径：${ind.quarterly_caliber}`;
+      } else {
+        const yrs = getYearsForPeriod(periodObj, region);
+        const vm = (ind.values && ind.values[region]) || {};
+        points = yrs.map(y => {
+          const v = vm[String(y)];
+          return { key: String(y), label: String(y), val: (v === null || v === undefined) ? null : Number(v), isProgress: false };
+        });
+        const lp = ind.latest_progress && ind.latest_progress[region];
+        if (lp && !lp.is_cumulative && (periodObj.id === "all" || periodObj.id === "15th")) {
+          points.push({ key: lp.period, label: lp.period, val: Number(lp.value), isProgress: true, tipLabel: lp.label });
+        }
+      }
+
+      const validNums = points.filter(p => p.val !== null).map(p => p.val);
+      if (!validNums.length) {
+        return `<div class="empty-state" style="min-height:190px;flex-direction:column;gap:6px;">
+          <div>该规划区间（${escapeHTML(periodObj.label)}）暂无已核验${freq === "quarterly" ? "季度" : "年度"}数据。</div>
+          <div style="font-size:12px;color:var(--ink-muted);">架构已兼容 2000—至今 全周期扩展；可切换「全周期」「十四五」或「十五五」查看已入库数据。</div>
+        </div>`;
+      }
+
+      const refLines = [];
+      const show14 = (periodObj.id === "all" || periodObj.id === "14th");
+      const show15 = (periodObj.id === "all" || periodObj.id === "15th");
+      if (show14 && ind.target_line_14th !== null && ind.target_line_14th !== undefined) {
+        refLines.push({ val: Number(ind.target_line_14th), label: ind.target_label_14th || `十四五目标 ${ind.target_line_14th}`, color: "#d97706" });
+      }
+      if (show15 && ind.target_line_15th !== null && ind.target_line_15th !== undefined) {
+        const sameAs14 = refLines.length && Math.abs(refLines[0].val - Number(ind.target_line_15th)) < 1e-6;
+        if (sameAs14) refLines[0].label = `${refLines[0].label} / ${ind.target_label_15th || "十五五同值"}`;
+        else refLines.push({ val: Number(ind.target_line_15th), label: ind.target_label_15th || `十五五目标 ${ind.target_line_15th}`, color: "#059669" });
+      }
+
+      const allPts = [...validNums, ...refLines.map(r => r.val)];
+      let minV = Math.min(...allPts), maxV = Math.max(...allPts);
+      const isBar = (macroState.chartMode === "bar") || (macroState.chartMode === "auto" && ind.chart_type === "bar");
+      if (isBar && minV > 0) minV = 0;
+      if (Math.abs(maxV - minV) < 1e-6) { maxV += 1; minV -= 1; }
+      const pad = (maxV - minV) * 0.16;
+      const yMin = (isBar && minV === 0) ? 0 : (minV - pad);
+      const yMax = maxV + pad;
+
+      const n = points.length;
+      const W = n > 14 ? 780 : 720, H = 276, ml = 68, mr = 32, mt = 30, mb = 38;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const xAt = i => n > 1 ? ml + (pw / (n - 1)) * i : ml + pw / 2;
+      const xBar = i => ml + (pw / n) * (i + 0.5);
+      const yAt = v => mt + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+      const xStep = n > 10 ? Math.ceil(n / 9) : 1;
+      const valStep = n > 10 ? Math.ceil(n / 7) : 1;
+      const lastValidIdx = points.reduce((acc, pt, idx) => pt.val !== null ? idx : acc, -1);
+
+      let gridSVG = "";
+      for (let g = 0; g <= 4; g++) {
+        const gv = yMin + ((yMax - yMin) * g) / 4;
+        const gy = yAt(gv);
+        gridSVG += `<line x1="${ml}" y1="${gy.toFixed(1)}" x2="${W - mr}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />`;
+        gridSVG += `<text x="${ml - 8}" y="${(gy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748b">${escapeHTML(formatMacroNum(gv, ind.unit))}</text>`;
+      }
+      if (yMin < 0 && yMax > 0) {
+        const y0 = yAt(0);
+        gridSVG += `<line x1="${ml}" y1="${y0.toFixed(1)}" x2="${W - mr}" y2="${y0.toFixed(1)}" stroke="#94a3b8" stroke-width="1.2" />`;
+      }
+
+      let refSVG = "";
+      refLines.forEach((rl, idx) => {
+        const ry = yAt(rl.val);
+        refSVG += `<line x1="${ml}" y1="${ry.toFixed(1)}" x2="${W - mr}" y2="${ry.toFixed(1)}" stroke="${rl.color}" stroke-width="1.8" stroke-dasharray="6 4" />`;
+        refSVG += `<rect x="${ml + 6}" y="${(ry - 18 + (idx * 2)).toFixed(1)}" width="${Math.min(250, rl.label.length * 10 + 18)}" height="16" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="${rl.color}" stroke-width="0.8" />`;
+        refSVG += `<text x="${ml + 12}" y="${(ry - 6 + (idx * 2)).toFixed(1)}" font-size="10.5" font-weight="600" fill="${rl.color}">${escapeHTML(rl.label)}</text>`;
+      });
+
+      let seriesSVG = "";
+      let xLabelsSVG = "";
+      if (isBar) {
+        const bw = Math.max(10, Math.min(48, (pw / n) * 0.58));
+        const baseLineY = yAt(Math.max(yMin, 0));
+        points.forEach((pt, i) => {
+          const cx = xBar(i);
+          if (i % xStep === 0 || i === n - 1) {
+            xLabelsSVG += `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="${n > 12 ? 10 : 11.5}" font-weight="600" fill="${pt.isProgress ? "#047857" : "#475569"}">${escapeHTML(pt.label)}</text>`;
+          }
+          if (pt.val === null) return;
+          const vy = yAt(pt.val);
+          const topY = Math.min(vy, baseLineY);
+          const bh = Math.max(2, Math.abs(baseLineY - vy));
+          const isLast = i === lastValidIdx;
+          const fill = pt.isProgress ? "#059669" : (isLast ? "#b45309" : "#2563eb");
+          const strokeAttr = pt.isProgress ? ` stroke="#047857" stroke-width="1.5" stroke-dasharray="4 2"` : "";
+          seriesSVG += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}" fill-opacity="${pt.isProgress ? "0.75" : "0.86"}"${strokeAttr}><title>${escapeHTML(pt.tipLabel || pt.label)}：${formatMacroNum(pt.val, ind.unit)} ${ind.unit}</title></rect>`;
+          if (i % valStep === 0 || isLast) {
+            seriesSVG += `<text x="${cx.toFixed(1)}" y="${(topY - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${pt.isProgress ? "#047857" : (isLast ? "#92400e" : "#1e293b")}">${escapeHTML(formatMacroNum(pt.val, ind.unit))}</text>`;
+          }
+        });
+      } else {
+        const pts = [];
+        points.forEach((pt, i) => {
+          const cx = xAt(i);
+          if (i % xStep === 0 || i === n - 1) {
+            xLabelsSVG += `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="${n > 12 ? 10 : 11.5}" font-weight="600" fill="${pt.isProgress ? "#047857" : "#475569"}">${escapeHTML(pt.label)}</text>`;
+          }
+          if (pt.val !== null) pts.push({ x: cx, y: yAt(pt.val), idx: i, ...pt });
+        });
+        if (pts.length >= 2) {
+          const solidPts = pts.filter(p => !p.isProgress);
+          if (solidPts.length >= 2) {
+            const dLine = solidPts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+            const dArea = `${dLine} L ${solidPts[solidPts.length - 1].x.toFixed(1)} ${(mt + ph).toFixed(1)} L ${solidPts[0].x.toFixed(1)} ${(mt + ph).toFixed(1)} Z`;
+            seriesSVG += `<path d="${dArea}" fill="#2563eb" fill-opacity="0.08" />`;
+            seriesSVG += `<path d="${dLine}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+          }
+          const progPts = pts.filter(p => p.isProgress);
+          if (progPts.length) {
+            const anchor = solidPts.length ? solidPts[solidPts.length - 1] : progPts[0];
+            const chain = solidPts.length ? [anchor, ...progPts] : progPts;
+            if (chain.length >= 2) {
+              const dProg = chain.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+              seriesSVG += `<path d="${dProg}" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="5 3" stroke-linecap="round" />`;
+            }
+          }
+        }
+        pts.forEach(p => {
+          const isLast = p.idx === lastValidIdx;
+          const stroke = p.isProgress ? "#059669" : (isLast ? "#b45309" : "#2563eb");
+          seriesSVG += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${n > 14 ? 3.8 : 4.8}" fill="#ffffff" stroke="${stroke}" stroke-width="2.3"><title>${escapeHTML(p.tipLabel || p.label)}：${formatMacroNum(p.val, ind.unit)} ${ind.unit}</title></circle>`;
+          if (p.idx % valStep === 0 || isLast) {
+            seriesSVG += `<text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${p.isProgress ? "#047857" : (isLast ? "#92400e" : "#1e293b")}">${escapeHTML(formatMacroNum(p.val, ind.unit))}</text>`;
+          }
+        });
+      }
+
+      return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:820px;height:auto;display:block;margin:0 auto;" role="img" aria-label="${escapeHTML(ind.name)} ${escapeHTML(periodObj.label)}趋势图">
+        <text x="${ml}" y="17" font-size="11" fill="#64748b">${escapeHTML(seriesUnitNote)} · 区间：${escapeHTML(periodObj.label)}</text>
+        ${gridSVG}${refSVG}${seriesSVG}${xLabelsSVG}
+      </svg>`;
+    }
+
+    function exportMacroCSV() {
+      const reg = macroState.region || "CN";
+      const periodObj = getActiveMacroPeriod();
+      const years = getYearsForPeriod(periodObj, reg);
+      const regName = (MACRO_DATA.regions || []).find(r => r.id === reg)?.name || reg;
+      const catLabel = Object.fromEntries((MACRO_DATA.categories || []).map(c => [c.id, c.label]));
+      const includeLP = (periodObj.id === "all" || periodObj.id === "15th");
+      const rows = [["指标名称", "大类", "单位", "地区", "是否绑定规划", "含季度数据", ...years.map(y => `${y}年`), ...(includeLP ? ["2026最新进度"] : []), "规划对标与趋势说明", "统计口径备注"]];
+      getFilteredMacroIndicators().forEach(ind => {
+        const vmap = (ind.values && ind.values[reg]) || {};
+        const lp = ind.latest_progress && ind.latest_progress[reg];
+        rows.push([
+          ind.name, catLabel[ind.category] || ind.category, ind.unit, regName,
+          ind.canonical_id ? "是" : "否",
+          hasQuarterlyData(ind, reg) ? "是" : "否",
+          ...years.map(y => (vmap[String(y)] !== null && vmap[String(y)] !== undefined) ? vmap[String(y)] : ""),
+          ...(includeLP ? [lp ? `${lp.value} (${lp.label})` : ""] : []),
+          ind.plan_note || "", ind.note || ""
+        ]);
+      });
+      const csv = "\uFEFF" + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `fiveplan_macro_${reg}_${periodObj.id}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function getFilteredMacroIndicators() {
+      const inds = MACRO_DATA.indicators || [];
+      const q = macroState.query.trim().toLowerCase();
+      return inds.filter(ind =>
+        (macroState.cat === "all" || ind.category === macroState.cat) &&
+        (macroState.planFilter === "all" || (macroState.planFilter === "plan" ? Boolean(ind.canonical_id) : !ind.canonical_id)) &&
+        (!q || `${ind.name} ${ind.plan_note || ""} ${ind.note || ""}`.toLowerCase().includes(q))
+      );
+    }
+
+    function renderMacroView() {
+      const inds = MACRO_DATA.indicators || [], cats = MACRO_DATA.categories || [], regions = MACRO_DATA.regions || [];
+      const reg = macroState.region || "CN";
+      const periodObj = getActiveMacroPeriod();
+      const allYears = getAllAvailableYears(reg);
+      const years = getYearsForPeriod(periodObj, reg);
+      const catLabel = Object.fromEntries(cats.map(c => [c.id, c.label]));
+      const planLinkedCnt = inds.filter(x => x.canonical_id).length;
+      const qIndCnt = inds.filter(x => hasQuarterlyData(x, reg)).length;
+      const lpIndCnt = inds.filter(x => x.latest_progress && x.latest_progress[reg]).length;
+
+      const kpisEl = document.getElementById("macroKpis");
+      if (kpisEl) {
+        kpisEl.innerHTML = `
+          <div class="ind-kpi"><div class="ind-kpi-val">${inds.length}</div><div class="ind-kpi-lbl">宽口径宏观统计指标（${cats.length} 大类）</div></div>
+          <div class="ind-kpi"><div class="ind-kpi-val">${allYears[0] || 2020}—2026Q3</div><div class="ind-kpi-lbl">已核验跨度（架构规划 ${escapeHTML(MACRO_DATA.planned_span || "2000—至今")}）</div></div>
+          <div class="ind-kpi"><div class="ind-kpi-val" style="color:#b45309;">${planLinkedCnt}</div><div class="ind-kpi-lbl">已绑定五年规划标准指标（可叠加目标线）</div></div>
+          <div class="ind-kpi"><div class="ind-kpi-val" style="color:#047857;">${qIndCnt} 季频 · ${lpIndCnt} 进展</div><div class="ind-kpi-lbl">季度序列与十五五开局（2026Q1–Q3）追踪</div></div>`;
+      }
+
+      const periodBarEl = document.getElementById("macroPeriodBar");
+      if (periodBarEl) {
+        periodBarEl.innerHTML = `
+          <span class="macro-period-lbl">📅 规划区间视角：</span>
+          ${getMacroPeriods().map(p => {
+            const hasD = periodHasAnyData(p, reg);
+            const extra = p.id === "15th" ? `<span class="macro-live-badge">含2026Q3</span>` : (!hasD ? `<span style="font-size:10px;opacity:0.7;">待补</span>` : "");
+            return `<button type="button" class="macro-period-btn ${macroState.period === p.id ? "active" : ""} ${!hasD ? "is-empty" : ""}" onclick="setMacroPeriod('${p.id}')">${escapeHTML(p.label)}${extra}</button>`;
+          }).join("")}`;
+      }
+
+      document.querySelectorAll("#macroTabGroup .ind-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.mtab === macroState.tab));
+
+      const fEl = document.getElementById("macroFilters");
+      const bodyEl = document.getElementById("macroBody");
+      if (!fEl || !bodyEl) return;
+
+      fEl.innerHTML = `
+        <select onchange="macroState.region=this.value;renderMacroView()" title="选择统计区域">
+          ${regions.map(r => `<option value="${escapeHTML(r.id)}" ${macroState.region === r.id ? "selected" : ""}>${escapeHTML(r.name)}</option>`).join("")}
+        </select>
+        <select onchange="macroState.cat=this.value;renderMacroView()">
+          <option value="all">全部大类（${inds.length}）</option>
+          ${cats.map(c => `<option value="${escapeHTML(c.id)}" ${macroState.cat === c.id ? "selected" : ""}>${escapeHTML(c.label)}</option>`).join("")}
+        </select>
+        <select onchange="macroState.planFilter=this.value;renderMacroView()">
+          <option value="all" ${macroState.planFilter === "all" ? "selected" : ""}>全部统计指标</option>
+          <option value="plan" ${macroState.planFilter === "plan" ? "selected" : ""}>仅看绑定规划指标 (${planLinkedCnt})</option>
+          <option value="general" ${macroState.planFilter === "general" ? "selected" : ""}>仅看通用宏观指标 (${inds.length - planLinkedCnt})</option>
+        </select>
+        <input type="search" value="${escapeHTML(macroState.query)}" placeholder="搜索指标名或说明..." oninput="macroState.query=this.value;renderMacroView()" />
+        <button type="button" class="toggle-btn" onclick="exportMacroCSV()" title="导出当前区间筛选指标为 CSV">⬇ 导出 CSV</button>`;
+
+      const filtered = getFilteredMacroIndicators();
+
+      if (macroState.tab === "trend") {
+        if (!filtered.length) {
+          bodyEl.innerHTML = `<div class="empty-state">当前筛选条件下暂无匹配的宏观统计指标。</div>`;
+        } else {
+          if (!filtered.some(x => x.id === macroState.selectedId)) macroState.selectedId = filtered[0].id;
+          const cur = filtered.find(x => x.id === macroState.selectedId) || filtered[0];
+          const hasQ = hasQuarterlyData(cur, reg);
+          const activeFreq = (macroState.freq === "quarterly" && hasQ) ? "quarterly" : "annual";
+          const vmap = (cur.values && cur.values[reg]) || {};
+          const lp = cur.latest_progress && cur.latest_progress[reg];
+
+          // 左侧指标列表
+          const listHTML = filtered.map(ind => {
+            const iv = (ind.values && ind.values[reg]) || {};
+            const ilp = ind.latest_progress && ind.latest_progress[reg];
+            const showVal = (periodObj.id === "15th" && ilp) ? `${formatMacroNum(ilp.value, ind.unit)} (${ilp.period})` : `${formatMacroNum(iv["2025"], ind.unit)} (2025)`;
+            return `<button type="button" class="macro-ind-btn ${ind.id === cur.id ? "active" : ""}" onclick="selectMacroIndicator('${ind.id}')">
+              <div class="macro-ind-name">${escapeHTML(ind.name)}</div>
+              <div class="macro-ind-meta">
+                <span>${escapeHTML(catLabel[ind.category] || ind.category)} · <strong>${escapeHTML(showVal)}</strong></span>
+                <span style="display:inline-flex;gap:3px;">
+                  ${hasQuarterlyData(ind, reg) ? `<span class="macro-q-badge">季</span>` : ""}
+                  ${ind.canonical_id ? `<span class="macro-plan-badge">规划</span>` : ""}
+                </span>
+              </div>
+            </button>`;
+          }).join("");
+
+          // 动态构建区间摘要条（4 格）
+          let statCardsHTML = "";
+          if (periodObj.id === "15th") {
+            const vBase = vmap["2025"];
+            const latestValStr = lp ? `${formatMacroNum(lp.value, cur.unit)} <span style="font-size:11.5px;font-weight:400;color:var(--ink-muted);">${escapeHTML(cur.unit)}</span>` : "待发布";
+            const delta15 = (lp && !lp.is_cumulative) ? formatDeltaText(vBase, lp.value, cur.unit) : (lp ? "年内累计口径" : "—");
+            const t15 = cur.target_label_15th || (cur.target_line_15th != null ? `${cur.target_line_15th} ${cur.unit}` : "非规划考核项");
+            statCardsHTML = `
+              <div class="macro-stat-box"><div class="macro-stat-lbl">2025年（十五五基期）</div><div class="macro-stat-val">${escapeHTML(formatMacroNum(vBase, cur.unit))} <span style="font-size:11.5px;font-weight:400;color:var(--ink-muted);">${escapeHTML(cur.unit)}</span></div></div>
+              <div class="macro-stat-box"><div class="macro-stat-lbl">${escapeHTML(lp ? lp.label + "（最新进度）" : "2026年进度")}</div><div class="macro-stat-val" style="color:#047857;">${latestValStr}</div></div>
+              <div class="macro-stat-box"><div class="macro-stat-lbl">较2025基期变化</div><div class="macro-stat-val" style="font-size:15px;">${escapeHTML(delta15)}</div></div>
+              <div class="macro-stat-box"><div class="macro-stat-lbl">十五五规划目标对标</div><div class="macro-stat-val" style="font-size:13.5px;color:#b45309;">${escapeHTML(t15)}</div></div>`;
+          } else {
+            const validYrs = years.filter(y => vmap[String(y)] !== null && vmap[String(y)] !== undefined);
+            const firstY = validYrs[0], lastY = validYrs[validYrs.length - 1];
+            const vStart = firstY != null ? vmap[String(firstY)] : null;
+            const vEnd = lastY != null ? vmap[String(lastY)] : null;
+            const dSpan = formatDeltaText(vStart, vEnd, cur.unit);
+            const targetHint = (periodObj.id === "14th" && cur.target_label_14th)
+              ? cur.target_label_14th
+              : (lp ? `${lp.label}：${formatMacroNum(lp.value, cur.unit)} ${cur.unit}` : (cur.target_label_15th || "—"));
+            const fourthLbl = (periodObj.id === "14th" && cur.target_label_14th) ? "十四五规划目标" : (lp ? "2026最新进度（十五五）" : "十五五规划目标");
+            statCardsHTML = `
+              <div class="macro-stat-box"><div class="macro-stat-lbl">${firstY ? `${firstY}年（区间起点）` : "区间起点"}</div><div class="macro-stat-val">${escapeHTML(formatMacroNum(vStart, cur.unit))} <span style="font-size:11.5px;font-weight:400;color:var(--ink-muted);">${escapeHTML(cur.unit)}</span></div></div>
+              <div class="macro-stat-box"><div class="macro-stat-lbl">${lastY ? `${lastY}年（区间最新全年）` : "区间最新"}</div><div class="macro-stat-val" style="color:#b45309;">${escapeHTML(formatMacroNum(vEnd, cur.unit))} <span style="font-size:11.5px;font-weight:400;color:var(--ink-muted);">${escapeHTML(cur.unit)}</span></div></div>
+              <div class="macro-stat-box"><div class="macro-stat-lbl">${firstY && lastY ? `${firstY} → ${lastY} 区间变化` : "区间变化"}</div><div class="macro-stat-val" style="font-size:15px;">${escapeHTML(dSpan)}</div></div>
+              <div class="macro-stat-box"><div class="macro-stat-lbl">${escapeHTML(fourthLbl)}</div><div class="macro-stat-val" style="font-size:13.5px;color:#047857;">${escapeHTML(targetHint)}</div></div>`;
+          }
+
+          const isBarNow = (macroState.chartMode === "bar") || (macroState.chartMode === "auto" && cur.chart_type === "bar");
+          bodyEl.innerHTML = `<div class="macro-split">
+            <div class="macro-ind-list">${listHTML}</div>
+            <div class="macro-chart-card">
+              <div class="macro-chart-head">
+                <div>
+                  <h3 class="macro-chart-title">${escapeHTML(cur.name)}（${escapeHTML(cur.unit)}）</h3>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center;">
+                    <span class="chip">${escapeHTML(catLabel[cur.category] || cur.category)}</span>
+                    ${cur.canonical_id
+                      ? `<span class="macro-plan-badge">⚖ 已绑定五年规划标准指标</span><button type="button" class="mini-btn primary" onclick="openIndicatorsPage('evolution')">查看规划演进与对标 ↗</button>`
+                      : `<span class="macro-gen-badge">通用宏观统计指标（非规划考核项）</span>`}
+                    ${hasQ ? `<span class="macro-q-badge">含季度序列</span>` : ""}
+                  </div>
+                </div>
+                <div style="display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <div style="display:inline-flex;gap:3px;">
+                    <button type="button" class="mini-btn ${activeFreq === "annual" ? "primary" : ""}" onclick="setMacroFreq('annual')">年度</button>
+                    <button type="button" class="mini-btn ${activeFreq === "quarterly" ? "primary" : ""}" ${hasQ ? `onclick="setMacroFreq('quarterly')"` : `disabled title="该指标暂无季度序列（仅年度发布或待补充）"`}>季度${hasQ ? "" : "（待补）"}</button>
+                  </div>
+                  <div style="display:inline-flex;gap:3px;">
+                    <button type="button" class="mini-btn ${!isBarNow ? "primary" : ""}" onclick="macroState.chartMode='line';renderMacroView()">折线图</button>
+                    <button type="button" class="mini-btn ${isBarNow ? "primary" : ""}" onclick="macroState.chartMode='bar';renderMacroView()">柱状图</button>
+                  </div>
+                </div>
+              </div>
+              <div class="macro-stat-strip">${statCardsHTML}</div>
+              <div class="macro-svg-wrap">${renderMacroSVG(cur, periodObj, reg, activeFreq)}</div>
+              <div class="macro-note-box">
+                ${lp ? `<div><strong>🟢 十五五开局最新进展（${escapeHTML(lp.label)}）：</strong>${escapeHTML(lp.note)}</div>` : ""}
+                ${cur.plan_note ? `<div><strong>📌 趋势与规划对标要点：</strong>${escapeHTML(cur.plan_note)}</div>` : ""}
+                ${cur.note ? `<div><strong>📎 统计口径说明：</strong>${escapeHTML(cur.note)}</div>` : ""}
+              </div>
+            </div>
+          </div>`;
+        }
+      } else if (macroState.tab === "matrix") {
+        const showLP = (periodObj.id === "15th" || periodObj.id === "all");
+        const is15th = periodObj.id === "15th";
+        if (!years.length && !showLP) {
+          bodyEl.innerHTML = `<div class="empty-state" style="min-height:200px;">该规划区间（${escapeHTML(periodObj.label)}）的历史年度数据尚待补充；当前已核验入库 2020—2025年完整年度及 2026Q1–Q3 最新进度，请切换「全周期」「十四五」或「十五五」查看。</div>`;
+        } else {
+          const rowsHTML = filtered.map(ind => {
+            const vmap = (ind.values && ind.values[reg]) || {};
+            const lp = ind.latest_progress && ind.latest_progress[reg];
+            let deltaCell = "—";
+            if (is15th) {
+              deltaCell = (lp && !lp.is_cumulative) ? formatDeltaText(vmap["2025"], lp.value, ind.unit, true) : (lp ? "累计进度" : "—");
+            } else if (years.length >= 2) {
+              deltaCell = formatDeltaText(vmap[String(years[0])], vmap[String(years[years.length - 1])], ind.unit, true);
+            }
+            const targetCell = is15th ? (ind.target_label_15th || "—") : "";
+            return `<tr>
+              <td class="col-sticky-1">
+                <div style="font-weight:600;color:var(--ink);">${escapeHTML(ind.name)}</div>
+                <div class="ind-cell-sub">${escapeHTML(catLabel[ind.category] || ind.category)} · ${escapeHTML(ind.unit)} ${hasQuarterlyData(ind, reg) ? `<span class="macro-q-badge">季</span>` : ""} ${ind.canonical_id ? `<span class="macro-plan-badge">规划</span>` : ""}</div>
+              </td>
+              ${years.map(y => `<td style="text-align:right;font-variant-numeric:tabular-nums;${y === 2025 ? "font-weight:700;color:#b45309;background:#fffdf7;" : ""}">${escapeHTML(formatMacroNum(vmap[String(y)], ind.unit))}</td>`).join("")}
+              ${showLP ? `<td style="text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#047857;background:#f0fdf4;" title="${escapeHTML(lp ? lp.note : "")}">${lp ? `${escapeHTML(formatMacroNum(lp.value, ind.unit))}<div style="font-size:10px;font-weight:500;color:#059669;">${escapeHTML(lp.period)}</div>` : "—"}</td>` : ""}
+              <td style="text-align:right;white-space:nowrap;font-weight:600;color:var(--ink-secondary);">${escapeHTML(deltaCell)}</td>
+              ${is15th ? `<td style="white-space:nowrap;font-size:11.5px;color:#b45309;font-weight:600;">${escapeHTML(targetCell)}</td>` : ""}
+              <td style="white-space:nowrap;"><button type="button" class="mini-btn primary" onclick="selectMacroIndicator('${ind.id}', true)">趋势图↗</button></td>
+            </tr>`;
+          }).join("");
+          bodyEl.innerHTML = `<div class="ind-table-wrap"><table class="ind-table ind-matrix-table"><thead><tr>
+            <th class="col-sticky-1">宏观统计指标（${filtered.length} 项 · ${escapeHTML(periodObj.short)}）</th>
+            ${years.map(y => `<th style="text-align:right;">${y}年</th>`).join("")}
+            ${showLP ? `<th style="text-align:right;color:#047857;background:#ecfdf5;">2026最新进度</th>` : ""}
+            <th style="text-align:right;">${is15th ? "较2025变化" : "区间变化"}</th>
+            ${is15th ? `<th>十五五目标</th>` : ""}
+            <th>视图</th>
+          </tr></thead><tbody>${rowsHTML || `<tr><td colspan="${years.length + 5}" style="text-align:center;padding:28px;color:var(--ink-muted);">暂无匹配指标。</td></tr>`}</tbody></table></div>`;
+        }
+      } else {
+        const showLP = (periodObj.id === "15th" || periodObj.id === "all");
+        const startY = years[0] || 2020;
+        const endY = years[years.length - 1] || 2025;
+        const rowsHTML = filtered.map(ind => {
+          const vmap = (ind.values && ind.values[reg]) || {};
+          const lp = ind.latest_progress && ind.latest_progress[reg];
+          return `<tr>
+            <td><div style="font-weight:600;">${escapeHTML(ind.name)}</div><div class="ind-cell-sub">${escapeHTML(ind.note || "")}</div></td>
+            <td style="white-space:nowrap;">${escapeHTML(catLabel[ind.category] || ind.category)}</td>
+            <td style="white-space:nowrap;">${escapeHTML(ind.unit)}</td>
+            <td style="white-space:nowrap;">${ind.canonical_id ? `<span class="macro-plan-badge">规划绑定</span>` : `<span class="macro-gen-badge">通用统计</span>`}${hasQuarterlyData(ind, reg) ? ` <span class="macro-q-badge">含季度</span>` : ""}</td>
+            <td style="text-align:right;">${escapeHTML(formatMacroNum(vmap[String(startY)], ind.unit))}</td>
+            <td style="text-align:right;font-weight:700;color:#b45309;">${escapeHTML(formatMacroNum(vmap[String(endY)], ind.unit))}</td>
+            ${showLP ? `<td style="text-align:right;font-weight:700;color:#047857;">${lp ? `${escapeHTML(formatMacroNum(lp.value, ind.unit))} <span style="font-size:10px;font-weight:500;">(${escapeHTML(lp.period)})</span>` : "—"}</td>` : ""}
+            <td style="max-width:320px;color:var(--ink-secondary);line-height:1.45;">${escapeHTML((periodObj.id === "15th" && lp && lp.note) ? lp.note : (ind.plan_note || "—"))}</td>
+            <td style="white-space:nowrap;"><button type="button" class="mini-btn primary" onclick="selectMacroIndicator('${ind.id}', true)">图表</button></td>
+          </tr>`;
+        }).join("");
+        bodyEl.innerHTML = `<div class="ind-table-wrap"><table class="ind-table"><thead><tr><th>统计指标与口径</th><th>大类</th><th>单位</th><th>属性 / 频度</th><th style="text-align:right;">${startY}年</th><th style="text-align:right;">${endY}年</th>${showLP ? `<th style="text-align:right;color:#047857;">2026最新进度</th>` : ""}<th>趋势与对标摘要</th><th>查看</th></tr></thead><tbody>${rowsHTML || `<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--ink-muted);">暂无匹配指标。</td></tr>`}</tbody></table></div>`;
+      }
+
+      const srcEl = document.getElementById("macroSourcesBox");
+      if (srcEl) {
+        const srcEntries = Object.entries(MACRO_DATA.sources || {});
+        srcEl.innerHTML = `<details open><summary><span>📌 官方统计来源（2020—2025年年度统计公报 + 2025—2026年季度GDP与国民经济运行快报）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">展开/收起 ▾</span></summary>
+          <div class="ind-cov-list" style="margin-top:8px;">
+            ${srcEntries.map(([yr, s]) => `<span class="chip"><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(yr)}（${escapeHTML(s.date)}）↗</a></span>`).join("")}
+          </div>
+          <div style="margin-top:6px;font-size:11.5px;color:var(--ink-muted);">${escapeHTML(MACRO_DATA.test_case_note || "")}</div>
+        </details>`;
+      }
+    }
+
     function applyPageMode() {
       const root = document.getElementById("appRoot");
       root.classList.toggle("page-home", state.pageMode === "home");
       root.classList.toggle("page-indicators", state.pageMode === "indicators");
+      root.classList.toggle("page-macro", state.pageMode === "macro");
       const indBtn = document.getElementById("indicatorsNavBtn");
       if (indBtn) indBtn.classList.toggle("active", state.pageMode === "indicators");
+      const macBtn = document.getElementById("macroNavBtn");
+      if (macBtn) macBtn.classList.toggle("active", state.pageMode === "macro");
       syncStateToURL();
     }
     function openHomePage() { state.pageMode = "home"; closeSearchSuggestions(); closeHomeSuggestions(); applyPageMode(); }
@@ -2592,6 +3232,12 @@
       if (state.pageMode === "indicators") {
         p.set("mode", "indicators");
         if (indState.tab !== "matrix") p.set("itab", indState.tab);
+      } else if (state.pageMode === "macro") {
+        p.set("mode", "macro");
+        if (macroState.tab !== "trend") p.set("mtab", macroState.tab);
+        if (macroState.period && macroState.period !== "all") p.set("mper", macroState.period);
+        if (macroState.freq && macroState.freq !== "annual") p.set("mfreq", macroState.freq);
+        if (macroState.selectedId) p.set("mind", macroState.selectedId);
       } else if (state.pageMode === "workspace") {
         if (state.topicFilter !== "15th") p.set("topic", state.topicFilter);
         if (state.frameworkFilter !== "all") p.set("fw", state.frameworkFilter);
@@ -2683,6 +3329,11 @@
     const p = new URLSearchParams(location.search);
     if (p.get("mode") === "indicators") {
       openIndicatorsPage(p.get("itab") || "matrix");
+    } else if (p.get("mode") === "macro") {
+      if (p.get("mind")) macroState.selectedId = p.get("mind");
+      if (p.get("mper")) macroState.period = p.get("mper");
+      if (p.get("mfreq") === "quarterly" || p.get("mfreq") === "annual") macroState.freq = p.get("mfreq");
+      openMacroPage(p.get("mtab") || "trend");
     } else if (["mode", "topic", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
       const initDocId = p.get("doc") ? Number(p.get("doc")) : undefined;
       const initTopic = p.get("topic") || (initDocId && docById[initDocId] ? docById[initDocId].topic_id : "15th");

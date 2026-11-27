@@ -91,9 +91,9 @@ def build_pwa_assets() -> None:
         "theme_color": "#b45309",
         "icons": [{"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml"}],
     }
-    sw_js = """const CACHE = "fiveplan-v3";
+    sw_js = """const CACHE = "fiveplan-v4";
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./icon.svg"])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./data/macro.js", "./icon.svg"])));
   self.skipWaiting();
 });
 self.addEventListener("activate", e => {
@@ -641,6 +641,18 @@ def main() -> None:
         (data_out / "indicators.js").write_text(ind_js, encoding="utf-8")
         ind_stats = {"records": len(enriched_records), "decompositions": len(ind_payload["decomposition_links"])}
 
+    # ---------- 9) 编译独立宏观经济年度统计库 macro.js ----------
+    macro_src = ROOT / "data" / "macro.json"
+    macro_stats = {"indicators": 0, "regions": 0}
+    if macro_src.exists():
+        macro_raw = json.loads(macro_src.read_text(encoding="utf-8"))
+        macro_js = "window.FIVEPLAN_MACRO=" + json.dumps(macro_raw, ensure_ascii=False, separators=(",", ":")) + ";"
+        (data_out / "macro.js").write_text(macro_js, encoding="utf-8")
+        macro_stats = {
+            "indicators": len(macro_raw.get("indicators", [])),
+            "regions": len(macro_raw.get("regions", [])),
+        }
+
     if TEMPLATE.exists():
         shutil.copy2(TEMPLATE, SITE / "index.html")
     build_pwa_assets()
@@ -658,6 +670,8 @@ def main() -> None:
         "index_js_kb": round(len(index_js.encode("utf-8")) / 1024, 1),
         "indicator_records": ind_stats["records"],
         "indicator_decompositions": ind_stats["decompositions"],
+        "macro_indicators": macro_stats["indicators"],
+        "macro_regions": macro_stats["regions"],
     }
     print(json.dumps(stats, ensure_ascii=False, indent=2))
 

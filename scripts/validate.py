@@ -172,6 +172,24 @@ def main() -> None:
             if "./data/indicators.js" not in html_txt:
                 errors.append("site/index.html does not load ./data/indicators.js")
 
+    # 9) 独立宏观统计库完整性校验
+    macro_js_path = SITE / "data" / "macro.js"
+    macro_ind_cnt = 0
+    if not macro_js_path.exists():
+        errors.append("Missing site/data/macro.js")
+    else:
+        macro_raw_js = macro_js_path.read_text(encoding="utf-8")
+        mm = re.search(r"window\.FIVEPLAN_MACRO\s*=\s*(\{.*\})\s*;?\s*$", macro_raw_js, re.S)
+        if not mm:
+            errors.append("Failed to parse window.FIVEPLAN_MACRO")
+        else:
+            macro_data = json.loads(mm.group(1))
+            macro_ind_cnt = len(macro_data.get("indicators", []))
+            if macro_ind_cnt == 0:
+                errors.append("macro.js has 0 indicators")
+            if "./data/macro.js" not in html_txt:
+                errors.append("site/index.html does not load ./data/macro.js")
+
     report = {
         "site_dir": "site/",
         "documents": len(docs),
@@ -182,6 +200,7 @@ def main() -> None:
         "cycles": len(topics),
         "indicator_records": ind_records_cnt,
         "indicator_decompositions": ind_decomp_cnt,
+        "macro_indicators": macro_ind_cnt,
         "missing_docs": missing_docs,
         "missing_shards": missing_shards,
         "dangling_links": dangling_links,
