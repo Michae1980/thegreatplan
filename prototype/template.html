@@ -540,14 +540,7 @@
     .home-enter-btn.primary { border-color: var(--primary); background: var(--primary); color: #fff; }
     .home-enter-btn.primary:hover { background: #1d4ed8; color: #fff; }
 
-    .home-brief { width: 100%; max-width: 680px; margin: 0 auto 14px; padding: 12px 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.72); border: 1px solid var(--border); font-size: 12px; color: var(--ink-secondary); line-height: 1.68; text-align: left; }
-    .home-brief-lead { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .home-brief-lead span.brief-stat { font-weight: 500; font-size: 11.5px; color: var(--ink-muted); }
-    .home-brief-lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
-    .home-brief-link { border: none; background: transparent; padding: 0; margin: 0; font-size: inherit; font-weight: 700; color: var(--primary); cursor: pointer; }
-    .home-brief-link:hover { text-decoration: underline; text-underline-offset: 2px; }
-    .home-brief-link.lv-reg { color: #047857; }
-    .home-brief-link.lv-jud { color: #6d28d9; }
+
     .home-footer { width: 100%; max-width: 680px; margin: 4px auto 0; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-size: 11.5px; color: var(--ink-muted); text-align: center; }
     .home-footer-link { border: none; background: transparent; color: var(--ink-secondary); font-size: 11.5px; cursor: pointer; padding: 0 4px; text-decoration: underline; text-underline-offset: 2px; }
     .home-footer-link:hover { color: var(--primary); }
@@ -577,7 +570,6 @@
       .home-main { justify-content: flex-start; padding: 20px 14px 28px; }
       .home-header h1 { font-size: 24px; }
       .orbit-news-hub { height: 248px; }
-      .home-brief { padding: 11px 13px; }
     }
     /* 历史对照层（十四五及更早期次）弱化视觉与跨期演进徽章 */
     .doc-card.card-historical { background: #fafaf9; border-color: #e7e5e4; border-left: 3.5px solid #a8a29e; }
@@ -642,7 +634,7 @@
       <div class="home-main">
         <div class="home-header">
           <h1>五年规划通</h1>
-          <p class="home-hero-sub" id="homeHeroSub">中国历次五年计划（规划）文件结构化知识库</p>
+          <p class="home-hero-sub" id="homeHeroSub">中国的五年规划是国家每五年制定一次的国民经济和社会发展中长期战略蓝图，用以明确阶段性发展方向、核心目标与重大任务。</p>
         </div>
 
         <div class="home-news-stage" id="homeRadialStage" aria-label="规划进程动态滚动播报"></div>
@@ -674,7 +666,6 @@
           <button type="button" class="home-enter-btn" onclick="enterWorkspace({viewMode:'graph',clearQuery:true})">🕸 关联图谱视图</button>
         </div>
 
-        <div class="home-brief" id="homeBrief" aria-label="数据库收录说明"></div>
 
         <footer class="home-footer">
           <span id="homeFooterMeta">支持离线使用 · 仅供参考</span>
@@ -2233,12 +2224,6 @@
 
     function renderHomePage() {
       const stage = document.getElementById("homeRadialStage"); if (!stage) return;
-      const main15 = DATA.documents.filter(d => (d.cycle || "15th") === "15th");
-      const histDocs = DATA.documents.filter(d => d.cycle && d.cycle !== "15th");
-      const cnt = fw => main15.filter(d => d.framework === fw).length;
-      const artFmt = (DATA.meta.article_count || 0).toLocaleString("en-US");
-      const linkFmt = (DATA.meta.doc_link_count || 0).toLocaleString("en-US");
-      document.getElementById("homeHeroSub").textContent = `中国历次五年计划（规划）文件结构化知识库 · 十五五主线 ${main15.length.toLocaleString("en-US")} 件${histDocs.length ? `（另附十四五对照 ${histDocs.length} 件）` : ""} · ${artFmt} 章条`;
 
       stage.innerHTML = `<div class="orbit-news-hub" aria-label="规划进程动态滚动播报">
         <div class="news-hub-head">
@@ -2258,18 +2243,6 @@
       const hots = (DATA.hot_queries && DATA.hot_queries.length ? DATA.hot_queries : ["十五五 现代化产业体系", "人工智能+ 行动", "粤港澳大湾区", "新质生产力", "共同富裕", "碳达峰"]);
       document.getElementById("homeHotRow").innerHTML = hots.map(q => `<button type="button" class="home-hot-chip" onclick="submitHomeSearch('${q}')">${escapeHTML(q)}</button>`).join("");
 
-      const cycleCnt = (DATA.taxonomy.topics || []).length;
-      const histLine = histDocs.length
-        ? `<li><button type="button" class="home-brief-link" style="color:#92400e;" onclick="enterWorkspace({topic:'14th',fw:'all',clearQuery:true})">十四五对照基座（${histDocs.length} 件）</button>：作为十五五纵向演进的基准参照，收录十四五中央《建议》与国家《纲要》全文，并提供 <button type="button" class="home-brief-link" style="color:#b45309;" onclick="openIndicatorsPage('evolution')">📈 十四五 → 十五五 22项指标演进对比</button>。</li>`
-        : "";
-      document.getElementById("homeBrief").innerHTML = `
-        <div class="home-brief-lead"><span>十五五主线收录概览</span><span class="brief-stat">覆盖 ${cycleCnt} 个规划期次档案 · ${linkFmt} 组体系衔接关联</span></div>
-        <ul class="home-brief-lines">
-          <li><button type="button" class="home-brief-link" onclick="enterWorkspace({topic:'15th',fw:'central_advice',clearQuery:true})">中央建议（${cnt("central_advice")} 件）</button> 与 <button type="button" class="home-brief-link" onclick="enterWorkspace({topic:'15th',fw:'national_outline',clearQuery:true})">国家纲要（${cnt("national_outline")} 件）</button>：二十届四中全会《建议》与国家《纲要》全文，是全部十五五文件的编制总依据。</li>
-          <li><button type="button" class="home-brief-link lv-reg" onclick="enterWorkspace({topic:'15th',fw:'national_special',clearQuery:true})">国家专项规划（${cnt("national_special")} 件）</button>：国务院及各部委印发的领域专项规划，承接国家《纲要》细化部署。</li>
-          <li><button type="button" class="home-brief-link lv-jud" onclick="enterWorkspace({topic:'15th',fw:'provincial_outline',clearQuery:true})">省级纲要（${cnt("provincial_outline")} 件）</button> 与 <button type="button" class="home-brief-link" onclick="enterWorkspace({topic:'15th',fw:'provincial_special',clearQuery:true})">省级专项与建议（${(cnt("provincial_special") + cnt("provincial_advice"))} 件）</button>：全国 31 省区市完整台账，含 15 个重点省市全文及地方专项样本。</li>
-          ${histLine}
-        </ul>`;
       document.getElementById("homeFooterMeta").textContent = `最近构建 ${DATA.meta.built_at || ""} · 支持离线使用 · 仅供参考，正式引用以官方发布文本为准`;
     }
 
