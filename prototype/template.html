@@ -2664,7 +2664,9 @@
       planFilter: "all",
       query: "",
       selectedId: (MACRO_DATA.indicators && MACRO_DATA.indicators[0]) ? MACRO_DATA.indicators[0].id : "",
-      chartMode: "auto"
+      chartMode: "auto",
+      matrixMode: "period",
+      compareIndId: "gdp_total"
     };
 
     function getMacroPeriods() {
@@ -2786,8 +2788,9 @@
       }
 
       const refLines = [];
-      const show14 = (periodObj.id === "all" || periodObj.id === "14th");
-      const show15 = (periodObj.id === "all" || periodObj.id === "15th");
+      const isNatReg = (region === "CN");
+      const show14 = isNatReg && (periodObj.id === "all" || periodObj.id === "14th");
+      const show15 = isNatReg && (periodObj.id === "all" || periodObj.id === "15th");
       if (show14 && ind.target_line_14th !== null && ind.target_line_14th !== undefined) {
         refLines.push({ val: Number(ind.target_line_14th), label: ind.target_label_14th || `十四五目标 ${ind.target_line_14th}`, color: "#d97706" });
       }
@@ -2954,11 +2957,12 @@
 
       const kpisEl = document.getElementById("macroKpis");
       if (kpisEl) {
+        const provCntM = Math.max(0, regions.length - 1);
         kpisEl.innerHTML = `
-          <div class="ind-kpi"><div class="ind-kpi-val">${inds.length}</div><div class="ind-kpi-lbl">宽口径宏观统计指标（${cats.length} 大类）</div></div>
+          <div class="ind-kpi"><div class="ind-kpi-val">${inds.length} 项 · ${regions.length} 区</div><div class="ind-kpi-lbl">宽口径宏观指标（全国 + ${provCntM} 重点省市）</div></div>
           <div class="ind-kpi"><div class="ind-kpi-val">${allYears[0] || 2020}—2026Q3</div><div class="ind-kpi-lbl">已核验跨度（架构规划 ${escapeHTML(MACRO_DATA.planned_span || "2000—至今")}）</div></div>
           <div class="ind-kpi"><div class="ind-kpi-val" style="color:#b45309;">${planLinkedCnt}</div><div class="ind-kpi-lbl">已绑定五年规划标准指标（可叠加目标线）</div></div>
-          <div class="ind-kpi"><div class="ind-kpi-val" style="color:#047857;">${qIndCnt} 季频 · ${lpIndCnt} 进展</div><div class="ind-kpi-lbl">季度序列与十五五开局（2026Q1–Q3）追踪</div></div>`;
+          <div class="ind-kpi"><div class="ind-kpi-val" style="color:#047857;">${qIndCnt} 季频 · ${lpIndCnt} 进展</div><div class="ind-kpi-lbl">当前区域季度序列与十五五开局（2026Q1–Q3）</div></div>`;
       }
 
       const periodBarEl = document.getElementById("macroPeriodBar");
@@ -3092,8 +3096,55 @@
       } else if (macroState.tab === "matrix") {
         const showLP = (periodObj.id === "15th" || periodObj.id === "all");
         const is15th = periodObj.id === "15th";
+        const multiRegInds = inds.filter(x => Object.keys(x.values || {}).length > 1 || Object.keys(x.latest_progress || {}).length > 1);
+        const hasMultiReg = regions.length > 1 && multiRegInds.length > 0;
+        const modeBarHTML = hasMultiReg ? `<div class="decomp-subtabs" style="margin-bottom:10px;">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <button type="button" class="ind-preset-btn ${macroState.matrixMode !== "regions" ? "active" : ""}" onclick="macroState.matrixMode='period';renderMacroView()">📅 单区域多年度（${escapeHTML((regions.find(r => r.id === reg) || {}).name || reg)}）</button>
+            <button type="button" class="ind-preset-btn ${macroState.matrixMode === "regions" ? "active" : ""}" onclick="macroState.matrixMode='regions';renderMacroView()">🗺 多省市横向对比（全国 + ${regions.length - 1} 重点省市）</button>
+          </div>
+          ${macroState.matrixMode === "regions" ? `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span style="font-size:11.5px;color:var(--ink-muted);">对比指标：</span>
+            <select style="border:1px solid var(--border-strong);border-radius:8px;padding:4px 8px;font-size:12px;background:var(--surface);" onchange="macroState.compareIndId=this.value;renderMacroView()">
+              ${multiRegInds.map(x => `<option value="${escapeHTML(x.id)}" ${macroState.compareIndId === x.id ? "selected" : ""}>${escapeHTML(x.name)}（${escapeHTML(x.unit)}）</option>`).join("")}
+            </select>
+          </div>` : `<span style="font-size:11.5px;color:var(--ink-muted);">点击「多省市横向对比」可同屏查看全国与 6 大重点省市十四五/十五五数据</span>`}
+        </div>` : "";
+
         if (!years.length && !showLP) {
-          bodyEl.innerHTML = `<div class="empty-state" style="min-height:200px;">该规划区间（${escapeHTML(periodObj.label)}）的历史年度数据尚待补充；当前已核验入库 2020—2025年完整年度及 2026Q1–Q3 最新进度，请切换「全周期」「十四五」或「十五五」查看。</div>`;
+          bodyEl.innerHTML = `${modeBarHTML}<div class="empty-state" style="min-height:200px;">该规划区间（${escapeHTML(periodObj.label)}）的历史年度数据尚待补充；当前已核验入库 2020—2025年完整年度及 2026Q1–Q3 最新进度，请切换「全周期」「十四五」或「十五五」查看。</div>`;
+        } else if (macroState.matrixMode === "regions" && hasMultiReg) {
+          const cmpInd = multiRegInds.find(x => x.id === macroState.compareIndId) || multiRegInds[0];
+          const cmpYears = getYearsForPeriod(periodObj, "CN");
+          const regRowsHTML = regions.map(r => {
+            const vmap = (cmpInd.values && cmpInd.values[r.id]) || {};
+            const lp = cmpInd.latest_progress && cmpInd.latest_progress[r.id];
+            const isNatRow = r.id === "CN";
+            let deltaCell = "—";
+            if (is15th) {
+              deltaCell = (lp && !lp.is_cumulative) ? formatDeltaText(vmap["2025"], lp.value, cmpInd.unit, true) : (lp ? "累计进度" : "—");
+            } else if (cmpYears.length >= 2) {
+              const validY = cmpYears.filter(y => vmap[String(y)] !== null && vmap[String(y)] !== undefined);
+              if (validY.length >= 2) deltaCell = formatDeltaText(vmap[String(validY[0])], vmap[String(validY[validY.length - 1])], cmpInd.unit, true);
+            }
+            return `<tr style="${isNatRow ? "background:#fffdf7;" : ""}">
+              <td class="col-sticky-1" style="${isNatRow ? "background:#fffbeb;" : ""}">
+                <div style="font-weight:700;color:${isNatRow ? "#92400e" : "var(--ink)"};">${isNatRow ? "🏛 " : ""}${escapeHTML(r.name)}</div>
+                <div class="ind-cell-sub">${isNatRow ? "全国基准" : "重点省市"} · ${escapeHTML(cmpInd.unit)}</div>
+              </td>
+              ${cmpYears.map(y => `<td style="text-align:right;font-variant-numeric:tabular-nums;${y === 2025 ? "font-weight:700;color:#b45309;background:#fffdf7;" : ""}">${escapeHTML(formatMacroNum(vmap[String(y)], cmpInd.unit))}</td>`).join("")}
+              ${showLP ? `<td style="text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#047857;background:#f0fdf4;" title="${escapeHTML(lp ? lp.note : "")}">${lp ? `${escapeHTML(formatMacroNum(lp.value, cmpInd.unit))}<div style="font-size:10px;font-weight:500;color:#059669;">${escapeHTML(lp.period)}</div>` : "—"}</td>` : ""}
+              <td style="text-align:right;white-space:nowrap;font-weight:600;color:var(--ink-secondary);">${escapeHTML(deltaCell)}</td>
+              <td style="white-space:nowrap;"><button type="button" class="mini-btn primary" onclick="macroState.region='${r.id}';selectMacroIndicator('${cmpInd.id}', true)">趋势图↗</button></td>
+            </tr>`;
+          }).join("");
+          bodyEl.innerHTML = `${modeBarHTML}<div class="ind-table-wrap"><table class="ind-table ind-matrix-table"><thead><tr>
+            <th class="col-sticky-1">${escapeHTML(cmpInd.name)}（${escapeHTML(periodObj.short)}）</th>
+            ${cmpYears.map(y => `<th style="text-align:right;">${y}年</th>`).join("")}
+            ${showLP ? `<th style="text-align:right;color:#047857;background:#ecfdf5;">2026最新进度</th>` : ""}
+            <th style="text-align:right;">${is15th ? "较2025变化" : "区间变化"}</th>
+            <th>视图</th>
+          </tr></thead><tbody>${regRowsHTML}</tbody></table></div>`;
         } else {
           const rowsHTML = filtered.map(ind => {
             const vmap = (ind.values && ind.values[reg]) || {};
@@ -3104,7 +3155,7 @@
             } else if (years.length >= 2) {
               deltaCell = formatDeltaText(vmap[String(years[0])], vmap[String(years[years.length - 1])], ind.unit, true);
             }
-            const targetCell = is15th ? (ind.target_label_15th || "—") : "";
+            const targetCell = (is15th && reg === "CN") ? (ind.target_label_15th || "—") : "—";
             return `<tr>
               <td class="col-sticky-1">
                 <div style="font-weight:600;color:var(--ink);">${escapeHTML(ind.name)}</div>
@@ -3117,7 +3168,7 @@
               <td style="white-space:nowrap;"><button type="button" class="mini-btn primary" onclick="selectMacroIndicator('${ind.id}', true)">趋势图↗</button></td>
             </tr>`;
           }).join("");
-          bodyEl.innerHTML = `<div class="ind-table-wrap"><table class="ind-table ind-matrix-table"><thead><tr>
+          bodyEl.innerHTML = `${modeBarHTML}<div class="ind-table-wrap"><table class="ind-table ind-matrix-table"><thead><tr>
             <th class="col-sticky-1">宏观统计指标（${filtered.length} 项 · ${escapeHTML(periodObj.short)}）</th>
             ${years.map(y => `<th style="text-align:right;">${y}年</th>`).join("")}
             ${showLP ? `<th style="text-align:right;color:#047857;background:#ecfdf5;">2026最新进度</th>` : ""}
@@ -3151,7 +3202,7 @@
       const srcEl = document.getElementById("macroSourcesBox");
       if (srcEl) {
         const srcEntries = Object.entries(MACRO_DATA.sources || {});
-        srcEl.innerHTML = `<details open><summary><span>📌 官方统计来源（2020—2025年年度统计公报 + 2025—2026年季度GDP与国民经济运行快报）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">展开/收起 ▾</span></summary>
+        srcEl.innerHTML = `<details><summary><span>📌 官方统计来源（共 ${srcEntries.length} 份：国家统计局/部委公报与快报 + 6 大重点省市统计公报）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">展开/收起 ▾</span></summary>
           <div class="ind-cov-list" style="margin-top:8px;">
             ${srcEntries.map(([yr, s]) => `<span class="chip"><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(yr)}（${escapeHTML(s.date)}）↗</a></span>`).join("")}
           </div>
