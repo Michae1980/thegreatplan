@@ -577,6 +577,18 @@
       .orbit-news-hub { height: 248px; }
       .home-brief { padding: 11px 13px; }
     }
+    /* 历史对照层（十四五及更早期次）弱化视觉与跨期演进徽章 */
+    .doc-card.card-historical { background: #fafaf9; border-color: #e7e5e4; border-left: 3.5px solid #a8a29e; }
+    .doc-card.card-historical.selected { background: var(--primary-soft); border-color: var(--primary); }
+    .hist-badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: #f5f5f4; color: #57534e; border: 1px solid #d6d3d1; white-space: nowrap; line-height: 1.4; }
+    .overview-counterpart { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #fcd34d; border-left: 2.5px solid #b45309; background: #fffbeb; color: #92400e; padding: 2px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .overview-counterpart:hover { border-color: #b45309; background: #fef3c7; }
+    .evo-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 99px; white-space: nowrap; border: 1px solid transparent; }
+    .evo-continued_raised { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .evo-continued_same { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .evo-caliber_upgraded { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .evo-added_15th { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .evo-retired_14th { background: #f5f5f4; color: #57534e; border-color: #d6d3d1; }
   </style>
 </head>
 <body>
@@ -796,6 +808,7 @@
             <button type="button" class="ind-tab-btn active" data-itab="matrix" onclick="setIndTab('matrix')">⚖ 央地对标矩阵</button>
             <button type="button" class="ind-tab-btn" data-itab="decomp" onclick="setIndTab('decomp')">🌿 整体 → 专项分解</button>
             <button type="button" class="ind-tab-btn" data-itab="ledger" onclick="setIndTab('ledger')">📋 指标全景台账</button>
+            <button type="button" class="ind-tab-btn" data-itab="evolution" onclick="setIndTab('evolution')">📈 十四五 → 十五五 演进</button>
           </div>
           <div class="ind-filters" id="indFilters"></div>
         </div>
@@ -822,7 +835,7 @@
   <script src="./data/indicators.js"></script>
   <script>
     const DATA = window.FIVEPLAN_INDEX;
-    const IND_DATA = window.FIVEPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [] };
+    const IND_DATA = window.FIVEPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [] };
     const NODE_W = 296, NODE_H = 122, COL_GAP = 348, ROW_GAP = 144;
 
     const FRAMEWORK_META = DATA.taxonomy.frameworks;
@@ -928,7 +941,7 @@
       pageMode: "home",
       frameworkFilter: "all",
       domainFilter: "all",
-      topicFilter: "all",
+      topicFilter: "15th",
       statusFilter: "all",
       sortMode: "taxonomy",
       searchQuery: "",
@@ -1196,15 +1209,16 @@
     }
 
     function syncCascadingDropdowns() {
+      const byCycle = filterByTopic(DATA.documents);
       const fwTabsEl = document.getElementById("frameworkTabs");
       if (fwTabsEl) {
-        fwTabsEl.innerHTML = `<button type="button" class="fw-tab ${state.frameworkFilter === "all" ? "active" : ""}" onclick="setFrameworkFilter('all')"><span>全部</span><span class="fw-tab-cnt">${DATA.documents.length}</span></button>` +
+        fwTabsEl.innerHTML = `<button type="button" class="fw-tab ${state.frameworkFilter === "all" ? "active" : ""}" onclick="setFrameworkFilter('all')"><span>全部</span><span class="fw-tab-cnt">${byCycle.length}</span></button>` +
           FRAMEWORK_META.map(fw => {
-            const cnt = DATA.documents.filter(d => d.framework === fw.id).length;
+            const cnt = byCycle.filter(d => d.framework === fw.id).length;
             return `<button type="button" class="fw-tab ${state.frameworkFilter === fw.id ? "active" : ""}" onclick="setFrameworkFilter('${fw.id}')"><span>${escapeHTML(fw.short)}</span><span class="fw-tab-cnt">${cnt}</span></button>`;
           }).join("");
       }
-      const all = filterByFramework(DATA.documents);
+      const all = filterByFramework(byCycle);
       const pillsEl = document.getElementById("domainPills");
       const domItems = [{ id: "all", label: "全部领域", cnt: all.length }];
       DATA.taxonomy.domains.forEach(item => {
@@ -1214,19 +1228,23 @@
       if (!domItems.some(x => x.id === state.domainFilter)) state.domainFilter = "all";
       pillsEl.innerHTML = domItems.map(item => `<button type="button" class="domain-pill ${state.domainFilter === item.id ? "active" : ""}" onclick="setDomainFilter('${item.id}')"><span>${escapeHTML(item.label)}</span><span class="domain-pill-cnt">${item.cnt}</span></button>`).join("");
 
-      const afterDom = filterByDomain(all);
       const topSel = document.getElementById("topicSelect");
-      topSel.innerHTML = `<option value="all">全部（${afterDom.length}）</option>`;
-      // 期次选择器始终列出全部期次档案（空期次标“待收录”，支撑历次五年计划的完整导航）
+      topSel.innerHTML = "";
+      const cnt15 = DATA.documents.filter(d => d.topic_id === "15th").length;
+      const cnt14 = DATA.documents.filter(d => d.topic_id === "14th").length;
+      topSel.add(new Option(`十五五·主线（${cnt15}）`, "15th"));
+      if (cnt14 > 0) topSel.add(new Option(`十四五·对照（${cnt14}）`, "14th"));
+      topSel.add(new Option(`全部期次（${DATA.documents.length}）`, "all"));
       DATA.taxonomy.topics.forEach(item => {
-        const cnt = afterDom.filter(d => d.topic_id === item.id).length;
-        topSel.add(new Option(cnt > 0 ? `${item.label}（${cnt}）` : `${item.label}（待收录）`, item.id));
+        if (item.id === "15th" || (item.id === "14th" && cnt14 > 0)) return;
+        const cnt = DATA.documents.filter(d => d.topic_id === item.id).length;
+        topSel.add(new Option(cnt > 0 ? `${item.label}·对照（${cnt}）` : `${item.label}（待收录）`, item.id));
       });
-      if (![...topSel.options].some(o => o.value === state.topicFilter)) state.topicFilter = "all";
+      if (![...topSel.options].some(o => o.value === state.topicFilter)) state.topicFilter = "15th";
       topSel.value = state.topicFilter;
-      document.getElementById("topicField").classList.toggle("active-filter", state.topicFilter !== "all");
+      document.getElementById("topicField").classList.toggle("active-filter", state.topicFilter !== "15th");
 
-      const afterTop = filterByTopic(afterDom);
+      const afterTop = filterByDomain(all);
       const stSel = document.getElementById("statusSelect");
       stSel.innerHTML = `<option value="all">全部（${afterTop.length}）</option>`;
       DATA.taxonomy.statuses.forEach(item => {
@@ -1238,11 +1256,11 @@
       document.getElementById("statusField").classList.toggle("active-filter", state.statusFilter !== "all");
     }
 
-    // 上位纲要：国家纲要统领体系文件
+    // 上位纲要：十五五国家纲要统领同构体系文件
     const FRAMEWORK_GROUPS = (() => {
-      const outlineDoc = DATA.documents.find(d => d.framework === "national_outline");
+      const outlineDoc = DATA.documents.find(d => d.framework === "national_outline" && (d.cycle || "15th") === "15th");
       if (!outlineDoc) return [];
-      const kids = DATA.documents.filter(d => ["provincial_outline", "provincial_special", "national_special"].includes(d.framework));
+      const kids = DATA.documents.filter(d => (d.cycle || "15th") === "15th" && ["provincial_outline", "provincial_special", "national_special"].includes(d.framework));
       return [{
         key: "outline_15th",
         umbrellaDoc: outlineDoc,
@@ -1403,13 +1421,15 @@
       grid.innerHTML = slice.map(d => {
         const ft = fulltextHitMap[d.id];
         const snippet = getDocSnippet(d, q);
+        const isHist = Boolean(d.cycle && d.cycle !== "15th");
         return `
-          <article class="doc-card ${d.status === "upcoming" ? "st-card-upcoming" : ""} ${d.id === state.selectedDocId ? "selected" : ""}" onclick="selectDoc(${d.id})">
+          <article class="doc-card ${d.status === "upcoming" ? "st-card-upcoming" : ""} ${isHist ? "card-historical" : ""} ${d.id === state.selectedDocId ? "selected" : ""}" onclick="selectDoc(${d.id})">
             <div class="doc-card-head">
               <div class="doc-card-title-wrap">
                 <div class="doc-card-series">
                   <span class="series-pill lv-${d.framework}">${escapeHTML(d.series_badge)}</span>
                   ${d.revision_badge ? `<span class="rev-pill">${escapeHTML(d.revision_badge)}</span>` : ""}
+                  ${isHist ? `<span class="hist-badge">历史对照</span>` : ""}
                 </div>
                 <div class="doc-card-title" title="${escapeHTML(d.title)}">${highlightText(d.display_title || d.title, q)}</div>
               </div>
@@ -1440,8 +1460,9 @@
       const q = state.searchQuery.trim();
       tbody.innerHTML = docs.slice(0, 400).map(d => {
         const ft = fulltextHitMap[d.id];
+        const isHist = Boolean(d.cycle && d.cycle !== "15th");
         return `<tr class="${d.id === state.selectedDocId ? "selected" : ""}" onclick="selectDoc(${d.id})">
-          <td><div class="ledger-title" title="${escapeHTML(d.title)}">${highlightText(d.display_title || d.title, q)}${ft ? ` <span class="pill hit-pill">正文 ${ft.count}</span>` : ""}</div><div class="ledger-sub">${highlightText(getDocSnippet(d, q), q)}</div></td>
+          <td><div class="ledger-title" title="${escapeHTML(d.title)}">${highlightText(d.display_title || d.title, q)}${isHist ? ` <span class="hist-badge">历史对照</span>` : ""}${ft ? ` <span class="pill hit-pill">正文 ${ft.count}</span>` : ""}</div><div class="ledger-sub">${highlightText(getDocSnippet(d, q), q)}</div></td>
           <td style="white-space:nowrap;">${renderFrameworkBadge(d)} <span class="pill dom-${d.domain}">${DOMAIN_SHORT[d.domain]}</span></td>
           <td style="white-space:nowrap;color:var(--ink-secondary);">${escapeHTML(d.topic_label)} · ${escapeHTML(d.region || "全国")}</td>
           <td style="white-space:nowrap;color:var(--ink-secondary);">${hasValidDocNo(d) ? highlightText(d.doc_no, q) : "—"}</td>
@@ -1794,7 +1815,10 @@
         const fwRow = fwParent
           ? `<div class="overview-row"><span class="overview-label">上位总纲</span><button type="button" class="overview-framework" onclick="jumpToDoc(${fwParent.umbrellaDoc.id})">🏛 ${escapeHTML(fwParent.umbrellaDoc.display_title)}</button><span style="font-size:11px;color:var(--ink-muted)">上位纲要 · 衔接关系已上图</span></div>`
           : (fwGroup ? `<div class="overview-row"><span class="overview-label">纲要统领</span><span style="font-size:11.5px;color:var(--ink-secondary)">统一衔接的国家规划体系，统领 <strong>${fwGroup.childDocs.length}</strong> 件地方与专项文件</span><button type="button" class="mini-btn" onclick="filterUmbrellaChildren('${fwGroup.key}')">查看体系文件</button></div>` : "");
-        const overviewStrip = (allRel.length || fwRow) ? `<div class="overview-strip">${allRel.length ? `<div class="overview-row"><span class="overview-label">全貌速览</span>${tierPills}</div>` : ""}${quickRow}${fwRow}</div>` : "";
+        const cpRow = (d.counterparts && d.counterparts.length)
+          ? `<div class="overview-row"><span class="overview-label">🕰 纵向对照</span>${d.counterparts.map(cp => `<button type="button" class="overview-counterpart" onclick="jumpToCounterpart(${cp.id})">${escapeHTML(cp.cycle_label)} · ${escapeHTML(cp.display_title)} ⇄</button>`).join("")}<span style="font-size:11px;color:var(--ink-muted)">跨期同位文件对照（不混入同构图谱）</span></div>`
+          : "";
+        const overviewStrip = (allRel.length || fwRow || cpRow) ? `<div class="overview-strip">${allRel.length ? `<div class="overview-row"><span class="overview-label">全貌速览</span>${tierPills}</div>` : ""}${quickRow}${fwRow}${cpRow}</div>` : "";
 
         body.innerHTML = `
           ${pathBanner}
@@ -2008,6 +2032,11 @@
     }
     function selectDoc(id) { state.selectedDocId = id; recordDocVisit(id); state.inDocQuery = (state.searchQuery.trim() && fulltextHitMap[id]) ? state.searchQuery.trim() : ""; state.articleRenderLimit = 80; state.expandedArtLinks.clear(); updateView(false, { keepSelected: true }); if (window.innerWidth <= 680) setMobilePane("detail"); }
     function jumpToDoc(id) { state.selectedDocId = id; recordDocVisit(id); state.inDocQuery = ""; state.activeTab = "detail"; state.articleRenderLimit = 80; state.expandedArtLinks.clear(); updateView(state.viewMode === "graph", { keepSelected: true }); }
+    function jumpToCounterpart(id) {
+      const td = docById[Number(id)]; if (!td) return;
+      if (state.topicFilter !== "all" && state.topicFilter !== td.topic_id) { state.topicFilter = td.topic_id; syncCascadingDropdowns(); }
+      jumpToDoc(td.id);
+    }
     function jumpToDocArticle(id, seq) {
       jumpToDoc(id);
       loadDocPayload(id, payload => {
@@ -2073,15 +2102,16 @@
 
     function renderHomePage() {
       const stage = document.getElementById("homeRadialStage"); if (!stage) return;
-      const all = DATA.documents;
-      const cnt = fw => all.filter(d => d.framework === fw).length;
+      const main15 = DATA.documents.filter(d => (d.cycle || "15th") === "15th");
+      const histDocs = DATA.documents.filter(d => d.cycle && d.cycle !== "15th");
+      const cnt = fw => main15.filter(d => d.framework === fw).length;
       const artFmt = (DATA.meta.article_count || 0).toLocaleString("en-US");
       const linkFmt = (DATA.meta.doc_link_count || 0).toLocaleString("en-US");
-      document.getElementById("homeHeroSub").textContent = `中国历次五年计划（规划）文件结构化知识库 · ${all.length.toLocaleString("en-US")} 件文件 · ${artFmt} 章条`;
+      document.getElementById("homeHeroSub").textContent = `中国历次五年计划（规划）文件结构化知识库 · 十五五主线 ${main15.length.toLocaleString("en-US")} 件${histDocs.length ? `（另附十四五对照 ${histDocs.length} 件）` : ""} · ${artFmt} 章条`;
 
       stage.innerHTML = `<div class="orbit-news-hub" aria-label="规划进程动态滚动播报">
         <div class="news-hub-head">
-          <span class="news-hub-title">📢 规划进程动态</span>
+          <span class="news-hub-title">📢 十五五规划进程动态</span>
           <div class="news-hub-tabs" id="homeNewsTabs">
             <button type="button" class="news-tab-btn active" data-cat="all" onclick="setHomeNewsFilter('all')">全部</button>
             <button type="button" class="news-tab-btn" data-cat="enacted" onclick="setHomeNewsFilter('enacted')">规划进程</button>
@@ -2090,7 +2120,7 @@
           </div>
         </div>
         <div class="news-ticker-viewport"><div class="news-ticker-track" id="homeNewsTrack"></div></div>
-        <div class="news-hub-foot"><span>悬停暂停 · 点击直达站内文件或官方平台</span><button type="button" class="news-hub-foot-btn" onclick="enterWorkspace({clearQuery:true})">浏览全库 →</button></div>
+        <div class="news-hub-foot"><span>悬停暂停 · 点击直达站内文件或官方平台</span><button type="button" class="news-hub-foot-btn" onclick="enterWorkspace({topic:'15th',clearQuery:true})">浏览十五五主线 →</button></div>
       </div>`;
       renderHomeNewsTicker("all");
 
@@ -2098,12 +2128,16 @@
       document.getElementById("homeHotRow").innerHTML = hots.map(q => `<button type="button" class="home-hot-chip" onclick="submitHomeSearch('${q}')">${escapeHTML(q)}</button>`).join("");
 
       const cycleCnt = (DATA.taxonomy.topics || []).length;
+      const histLine = histDocs.length
+        ? `<li><button type="button" class="home-brief-link" style="color:#92400e;" onclick="enterWorkspace({topic:'14th',fw:'all',clearQuery:true})">十四五对照基座（${histDocs.length} 件）</button>：作为十五五纵向演进的基准参照，收录十四五中央《建议》与国家《纲要》全文，并提供 <button type="button" class="home-brief-link" style="color:#b45309;" onclick="openIndicatorsPage('evolution')">📈 十四五 → 十五五 22项指标演进对比</button>。</li>`
+        : "";
       document.getElementById("homeBrief").innerHTML = `
-        <div class="home-brief-lead"><span>数据库收录概览</span><span class="brief-stat">覆盖 ${cycleCnt} 个规划期次档案 · ${linkFmt} 组四级衔接关联</span></div>
+        <div class="home-brief-lead"><span>十五五主线收录概览</span><span class="brief-stat">覆盖 ${cycleCnt} 个规划期次档案 · ${linkFmt} 组体系衔接关联</span></div>
         <ul class="home-brief-lines">
-          <li><button type="button" class="home-brief-link" onclick="enterWorkspace({fw:'central_advice',clearQuery:true})">中央建议（${cnt("central_advice")} 件）</button> 与 <button type="button" class="home-brief-link" onclick="enterWorkspace({fw:'national_outline',clearQuery:true})">国家纲要（${cnt("national_outline")} 件）</button>：二十届四中全会《建议》与国家《纲要》全文，是全部规划文件的编制总依据。</li>
-          <li><button type="button" class="home-brief-link lv-reg" onclick="enterWorkspace({fw:'national_special',clearQuery:true})">国家专项规划（${cnt("national_special")} 件）</button>：国务院印发的领域专项规划，序言明示根据国家《纲要》制定。</li>
-          <li><button type="button" class="home-brief-link lv-jud" onclick="enterWorkspace({fw:'provincial_outline',clearQuery:true})">省级纲要（${cnt("provincial_outline")} 件）</button> 与 <button type="button" class="home-brief-link" onclick="enterWorkspace({fw:'provincial_special',clearQuery:true})">省级专项与建议（${(cnt("provincial_special") + cnt("provincial_advice"))} 件）</button>：承接国家部署的地方规划体系样本，当前收录粤、苏、浙、鲁、豫、川、沪等地文件。</li>
+          <li><button type="button" class="home-brief-link" onclick="enterWorkspace({topic:'15th',fw:'central_advice',clearQuery:true})">中央建议（${cnt("central_advice")} 件）</button> 与 <button type="button" class="home-brief-link" onclick="enterWorkspace({topic:'15th',fw:'national_outline',clearQuery:true})">国家纲要（${cnt("national_outline")} 件）</button>：二十届四中全会《建议》与国家《纲要》全文，是全部十五五文件的编制总依据。</li>
+          <li><button type="button" class="home-brief-link lv-reg" onclick="enterWorkspace({topic:'15th',fw:'national_special',clearQuery:true})">国家专项规划（${cnt("national_special")} 件）</button>：国务院及各部委印发的领域专项规划，承接国家《纲要》细化部署。</li>
+          <li><button type="button" class="home-brief-link lv-jud" onclick="enterWorkspace({topic:'15th',fw:'provincial_outline',clearQuery:true})">省级纲要（${cnt("provincial_outline")} 件）</button> 与 <button type="button" class="home-brief-link" onclick="enterWorkspace({topic:'15th',fw:'provincial_special',clearQuery:true})">省级专项与建议（${(cnt("provincial_special") + cnt("provincial_advice"))} 件）</button>：全国 31 省区市完整台账，含 15 个重点省市全文及地方专项样本。</li>
+          ${histLine}
         </ul>`;
       document.getElementById("homeFooterMeta").textContent = `最近构建 ${DATA.meta.built_at || ""} · 支持离线使用 · 仅供参考，正式引用以官方发布文本为准`;
     }
@@ -2113,7 +2147,8 @@
       diffOnly: false, showLocalOnly: false, compact: true, query: "",
       selectedDocIds: null, preset: "complete",
       decompScope: "all", expandedDecompIds: new Set(["nat_06", "nat_04", "nat_20", "nat_15"]),
-      ledgerSort: "default", ledgerLimit: 50
+      ledgerSort: "default", ledgerLimit: 50,
+      evoFilter: "all", evoCat: "all"
     };
     const DECOMP_TYPE_LABELS = { direct_inherit: "同口径承接", sub_metric: "拆分子指标", caliber_shift: "口径转换", national_task: "约束性任务下达", regional_quota: "总量配额分解" };
     const IND_REGION_PRESETS = [
@@ -2171,7 +2206,10 @@
       renderIndicatorsView();
     }
     function jumpFromIndicator(docId, seq) {
-      enterWorkspace({ docId: Number(docId), clearQuery: false });
+      const td = docById[Number(docId)];
+      const opts = { docId: Number(docId), clearQuery: false };
+      if (td && state.topicFilter !== "all" && state.topicFilter !== td.topic_id) opts.topic = td.topic_id;
+      enterWorkspace(opts);
       setTimeout(() => jumpToDocArticle(Number(docId), Number(seq || 1)), 80);
     }
     function renderIndicatorsView() {
@@ -2364,6 +2402,58 @@
           </div>`;
         }).join("");
         bodyEl.innerHTML = `${subbarHTML}<div class="decomp-grid">${cardsHTML || `<div class="empty-state">暂无匹配的分解链路。</div>`}</div>`;
+      } else if (indState.tab === "evolution") {
+        const evos = IND_DATA.cycle_comparisons || [];
+        const EVO_TYPES = [
+          { id: "all", label: "全部" },
+          { id: "continued_raised", label: "延续并提标" },
+          { id: "continued_same", label: "延续持平" },
+          { id: "caliber_upgraded", label: "口径升级" },
+          { id: "added_15th", label: "十五五新增" },
+          { id: "retired_14th", label: "十四五退出" }
+        ];
+        const evoTypeLabel = Object.fromEntries(EVO_TYPES.map(x => [x.id, x.label]));
+        const evoCats = [...new Set(evos.map(x => x.category))];
+        fEl.innerHTML = `
+          <select onchange="indState.evoCat=this.value;renderIndicatorsView()">
+            <option value="all">全部大类</option>${evoCats.map(c => `<option value="${escapeHTML(c)}" ${indState.evoCat === c ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
+          </select>
+          <input type="search" value="${escapeHTML(indState.query)}" placeholder="搜索指标名或演进说明..." oninput="indState.query=this.value;renderIndicatorsView()" />`;
+        const q = indState.query.trim().toLowerCase();
+        const filtered = evos.filter(x => (indState.evoFilter === "all" || x.change_type === indState.evoFilter)
+          && (indState.evoCat === "all" || x.category === indState.evoCat)
+          && (!q || `${x.name_14} ${x.name_15} ${x.note} ${x.category}`.toLowerCase().includes(q)));
+        const pillBar = `<div class="decomp-subtabs">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${EVO_TYPES.map(t => {
+              const c = t.id === "all" ? evos.length : evos.filter(x => x.change_type === t.id).length;
+              return `<button type="button" class="ind-preset-btn ${indState.evoFilter === t.id ? "active" : ""}" onclick="indState.evoFilter='${t.id}';renderIndicatorsView()">${escapeHTML(t.label)} (${c})</button>`;
+            }).join("")}
+          </div>
+          <span style="font-size:11.5px;color:var(--ink-muted);">基于发改委官方《十四五纲要》专栏1（20项）与《十五五纲要》专栏1（20项）逐项核校</span>
+        </div>`;
+        const rowsHTML = filtered.map(x => `<tr>
+          <td style="white-space:nowrap;">
+            <div style="font-weight:600;color:var(--ink);">${escapeHTML(x.category)}</div>
+            <div style="margin-top:4px;"><span class="evo-pill evo-${x.change_type}">${escapeHTML(evoTypeLabel[x.change_type] || x.change_type)}</span></div>
+          </td>
+          <td>
+            <div style="font-weight:600;color:var(--ink-secondary);">${escapeHTML(x.name_14)}</div>
+            ${x.doc_id_14 ? `<div class="ind-cell-sub">2020基期：${escapeHTML(x.base_2020)} · 十四五目标：<strong style="color:var(--ink);">${escapeHTML(x.target_14)}</strong> <span class="nat-pill ${x.nature_14 === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(x.nature_14)}</span></div>` : ""}
+          </td>
+          <td>
+            <div style="font-weight:600;color:var(--ink);">${escapeHTML(x.name_15)}</div>
+            ${x.doc_id_15 ? `<div class="ind-cell-sub">2025基期：${escapeHTML(x.base_2025)} · 十五五目标：<strong style="color:#b45309;">${escapeHTML(x.target_15)}</strong> <span class="nat-pill ${x.nature_15 === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(x.nature_15)}</span></div>` : ""}
+          </td>
+          <td style="max-width:340px;color:var(--ink-secondary);line-height:1.5;">${escapeHTML(x.note)}</td>
+          <td style="white-space:nowrap;">
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              ${x.doc_id_14 ? `<button type="button" class="mini-btn" onclick="jumpFromIndicator(${x.doc_id_14},${x.seq_14 || 3})">十四五原文↗</button>` : ""}
+              ${x.doc_id_15 ? `<button type="button" class="mini-btn primary" onclick="jumpFromIndicator(${x.doc_id_15},${x.seq_15 || 3})">十五五原文↗</button>` : ""}
+            </div>
+          </td>
+        </tr>`).join("");
+        bodyEl.innerHTML = `${pillBar}<div class="ind-table-wrap"><table class="ind-table"><thead><tr><th>大类 / 演进</th><th>十四五（2021—2025）</th><th>十五五（2026—2030）</th><th>演进要点与制度变化</th><th>双期原文</th></tr></thead><tbody>${rowsHTML || `<tr><td colspan="5" style="text-align:center;padding:28px;color:var(--ink-muted);">暂无匹配的跨期演进指标。</td></tr>`}</tbody></table></div>`;
       } else {
         fEl.innerHTML = `
           <select onchange="indState.levelFilter=this.value;indState.docFilter='all';indState.ledgerLimit=50;renderIndicatorsView()">
@@ -2444,6 +2534,7 @@
     function openHomePage() { state.pageMode = "home"; closeSearchSuggestions(); closeHomeSuggestions(); applyPageMode(); }
     function enterWorkspace(opts = {}) {
       state.pageMode = "workspace"; closeHomeSuggestions();
+      if (opts.topic !== undefined) state.topicFilter = opts.topic;
       if (opts.fw !== undefined) state.frameworkFilter = opts.fw;
       if (opts.domain !== undefined) state.domainFilter = opts.domain;
       if (opts.viewMode) state.viewMode = opts.viewMode;
@@ -2502,6 +2593,7 @@
         p.set("mode", "indicators");
         if (indState.tab !== "matrix") p.set("itab", indState.tab);
       } else if (state.pageMode === "workspace") {
+        if (state.topicFilter !== "15th") p.set("topic", state.topicFilter);
         if (state.frameworkFilter !== "all") p.set("fw", state.frameworkFilter);
         if (state.domainFilter !== "all") p.set("domain", state.domainFilter);
         if (state.searchQuery.trim()) p.set("q", state.searchQuery.trim());
@@ -2542,7 +2634,7 @@
       document.getElementById("topicSelect").onchange = e => { state.topicFilter = e.target.value; syncCascadingDropdowns(); updateView(false); };
       document.getElementById("statusSelect").onchange = e => { state.statusFilter = e.target.value; updateView(false); };
       document.getElementById("sortSelect").onchange = e => { state.sortMode = e.target.value; updateView(false); };
-      document.getElementById("resetBtn").onclick = () => { state.frameworkFilter = "all"; state.domainFilter = "all"; state.topicFilter = "all"; state.statusFilter = "all"; state.sortMode = "taxonomy"; state.searchQuery = ""; sInp.value = ""; sClr.style.display = "none"; syncCascadingDropdowns(); updateView(false); };
+      document.getElementById("resetBtn").onclick = () => { state.frameworkFilter = "all"; state.domainFilter = "all"; state.topicFilter = "15th"; state.statusFilter = "all"; state.sortMode = "taxonomy"; state.searchQuery = ""; sInp.value = ""; sClr.style.display = "none"; syncCascadingDropdowns(); updateView(false); };
 
       document.getElementById("listModeBtn").onclick = () => { state.viewMode = "list"; state.readerExpanded = false; applySplitRatio(); updateView(false); };
       document.getElementById("tableModeBtn").onclick = () => { state.viewMode = "table"; state.readerExpanded = false; applySplitRatio(); updateView(false); };
@@ -2591,8 +2683,10 @@
     const p = new URLSearchParams(location.search);
     if (p.get("mode") === "indicators") {
       openIndicatorsPage(p.get("itab") || "matrix");
-    } else if (["mode", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
-      enterWorkspace({ fw: p.get("fw") || "all", domain: p.get("domain") || "all", query: p.get("q") || "", docId: p.get("doc") ? Number(p.get("doc")) : undefined, viewMode: p.get("view") || "list" });
+    } else if (["mode", "topic", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
+      const initDocId = p.get("doc") ? Number(p.get("doc")) : undefined;
+      const initTopic = p.get("topic") || (initDocId && docById[initDocId] ? docById[initDocId].topic_id : "15th");
+      enterWorkspace({ topic: initTopic, fw: p.get("fw") || "all", domain: p.get("domain") || "all", query: p.get("q") || "", docId: initDocId, viewMode: p.get("view") || "list" });
     } else {
       applyPageMode();
     }

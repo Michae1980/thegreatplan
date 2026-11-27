@@ -269,6 +269,33 @@ JS_TABLE1_MD = """表1 “十四五”经济社会发展主要指标完成情况
 | 安全保障 | 27. 生产安全事故起数和死亡人数下降（%） | 【＞15】 | 【65.34】/【58.27】 | 约束性 |
 | 安全保障 | 28. 群众安全感（%） | ＞95 | 98.95 | 预期性 |"""
 
+PLAN14_PREAMBLE = "中华人民共和国国民经济和社会发展第十四个五年（2021—2025年）规划和2035年远景目标纲要，根据《中共中央关于制定国民经济和社会发展第十四个五年规划和二〇三五年远景目标的建议》编制，主要阐明国家战略意图，明确政府工作重点，引导规范市场主体行为，是我国开启全面建设社会主义现代化国家新征程的宏伟蓝图，是全国各族人民共同的行动纲领。"
+
+PLAN14_TABLE1_MD = """专栏1 “十四五”时期经济社会发展主要指标
+| 类别 | 指标 | 2020年 | 2025年 | 年均/累计 | 属性 |
+| --- | --- | --- | --- | --- | --- |
+| 经济发展 | 1.国内生产总值（GDP）增长（%） | 2.3 | — | 保持在合理区间、各年度视情提出 | 预期性 |
+| 经济发展 | 2.全员劳动生产率增长（%） | 2.5 | — | 高于GDP增长 | 预期性 |
+| 经济发展 | 3.常住人口城镇化率（%） | 60.6* | 65 | — | 预期性 |
+| 创新驱动 | 4.全社会研发经费投入增长（%） | — | — | ＞7、力争投入强度高于“十三五”时期实际 | 预期性 |
+| 创新驱动 | 5.每万人口高价值发明专利拥有量（件） | 6.3 | 12 | — | 预期性 |
+| 创新驱动 | 6.数字经济核心产业增加值占GDP比重（%） | 7.8 | 10 | — | 预期性 |
+| 民生福祉 | 7.居民人均可支配收入增长（%） | 2.1 | — | 与GDP增长基本同步 | 预期性 |
+| 民生福祉 | 8.城镇调查失业率（%） | 5.2 | — | ＜5.5 | 预期性 |
+| 民生福祉 | 9.劳动年龄人口平均受教育年限（年） | 10.8 | 11.3 | — | 约束性 |
+| 民生福祉 | 10.每千人口拥有执业（助理）医师数（人） | 2.9 | 3.2 | — | 预期性 |
+| 民生福祉 | 11.基本养老保险参保率（%） | 91 | 95 | — | 预期性 |
+| 民生福祉 | 12.每千人口拥有3岁以下婴幼儿托位数（个） | 1.8 | 4.5 | — | 预期性 |
+| 民生福祉 | 13.人均预期寿命（岁） | 77.3* | — | 〔1〕 | 预期性 |
+| 绿色生态 | 14.单位GDP能源消耗降低（%） | — | — | 〔13.5〕 | 约束性 |
+| 绿色生态 | 15.单位GDP二氧化碳排放降低（%） | — | — | 〔18〕 | 约束性 |
+| 绿色生态 | 16.地级及以上城市空气质量优良天数比率（%） | 87 | 87.5 | — | 约束性 |
+| 绿色生态 | 17.地表水达到或好于Ⅲ类水体比例（%） | 83.4 | 85 | — | 约束性 |
+| 绿色生态 | 18.森林覆盖率（%） | 23.2* | 24.1 | — | 约束性 |
+| 安全保障 | 19.粮食综合生产能力（亿吨） | — | ＞6.5 | — | 约束性 |
+| 安全保障 | 20.能源综合生产能力（亿吨标准煤） | — | ＞46 | — | 约束性 |
+注：①〔〕内为5年累计数。②带*的为2019年数据。③能源综合生产能力指煤炭、石油、天然气、非化石能源生产能力之和。④2020年地级及以上城市空气质量优良天数比率和地表水达到或好于Ⅲ类水体比例指标值受新冠肺炎疫情等因素影响，明显高于正常年份。⑤2020年全员劳动生产率增长2.5%为预计数。"""
+
 
 def clean_lines(text: str) -> list[str]:
     out = []
@@ -448,7 +475,7 @@ def parse_bignumber(text: str) -> tuple[str, list[dict]]:
 
 
 def parse_advice(text: str) -> tuple[str, list[dict]]:
-    """中央/省级建议体：大节为 group，仅按行首编号段（N）拆条目，避免误切段内并列项。"""
+    """中央/省级建议体：大节为 group，兼容行首（N）与 N. 两种编号体例，避免误切段内并列项。"""
     lines = clean_lines(text)
     preamble, units = split_by_pattern(
         lines, BIGNUM_RE, None,
@@ -458,7 +485,11 @@ def parse_advice(text: str) -> tuple[str, list[dict]]:
     for u in units:
         group = u["no"]
         body = u["text"]
-        paras = re.split(r"(?:^|\n)\s*（(\d{1,2})）", body)
+        use_paren = bool(re.search(r"(?:^|\n)\s*（\d{1,2}）", body))
+        if use_paren:
+            paras = re.split(r"(?:^|\n)\s*（(\d{1,2})）", body)
+        else:
+            paras = re.split(r"(?:^|\n)\s*(\d{1,2})\.(?!\d)\s*", body)
         lead = paras[0].strip()
         if lead:
             arts.append({
@@ -475,8 +506,12 @@ def parse_advice(text: str) -> tuple[str, list[dict]]:
                 continue
             tm = re.match(r"^(.{4,48}?。)\s*(.*)$", ptxt, re.S)
             title, rest = (tm.group(1), tm.group(2)) if tm else ("", ptxt)
+            if use_paren:
+                no_str = f"（{pno}）{title.strip('。')}" if title else f"{u['no']}-{pno}"
+            else:
+                no_str = f"{pno}. {title.strip('。')}" if title else f"{u['no']}-{pno}"
             arts.append({
-                "no": f"（{pno}）{title.strip('。')}" if title else f"{u['no']}-{pno}",
+                "no": no_str,
                 "num": int(pno), "sub": "", "title": title.strip("。"),
                 "text": rest.strip() or ptxt, "group": group, "path": [group], "kind": "article",
             })
@@ -994,6 +1029,54 @@ def main() -> None:
             },
             "", [], src,
         )
+
+    # ---------- 65-66. “十四五”国家基座（纵向对照辅助层） ----------
+    adv14_txt = html_to_text(RAW / "plan14_advice.html")
+    adv14_txt = cut(adv14_txt, r"（2020年10月29日中国共产党第十九届中央委员会第五次全体会议通过）", r"手机版-->|版权所有：中华人民共和国生态环境部")
+    pre, arts = parse_advice(adv14_txt)
+    add(
+        {
+            "src_id": "central-advice-14th", "level": "central_advice", "department": "comprehensive",
+            "title": "中共中央关于制定国民经济和社会发展第十四个五年规划和二〇三五年远景目标的建议",
+            "name": "中央十四五规划建议", "publish": "2020-11-03", "effective": "",
+            "issuer": "中国共产党第十九届中央委员会第五次全体会议", "doc_no": "",
+            "events": [
+                {"date": "2020-10-29", "event": "中国共产党第十九届中央委员会第五次全体会议通过"},
+                {"date": "2020-11-03", "event": "新华社受权发布"},
+            ],
+            "cycle": "14th", "cycle_label": "十四五", "region": "全国", "file": "plan14_advice.html",
+        },
+        pre, arts,
+        {"name": "生态环境部（转载新华网）", "url": "https://www.mee.gov.cn/zcwj/zyygwj/202011/t20201103_806153.shtml", "collected": "2026-11-26", "note": "十四五纵向对照基座：全文完整（15部分60条）"},
+    )
+
+    ol14_txt = html_to_text(RAW / "plan14_outline.html")
+    ol14_txt = cut(ol14_txt, r"中华人民共和国国民经济和社会发展第十四个五年", r"关闭\s*\n\s*中央网络安全", nth=2)
+    pre, arts = parse_pianzhang(ol14_txt)
+    if "根据《中共中央关于制定国民经济和社会发展第十四个五年规划" not in pre:
+        pre = (PLAN14_PREAMBLE + ("\n" + pre if pre else "")).strip()
+    if len(arts) >= 3:
+        t3 = arts[2]["text"]
+        p_idx = t3.find("专栏1")
+        if p_idx >= 0:
+            arts[2]["text"] = t3[:p_idx].rstrip() + "\n\n" + PLAN14_TABLE1_MD
+        else:
+            arts[2]["text"] = t3.rstrip() + "\n\n" + PLAN14_TABLE1_MD
+    add(
+        {
+            "src_id": "national-outline-14th", "level": "national_outline", "department": "comprehensive",
+            "title": "中华人民共和国国民经济和社会发展第十四个五年规划和2035年远景目标纲要",
+            "name": "十四五规划纲要", "publish": "2021-03-13", "effective": "2021",
+            "issuer": "国务院编制／全国人民代表大会批准", "doc_no": "",
+            "events": [
+                {"date": "2021-03-11", "event": "第十三届全国人民代表大会第四次会议批准"},
+                {"date": "2021-03-13", "event": "新华社受权发布全文"},
+            ],
+            "cycle": "14th", "cycle_label": "十四五", "region": "全国", "file": "plan14_outline.html",
+        },
+        pre, arts,
+        {"name": "国家发展改革委（官方PDF）／中央网信办（转载新华社全文）", "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/202103/P020210323538797779059.pdf", "collected": "2026-11-26", "note": "十四五纵向对照基座：19篇65章全文，第三章专栏1主要指标表已按发改委官方PDF逐字核校补全"},
+    )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = {"cycles": CYCLES, "levels": LEVELS, "departments": DEPARTMENTS, "docs": docs}

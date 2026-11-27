@@ -422,7 +422,27 @@ def main() -> None:
             "source_name": d["source"]["name"],
             "source_url": d["source"]["url"],
             "source_note": d["source"].get("note", ""),
+            "counterparts": [],
         })
+
+    # 跨期纵向对照关联：同(层级framework, 地区region, 领域domain)的异期文件互链，不写入同构知识图谱边
+    by_cp_key: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
+    for d in index_docs:
+        by_cp_key[(d["framework"], d["region"], d["domain"])].append(d)
+    for grp in by_cp_key.values():
+        if len(grp) < 2:
+            continue
+        for d in grp:
+            d["counterparts"] = [
+                {
+                    "id": o["id"],
+                    "cycle": o["cycle"],
+                    "cycle_label": o["cycle_label"],
+                    "display_title": o["display_title"],
+                }
+                for o in grp
+                if o["id"] != d["id"] and o["cycle"] != d["cycle"]
+            ]
 
     doc_links = []
     for i, ((fid, tid), rec) in enumerate(sorted(edges.items()), 1):
@@ -461,9 +481,11 @@ def main() -> None:
         if chunk:
             flush(chunk, part, dept_id)
 
-    # ---------- 6) 首页动态（规划时间线） ----------
+    # ---------- 6) 首页动态（规划时间线，聚焦十五五主线） ----------
     home_news = []
     for d in sorted(raw_docs, key=lambda x: x["id"]):
+        if d.get("cycle", "15th") != "15th":
+            continue
         for ev in d.get("events") or []:
             home_news.append({
                 "category": "enacted" if ev["date"] >= "2026" else "upcoming",
@@ -527,11 +549,11 @@ def main() -> None:
         doc_map = {d["id"]: d for d in index_docs}
         canon_map = {m["id"]: m for m in ind_raw.get("canonical_metrics", [])}
         records = ind_raw.get("indicator_records", [])
-        # 找出国家基准记录（national_outline）
+        # 找出国家基准记录（十五五 national_outline）
         nat_by_canon = {}
         for r in records:
             dm = doc_map.get(r["doc_id"])
-            if dm and dm["framework"] == "national_outline":
+            if dm and dm["framework"] == "national_outline" and dm.get("cycle", "15th") == "15th":
                 nat_by_canon[r["canonical_id"]] = r
 
         def eval_compare(rec: dict, canon: dict, nat: dict | None) -> tuple[str, str]:
@@ -613,6 +635,7 @@ def main() -> None:
             "records": enriched_records,
             "decomposition_links": ind_raw.get("decomposition_links", []),
             "coverage_notes": cov_enriched,
+            "cycle_comparisons": ind_raw.get("cycle_comparisons", []),
         }
         ind_js = "window.FIVEPLAN_INDICATORS=" + json.dumps(ind_payload, ensure_ascii=False, separators=(",", ":")) + ";"
         (data_out / "indicators.js").write_text(ind_js, encoding="utf-8")
