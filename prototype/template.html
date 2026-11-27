@@ -1932,15 +1932,10 @@
           { key: "L5", label: "L5 提及", color: "#e11d48" }
         ];
         const tierPills = TIER_META.filter(t => tierBuckets[t.key].length).map(t => `<button type="button" class="overview-pill" onclick="openRelationsTier('${t.key}')"><span class="dot" style="background:${t.color}"></span>${t.label} ${tierBuckets[t.key].length}</button>`).join("");
-        const quickItems = [...tierBuckets.L1, ...tierBuckets.L2].slice(0, 3);
-        const quickRow = quickItems.length ? `<div class="overview-row"><span class="overview-label">核心关联直达</span>${quickItems.map(it => `<button type="button" class="overview-quick" title="${escapeHTML(it.doc.title)}" onclick="jumpToDoc(${it.doc.id})">${escapeHTML(it.doc.display_title || it.doc.title)}</button>`).join("")}</div>` : "";
         const fwRow = fwParent
           ? `<div class="overview-row"><span class="overview-label">上位总纲</span><button type="button" class="overview-framework" onclick="jumpToDoc(${fwParent.umbrellaDoc.id})">🏛 ${escapeHTML(fwParent.umbrellaDoc.display_title)}</button><span style="font-size:11px;color:var(--ink-muted)">上位纲要 · 衔接关系已上图</span></div>`
           : (fwGroup ? `<div class="overview-row"><span class="overview-label">纲要统领</span><span style="font-size:11.5px;color:var(--ink-secondary)">统一衔接的国家规划体系，统领 <strong>${fwGroup.childDocs.length}</strong> 件地方与专项文件</span><button type="button" class="mini-btn" onclick="filterUmbrellaChildren('${fwGroup.key}')">查看体系文件</button></div>` : "");
-        const cpRow = (d.counterparts && d.counterparts.length)
-          ? `<div class="overview-row"><span class="overview-label">🕰 纵向对照</span>${d.counterparts.map(cp => `<button type="button" class="overview-counterpart" onclick="jumpToCounterpart(${cp.id})">${escapeHTML(cp.cycle_label)} · ${escapeHTML(cp.display_title)} ⇄</button>`).join("")}<span style="font-size:11px;color:var(--ink-muted)">跨期同位文件对照（不混入同构图谱）</span></div>`
-          : "";
-        const overviewStrip = (allRel.length || fwRow || cpRow) ? `<div class="overview-strip">${allRel.length ? `<div class="overview-row"><span class="overview-label">全貌速览</span>${tierPills}</div>` : ""}${quickRow}${fwRow}${cpRow}</div>` : "";
+        const overviewStrip = (allRel.length || fwRow) ? `<div class="overview-strip">${allRel.length ? `<div class="overview-row"><span class="overview-label">全貌速览</span>${tierPills}</div>` : ""}${fwRow}</div>` : "";
 
         body.innerHTML = `
           ${pathBanner}
