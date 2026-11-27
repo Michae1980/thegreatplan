@@ -255,6 +255,12 @@ def main() -> None:
         central_advice = next((d for d in cdocs if d["level"] == "central_advice"), None)
         national_outline = next((d for d in cdocs if d["level"] == "national_outline"), None)
 
+        # 中央建议 → 国家纲要（若早期文本序言未带书名号，补录体系依据）
+        if central_advice and national_outline and (central_advice["id"], national_outline["id"]) not in edges:
+            upsert_edge(central_advice["id"], national_outline["id"], "basis", "L1", 94,
+                        f"体系依据：{national_outline['name']}根据{central_advice['name']}编制",
+                        art_pair(national_outline, f"体系依据：国家规划纲要根据《{central_advice['title']}》编制"))
+
         # 省级建议 → 同省纲要（若序言未明示，补录体系依据并如实注明）
         for adv in by_level.get("provincial_advice", []):
             ol = by_region_outline.get(adv["region"])
