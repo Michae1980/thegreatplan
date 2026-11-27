@@ -963,6 +963,38 @@ def main() -> None:
             pre, arts, src,
         )
 
+    # ---------- 59-64. 其余已公开/明确引用的国家级与部委“十五五”专项规划（档案卡片占位，确保清单无遗漏） ----------
+    batch2_archive = [
+        ("national-special-circular-econ", "循环经济发展“十五五”规划", "循环经济发展十五五规划", "",
+         "国家发展改革委", "2026-07-02", "ecology",
+         {"name": "国家发展改革委政策解读", "url": "https://www.ndrc.gov.cn/xxgk/jd/jd/202607/t20260702_1406253.html", "collected": "2026-11-26", "note": "国家级专项规划档案占位：已确认2026年7月由国家发改委印发，正文待后续按需补充"}),
+        ("national-special-culture-tourism", "文化和旅游发展“十五五”规划", "文化和旅游发展十五五规划", "文旅政法发〔2026〕60号",
+         "文化和旅游部", "2026-09-16", "economy",
+         {"name": "文化和旅游部官网", "url": "https://zwgk.mct.gov.cn/zfxxgkml/ghjh/202609/t20260916_967164.html", "collected": "2026-11-26", "note": "部委专项规划档案占位：文旅政法发〔2026〕60号印发，正文待后续按需补充"}),
+        ("national-special-transport-std", "综合交通运输标准化发展“十五五”规划", "综合交通标准化十五五规划", "交科技发〔2026〕89号",
+         "交通运输部、市场监管总局等五部门", "2026-08-11", "region_urban",
+         {"name": "交通运输部／黑龙江省政府网", "url": "https://www.hlj.gov.cn/hljzqc/c100116/202608/c00_31968111.shtml", "collected": "2026-11-26", "note": "部委专项规划档案占位：交科技发〔2026〕89号印发，正文待后续按需补充"}),
+        ("national-special-transport-sys", "现代综合交通运输体系发展“十五五”规划", "现代综合交通体系十五五规划", "",
+         "国务院／交通运输部", "2026", "region_urban",
+         {"name": "交通运输部官网（见《综合交通枢纽发展“十五五”规划》序言引用）", "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202610/t20261023_4226569.html", "collected": "2026-11-26", "note": "国家级专项规划档案占位：已由多份交通专项规划序言明确引用，全文待公开后补充"}),
+        ("national-special-soil-water", "土壤、地下水和农业农村生态环境保护“十五五”规划", "土壤地下水生态十五五规划", "",
+         "生态环境部", "2026", "ecology",
+         {"name": "生态环境部官网", "url": "https://www.mee.gov.cn/", "collected": "2026-11-26", "note": "部委专项规划档案占位：环土壤〔2026〕系列文件，全文待后续按需补充"}),
+        ("national-special-fitness", "全民健身计划（2026—2030年）", "全民健身十五五计划", "",
+         "国务院", "2026-08", "livelihood",
+         {"name": "中国政府网", "url": "https://www.gov.cn/", "collected": "2026-11-26", "note": "国家级专项计划档案占位：与《体育强国建设“十五五”规划》配套衔接，正文待后续按需补充"}),
+    ]
+    for src_id, title, name, doc_no, issuer, pub, dept, src in batch2_archive:
+        add(
+            {
+                "src_id": src_id, "level": "national_special", "title": title, "name": name,
+                "publish": pub, "effective": "2026", "issuer": issuer, "doc_no": doc_no,
+                "events": [{"date": pub, "event": f"{issuer}印发{f'（{doc_no}）' if doc_no else ''}（已建档，正文待按需补充）"}],
+                "department": dept, "file": "",
+            },
+            "", [], src,
+        )
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = {"cycles": CYCLES, "levels": LEVELS, "departments": DEPARTMENTS, "docs": docs}
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")

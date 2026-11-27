@@ -17562,6 +17562,204 @@
     "collected": "2026-11-26",
     "note": "20页官方PDF全文提取；工信部2026年8月12日印发（工信部规〔2026〕188号），含信息通信发展主要指标专栏"
    }
+  },
+  {
+   "src_id": "national-special-circular-econ",
+   "id": 59,
+   "level": "national_special",
+   "department": "ecology",
+   "dept_detail": {},
+   "title": "循环经济发展“十五五”规划",
+   "name": "循环经济发展十五五规划",
+   "publish": "2026-07-02",
+   "effective": "2026",
+   "issuer": "国家发展改革委",
+   "doc_no": "",
+   "events": [
+    {
+     "date": "2026-07-02",
+     "event": "国家发展改革委印发（已建档，正文待按需补充）"
+    }
+   ],
+   "cycle": "15th",
+   "cycle_label": "十五五",
+   "region": "全国",
+   "preamble": [],
+   "articles": [],
+   "sections": [],
+   "file": "",
+   "versions": [],
+   "source": {
+    "name": "国家发展改革委政策解读",
+    "url": "https://www.ndrc.gov.cn/xxgk/jd/jd/202607/t20260702_1406253.html",
+    "collected": "2026-11-26",
+    "note": "国家级专项规划档案占位：已确认2026年7月由国家发改委印发，正文待后续按需补充"
+   }
+  },
+  {
+   "src_id": "national-special-culture-tourism",
+   "id": 60,
+   "level": "national_special",
+   "department": "economy",
+   "dept_detail": {},
+   "title": "文化和旅游发展“十五五”规划",
+   "name": "文化和旅游发展十五五规划",
+   "publish": "2026-09-16",
+   "effective": "2026",
+   "issuer": "文化和旅游部",
+   "doc_no": "文旅政法发〔2026〕60号",
+   "events": [
+    {
+     "date": "2026-09-16",
+     "event": "文化和旅游部印发（文旅政法发〔2026〕60号）（已建档，正文待按需补充）"
+    }
+   ],
+   "cycle": "15th",
+   "cycle_label": "十五五",
+   "region": "全国",
+   "preamble": [],
+   "articles": [],
+   "sections": [],
+   "file": "",
+   "versions": [],
+   "source": {
+    "name": "文化和旅游部官网",
+    "url": "https://zwgk.mct.gov.cn/zfxxgkml/ghjh/202609/t20260916_967164.html",
+    "collected": "2026-11-26",
+    "note": "部委专项规划档案占位：文旅政法发〔2026〕60号印发，正文待后续按需补充"
+   }
+  },
+  {
+   "src_id": "national-special-transport-std",
+   "id": 61,
+   "level": "national_special",
+   "department": "region_urban",
+   "dept_detail": {},
+   "title": "综合交通运输标准化发展“十五五”规划",
+   "name": "综合交通标准化十五五规划",
+   "publish": "2026-08-11",
+   "effective": "2026",
+   "issuer": "交通运输部、市场监管总局等五部门",
+   "doc_no": "交科技发〔2026〕89号",
+   "events": [
+    {
+     "date": "2026-08-11",
+     "event": "交通运输部、市场监管总局等五部门印发（交科技发〔2026〕89号）（已建档，正文待按需补充）"
+    }
+   ],
+   "cycle": "15th",
+   "cycle_label": "十五五",
+   "region": "全国",
+   "preamble": [],
+   "articles": [],
+   "sections": [],
+   "file": "",
+   "versions": [],
+   "source": {
+    "name": "交通运输部／黑龙江省政府网",
+    "url": "https://www.hlj.gov.cn/hljzqc/c100116/202608/c00_31968111.shtml",
+    "collected": "2026-11-26",
+    "note": "部委专项规划档案占位：交科技发〔2026〕89号印发，正文待后续按需补充"
+   }
+  },
+  {
+   "src_id": "national-special-transport-sys",
+   "id": 62,
+   "level": "national_special",
+   "department": "region_urban",
+   "dept_detail": {},
+   "title": "现代综合交通运输体系发展“十五五”规划",
+   "name": "现代综合交通体系十五五规划",
+   "publish": "2026",
+   "effective": "2026",
+   "issuer": "国务院／交通运输部",
+   "doc_no": "",
+   "events": [
+    {
+     "date": "2026",
+     "event": "国务院／交通运输部印发（已建档，正文待按需补充）"
+    }
+   ],
+   "cycle": "15th",
+   "cycle_label": "十五五",
+   "region": "全国",
+   "preamble": [],
+   "articles": [],
+   "sections": [],
+   "file": "",
+   "versions": [],
+   "source": {
+    "name": "交通运输部官网（见《综合交通枢纽发展“十五五”规划》序言引用）",
+    "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202610/t20261023_4226569.html",
+    "collected": "2026-11-26",
+    "note": "国家级专项规划档案占位：已由多份交通专项规划序言明确引用，全文待公开后补充"
+   }
+  },
+  {
+   "src_id": "national-special-soil-water",
+   "id": 63,
+   "level": "national_special",
+   "department": "ecology",
+   "dept_detail": {},
+   "title": "土壤、地下水和农业农村生态环境保护“十五五”规划",
+   "name": "土壤地下水生态十五五规划",
+   "publish": "2026",
+   "effective": "2026",
+   "issuer": "生态环境部",
+   "doc_no": "",
+   "events": [
+    {
+     "date": "2026",
+     "event": "生态环境部印发（已建档，正文待按需补充）"
+    }
+   ],
+   "cycle": "15th",
+   "cycle_label": "十五五",
+   "region": "全国",
+   "preamble": [],
+   "articles": [],
+   "sections": [],
+   "file": "",
+   "versions": [],
+   "source": {
+    "name": "生态环境部官网",
+    "url": "https://www.mee.gov.cn/",
+    "collected": "2026-11-26",
+    "note": "部委专项规划档案占位：环土壤〔2026〕系列文件，全文待后续按需补充"
+   }
+  },
+  {
+   "src_id": "national-special-fitness",
+   "id": 64,
+   "level": "national_special",
+   "department": "livelihood",
+   "dept_detail": {},
+   "title": "全民健身计划（2026—2030年）",
+   "name": "全民健身十五五计划",
+   "publish": "2026-08",
+   "effective": "2026",
+   "issuer": "国务院",
+   "doc_no": "",
+   "events": [
+    {
+     "date": "2026-08",
+     "event": "国务院印发（已建档，正文待按需补充）"
+    }
+   ],
+   "cycle": "15th",
+   "cycle_label": "十五五",
+   "region": "全国",
+   "preamble": [],
+   "articles": [],
+   "sections": [],
+   "file": "",
+   "versions": [],
+   "source": {
+    "name": "中国政府网",
+    "url": "https://www.gov.cn/",
+    "collected": "2026-11-26",
+    "note": "国家级专项计划档案占位：与《体育强国建设“十五五”规划》配套衔接，正文待后续按需补充"
+   }
   }
  ]
 }
