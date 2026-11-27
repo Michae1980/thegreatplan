@@ -625,7 +625,15 @@
     .macro-period-btn:hover { border-color: #d97706; color: #b45309; }
     .macro-period-btn.active { background: #fffbeb; border-color: #d97706; color: #92400e; box-shadow: 0 1px 2px rgba(180,83,9,0.12); }
     .macro-period-btn.is-empty { opacity: 0.68; font-weight: 500; }
-    @media (max-width: 900px) { .macro-split { grid-template-columns: 1fr; } .macro-ind-list { max-height: 220px; } }
+    .macro-src-groups { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .macro-src-group-title { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .macro-src-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 6px 10px; }
+    .macro-src-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 7px; background: #f8fafc; border: 1px solid var(--border); text-decoration: none; color: var(--ink-secondary); font-size: 12px; line-height: 1.4; transition: all 0.12s ease; }
+    .macro-src-item:hover { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .macro-src-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+    .macro-src-date { font-size: 11px; color: var(--ink-muted); white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .macro-src-item:hover .macro-src-date { color: var(--primary); }
+    @media (max-width: 900px) { .macro-split { grid-template-columns: 1fr; } .macro-ind-list { max-height: 220px; } .macro-src-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -3202,11 +3210,33 @@
       const srcEl = document.getElementById("macroSourcesBox");
       if (srcEl) {
         const srcEntries = Object.entries(MACRO_DATA.sources || {});
+        const provRe = /^(广东|江苏|山东|浙江|上海|北京)/;
+        const gAnnual = srcEntries.filter(([k]) => /^\d{4}$/.test(k));
+        const gProv = srcEntries.filter(([k]) => provRe.test(k));
+        const gNatOther = srcEntries.filter(([k]) => !/^\d{4}$/.test(k) && !provRe.test(k));
+        const renderSrcGroup = (title, items) => {
+          if (!items.length) return "";
+          return `<div>
+            <div class="macro-src-group-title">${title}<span style="font-weight:500;color:var(--ink-muted);">（${items.length} 份）</span></div>
+            <div class="macro-src-grid">
+              ${items.map(([k, s]) => {
+                const label = (s && s.name) ? s.name : k;
+                const dt = (s && s.date) ? s.date : "";
+                return `<a class="macro-src-item" href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHTML(label)}（发布日：${escapeHTML(dt)}）">
+                  <span class="macro-src-name">${escapeHTML(label)}</span>
+                  <span class="macro-src-date">${escapeHTML(dt)} ↗</span>
+                </a>`;
+              }).join("")}
+            </div>
+          </div>`;
+        };
         srcEl.innerHTML = `<details><summary><span>📌 官方统计来源（共 ${srcEntries.length} 份：国家统计局/部委公报与快报 + 6 大重点省市统计公报）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">展开/收起 ▾</span></summary>
-          <div class="ind-cov-list" style="margin-top:8px;">
-            ${srcEntries.map(([yr, s]) => `<span class="chip"><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(yr)}（${escapeHTML(s.date)}）↗</a></span>`).join("")}
+          <div class="macro-src-groups">
+            ${renderSrcGroup("🏛 国家统计局年度统计公报", gAnnual)}
+            ${renderSrcGroup("📊 国家季度快报与部委专项公报", gNatOther)}
+            ${renderSrcGroup("🗺 6 大重点省市统计公报与运行快报", gProv)}
           </div>
-          <div style="margin-top:6px;font-size:11.5px;color:var(--ink-muted);">${escapeHTML(MACRO_DATA.test_case_note || "")}</div>
+          <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:11.5px;color:var(--ink-muted);line-height:1.55;">${escapeHTML(MACRO_DATA.test_case_note || "")}</div>
         </details>`;
       }
     }
