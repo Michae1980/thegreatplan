@@ -1,1 +1,1 @@
-window.__fiveplanDocLoaded&&window.__fiveplanDocLoaded(44,{"id":44,"preamble":[],"articles":[]});
+window.__thegreatplanDocLoaded&&window.__thegreatplanDocLoaded(44,{"id":44,"preamble":[],"articles":[]});

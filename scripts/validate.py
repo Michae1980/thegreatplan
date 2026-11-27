@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""校验「五年规划通」(fiveplan-site) 构建产物完整性、无悬空衔接、无隐私路径泄露。"""
+"""校验「五年规划通」(thegreatplan) 构建产物完整性、无悬空衔接、无隐私路径泄露。"""
 from __future__ import annotations
 
 import json
@@ -25,9 +25,9 @@ def main() -> None:
         raise SystemExit(1)
 
     raw_js = index_js_path.read_text(encoding="utf-8")
-    m = re.search(r"window\.FIVEPLAN_INDEX\s*=\s*(\{.*\})\s*;?\s*$", raw_js, re.S)
+    m = re.search(r"window\.THEGREATPLAN_INDEX\s*=\s*(\{.*\})\s*;?\s*$", raw_js, re.S)
     if not m:
-        raise SystemExit("Failed to parse window.FIVEPLAN_INDEX from site/data/index.js")
+        raise SystemExit("Failed to parse window.THEGREATPLAN_INDEX from site/data/index.js")
     data = json.loads(m.group(1))
 
     docs = data.get("documents", [])
@@ -80,7 +80,7 @@ def main() -> None:
     # 5) 术语、样式与前端关键逻辑一致性（不得残留法律域术语与失效过滤器）
     html_txt = index_html.read_text(encoding="utf-8")
     legacy_terms = [
-        "cnlaw", "CNLAW", "中国法规通", "司法解释", "民法典", "效力层级",
+        "cnlaw", "CNLAW", "fiveplan", "FIVEPLAN", "中国法规通", "司法解释", "民法典", "效力层级",
         "本法暂无条文正文", "立法与司法动态", "相关案由", "lv-constitution", "dom-civil",
         'd.framework === "law"',
     ]
@@ -120,7 +120,7 @@ def main() -> None:
             if d["article_count"] == 0:
                 errors.append(f"doc {d['id']} marked in_force but has 0 articles")
             doc_js = (SITE / "data" / "docs" / f"doc_{d['id']}.js").read_text(encoding="utf-8")
-            m2 = re.search(r"window\.__fiveplanDocLoaded\(\d+,(\{.*\})\);", doc_js, re.S)
+            m2 = re.search(r"window\.__thegreatplanDocLoaded\(\d+,(\{.*\})\);", doc_js, re.S)
             if m2:
                 dj = json.loads(m2.group(1))
                 arts = dj.get("articles") or []
@@ -150,9 +150,9 @@ def main() -> None:
         errors.append("Missing site/data/indicators.js")
     else:
         ind_raw_js = ind_js_path.read_text(encoding="utf-8")
-        mi = re.search(r"window\.FIVEPLAN_INDICATORS\s*=\s*(\{.*\})\s*;?\s*$", ind_raw_js, re.S)
+        mi = re.search(r"window\.THEGREATPLAN_INDICATORS\s*=\s*(\{.*\})\s*;?\s*$", ind_raw_js, re.S)
         if not mi:
-            errors.append("Failed to parse window.FIVEPLAN_INDICATORS")
+            errors.append("Failed to parse window.THEGREATPLAN_INDICATORS")
         else:
             ind_data = json.loads(mi.group(1))
             cids = {m["id"] for m in ind_data.get("canonical_metrics", [])}
@@ -179,9 +179,9 @@ def main() -> None:
         errors.append("Missing site/data/macro.js")
     else:
         macro_raw_js = macro_js_path.read_text(encoding="utf-8")
-        mm = re.search(r"window\.FIVEPLAN_MACRO\s*=\s*(\{.*\})\s*;?\s*$", macro_raw_js, re.S)
+        mm = re.search(r"window\.THEGREATPLAN_MACRO\s*=\s*(\{.*\})\s*;?\s*$", macro_raw_js, re.S)
         if not mm:
-            errors.append("Failed to parse window.FIVEPLAN_MACRO")
+            errors.append("Failed to parse window.THEGREATPLAN_MACRO")
         else:
             macro_data = json.loads(mm.group(1))
             macro_ind_cnt = len(macro_data.get("indicators", []))

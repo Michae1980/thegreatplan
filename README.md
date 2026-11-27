@@ -1,4 +1,4 @@
-# 五年规划通（fiveplan-site）
+# 五年规划通（thegreatplan）
 
 面向中国历次五年计划（"十一五"起改称"规划"）文件体系的静态离线检索与结构化知识库（PWA），工程架构完全参照同目录下的 cnlaw-site（中国法规通）。当前测试数据以"十五五"（2026—2030）期次为主。
 
@@ -13,7 +13,7 @@
 ## 目录结构
 
 ```text
-fiveplan-site/
+thegreatplan/
 ├── data/
 │   ├── plans.json          # 统一语料（schema 对齐 cnlaw 的 docs.json，扩展 cycle/region/source）
 │   └── raw/                # 原始抓取文件（PDF/HTML/文本，含来源 URL 备查）

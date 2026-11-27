@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""构建「五年规划通」(fiveplan-site) 静态离线站点与规划衔接知识网络。
+"""构建「五年规划通」(thegreatplan) 静态离线站点与规划衔接知识网络。
 
 读取 data/plans.json（由 scripts/parse_corpus.py 生成），
 产出 site/index.html、site/data/index.js、docs/ 分片、ft/ 全文检索分片与 PWA 资产。
@@ -91,7 +91,7 @@ def build_pwa_assets() -> None:
         "theme_color": "#b45309",
         "icons": [{"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml"}],
     }
-    sw_js = """const CACHE = "fiveplan-v4";
+    sw_js = """const CACHE = "thegreatplan-v1";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./data/macro.js", "./icon.svg"])));
   self.skipWaiting();
@@ -116,6 +116,7 @@ self.addEventListener("fetch", e => {
     (SITE / "icon.svg").write_text(icon_svg, encoding="utf-8")
     (SITE / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     (SITE / "sw.js").write_text(sw_js, encoding="utf-8")
+    (SITE / ".nojekyll").write_text("", encoding="utf-8")
 
 
 def main() -> None:
@@ -370,7 +371,7 @@ def main() -> None:
 
         payload = {"id": did, "preamble": d.get("preamble") or [], "articles": doc_articles_out}
         (data_out / "docs" / f"doc_{did}.js").write_text(
-            "window.__fiveplanDocLoaded&&window.__fiveplanDocLoaded(%d,%s);" % (
+            "window.__thegreatplanDocLoaded&&window.__thegreatplanDocLoaded(%d,%s);" % (
                 did, json.dumps(payload, ensure_ascii=False, separators=(",", ":"))),
             encoding="utf-8",
         )
@@ -463,7 +464,7 @@ def main() -> None:
         def flush(chunk, part, dept_id):
             sid = f"{dept_id}_{part}"
             fname = f"ft/ft_{sid}.js"
-            content = 'window.__fiveplanFtShardLoaded&&window.__fiveplanFtShardLoaded("%s",%s);' % (
+            content = 'window.__thegreatplanFtShardLoaded&&window.__thegreatplanFtShardLoaded("%s",%s);' % (
                 sid, json.dumps(chunk, ensure_ascii=False, separators=(",", ":")))
             (data_out / fname).write_text(content, encoding="utf-8")
             ft_shards_meta.append({"id": sid, "domain": dept_id, "file": fname,
@@ -538,7 +539,7 @@ def main() -> None:
         "documents": index_docs,
         "doc_links": doc_links,
     }
-    index_js = "window.FIVEPLAN_INDEX=" + json.dumps(index_payload, ensure_ascii=False, separators=(",", ":")) + ";"
+    index_js = "window.THEGREATPLAN_INDEX=" + json.dumps(index_payload, ensure_ascii=False, separators=(",", ":")) + ";"
     (data_out / "index.js").write_text(index_js, encoding="utf-8")
 
     # ---------- 8) 编译独立标准量化指标库 indicators.js ----------
@@ -637,7 +638,7 @@ def main() -> None:
             "coverage_notes": cov_enriched,
             "cycle_comparisons": ind_raw.get("cycle_comparisons", []),
         }
-        ind_js = "window.FIVEPLAN_INDICATORS=" + json.dumps(ind_payload, ensure_ascii=False, separators=(",", ":")) + ";"
+        ind_js = "window.THEGREATPLAN_INDICATORS=" + json.dumps(ind_payload, ensure_ascii=False, separators=(",", ":")) + ";"
         (data_out / "indicators.js").write_text(ind_js, encoding="utf-8")
         ind_stats = {"records": len(enriched_records), "decompositions": len(ind_payload["decomposition_links"])}
 
@@ -646,7 +647,7 @@ def main() -> None:
     macro_stats = {"indicators": 0, "regions": 0}
     if macro_src.exists():
         macro_raw = json.loads(macro_src.read_text(encoding="utf-8"))
-        macro_js = "window.FIVEPLAN_MACRO=" + json.dumps(macro_raw, ensure_ascii=False, separators=(",", ":")) + ";"
+        macro_js = "window.THEGREATPLAN_MACRO=" + json.dumps(macro_raw, ensure_ascii=False, separators=(",", ":")) + ";"
         (data_out / "macro.js").write_text(macro_js, encoding="utf-8")
         macro_stats = {
             "indicators": len(macro_raw.get("indicators", [])),

@@ -1,4 +1,4 @@
-name: Validate & Deploy FivePlan PWA to GitHub Pages
+name: Validate & Deploy TheGreatPlan PWA to GitHub Pages
 
 on:
   push:

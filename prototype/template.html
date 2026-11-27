@@ -909,9 +909,9 @@
   <script src="./data/indicators.js"></script>
   <script src="./data/macro.js"></script>
   <script>
-    const DATA = window.FIVEPLAN_INDEX;
-    const IND_DATA = window.FIVEPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [] };
-    const MACRO_DATA = window.FIVEPLAN_MACRO || { years: [], regions: [], categories: [], indicators: [], sources: {} };
+    const DATA = window.THEGREATPLAN_INDEX;
+    const IND_DATA = window.THEGREATPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [] };
+    const MACRO_DATA = window.THEGREATPLAN_MACRO || { years: [], regions: [], categories: [], indicators: [], sources: {} };
     const NODE_W = 296, NODE_H = 122, COL_GAP = 348, ROW_GAP = 144;
 
     const FRAMEWORK_META = DATA.taxonomy.frameworks;
@@ -954,7 +954,7 @@
       }
     }
 
-    window.__fiveplanFtShardLoaded = function(shardId, rows) {
+    window.__thegreatplanFtShardLoaded = function(shardId, rows) {
       ftLoadingIds.delete(shardId);
       if (!ftLoadedIds.has(shardId)) {
         ftLoadedIds.add(shardId);
@@ -988,7 +988,7 @@
       if (started) updateFtBadge();
     }
 
-    window.__fiveplanDocLoaded = function(docId, payload) {
+    window.__thegreatplanDocLoaded = function(docId, payload) {
       docArticlesCache[docId] = payload || { preamble: [], articles: [] };
       const cbs = docLoadCallbacks[docId] || [];
       delete docLoadCallbacks[docId];
@@ -1033,7 +1033,7 @@
       inDocQuery: "",
       onlyLinkedArticles: false,
       termHighlight: true,
-      artSize: (() => { try { const v = Number(localStorage.getItem("fiveplan_art_size")); return (v >= 13 && v <= 19) ? v : 14.5; } catch (e) { return 14.5; } })(),
+      artSize: (() => { try { const v = Number(localStorage.getItem("thegreatplan_art_size")); return (v >= 13 && v <= 19) ? v : 14.5; } catch (e) { return 14.5; } })(),
       expandedArtLinks: new Set(),
       articleRenderLimit: 80,
       listRenderLimit: 120,
@@ -1909,7 +1909,7 @@
     function applyArtSize() { document.documentElement.style.setProperty("--art-size", `${state.artSize}px`); }
     function setArtSize(delta) {
       state.artSize = Math.max(13, Math.min(19, +(state.artSize + delta).toFixed(1)));
-      try { localStorage.setItem("fiveplan_art_size", String(state.artSize)); } catch (e) {}
+      try { localStorage.setItem("thegreatplan_art_size", String(state.artSize)); } catch (e) {}
       applyArtSize();
       renderDrawer();
     }
@@ -2937,7 +2937,7 @@
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url; a.download = `fiveplan_macro_${reg}_${periodObj.id}.csv`;
+      a.href = url; a.download = `thegreatplan_macro_${reg}_${periodObj.id}.csv`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
