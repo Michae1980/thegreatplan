@@ -1,0 +1,1 @@
+window.__thegreatplanDocLoaded&&window.__thegreatplanDocLoaded(159,{"id":159,"preamble":[],"articles":[]});
