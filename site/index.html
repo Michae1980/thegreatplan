@@ -414,8 +414,41 @@
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none; place-items: center; z-index: 100; padding: 16px; }
     .modal-backdrop.open { display: grid; }
     .modal-card { background: var(--surface); border-radius: 14px; max-width: 560px; width: 100%; padding: 18px 20px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); max-height: 85vh; overflow-y: auto; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 10px; }
     .modal-head h3 { margin: 0; font-size: 16px; }
+    .modal-card.wide { max-width: 860px; width: min(860px, 95vw); max-height: 90vh; }
+    .pill.local-mod { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-weight: 600; }
+    .pill.local-new { background: #d1fae5; color: #065f46; border: 1px solid #10b981; font-weight: 600; }
+    .local-badge-cnt { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; margin-left: 4px; }
+    .mini-btn.danger { color: #b91c1c; border-color: #fca5a5; background: #fef2f2; }
+    .mini-btn.danger:hover { background: #fee2e2; border-color: #f87171; }
+    .local-summary-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--surface-subtle); border: 1px solid var(--border); margin-bottom: 12px; font-size: 12.5px; color: var(--ink-secondary); }
+    .local-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .local-item-list { display: flex; flex-direction: column; gap: 8px; max-height: 52vh; overflow: auto; }
+    .local-item-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .local-item-main { min-width: 0; flex: 1; }
+    .local-item-title { font-weight: 600; font-size: 13.5px; color: var(--ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .local-item-meta { font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; }
+    .local-item-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+    .local-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .local-field { display: flex; flex-direction: column; gap: 4px; }
+    .local-field.full { grid-column: 1 / -1; }
+    .local-field label { font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
+    .local-field input, .local-field select, .local-field textarea { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13px; font-family: inherit; }
+    .local-field textarea { min-height: 60px; resize: vertical; line-height: 1.5; }
+    .local-section { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .local-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .local-section-head h4 { margin: 0; font-size: 13.5px; color: var(--ink); }
+    .local-art-row { border: 1px solid var(--border); border-radius: 8px; padding: 8px; margin-bottom: 8px; background: var(--surface-subtle); }
+    .local-art-top { display: grid; grid-template-columns: 120px 1fr auto; gap: 6px; margin-bottom: 6px; align-items: center; }
+    .local-art-row input, .local-art-row textarea { width: 100%; box-sizing: border-box; padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 12.5px; font-family: inherit; }
+    .local-art-row textarea { min-height: 58px; resize: vertical; line-height: 1.5; }
+    .local-link-row { display: grid; grid-template-columns: 120px 1.4fr 110px 1fr auto; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .local-link-row input, .local-link-row select { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 12.5px; }
+    .local-editor-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .local-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(14px); background: rgba(15, 23, 42, 0.92); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 12.5px; z-index: 220; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22); }
+    .local-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 720px) { .local-form-grid, .local-link-row { grid-template-columns: 1fr; } .local-art-top { grid-template-columns: 1fr 1fr auto; } }
 
     /* 4. 精简居中主页（与 finlex-site 同源视觉语言） */
     .home-view { display: none; flex: 1; overflow-y: auto; background: radial-gradient(circle at 50% 24%, #eff6ff 0%, #f8fafc 46%, #f6f7fb 100%); }
@@ -664,6 +697,7 @@
           <button type="button" class="home-enter-btn" onclick="openIndicatorsPage('matrix')">📊 量化指标分析</button>
           <button type="button" class="home-enter-btn" onclick="openMacroPage('trend')">📉 宏观经济统计</button>
           <button type="button" class="home-enter-btn" onclick="enterWorkspace({viewMode:'graph',clearQuery:true})">🕸 关联图谱视图</button>
+          <button type="button" class="home-enter-btn" id="homeLocalWsBtn" onclick="openLocalWorkspaceModal()">📦 个人工作区 <span class="local-badge-cnt" id="homeLocalWsCnt" style="display:none">0</span></button>
         </div>
 
 
@@ -699,6 +733,8 @@
           <button class="toggle-btn" id="macroNavBtn" onclick="toggleMacroPage()" title="进入独立宏观经济年度统计与规划对标区">📉 宏观统计</button>
           <button class="toggle-btn mobile-or-tablet-only" id="filterToggleBtn">筛选</button>
           <button class="toggle-btn desktop-or-tablet-only active" id="drawerToggleBtn">◧ 收起原文</button>
+          <button class="toggle-btn" id="localAddBtn" onclick="openLocalEditorModal(null)" title="新增仅保存在本机的自定义规划或研究文件">＋ 新增</button>
+          <button class="toggle-btn" id="localWsBtn" onclick="openLocalWorkspaceModal()" title="管理本地修订、新增规划与 JSON 补丁包">📦 工作区<span class="local-badge-cnt" id="localWsCnt" style="display:none">0</span></button>
           <button class="toggle-btn" id="complianceBtn" title="查看免责声明与来源">⚖ 合规</button>
         </div>
       </div>
@@ -896,6 +932,134 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="localWorkspaceModal" role="dialog" aria-modal="true" aria-labelledby="localWsModalTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3 id="localWsModalTitle">📦 离线个人工作区（本地修订与自定义规划）</h3>
+        <button class="mini-btn" type="button" onclick="closeLocalWorkspaceModal()">关闭</button>
+      </div>
+      <div class="local-summary-bar" id="localWsSummary"></div>
+      <div class="local-toolbar">
+        <button class="mini-btn primary" type="button" onclick="openLocalEditorModal(null)">＋ 新增本地规划</button>
+        <button class="mini-btn" type="button" onclick="exportLocalPatch()">⬇ 导出 JSON 补丁包</button>
+        <button class="mini-btn" type="button" onclick="triggerImportLocalPatch('merge')">⬆ 导入补丁包（合并）</button>
+        <button class="mini-btn" type="button" onclick="triggerImportLocalPatch('replace')">⬆ 导入并覆盖</button>
+        <button class="mini-btn danger" type="button" onclick="clearAllLocalChanges()">🗑 清空本地改动</button>
+      </div>
+      <div class="local-item-list" id="localWsList"></div>
+      <p style="font-size:11.5px; color:var(--ink-muted); margin:10px 0 0;">
+        所有修订与新增规划仅保存在当前浏览器本地存储（优先 IndexedDB），不覆盖官方基线；升级新版离线包后，可重新导入 JSON 补丁包自动还原个人改动。
+      </p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="localEditorModal" role="dialog" aria-modal="true" aria-labelledby="localEditorTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3 id="localEditorTitle">✎ 编辑本地规划</h3>
+        <button class="mini-btn" type="button" onclick="closeLocalEditorModal()">关闭</button>
+      </div>
+      <div id="localEditorBanner" style="display:none; margin-bottom:10px; padding:8px 10px; border-radius:8px; background:var(--surface-subtle); border:1px solid var(--border); font-size:12px; color:var(--ink-secondary);"></div>
+      <form id="localEditorForm" onsubmit="saveLocalEditorForm(event)">
+        <div class="local-form-grid">
+          <div class="local-field full">
+            <label for="leTitle">规划 / 政策文件标题 *</label>
+            <input id="leTitle" type="text" required placeholder="例如：某市“十五五”数字经济专项规划" />
+          </div>
+          <div class="local-field">
+            <label for="leDocNo">文号（可补齐「待核实」）</label>
+            <input id="leDocNo" type="text" placeholder="例如：国发〔2026〕XX号" />
+          </div>
+          <div class="local-field">
+            <label for="leIssuer">发布机构</label>
+            <input id="leIssuer" type="text" placeholder="例如：国家发展改革委 / 省人民政府" />
+          </div>
+          <div class="local-field">
+            <label for="leRegion">适用地区</label>
+            <input id="leRegion" type="text" placeholder="例如：全国 / 广东省 / 北京市" />
+          </div>
+          <div class="local-field">
+            <label for="leTopic">规划期次</label>
+            <select id="leTopic"></select>
+          </div>
+          <div class="local-field">
+            <label for="lePubDate">发布日期</label>
+            <input id="lePubDate" type="text" placeholder="YYYY-MM-DD" />
+          </div>
+          <div class="local-field">
+            <label for="leEffDate">规划期 / 生效日期</label>
+            <input id="leEffDate" type="text" placeholder="例如：2026—2030年" />
+          </div>
+          <div class="local-field">
+            <label for="leFramework">文件层级</label>
+            <select id="leFramework"></select>
+          </div>
+          <div class="local-field">
+            <label for="leDomain">领域板块</label>
+            <select id="leDomain"></select>
+          </div>
+          <div class="local-field">
+            <label for="leStatus">时效状态</label>
+            <select id="leStatus"></select>
+          </div>
+          <div class="local-field">
+            <label for="leSourceName">来源标注（可选）</label>
+            <input id="leSourceName" type="text" placeholder="例如：本地个人工作区 / 内部研究资料" />
+          </div>
+          <div class="local-field full">
+            <label for="leSummary">核心摘要</label>
+            <textarea id="leSummary" placeholder="简要概括规划目标、重点任务或本地研究备注..."></textarea>
+          </div>
+        </div>
+
+        <div class="local-section">
+          <div class="local-section-head">
+            <h4>📄 正文章条 <span id="leArtCountHint" style="font-weight:400; color:var(--ink-muted); font-size:12px;"></span></h4>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="mini-btn" id="leLoadOfficialArtsBtn" style="display:none;" onclick="loadOfficialArticlesIntoEditor()">📥 载入官方章条以编辑</button>
+              <button type="button" class="mini-btn" onclick="toggleBulkArticleParser()">⚡ 批量粘贴拆章</button>
+              <button type="button" class="mini-btn primary" onclick="addEditorArticleRow()">＋ 添加章条</button>
+            </div>
+          </div>
+          <div id="leBulkWrap" style="display:none; margin-bottom:8px; padding:8px; border:1px dashed var(--border-strong); border-radius:8px; background:var(--surface-subtle);">
+            <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:4px;">粘贴整段文本，按「第X章 / 第X节 / 一、 / 空行」自动拆分并填入下方列表：</div>
+            <textarea id="leBulkText" style="width:100%; box-sizing:border-box; min-height:80px; padding:6px 8px; border:1px solid var(--border-strong); border-radius:6px; font-size:12.5px;"></textarea>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <button type="button" class="mini-btn primary" onclick="bulkParseEditorArticles(false)">追加拆分章条</button>
+              <button type="button" class="mini-btn" onclick="bulkParseEditorArticles(true)">替换现有章条</button>
+              <button type="button" class="mini-btn" onclick="toggleBulkArticleParser()">收起</button>
+            </div>
+          </div>
+          <div id="leArticlesNote" style="display:none; font-size:12px; color:var(--ink-muted); margin-bottom:6px;"></div>
+          <div id="leArticlesList" style="max-height:240px; overflow:auto;"></div>
+        </div>
+
+        <div class="local-section">
+          <div class="local-section-head">
+            <h4>🕸 自定义规划衔接（挂接到现有或本地文件）</h4>
+            <button type="button" class="mini-btn primary" onclick="addEditorLinkRow()">＋ 添加衔接边</button>
+          </div>
+          <div id="leLinksList"></div>
+        </div>
+
+        <div class="local-editor-foot">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="mini-btn danger" id="leRestoreBtn" style="display:none;" onclick="restoreCurrentEditorDoc()">↺ 还原官方版</button>
+            <button type="button" class="mini-btn danger" id="leDeleteBtn" style="display:none;" onclick="deleteCurrentEditorDoc()">🗑 删除本地文件</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="mini-btn" onclick="closeLocalEditorModal()">取消</button>
+            <button type="submit" class="mini-btn primary">💾 保存到本地工作区</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <input type="file" id="localPatchFileInput" accept=".json,application/json" style="display:none" />
+  <datalist id="localDocDatalist"></datalist>
+  <div class="local-toast" id="localToast" aria-live="polite"></div>
+
   <script src="./data/index.js"></script>
   <script src="./data/indicators.js"></script>
   <script src="./data/macro.js"></script>
@@ -979,21 +1143,54 @@
       if (started) updateFtBadge();
     }
 
+    const officialPayloadBackup = {};
+    const officialPayloadCallbacks = {};
+
     window.__thegreatplanDocLoaded = function(docId, payload) {
-      docArticlesCache[docId] = payload || { preamble: [], articles: [] };
+      const p = payload || { preamble: [], articles: [] };
+      officialPayloadBackup[docId] = p;
+      if (!docArticlesCache[docId] || !docArticlesCache[docId]._localOverride) {
+        docArticlesCache[docId] = p;
+      }
       const cbs = docLoadCallbacks[docId] || [];
       delete docLoadCallbacks[docId];
       cbs.forEach(fn => fn(docArticlesCache[docId]));
+      const rawCbs = officialPayloadCallbacks[docId] || [];
+      delete officialPayloadCallbacks[docId];
+      rawCbs.forEach(fn => fn(p));
     };
+
+    function loadOfficialPayloadRaw(docId, cb) {
+      if (officialPayloadBackup[docId]) { cb(officialPayloadBackup[docId]); return; }
+      if (docId >= 900000) { cb({ preamble: [], articles: [] }); return; }
+      if (!officialPayloadCallbacks[docId]) {
+        officialPayloadCallbacks[docId] = [cb];
+        if (!docLoadCallbacks[docId]) {
+          const s = document.createElement("script");
+          s.src = `./data/docs/doc_${docId}.js`;
+          s.onerror = () => {
+            officialPayloadBackup[docId] = { preamble: [], articles: [] };
+            const rc = officialPayloadCallbacks[docId] || [];
+            delete officialPayloadCallbacks[docId];
+            rc.forEach(fn => fn(officialPayloadBackup[docId]));
+          };
+          document.body.appendChild(s);
+        }
+      } else {
+        officialPayloadCallbacks[docId].push(cb);
+      }
+    }
 
     function loadDocPayload(docId, cb) {
       if (docArticlesCache[docId]) { cb(docArticlesCache[docId]); return; }
+      if (docId >= 900000) { cb({ preamble: [], articles: [] }); return; }
       if (!docLoadCallbacks[docId]) {
         docLoadCallbacks[docId] = [cb];
         const s = document.createElement("script");
         s.src = `./data/docs/doc_${docId}.js`;
         s.onerror = () => {
-          docArticlesCache[docId] = { preamble: [], articles: [] };
+          officialPayloadBackup[docId] = { preamble: [], articles: [] };
+          if (!docArticlesCache[docId]) docArticlesCache[docId] = { preamble: [], articles: [] };
           const cbs = docLoadCallbacks[docId] || [];
           delete docLoadCallbacks[docId];
           cbs.forEach(fn => fn(docArticlesCache[docId]));
@@ -1504,6 +1701,7 @@
               <span class="pill st-${d.status}">${STATUS_LABELS[d.status] || d.status}</span>
             </div>
             <div class="doc-card-meta">
+              ${renderLocalBadge(d)}
               <span class="pill dom-${d.domain}">${DOMAIN_SHORT[d.domain] || d.domain}</span>
               ${hasValidDocNo(d) ? `<span class="chip" style="padding:1px 6px;">${highlightText(d.doc_no, q)}</span>` : ""}
               ${ft ? `<span class="pill hit-pill">正文命中 ${ft.count} 章</span>` : ""}
@@ -1530,7 +1728,7 @@
         const ft = fulltextHitMap[d.id];
         const isHist = Boolean(d.cycle && d.cycle !== "15th");
         return `<tr class="${d.id === state.selectedDocId ? "selected" : ""}" onclick="selectDoc(${d.id})">
-          <td><div class="ledger-title" title="${escapeHTML(d.title)}">${highlightText(d.display_title || d.title, q)}${isHist ? ` <span class="hist-badge">历史对照</span>` : ""}${ft ? ` <span class="pill hit-pill">正文 ${ft.count}</span>` : ""}</div><div class="ledger-sub">${highlightText(getDocSnippet(d, q), q)}</div></td>
+          <td><div class="ledger-title" title="${escapeHTML(d.title)}">${highlightText(d.display_title || d.title, q)}${renderLocalBadge(d, true)}${isHist ? ` <span class="hist-badge">历史对照</span>` : ""}${ft ? ` <span class="pill hit-pill">正文 ${ft.count}</span>` : ""}</div><div class="ledger-sub">${highlightText(getDocSnippet(d, q), q)}</div></td>
           <td style="white-space:nowrap;">${renderFrameworkBadge(d)} <span class="pill dom-${d.domain}">${DOMAIN_SHORT[d.domain]}</span></td>
           <td style="white-space:nowrap;color:var(--ink-secondary);">${escapeHTML(d.topic_label)} · ${escapeHTML(d.region || "全国")}</td>
           <td style="white-space:nowrap;color:var(--ink-secondary);">${hasValidDocNo(d) ? highlightText(d.doc_no, q) : "—"}</td>
@@ -1773,7 +1971,7 @@
           </div>
           <div class="node-sub">${escapeHTML(hasValidDocNo(d) ? d.doc_no : d.issuer)}</div>
           <div class="node-foot">
-            <span>${renderFrameworkBadge(d)} <span class="pill dom-${d.domain}">${DOMAIN_SHORT[d.domain]}</span></span>
+            <span style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;">${renderFrameworkBadge(d)} ${renderLocalBadge(d)} <span class="pill dom-${d.domain}">${DOMAIN_SHORT[d.domain]}</span></span>
             <span class="pill st-${d.status}">${STATUS_LABELS[d.status]}</span>
           </div>
         `;
@@ -1958,6 +2156,9 @@
               <span class="chip">来源：<a href="${escapeHTML(d.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(d.source_name)} ↗</a></span>
               <button class="mini-btn primary" onclick="openInGraph(${d.id})">🕸 在图谱中聚焦</button>
               <button class="mini-btn" onclick="copyCitation(${d.id}, '')">📋 复制标准引用</button>
+              <button class="mini-btn" onclick="openLocalEditorModal(${d.id})">✎ 本地编辑</button>
+              ${d._local_status === "modified" ? `<button class="mini-btn danger" onclick="restoreOfficialDoc(${d.id})">↺ 还原官方版</button>` : ""}
+              ${d._local_status === "custom" ? `<button class="mini-btn danger" onclick="deleteCustomLocalDoc(${d.id})">🗑 删除本地文件</button>` : ""}
             </div>
           </div>
           ${overviewStrip}
@@ -3371,10 +3572,840 @@
       checkMobile();
     }
 
+    // =========================================================================
+    // V1 离线个人工作台（Overlay 补丁层 + IndexedDB 持久化 + JSON 导入导出）
+    // =========================================================================
+    const TGP_DB_NAME = "thegreatplan_local_workspace_v1";
+    const TGP_DB_STORE = "kv";
+    const TGP_DB_KEY = "patch_v1";
+    const TGP_LS_KEY = "thegreatplan_local_patch_v1";
+
+    const OFFICIAL_DOCS_BASE = DATA.documents.map(d => JSON.parse(JSON.stringify(d)));
+    const OFFICIAL_LINKS_BASE = DATA.doc_links.map(e => JSON.parse(JSON.stringify(e)));
+    const OFFICIAL_META_BASE = JSON.parse(JSON.stringify(DATA.meta || {}));
+    const OFFICIAL_FT_REMOVED_CACHE = new Map();
+
+    let localStorageBackend = "IndexedDB";
+    let localPatch = createEmptyLocalPatch();
+    let localEditorState = { mode: "create", docId: null, articlesLoaded: true, articlesDirty: false };
+    let localImportMode = "merge";
+    let localToastTimer = null;
+
+    function createEmptyLocalPatch() {
+      return {
+        schema_version: "1.0",
+        app: "thegreatplan",
+        updated_at: null,
+        next_custom_id: 900001,
+        overrides: {},
+        custom_docs: []
+      };
+    }
+
+    function showLocalToast(msg) {
+      const el = document.getElementById("localToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(localToastTimer);
+      localToastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function renderLocalBadge(d, inlineMargin = false) {
+      if (!d || !d._local_status) return "";
+      const st = inlineMargin ? ' style="margin-left:5px;"' : "";
+      if (d._local_status === "modified") return `<span class="pill local-mod"${st} title="该规划包含本机离线修订，可随时还原官方版">🏷 本地修订</span>`;
+      if (d._local_status === "custom") return `<span class="pill local-new"${st} title="仅保存在本机工作区的自定义规划">🏷 本地新增</span>`;
+      return "";
+    }
+
+    function openLocalIDB() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === "undefined") { reject(new Error("no_idb")); return; }
+        try {
+          const req = indexedDB.open(TGP_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(TGP_DB_STORE)) db.createObjectStore(TGP_DB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error("idb_open_err"));
+        } catch (err) { reject(err); }
+      });
+    }
+
+    function normalizeLocalPatch(raw) {
+      const p = createEmptyLocalPatch();
+      if (!raw || typeof raw !== "object") return p;
+      p.updated_at = raw.updated_at || null;
+      p.next_custom_id = Number.isInteger(raw.next_custom_id) && raw.next_custom_id >= 900001 ? raw.next_custom_id : 900001;
+      if (raw.overrides && typeof raw.overrides === "object") p.overrides = raw.overrides;
+      if (Array.isArray(raw.custom_docs)) p.custom_docs = raw.custom_docs;
+      p.custom_docs.forEach(cd => {
+        if (cd && Number.isInteger(cd.id) && cd.id >= p.next_custom_id) p.next_custom_id = cd.id + 1;
+      });
+      return p;
+    }
+
+    async function loadLocalPatchFromStore() {
+      try {
+        const db = await openLocalIDB();
+        const val = await new Promise((resolve, reject) => {
+          const tx = db.transaction(TGP_DB_STORE, "readonly");
+          const req = tx.objectStore(TGP_DB_STORE).get(TGP_DB_KEY);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        localStorageBackend = "IndexedDB";
+        if (val && typeof val === "object") return normalizeLocalPatch(val);
+      } catch (_) {
+        localStorageBackend = "localStorage";
+      }
+      try {
+        const raw = localStorage.getItem(TGP_LS_KEY);
+        if (raw) return normalizeLocalPatch(JSON.parse(raw));
+      } catch (_) {}
+      return createEmptyLocalPatch();
+    }
+
+    async function saveLocalPatchToStore(patch) {
+      patch.updated_at = new Date().toISOString();
+      let savedIdb = false;
+      try {
+        const db = await openLocalIDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(TGP_DB_STORE, "readwrite");
+          tx.objectStore(TGP_DB_STORE).put(patch, TGP_DB_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+        savedIdb = true;
+        localStorageBackend = "IndexedDB";
+      } catch (_) {
+        localStorageBackend = "localStorage";
+      }
+      try {
+        localStorage.setItem(TGP_LS_KEY, JSON.stringify(patch));
+      } catch (_) {
+        if (!savedIdb) showLocalToast("本地存储空间不足，请导出 JSON 补丁包备份");
+      }
+    }
+
+    function resolveOverrideTargetId(ovKey, ov, officialMap) {
+      const numId = Number(ov.doc_id || ovKey);
+      if (officialMap.has(numId)) return numId;
+      if (ov.anchor_doc_no && ov.anchor_doc_no !== "待核实" && ov.anchor_doc_no !== "无文号") {
+        for (const d of OFFICIAL_DOCS_BASE) {
+          if (d.doc_no === ov.anchor_doc_no) return d.id;
+        }
+      }
+      if (ov.anchor_title) {
+        for (const d of OFFICIAL_DOCS_BASE) {
+          if (d.title === ov.anchor_title) return d.id;
+        }
+      }
+      return null;
+    }
+
+    function buildRuntimeCustomDoc(cd) {
+      const fw = cd.framework || (FRAMEWORK_META[0] ? FRAMEWORK_META[0].id : "national_special");
+      const dom = cd.domain || (DATA.taxonomy.domains[0] ? DATA.taxonomy.domains[0].id : "macro");
+      const st = cd.status || (DATA.taxonomy.statuses[0] ? DATA.taxonomy.statuses[0].id : "effective");
+      const tid = cd.topic_id || (DATA.taxonomy.topics[0] ? DATA.taxonomy.topics[0].id : "15th");
+      const arts = Array.isArray(cd.articles) ? cd.articles : [];
+      return {
+        id: cd.id,
+        title: cd.title || "未命名本地规划",
+        display_title: cd.title || "未命名本地规划",
+        series_badge: FRAMEWORK_SHORT[fw] || "本地规划",
+        doc_no: cd.doc_no || "本地自建",
+        framework: fw,
+        domain: dom,
+        status: st,
+        topic_id: tid,
+        topic_label: TOPIC_LABELS[tid] || tid,
+        cycle: tid,
+        region: cd.region || "全国",
+        issuer: cd.issuer || "个人工作区",
+        pub_date: cd.pub_date || "待核实",
+        effective_date: cd.effective_date || "待核实",
+        source_name: cd.source_name || "本地个人工作区",
+        source_url: cd.source_url || "",
+        summary: cd.summary || "",
+        first_preview: arts.length ? (arts[0].text || "").slice(0, 120) : (cd.summary || ""),
+        article_count: arts.length,
+        in_degree: 0,
+        out_degree: 0,
+        total_degree: 0,
+        _local_status: "custom"
+      };
+    }
+
+    function syncLocalFulltextRows(overriddenDocIds) {
+      const kept = [];
+      for (let i = 0; i < fulltextRows.length; i++) {
+        const row = fulltextRows[i];
+        if (row && row[4] === "__local__") continue;
+        kept.push(row);
+      }
+      OFFICIAL_FT_REMOVED_CACHE.forEach((rows, docId) => {
+        if (!overriddenDocIds.has(docId)) {
+          rows.forEach(r => kept.push(r));
+          OFFICIAL_FT_REMOVED_CACHE.delete(docId);
+        }
+      });
+      const finalRows = [];
+      for (let i = 0; i < kept.length; i++) {
+        const r = kept[i];
+        const did = r[0];
+        if (overriddenDocIds.has(did)) {
+          if (!OFFICIAL_FT_REMOVED_CACHE.has(did)) OFFICIAL_FT_REMOVED_CACHE.set(did, []);
+          OFFICIAL_FT_REMOVED_CACHE.get(did).push(r);
+          continue;
+        }
+        finalRows.push(r);
+      }
+      overriddenDocIds.forEach(did => {
+        const p = docArticlesCache[did];
+        const arts = (p && Array.isArray(p.articles)) ? p.articles : [];
+        arts.forEach(a => finalRows.push([did, a.no || `第${a.seq}章`, a.heading || "", a.text || "", "__local__"]));
+      });
+      (localPatch.custom_docs || []).forEach(cd => {
+        const arts = Array.isArray(cd.articles) ? cd.articles : [];
+        arts.forEach(a => finalRows.push([cd.id, a.no || `第${a.seq}章`, a.heading || "", a.text || "", "__local__"]));
+      });
+      fulltextRows = finalRows;
+      updateFtBadge();
+    }
+
+    function applyLocalPatchToRuntime() {
+      const docs = OFFICIAL_DOCS_BASE.map(d => JSON.parse(JSON.stringify(d)));
+      const links = OFFICIAL_LINKS_BASE.map(e => JSON.parse(JSON.stringify(e)));
+      const officialMap = new Map(docs.map(d => [d.id, d]));
+      const overriddenArtDocIds = new Set();
+      let nextLocalEdgeId = 9900001;
+
+      Object.keys(docArticlesCache).forEach(k => {
+        const id = Number(k);
+        if (id >= 900000) {
+          delete docArticlesCache[k];
+        } else if (docArticlesCache[k] && docArticlesCache[k]._localOverride) {
+          if (officialPayloadBackup[id]) docArticlesCache[id] = officialPayloadBackup[id];
+          else delete docArticlesCache[id];
+        }
+      });
+
+      const appendLinks = (selfId, customLinks) => {
+        (customLinks || []).forEach(lk => {
+          if (!lk || !lk.target_doc_id || Number(lk.target_doc_id) === selfId) return;
+          const isOut = lk.dir !== "in";
+          links.push({
+            id: nextLocalEdgeId++,
+            from_doc_id: isOut ? selfId : Number(lk.target_doc_id),
+            to_doc_id: isOut ? Number(lk.target_doc_id) : selfId,
+            rel_kind: lk.rel_kind || "aligns",
+            tier: "l1",
+            score: 92,
+            count: 1,
+            note: lk.note || "本地自定义规划衔接",
+            _local: true
+          });
+        });
+      };
+
+      Object.entries(localPatch.overrides || {}).forEach(([ovKey, ov]) => {
+        if (!ov || typeof ov !== "object") return;
+        const tid = resolveOverrideTargetId(ovKey, ov, officialMap);
+        if (tid === null) return;
+        const d = officialMap.get(tid);
+        const f = ov.fields || {};
+        ["title", "doc_no", "issuer", "pub_date", "effective_date", "status", "framework", "domain", "topic_id", "region", "summary", "source_name"].forEach(k => {
+          if (f[k] !== undefined && f[k] !== null) d[k] = f[k];
+        });
+        if (f.title) d.display_title = f.title;
+        if (f.topic_id) { d.topic_label = TOPIC_LABELS[f.topic_id] || f.topic_id; d.cycle = f.topic_id; }
+        if (f.framework) d.series_badge = FRAMEWORK_SHORT[f.framework] || d.series_badge;
+        d._local_status = "modified";
+        if (Array.isArray(ov.articles)) {
+          const cloned = ov.articles.map((a, idx) => ({
+            id: a.id || (tid * 10000 + idx + 1),
+            seq: idx + 1,
+            no: a.no || `第${idx + 1}章`,
+            heading: a.heading || "",
+            text: a.text || ""
+          }));
+          const prevPre = (officialPayloadBackup[tid] && officialPayloadBackup[tid].preamble) || [];
+          docArticlesCache[tid] = { preamble: prevPre, articles: cloned, _localOverride: true };
+          d.article_count = cloned.length;
+          if (cloned.length) d.first_preview = (cloned[0].text || "").slice(0, 120);
+          overriddenArtDocIds.add(tid);
+        }
+        appendLinks(tid, ov.custom_links);
+      });
+
+      (localPatch.custom_docs || []).forEach(cd => {
+        if (!cd || !cd.id) return;
+        const d = buildRuntimeCustomDoc(cd);
+        docs.push(d);
+        const arts = (Array.isArray(cd.articles) ? cd.articles : []).map((a, idx) => ({
+          id: a.id || (cd.id * 1000 + idx + 1),
+          seq: idx + 1,
+          no: a.no || `第${idx + 1}章`,
+          heading: a.heading || "",
+          text: a.text || ""
+        }));
+        docArticlesCache[cd.id] = { preamble: [], articles: arts, _localOverride: true };
+        appendLinks(cd.id, cd.custom_links);
+      });
+
+      Object.keys(docById).forEach(k => delete docById[k]);
+      Object.keys(inDegreeMap).forEach(k => delete inDegreeMap[k]);
+      docs.forEach(d => {
+        d.in_degree = 0;
+        d.out_degree = 0;
+        d.total_degree = 0;
+        docById[d.id] = d;
+      });
+      const validLinks = links.filter(e => docById[e.from_doc_id] && docById[e.to_doc_id] && e.from_doc_id !== e.to_doc_id);
+      validLinks.forEach(e => {
+        docById[e.from_doc_id].out_degree++;
+        docById[e.to_doc_id].in_degree++;
+        const citedId = HIERARCHICAL_REL_KINDS.has(e.rel_kind) ? e.from_doc_id : e.to_doc_id;
+        inDegreeMap[citedId] = (inDegreeMap[citedId] || 0) + 1;
+      });
+      docs.forEach(d => { d.total_degree = d.in_degree + d.out_degree; });
+
+      DATA.documents = docs;
+      DATA.doc_links = validLinks;
+      DATA.meta.document_count = docs.length;
+      DATA.meta.doc_link_count = validLinks.length;
+      DATA.meta.article_count = docs.reduce((acc, x) => acc + (x.article_count || 0), 0);
+
+      syncLocalFulltextRows(overriddenArtDocIds);
+      updateLocalWorkspaceBadges();
+    }
+
+    function updateLocalWorkspaceBadges() {
+      const total = Object.keys(localPatch.overrides || {}).length + (localPatch.custom_docs || []).length;
+      ["localWsCnt", "homeLocalWsCnt"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = String(total);
+        el.style.display = total > 0 ? "inline-flex" : "none";
+      });
+    }
+
+    function populateLocalEditorSelects() {
+      const fwSel = document.getElementById("leFramework");
+      const domSel = document.getElementById("leDomain");
+      const stSel = document.getElementById("leStatus");
+      const topSel = document.getElementById("leTopic");
+      if (fwSel && !fwSel.options.length) {
+        fwSel.innerHTML = FRAMEWORK_META.map(x => `<option value="${escapeHTML(x.id)}">${escapeHTML(x.label)}</option>`).join("");
+      }
+      if (domSel && !domSel.options.length) {
+        domSel.innerHTML = DATA.taxonomy.domains.map(x => `<option value="${escapeHTML(x.id)}">${escapeHTML(x.label)}</option>`).join("");
+      }
+      if (stSel && !stSel.options.length) {
+        stSel.innerHTML = DATA.taxonomy.statuses.map(x => `<option value="${escapeHTML(x.id)}">${escapeHTML(x.label)}</option>`).join("");
+      }
+      if (topSel && !topSel.options.length) {
+        topSel.innerHTML = DATA.taxonomy.topics.map(x => `<option value="${escapeHTML(x.id)}">${escapeHTML(x.label)}</option>`).join("");
+      }
+      const dl = document.getElementById("localDocDatalist");
+      if (dl) {
+        dl.innerHTML = DATA.documents.map(d => `<option value="${d.id} | ${escapeHTML(d.title)}"></option>`).join("");
+      }
+    }
+
+    function openLocalWorkspaceModal() {
+      renderLocalWorkspaceModal();
+      document.getElementById("localWorkspaceModal").classList.add("open");
+    }
+    function closeLocalWorkspaceModal() {
+      document.getElementById("localWorkspaceModal").classList.remove("open");
+    }
+
+    function renderLocalWorkspaceModal() {
+      const ovEntries = Object.entries(localPatch.overrides || {});
+      const customs = localPatch.custom_docs || [];
+      const customLinkCount = ovEntries.reduce((s, [, ov]) => s + ((ov.custom_links || []).length), 0)
+        + customs.reduce((s, c) => s + ((c.custom_links || []).length), 0);
+      document.getElementById("localWsSummary").innerHTML = `
+        <span>本地修订：<strong>${ovEntries.length}</strong> 件 · 本地新增：<strong>${customs.length}</strong> 件 · 自定义衔接：<strong>${customLinkCount}</strong> 条</span>
+        <span>存储引擎：<strong>${localStorageBackend}</strong>${localPatch.updated_at ? ` · 最近保存 ${localPatch.updated_at.slice(0, 16).replace("T", " ")}` : ""}</span>
+      `;
+      const listEl = document.getElementById("localWsList");
+      if (!ovEntries.length && !customs.length) {
+        listEl.innerHTML = `<div style="text-align:center; padding:28px 12px; color:var(--ink-muted); font-size:13px;">当前尚未创建本地修订或自定义规划文件。<br>可在任意规划详情点击「✎ 本地编辑」，或点击上方「＋ 新增本地规划」构建个人研究工作台。</div>`;
+        return;
+      }
+      const items = [];
+      customs.forEach(cd => {
+        const d = docById[cd.id];
+        items.push(`
+          <div class="local-item-card">
+            <div class="local-item-main">
+              <div class="local-item-title"><span class="pill local-new">🏷 本地新增</span><span>${escapeHTML(cd.title)}</span></div>
+              <div class="local-item-meta">ID #${cd.id} · ${escapeHTML(cd.region || "全国")} · ${(cd.articles || []).length} 章正文 · ${(cd.custom_links || []).length} 条自定义衔接</div>
+            </div>
+            <div class="local-item-actions">
+              ${d ? `<button type="button" class="mini-btn" onclick="jumpToLocalDoc(${cd.id})">定位</button>` : ""}
+              <button type="button" class="mini-btn primary" onclick="openLocalEditorModal(${cd.id})">编辑</button>
+              <button type="button" class="mini-btn danger" onclick="deleteCustomLocalDoc(${cd.id})">删除</button>
+            </div>
+          </div>
+        `);
+      });
+      ovEntries.forEach(([k, ov]) => {
+        const id = Number(ov.doc_id || k);
+        const d = docById[id];
+        const title = (ov.fields && ov.fields.title) || (d ? d.title : ov.anchor_title) || `文件 #${id}`;
+        const artInfo = Array.isArray(ov.articles) ? `已修订正文（${ov.articles.length} 章）` : "仅修订元数据/衔接";
+        items.push(`
+          <div class="local-item-card">
+            <div class="local-item-main">
+              <div class="local-item-title"><span class="pill local-mod">🏷 本地修订</span><span>${escapeHTML(title)}</span></div>
+              <div class="local-item-meta">官方 ID #${id} · ${artInfo} · ${(ov.custom_links || []).length} 条自定义衔接</div>
+            </div>
+            <div class="local-item-actions">
+              ${d ? `<button type="button" class="mini-btn" onclick="jumpToLocalDoc(${id})">定位</button>` : ""}
+              <button type="button" class="mini-btn primary" onclick="openLocalEditorModal(${id})">编辑</button>
+              <button type="button" class="mini-btn danger" onclick="restoreOfficialDoc(${id})">还原官方版</button>
+            </div>
+          </div>
+        `);
+      });
+      listEl.innerHTML = items.join("");
+    }
+
+    function jumpToLocalDoc(docId) {
+      closeLocalWorkspaceModal();
+      const d = docById[docId];
+      if (!d) return;
+      enterWorkspace({ topic: d.topic_id || "all", fw: "all", domain: "all", query: "", docId, viewMode: "list" });
+    }
+
+    function openLocalEditorModal(docId) {
+      closeLocalWorkspaceModal();
+      populateLocalEditorSelects();
+      const isNew = (docId === null || docId === undefined);
+      const isCustom = !isNew && docId >= 900000;
+      const d = isNew ? null : docById[docId];
+      localEditorState = { mode: isNew ? "create" : (isCustom ? "edit_custom" : "edit_official"), docId: isNew ? null : docId, articlesLoaded: true, articlesDirty: false };
+
+      document.getElementById("localEditorTitle").textContent = isNew
+        ? "＋ 新增本地规划文件（挂接离线图谱）"
+        : (isCustom ? `✎ 编辑本地新增规划（#${docId}）` : `✎ 本地修订官方规划（#${docId}）`);
+      const banner = document.getElementById("localEditorBanner");
+      if (localEditorState.mode === "edit_official") {
+        banner.style.display = "block";
+        banner.textContent = "提示：所有改动仅保存在本机工作区，不覆盖官方原件；可随时点击左下角「↺ 还原官方版」恢复。";
+      } else {
+        banner.style.display = "none";
+      }
+
+      document.getElementById("leTitle").value = d ? (d.title || "") : "";
+      document.getElementById("leDocNo").value = d ? (d.doc_no || "") : "";
+      document.getElementById("leIssuer").value = d ? (d.issuer || "") : "";
+      document.getElementById("leRegion").value = d ? (d.region || "全国") : "全国";
+      document.getElementById("lePubDate").value = d ? (d.pub_date || "") : "";
+      document.getElementById("leEffDate").value = d ? (d.effective_date || "") : "";
+      document.getElementById("leFramework").value = d ? (d.framework || FRAMEWORK_META[0].id) : (state.frameworkFilter === "all" ? FRAMEWORK_META[0].id : state.frameworkFilter);
+      document.getElementById("leDomain").value = d ? (d.domain || DATA.taxonomy.domains[0].id) : (state.domainFilter === "all" ? DATA.taxonomy.domains[0].id : state.domainFilter);
+      document.getElementById("leStatus").value = d ? (d.status || DATA.taxonomy.statuses[0].id) : DATA.taxonomy.statuses[0].id;
+      document.getElementById("leTopic").value = d ? (d.topic_id || DATA.taxonomy.topics[0].id) : (state.topicFilter === "all" ? DATA.taxonomy.topics[0].id : state.topicFilter);
+      document.getElementById("leSourceName").value = d ? (d.source_name || "") : "本地个人工作区";
+      document.getElementById("leSummary").value = d ? (d.summary || "") : "";
+
+      document.getElementById("leBulkWrap").style.display = "none";
+      document.getElementById("leBulkText").value = "";
+      document.getElementById("leRestoreBtn").style.display = (localEditorState.mode === "edit_official" && localPatch.overrides[String(docId)]) ? "inline-flex" : "none";
+      document.getElementById("leDeleteBtn").style.display = isCustom ? "inline-flex" : "none";
+
+      const linksEl = document.getElementById("leLinksList");
+      linksEl.innerHTML = "";
+      let existingLinks = [];
+      if (isCustom) {
+        const cd = (localPatch.custom_docs || []).find(x => x.id === docId);
+        existingLinks = (cd && cd.custom_links) ? cd.custom_links : [];
+      } else if (!isNew) {
+        const ov = localPatch.overrides[String(docId)];
+        existingLinks = (ov && ov.custom_links) ? ov.custom_links : [];
+      }
+      existingLinks.forEach(lk => addEditorLinkRow(lk));
+
+      const artsEl = document.getElementById("leArticlesList");
+      const artsNote = document.getElementById("leArticlesNote");
+      const loadBtn = document.getElementById("leLoadOfficialArtsBtn");
+      artsEl.innerHTML = "";
+      artsNote.style.display = "none";
+      loadBtn.style.display = "none";
+
+      if (isNew) {
+        addEditorArticleRow({ no: "第一章", heading: "", text: "" });
+        updateEditorArtCountHint();
+      } else if (isCustom) {
+        const cd = (localPatch.custom_docs || []).find(x => x.id === docId);
+        ((cd && cd.articles) || []).forEach(a => addEditorArticleRow(a));
+        updateEditorArtCountHint();
+      } else {
+        const ov = localPatch.overrides[String(docId)];
+        if (ov && Array.isArray(ov.articles)) {
+          localEditorState.articlesDirty = true;
+          ov.articles.forEach(a => addEditorArticleRow(a));
+          updateEditorArtCountHint();
+        } else if ((d.article_count || 0) <= 60) {
+          artsNote.style.display = "block";
+          artsNote.textContent = "正在载入官方章条...";
+          loadOfficialPayloadRaw(docId, (payload) => {
+            artsNote.style.display = "none";
+            const arts = (payload && payload.articles) || [];
+            if (arts.length) arts.forEach(a => addEditorArticleRow(a));
+            else {
+              artsNote.style.display = "block";
+              artsNote.textContent = "当前官方原件无结构化章条，可直接点击「＋ 添加章条」或「⚡ 批量粘贴拆章」补录。";
+            }
+            updateEditorArtCountHint();
+          });
+        } else {
+          localEditorState.articlesLoaded = false;
+          loadBtn.style.display = "inline-flex";
+          artsNote.style.display = "block";
+          artsNote.textContent = `该官方文件包含 ${d.article_count} 章正文。仅修订文号/元数据/衔接时无需展开；如需修订正文，请点击上方「📥 载入官方章条以编辑」。`;
+          updateEditorArtCountHint();
+        }
+      }
+
+      document.getElementById("localEditorModal").classList.add("open");
+    }
+
+    function closeLocalEditorModal() {
+      document.getElementById("localEditorModal").classList.remove("open");
+    }
+
+    function loadOfficialArticlesIntoEditor() {
+      if (!localEditorState.docId) return;
+      const artsNote = document.getElementById("leArticlesNote");
+      artsNote.style.display = "block";
+      artsNote.textContent = "正在载入官方章条...";
+      loadOfficialPayloadRaw(localEditorState.docId, (payload) => {
+        localEditorState.articlesLoaded = true;
+        localEditorState.articlesDirty = true;
+        document.getElementById("leLoadOfficialArtsBtn").style.display = "none";
+        artsNote.style.display = "none";
+        const listEl = document.getElementById("leArticlesList");
+        listEl.innerHTML = "";
+        ((payload && payload.articles) || []).forEach(a => addEditorArticleRow(a));
+        updateEditorArtCountHint();
+      });
+    }
+
+    function updateEditorArtCountHint() {
+      const n = document.querySelectorAll("#leArticlesList .local-art-row").length;
+      const el = document.getElementById("leArtCountHint");
+      if (el) el.textContent = localEditorState.articlesLoaded ? `（当前 ${n} 章）` : "（保持官方原文不变）";
+    }
+
+    function addEditorArticleRow(art = null) {
+      if (!localEditorState.articlesLoaded) {
+        localEditorState.articlesLoaded = true;
+        document.getElementById("leLoadOfficialArtsBtn").style.display = "none";
+        document.getElementById("leArticlesNote").style.display = "none";
+      }
+      const listEl = document.getElementById("leArticlesList");
+      const idx = listEl.querySelectorAll(".local-art-row").length + 1;
+      const row = document.createElement("div");
+      row.className = "local-art-row";
+      row.innerHTML = `
+        <div class="local-art-top">
+          <input type="text" class="le-art-no" placeholder="章/节号，如 第一章" value="${escapeHTML((art && art.no) || `第${idx}章`)}" />
+          <input type="text" class="le-art-heading" placeholder="章标题（可选）" value="${escapeHTML((art && art.heading) || "")}" />
+          <button type="button" class="mini-btn danger" onclick="this.closest('.local-art-row').remove(); localEditorState.articlesDirty=true; updateEditorArtCountHint();">删除</button>
+        </div>
+        <textarea class="le-art-text" placeholder="输入规划正文内容...">${escapeHTML((art && art.text) || "")}</textarea>
+      `;
+      row.querySelectorAll("input, textarea").forEach(inp => inp.addEventListener("input", () => { localEditorState.articlesDirty = true; }));
+      listEl.appendChild(row);
+      if (!art) localEditorState.articlesDirty = true;
+      updateEditorArtCountHint();
+    }
+
+    function toggleBulkArticleParser() {
+      const wrap = document.getElementById("leBulkWrap");
+      wrap.style.display = wrap.style.display === "none" ? "block" : "none";
+    }
+
+    function bulkParseEditorArticles(replaceExisting) {
+      const raw = (document.getElementById("leBulkText").value || "").trim();
+      if (!raw) { showLocalToast("请先粘贴需要拆分的文本"); return; }
+      const artRegex = /(?:^|\n)(?=(?:第[零一二三四五六七八九十百千万\d]+[章节条]|[一二三四五六七八九十]+、)\s*)/g;
+      const splitByArt = raw.split(artRegex).map(s => s.trim()).filter(Boolean);
+      const chunks = splitByArt.length >= 2 ? splitByArt : raw.split(/\n\s*\n+/).map(s => s.trim()).filter(Boolean);
+      if (replaceExisting) document.getElementById("leArticlesList").innerHTML = "";
+      const baseIdx = document.querySelectorAll("#leArticlesList .local-art-row").length;
+      chunks.forEach((txt, i) => {
+        const m = txt.match(/^(第[零一二三四五六七八九十百千万\d]+[章节条]|[一二三四五六七八九十]+、)[\s　:：]*(.*)$/s);
+        if (m) addEditorArticleRow({ no: m[1].trim(), heading: "", text: m[2].trim() || txt });
+        else addEditorArticleRow({ no: `第${baseIdx + i + 1}章`, heading: "", text: txt });
+      });
+      localEditorState.articlesDirty = true;
+      document.getElementById("leBulkText").value = "";
+      document.getElementById("leBulkWrap").style.display = "none";
+      showLocalToast(`已拆分并填入 ${chunks.length} 章正文`);
+    }
+
+    function addEditorLinkRow(lk = null) {
+      const listEl = document.getElementById("leLinksList");
+      const row = document.createElement("div");
+      row.className = "local-link-row";
+      const td = lk && lk.target_doc_id && docById[lk.target_doc_id] ? docById[lk.target_doc_id] : null;
+      const targetVal = td ? `${td.id} | ${td.title}` : (lk && lk.target_doc_id ? String(lk.target_doc_id) : "");
+      const kindOpts = Object.keys(REL_KIND_LABELS).map(k => `<option value="${k}" ${(lk && lk.rel_kind === k) ? "selected" : ""}>${REL_KIND_LABELS[k]}</option>`).join("");
+      row.innerHTML = `
+        <select class="le-link-dir">
+          <option value="out" ${(!lk || lk.dir !== "in") ? "selected" : ""}>本文件 → 目标</option>
+          <option value="in" ${(lk && lk.dir === "in") ? "selected" : ""}>目标 → 本文件</option>
+        </select>
+        <input type="text" class="le-link-target" list="localDocDatalist" placeholder="搜索并选择目标规划..." value="${escapeHTML(targetVal)}" />
+        <select class="le-link-kind">${kindOpts}</select>
+        <input type="text" class="le-link-note" placeholder="衔接说明（可选）" value="${escapeHTML((lk && lk.note) || "")}" />
+        <button type="button" class="mini-btn danger" onclick="this.closest('.local-link-row').remove()">移除</button>
+      `;
+      listEl.appendChild(row);
+    }
+
+    function collectEditorLinks() {
+      const out = [];
+      document.querySelectorAll("#leLinksList .local-link-row").forEach(row => {
+        const raw = (row.querySelector(".le-link-target").value || "").trim();
+        if (!raw) return;
+        let tid = null;
+        const m = raw.match(/^(\d+)\s*\|/);
+        if (m) tid = Number(m[1]);
+        else if (/^\d+$/.test(raw)) tid = Number(raw);
+        else {
+          const hit = DATA.documents.find(d => d.title === raw || d.display_title === raw);
+          if (hit) tid = hit.id;
+        }
+        if (!tid || !docById[tid]) return;
+        out.push({
+          dir: row.querySelector(".le-link-dir").value || "out",
+          target_doc_id: tid,
+          rel_kind: row.querySelector(".le-link-kind").value || "aligns",
+          note: (row.querySelector(".le-link-note").value || "").trim()
+        });
+      });
+      return out;
+    }
+
+    function collectEditorArticles() {
+      const out = [];
+      document.querySelectorAll("#leArticlesList .local-art-row").forEach((row, idx) => {
+        const no = (row.querySelector(".le-art-no").value || "").trim() || `第${idx + 1}章`;
+        const heading = (row.querySelector(".le-art-heading").value || "").trim();
+        const text = (row.querySelector(".le-art-text").value || "").trim();
+        if (!text && !heading) return;
+        out.push({ seq: out.length + 1, no, heading, text });
+      });
+      return out;
+    }
+
+    async function saveLocalEditorForm(ev) {
+      ev.preventDefault();
+      const title = (document.getElementById("leTitle").value || "").trim();
+      if (!title) { showLocalToast("请填写规划标题"); return; }
+      const fields = {
+        title,
+        doc_no: (document.getElementById("leDocNo").value || "").trim() || "待核实",
+        issuer: (document.getElementById("leIssuer").value || "").trim() || "未标注",
+        region: (document.getElementById("leRegion").value || "").trim() || "全国",
+        pub_date: (document.getElementById("lePubDate").value || "").trim() || "待核实",
+        effective_date: (document.getElementById("leEffDate").value || "").trim() || "待核实",
+        framework: document.getElementById("leFramework").value || FRAMEWORK_META[0].id,
+        domain: document.getElementById("leDomain").value || DATA.taxonomy.domains[0].id,
+        status: document.getElementById("leStatus").value || DATA.taxonomy.statuses[0].id,
+        topic_id: document.getElementById("leTopic").value || DATA.taxonomy.topics[0].id,
+        source_name: (document.getElementById("leSourceName").value || "").trim() || "本地个人工作区",
+        summary: (document.getElementById("leSummary").value || "").trim()
+      };
+      const customLinks = collectEditorLinks();
+      let targetDocId = localEditorState.docId;
+
+      if (localEditorState.mode === "create") {
+        targetDocId = localPatch.next_custom_id++;
+        localPatch.custom_docs.push({
+          id: targetDocId,
+          ...fields,
+          articles: collectEditorArticles(),
+          custom_links: customLinks,
+          updated_at: new Date().toISOString()
+        });
+      } else if (localEditorState.mode === "edit_custom") {
+        const idx = localPatch.custom_docs.findIndex(x => x.id === targetDocId);
+        if (idx >= 0) {
+          localPatch.custom_docs[idx] = {
+            ...localPatch.custom_docs[idx],
+            ...fields,
+            articles: collectEditorArticles(),
+            custom_links: customLinks,
+            updated_at: new Date().toISOString()
+          };
+        }
+      } else {
+        const orig = OFFICIAL_DOCS_BASE.find(x => x.id === targetDocId);
+        const prevOv = localPatch.overrides[String(targetDocId)] || {};
+        const ov = {
+          doc_id: targetDocId,
+          anchor_title: orig ? orig.title : title,
+          anchor_doc_no: orig ? orig.doc_no : "",
+          fields,
+          custom_links: customLinks,
+          updated_at: new Date().toISOString()
+        };
+        if (localEditorState.articlesLoaded && localEditorState.articlesDirty) {
+          ov.articles = collectEditorArticles();
+        } else if (Array.isArray(prevOv.articles)) {
+          ov.articles = prevOv.articles;
+        }
+        localPatch.overrides[String(targetDocId)] = ov;
+      }
+
+      applyLocalPatchToRuntime();
+      await saveLocalPatchToStore(localPatch);
+      closeLocalEditorModal();
+      renderHomePage();
+      enterWorkspace({ topic: fields.topic_id, fw: "all", domain: "all", query: "", docId: targetDocId, viewMode: state.viewMode || "list" });
+      showLocalToast(localEditorState.mode === "create" ? "已新增本地规划并挂接至工作台" : "已保存本地修订");
+    }
+
+    async function restoreOfficialDoc(docId) {
+      if (!localPatch.overrides[String(docId)]) return;
+      if (!confirm("确定丢弃该规划的所有本地修订并还原为官方原版？")) return;
+      delete localPatch.overrides[String(docId)];
+      applyLocalPatchToRuntime();
+      await saveLocalPatchToStore(localPatch);
+      closeLocalEditorModal();
+      renderLocalWorkspaceModal();
+      renderHomePage();
+      updateView(false, { keepSelected: true });
+      showLocalToast("已还原为官方原版");
+    }
+
+    function restoreCurrentEditorDoc() {
+      if (localEditorState.docId) restoreOfficialDoc(localEditorState.docId);
+    }
+
+    async function deleteCustomLocalDoc(docId) {
+      if (!confirm("确定从本地工作区删除该自定义规划？")) return;
+      localPatch.custom_docs = (localPatch.custom_docs || []).filter(x => x.id !== docId);
+      applyLocalPatchToRuntime();
+      await saveLocalPatchToStore(localPatch);
+      closeLocalEditorModal();
+      if (state.selectedDocId === docId) state.selectedDocId = null;
+      renderLocalWorkspaceModal();
+      renderHomePage();
+      updateView(false);
+      showLocalToast("已删除本地自定义规划");
+    }
+
+    function deleteCurrentEditorDoc() {
+      if (localEditorState.docId) deleteCustomLocalDoc(localEditorState.docId);
+    }
+
+    function exportLocalPatch() {
+      const payload = { ...localPatch, exported_at: new Date().toISOString(), base_generated_at: OFFICIAL_META_BASE.generated_at || "" };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+      a.href = url;
+      a.download = `thegreatplan-workspace-patch-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showLocalToast("已导出个人工作区 JSON 补丁包");
+    }
+
+    function triggerImportLocalPatch(mode) {
+      localImportMode = mode || "merge";
+      const inp = document.getElementById("localPatchFileInput");
+      inp.value = "";
+      inp.click();
+    }
+
+    async function handleImportLocalPatchFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!parsed || typeof parsed !== "object" || (!parsed.overrides && !parsed.custom_docs)) {
+          showLocalToast("补丁文件格式无效：缺少 overrides 或 custom_docs");
+          return;
+        }
+        const incoming = normalizeLocalPatch(parsed);
+        if (localImportMode === "replace") {
+          localPatch = incoming;
+        } else {
+          Object.assign(localPatch.overrides, incoming.overrides);
+          const m = new Map(localPatch.custom_docs.map(x => [x.id, x]));
+          incoming.custom_docs.forEach(cd => m.set(cd.id, cd));
+          localPatch.custom_docs = Array.from(m.values());
+          localPatch.next_custom_id = Math.max(localPatch.next_custom_id, incoming.next_custom_id);
+        }
+        applyLocalPatchToRuntime();
+        await saveLocalPatchToStore(localPatch);
+        renderLocalWorkspaceModal();
+        renderHomePage();
+        syncCascadingDropdowns();
+        updateView(false, { keepSelected: true });
+        showLocalToast(localImportMode === "replace" ? "已覆盖导入补丁包" : "已合并导入补丁包");
+      } catch (_) {
+        showLocalToast("导入失败：JSON 解析异常");
+      }
+    }
+
+    async function clearAllLocalChanges() {
+      const ovC = Object.keys(localPatch.overrides || {}).length;
+      const cdC = (localPatch.custom_docs || []).length;
+      if (!ovC && !cdC) { showLocalToast("当前没有本地改动"); return; }
+      if (!confirm(`确定清空全部 ${ovC} 项本地修订与 ${cdC} 件本地新增规划？建议先导出 JSON 补丁包备份。`)) return;
+      localPatch = createEmptyLocalPatch();
+      applyLocalPatchToRuntime();
+      await saveLocalPatchToStore(localPatch);
+      renderLocalWorkspaceModal();
+      renderHomePage();
+      syncCascadingDropdowns();
+      updateView(false);
+      showLocalToast("已清空全部本地改动并还原官方基线");
+    }
+
+    async function initLocalWorkspace() {
+      const fileInp = document.getElementById("localPatchFileInput");
+      if (fileInp) fileInp.addEventListener("change", handleImportLocalPatchFile);
+      ["localWorkspaceModal", "localEditorModal"].forEach(mid => {
+        const m = document.getElementById(mid);
+        if (m) m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
+      });
+      localPatch = await loadLocalPatchFromStore();
+      const hasLocal = Object.keys(localPatch.overrides || {}).length > 0 || (localPatch.custom_docs || []).length > 0;
+      updateLocalWorkspaceBadges();
+      if (hasLocal) {
+        applyLocalPatchToRuntime();
+        renderHomePage();
+        syncCascadingDropdowns();
+        if (state.pageMode === "workspace") updateView(false, { keepSelected: true });
+      }
+    }
+
     applyArtSize();
     renderHomePage();
     syncCascadingDropdowns();
     bindEvents();
+    initLocalWorkspace();
     const p = new URLSearchParams(location.search);
     if (p.get("mode") === "indicators") {
       openIndicatorsPage(p.get("itab") || "matrix");
