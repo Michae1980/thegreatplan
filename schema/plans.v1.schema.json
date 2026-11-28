@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thegreatplan/schema/plans.v1.schema.json",
+  "title": "TheGreatPlan Corpus Schema (v1)",
+  "description": "Schema contract for data/plans.json covering China Five-Year Plan cycles, hierarchy levels, domains, and structured plan documents.",
+  "type": "object",
+  "required": ["cycles", "levels", "departments", "docs"],
+  "properties": {
+    "cycles": {
+      "type": "array",
+      "minItems": 15,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "full", "period", "status"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "full": { "type": "string", "minLength": 1 },
+          "period": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "minLength": 1 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "short", "rank"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "short": { "type": "string", "minLength": 1 },
+          "rank": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "departments": {
+      "type": "array",
+      "minItems": 9,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "short"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "short": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "docs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "src_id",
+          "id",
+          "level",
+          "department",
+          "dept_detail",
+          "title",
+          "name",
+          "publish",
+          "effective",
+          "issuer",
+          "doc_no",
+          "events",
+          "cycle",
+          "cycle_label",
+          "region",
+          "preamble",
+          "articles",
+          "sections",
+          "file",
+          "versions",
+          "source"
+        ],
+        "properties": {
+          "src_id": { "type": ["string", "integer"] },
+          "id": { "type": "integer", "minimum": 1 },
+          "level": {
+            "type": "string",
+            "enum": [
+              "central_advice",
+              "national_outline",
+              "national_special",
+              "provincial_advice",
+              "provincial_outline",
+              "provincial_special"
+            ]
+          },
+          "department": {
+            "type": "string",
+            "enum": [
+              "comprehensive",
+              "economy",
+              "tech_edu",
+              "digital",
+              "livelihood",
+              "ecology",
+              "region_urban",
+              "opening",
+              "security"
+            ]
+          },
+          "dept_detail": { "type": "string" },
+          "title": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "publish": { "type": "string" },
+          "effective": { "type": "string" },
+          "issuer": { "type": "string" },
+          "doc_no": { "type": "string" },
+          "events": { "type": "array" },
+          "cycle": { "type": "string", "minLength": 1 },
+          "cycle_label": { "type": "string", "minLength": 1 },
+          "region": { "type": "string", "minLength": 1 },
+          "preamble": { "type": "array", "items": { "type": "string" } },
+          "articles": { "type": "array" },
+          "sections": { "type": "array" },
+          "file": { "type": "string" },
+          "versions": { "type": "array" },
+          "source": {
+            "type": "object",
+            "required": ["name", "url", "collected", "note"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "url": { "type": "string" },
+              "collected": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

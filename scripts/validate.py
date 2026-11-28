@@ -8,11 +8,165 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
+DATA_DIR = ROOT / "data"
+SCHEMA_DIR = ROOT / "schema"
+
+REQUIRED_PLAN_DOC_KEYS = {
+    "src_id", "id", "level", "department", "dept_detail", "title", "name",
+    "publish", "effective", "issuer", "doc_no", "events", "cycle", "cycle_label",
+    "region", "preamble", "articles", "sections", "file", "versions", "source",
+}
+REQUIRED_IND_REC_KEYS = {
+    "id", "doc_id", "canonical_id", "raw_name", "base_2025", "target_2030",
+    "annual_or_cum", "nature", "num_val", "op", "qual_tag", "article_seq", "verified",
+}
+REQUIRED_MACRO_IND_KEYS = {
+    "id", "name", "category", "unit", "chart_type", "canonical_id",
+    "target_line_14th", "target_label_14th", "target_line_15th", "target_label_15th",
+    "plan_note", "note", "values",
+}
+
+
+def validate_source_schemas(errors: list[str]) -> dict[str, int]:
+    """零依赖校验 schema/*.v1.schema.json 与 data/{plans,indicators,macro}.json 契约一致性。"""
+    for sname in ("plans.v1.schema.json", "indicators.v1.schema.json", "macro.v1.schema.json"):
+        sp = SCHEMA_DIR / sname
+        if not sp.exists():
+            errors.append(f"Missing schema file: schema/{sname}")
+        else:
+            try:
+                json.loads(sp.read_text(encoding="utf-8"))
+            except Exception as exc:
+                errors.append(f"Invalid schema JSON schema/{sname}: {exc}")
+
+    stats = {"plans_docs": 0, "indicators_records": 0, "macro_indicators": 0}
+
+    # 1) data/plans.json
+    plans_path = DATA_DIR / "plans.json"
+    plan_doc_ids: set[int] = set()
+    if not plans_path.exists():
+        errors.append("Missing source corpus: data/plans.json")
+    else:
+        plans = json.loads(plans_path.read_text(encoding="utf-8"))
+        for tk in ("cycles", "levels", "departments", "docs"):
+            if not isinstance(plans.get(tk), list) or not plans[tk]:
+                errors.append(f"data/plans.json missing non-empty list: {tk}")
+        valid_cycles = {x["id"] for x in plans.get("cycles", []) if isinstance(x, dict) and "id" in x}
+        valid_levels = {x["id"] for x in plans.get("levels", []) if isinstance(x, dict) and "id" in x}
+        valid_depts = {x["id"] for x in plans.get("departments", []) if isinstance(x, dict) and "id" in x}
+        docs = plans.get("docs", [])
+        stats["plans_docs"] = len(docs)
+        for idx, doc in enumerate(docs):
+            did = doc.get("id")
+            missing = REQUIRED_PLAN_DOC_KEYS - set(doc.keys())
+            if missing:
+                errors.append(f"data/plans.json docs[{idx}] (id={did}) missing keys: {sorted(missing)}")
+            if not isinstance(did, int) or did < 1:
+                errors.append(f"data/plans.json docs[{idx}] invalid id: {did}")
+            elif did in plan_doc_ids:
+                errors.append(f"data/plans.json duplicate doc id: {did}")
+            else:
+                plan_doc_ids.add(did)
+            if doc.get("level") not in valid_levels:
+                errors.append(f"data/plans.json doc {did} invalid level: {doc.get('level')}")
+            if doc.get("department") not in valid_depts:
+                errors.append(f"data/plans.json doc {did} invalid department: {doc.get('department')}")
+            if doc.get("cycle") not in valid_cycles:
+                errors.append(f"data/plans.json doc {did} invalid cycle: {doc.get('cycle')}")
+            src = doc.get("source")
+            if not isinstance(src, dict) or not {"name", "url", "collected", "note"}.issubset(src.keys()):
+                errors.append(f"data/plans.json doc {did} invalid source object")
+
+    # 2) data/indicators.json
+    ind_path = DATA_DIR / "indicators.json"
+    if not ind_path.exists():
+        errors.append("Missing source file: data/indicators.json")
+    else:
+        ind = json.loads(ind_path.read_text(encoding="utf-8"))
+        for tk in ("version", "cycle", "cycle_label", "period", "updated_at",
+                   "coverage_notes", "canonical_metrics", "indicator_records",
+                   "decomposition_links", "cycle_comparisons"):
+            if tk not in ind:
+                errors.append(f"data/indicators.json missing top key: {tk}")
+        cm_ids: set[str] = set()
+        for m in ind.get("canonical_metrics", []):
+            mid = m.get("id")
+            if not mid or not {"id", "name", "category", "unit"}.issubset(m.keys()):
+                errors.append(f"data/indicators.json invalid canonical_metric: {mid}")
+            elif mid in cm_ids:
+                errors.append(f"data/indicators.json duplicate canonical_metric id: {mid}")
+            else:
+                cm_ids.add(mid)
+        rec_ids: set[str] = set()
+        recs = ind.get("indicator_records", [])
+        stats["indicators_records"] = len(recs)
+        for r in recs:
+            rid = r.get("id")
+            missing = REQUIRED_IND_REC_KEYS - set(r.keys())
+            if missing:
+                errors.append(f"data/indicators.json record {rid} missing keys: {sorted(missing)}")
+            if rid in rec_ids:
+                errors.append(f"data/indicators.json duplicate record id: {rid}")
+            else:
+                rec_ids.add(rid)
+            if plan_doc_ids and r.get("doc_id") not in plan_doc_ids:
+                errors.append(f"data/indicators.json record {rid} dangling doc_id: {r.get('doc_id')}")
+            if r.get("canonical_id") not in cm_ids:
+                errors.append(f"data/indicators.json record {rid} dangling canonical_id: {r.get('canonical_id')}")
+        for dl in ind.get("decomposition_links", []):
+            if dl.get("parent_record_id") not in rec_ids or dl.get("child_record_id") not in rec_ids:
+                errors.append(f"data/indicators.json decomposition {dl.get('id')} has dangling record ref")
+
+    # 3) data/macro.json
+    macro_path = DATA_DIR / "macro.json"
+    if not macro_path.exists():
+        errors.append("Missing source file: data/macro.json")
+    else:
+        macro = json.loads(macro_path.read_text(encoding="utf-8"))
+        for tk in ("version", "title", "updated_at", "years", "regions", "sources",
+                   "categories", "indicators", "planned_span", "plan_periods"):
+            if tk not in macro:
+                errors.append(f"data/macro.json missing top key: {tk}")
+        years = macro.get("years", [])
+        year_keys = {str(y) for y in years}
+        region_ids = {r["id"] for r in macro.get("regions", []) if isinstance(r, dict) and "id" in r}
+        seen_mind: set[str] = set()
+        minds = macro.get("indicators", [])
+        stats["macro_indicators"] = len(minds)
+        for mi in minds:
+            mid = mi.get("id")
+            missing = REQUIRED_MACRO_IND_KEYS - set(mi.keys())
+            if missing:
+                errors.append(f"data/macro.json indicator {mid} missing keys: {sorted(missing)}")
+            if mid in seen_mind:
+                errors.append(f"data/macro.json duplicate indicator id: {mid}")
+            else:
+                seen_mind.add(mid)
+            vals = mi.get("values")
+            if not isinstance(vals, dict) or not vals:
+                errors.append(f"data/macro.json indicator {mid} has empty values")
+            else:
+                for reg, series in vals.items():
+                    if reg not in region_ids:
+                        errors.append(f"data/macro.json indicator {mid} unknown region key: {reg}")
+                    if not isinstance(series, dict) or not series:
+                        errors.append(f"data/macro.json indicator {mid}[{reg}] must be non-empty year-value dict")
+                    else:
+                        bad_years = [yk for yk in series if yk not in year_keys]
+                        if bad_years:
+                            errors.append(f"data/macro.json indicator {mid}[{reg}] unknown year keys: {bad_years[:3]}")
+                        bad_vals = [yk for yk, v in series.items() if v is not None and not isinstance(v, (int, float))]
+                        if bad_vals:
+                            errors.append(f"data/macro.json indicator {mid}[{reg}] non-numeric values at: {bad_vals[:3]}")
+
+    return stats
 
 
 def main() -> None:
     errors: list[str] = []
     warnings: list[str] = []
+
+    schema_stats = validate_source_schemas(errors)
 
     index_html = SITE / "index.html"
     index_js_path = SITE / "data" / "index.js"
@@ -244,6 +398,9 @@ def main() -> None:
 
     report = {
         "site_dir": "site/",
+        "schema_plans_docs": schema_stats["plans_docs"],
+        "schema_indicator_records": schema_stats["indicators_records"],
+        "schema_macro_indicators": schema_stats["macro_indicators"],
         "documents": len(docs),
         "connected": data["meta"]["connected_doc_count"],
         "articles": data["meta"]["article_count"],
