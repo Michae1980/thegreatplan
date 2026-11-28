@@ -69,6 +69,62 @@ def make_summary(preamble: list, arts: list[dict]) -> str:
     return cand
 
 
+def _png_chunk(tag: bytes, data: bytes) -> bytes:
+    import struct
+    import zlib
+
+    crc = zlib.crc32(tag + data) & 0xFFFFFFFF
+    return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", crc)
+
+
+def _generate_pwa_png(path: Path, size: int) -> None:
+    """零依赖生成琥珀金圆角渐变 PWA 图标（icon-192.png / icon-512.png）。"""
+    import struct
+    import zlib
+
+    rows = []
+    radius = size * 0.22
+    left_x1, left_x2 = int(size * 0.18), int(size * 0.47)
+    left_y1, left_y2 = int(size * 0.22), int(size * 0.78)
+    right_x1, right_x2 = int(size * 0.53), int(size * 0.82)
+    top_y1, top_y2 = int(size * 0.22), int(size * 0.47)
+    bot_y1, bot_y2 = int(size * 0.53), int(size * 0.78)
+
+    for y in range(size):
+        row = bytearray([0])
+        t_y = y / max(1, size - 1)
+        for x in range(size):
+            dx = max(radius - x, 0.0, x - (size - 1 - radius))
+            dy = max(radius - y, 0.0, y - (size - 1 - radius))
+            if dx * dx + dy * dy > radius * radius:
+                row.extend((0, 0, 0, 0))
+                continue
+            t = 0.5 * (x / max(1, size - 1) + t_y)
+            r = int(180 + (217 - 180) * t)
+            g = int(83 + (119 - 83) * t)
+            b = int(9 + (6 - 9) * t)
+            if left_x1 <= x <= left_x2 and left_y1 <= y <= left_y2:
+                r = int(r * 0.78 + 255 * 0.22)
+                g = int(g * 0.78 + 255 * 0.22)
+                b = int(b * 0.78 + 255 * 0.22)
+            elif right_x1 <= x <= right_x2 and top_y1 <= y <= top_y2:
+                r, g, b = 255, 251, 235
+            elif right_x1 <= x <= right_x2 and bot_y1 <= y <= bot_y2:
+                r, g, b = 253, 230, 138
+            row.extend((r, g, b, 255))
+        rows.append(bytes(row))
+
+    raw = b"".join(rows)
+    ihdr = struct.pack("!IIBBBBB", size, size, 8, 6, 0, 0, 0)
+    png = (
+        b"\x89PNG\r\n\x1a\n"
+        + _png_chunk(b"IHDR", ihdr)
+        + _png_chunk(b"IDAT", zlib.compress(raw, level=6))
+        + _png_chunk(b"IEND", b"")
+    )
+    path.write_bytes(png)
+
+
 def build_pwa_assets() -> None:
     icon_svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
@@ -89,11 +145,15 @@ def build_pwa_assets() -> None:
         "display": "standalone",
         "background_color": "#f8f6f1",
         "theme_color": "#b45309",
-        "icons": [{"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml"}],
+        "icons": [
+            {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml"},
+            {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png"},
+        ],
     }
-    sw_js = """const CACHE = "thegreatplan-v1";
+    sw_js = """const CACHE = "thegreatplan-v2";
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./data/macro.js", "./icon.svg"])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./data/macro.js", "./icon.svg", "./icon-192.png", "./icon-512.png"])));
   self.skipWaiting();
 });
 self.addEventListener("activate", e => {
@@ -114,6 +174,10 @@ self.addEventListener("fetch", e => {
 });
 """
     (SITE / "icon.svg").write_text(icon_svg, encoding="utf-8")
+    for sz in (192, 512):
+        icon_path = SITE / f"icon-{sz}.png"
+        if not icon_path.exists():
+            _generate_pwa_png(icon_path, sz)
     (SITE / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     (SITE / "sw.js").write_text(sw_js, encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

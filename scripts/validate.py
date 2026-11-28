@@ -16,13 +16,31 @@ def main() -> None:
 
     index_html = SITE / "index.html"
     index_js_path = SITE / "data" / "index.js"
-    if not index_html.exists():
-        errors.append("Missing site/index.html")
-    if not index_js_path.exists():
-        errors.append("Missing site/data/index.js")
+    required_pwa = [
+        "index.html",
+        ".nojekyll",
+        "manifest.webmanifest",
+        "sw.js",
+        "icon.svg",
+        "icon-192.png",
+        "icon-512.png",
+        "data/index.js",
+    ]
+    for rel_f in required_pwa:
+        if not (SITE / rel_f).exists():
+            errors.append(f"Missing site/{rel_f}")
     if errors:
         print(json.dumps({"errors": errors}, ensure_ascii=False, indent=2))
         raise SystemExit(1)
+
+    # 校验 manifest.webmanifest JSON 合法性
+    try:
+        manifest = json.loads((SITE / "manifest.webmanifest").read_text(encoding="utf-8"))
+        for mk in ("name", "short_name", "start_url", "display", "icons"):
+            if mk not in manifest:
+                errors.append(f"manifest.webmanifest missing field: {mk}")
+    except Exception as exc:
+        errors.append(f"Failed to parse manifest.webmanifest: {exc}")
 
     raw_js = index_js_path.read_text(encoding="utf-8")
     m = re.search(r"window\.THEGREATPLAN_INDEX\s*=\s*(\{.*\})\s*;?\s*$", raw_js, re.S)
@@ -42,29 +60,63 @@ def main() -> None:
     if dangling_links:
         errors.append(f"Found {dangling_links} dangling doc_links")
 
-    # 2) 分片完整性
+    # 2) 分片完整性、单分片体积门禁（<= 2048 KB）与全文条数核对
     missing_docs = 0
+    doc_shard_paths: list[Path] = []
     for d in docs:
-        if not (SITE / "data" / "docs" / f"doc_{d['id']}.js").exists():
+        dp = SITE / "data" / "docs" / f"doc_{d['id']}.js"
+        if not dp.exists():
             missing_docs += 1
+        else:
+            doc_shard_paths.append(dp)
     if missing_docs:
         errors.append(f"Missing {missing_docs} per-doc JS files")
 
     ft_shards = data.get("meta", {}).get("ft_shards", [])
     missing_shards = 0
+    max_ft_kb = 0.0
+    total_ft_rows = 0
+    ft_shard_paths: list[Path] = []
     for sh in ft_shards:
-        if not (SITE / "data" / sh["file"]).exists():
+        fp = SITE / "data" / sh["file"]
+        if not fp.exists():
             missing_shards += 1
+            continue
+        ft_shard_paths.append(fp)
+        kb = round(fp.stat().st_size / 1024, 1)
+        if kb > max_ft_kb:
+            max_ft_kb = kb
+        if kb > 2048:
+            warnings.append(f"Fulltext shard exceeds 2048 KB ({kb} KB): {sh['file']}")
+        ft_txt = fp.read_text(encoding="utf-8")
+        m_ft = re.search(r'window\.__thegreatplanFtShardLoaded\("[^"]+",(\[.*\])\);\s*$', ft_txt, re.S)
+        if not m_ft:
+            errors.append(f"Failed to parse fulltext shard: {sh['file']}")
+        else:
+            total_ft_rows += len(json.loads(m_ft.group(1)))
     if missing_shards:
         errors.append(f"Missing {missing_shards} fulltext shards")
+    expected_arts = int(data.get("meta", {}).get("article_count", 0))
+    if expected_arts and total_ft_rows != expected_arts:
+        errors.append(f"Fulltext shard rows ({total_ft_rows}) != meta.article_count ({expected_arts})")
 
-    # 3) 隐私泄露（绝对路径）
+    # 3) 隐私泄露（全站产物与全部分片绝对路径扫描）
+    local_path_re = re.compile(r"(/Users/[^\s\"'<>]+|/home/[^\s\"'<>]+|[A-Za-z]:\\Users\\[^\s\"'<>]+)")
     privacy_leaks = 0
-    for p in (index_html, index_js_path):
+    scan_targets = [
+        index_html,
+        SITE / "manifest.webmanifest",
+        SITE / "sw.js",
+        index_js_path,
+        *ft_shard_paths,
+        *doc_shard_paths,
+    ]
+    for p in scan_targets:
         txt = p.read_text(encoding="utf-8")
-        if "/Users/" in txt or "/home/" in txt:
-            privacy_leaks += 1
-            errors.append(f"Privacy leak in {p.relative_to(ROOT)}")
+        hits = local_path_re.findall(txt)
+        if hits:
+            privacy_leaks += len(hits)
+            errors.append(f"Privacy leak in {p.relative_to(ROOT)}: {hits[:2]}")
 
     # 4) 首页动态 doc_query 全部可解析
     news = data.get("home_news", [])
