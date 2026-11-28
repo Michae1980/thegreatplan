@@ -496,10 +496,16 @@ def main() -> None:
             "counterparts": [],
         })
 
-    # 跨期纵向对照关联：同(层级framework, 地区region, 领域domain)的异期文件互链，不写入同构知识图谱边
-    by_cp_key: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
+    # 跨期纵向对照关联：纲要/建议按 (层级, 地区, 领域) 互链；专项规划按规范化 src_id（去期次后缀）精准 1-to-1 互链
+    src_id_by_id = {d["id"]: d.get("src_id", "") for d in raw_docs}
+    by_cp_key: dict[tuple, list[dict]] = defaultdict(list)
     for d in index_docs:
-        by_cp_key[(d["framework"], d["region"], d["domain"])].append(d)
+        if d["framework"] in ("national_special", "provincial_special"):
+            base_sid = re.sub(r"-(?:1[0-5]th|[1-9](?:st|nd|rd|th))$", "", src_id_by_id.get(d["id"], ""))
+            if base_sid:
+                by_cp_key[("special", d["framework"], d["region"], base_sid)].append(d)
+        else:
+            by_cp_key[(d["framework"], d["region"], d["domain"])].append(d)
     for grp in by_cp_key.values():
         if len(grp) < 2:
             continue
