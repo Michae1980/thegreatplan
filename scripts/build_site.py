@@ -22,6 +22,21 @@ CORPUS = ROOT / "data" / "plans.json"
 CN_NUM = "一二三四五六七八九十"
 
 CITE_RE = re.compile(r"《([^》\n]{4,64})》")
+YMD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def display_release_date(d: dict) -> str:
+    """界面「发布日期」：十五五已核文档用 release_date（无则 —）；其余期次沿用 publish。"""
+    if "release_date" in d:
+        v = (d.get("release_date") or "").strip()
+        return v if YMD_RE.match(v) else "—"
+    return d.get("publish") or "待核实"
+
+
+def display_sign_date(d: dict) -> str:
+    """界面「落款日期」：仅在已写入 YYYY-MM-DD 时展示，否则为 —。不以成文日期替代。"""
+    v = (d.get("sign_date") or "").strip()
+    return v if YMD_RE.match(v) else "—"
 
 
 def norm_title(s: str) -> str:
@@ -377,6 +392,11 @@ def main() -> None:
     (data_out / "ft").mkdir(parents=True, exist_ok=True)
     for old_ft in (data_out / "ft").glob("ft_*.js"):
         old_ft.unlink()
+    live_ids = {d["id"] for d in raw_docs}
+    for old_doc in (data_out / "docs").glob("doc_*.js"):
+        m = re.fullmatch(r"doc_(\d+)\.js", old_doc.name)
+        if m and int(m.group(1)) not in live_ids:
+            old_doc.unlink()
 
     ft_buckets: dict[str, list] = defaultdict(list)
     index_docs: list[dict] = []
@@ -475,7 +495,8 @@ def main() -> None:
             "revision_badge": revision_badge,
             "doc_no": d.get("doc_no") or "待核实",
             "issuer": d.get("issuer") or "待核实",
-            "pub_date": d.get("publish") or "待核实",
+            "pub_date": display_release_date(d),
+            "sign_date": display_sign_date(d),
             "effective_date": d.get("effective") or "待核实",
             "status": status,
             "region": region,

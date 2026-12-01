@@ -315,7 +315,7 @@ def main() -> None:
     pua_re = re.compile(r"[\ue000-\uf8ff\U00100000-\U0010ffff]")
     for d in docs:
         for k in ("framework", "domain", "covered_domains", "title", "display_title", "series_badge",
-                  "revision_badge", "pub_date", "issuer", "status", "region", "topic_label",
+                  "revision_badge", "pub_date", "sign_date", "issuer", "status", "region", "topic_label",
                   "summary", "source_name", "source_url"):
             if k not in d:
                 errors.append(f"doc {d.get('id')} missing field: {k}")

@@ -353,6 +353,12 @@
    "title": "中共中央关于制定国民经济和社会发展第十五个五年规划的建议",
    "name": "中央十五五规划建议",
    "publish": "2025-10-28",
+   "release_date": "2025-10-28",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/202510/content_7046050.htm",
+    "sign_date": "已核：核验「落款日期」为「无此字段」；https://www.gov.cn/zhengce/202510/content_7046050.htm"
+   },
    "effective": "",
    "issuer": "中国共产党第二十届中央委员会第四次全体会议",
    "doc_no": "",
@@ -1339,6 +1345,12 @@
    "title": "中华人民共和国国民经济和社会发展第十五个五年规划纲要",
    "name": "十五五规划纲要",
    "publish": "2026-03-13",
+   "release_date": "2026-03-13",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/yaowen/liebiao/202603/content_7062628.htm",
+    "sign_date": "已核：核验「落款日期」为「无此字段」；https://www.gov.cn/yaowen/liebiao/202603/content_7062628.htm"
+   },
    "effective": "2026",
    "issuer": "国务院编制／全国人民代表大会批准",
    "doc_no": "",
@@ -2194,6 +2206,12 @@
    "title": "江苏省国民经济和社会发展第十五个五年规划纲要",
    "name": "江苏十五五规划纲要",
    "publish": "2026-03-31",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」",
+    "sign_date": "部分：核验「落款日期」为「无此字段」"
+   },
    "effective": "2026",
    "issuer": "江苏省人民政府",
    "doc_no": "",
@@ -3013,6 +3031,12 @@
    "title": "浙江省国民经济和社会发展第十五个五年规划纲要",
    "name": "浙江十五五规划纲要",
    "publish": "2026-02-10",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "浙江省人民政府办公厅",
    "doc_no": "",
@@ -3235,6 +3259,12 @@
    "title": "山东省国民经济和社会发展第十五个五年规划纲要",
    "name": "山东十五五规划纲要",
    "publish": "2026-04-08",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "山东省人民政府",
    "doc_no": "鲁政发〔2026〕2号",
@@ -4217,6 +4247,12 @@
    "title": "河南省国民经济和社会发展第十五个五年规划纲要",
    "name": "河南十五五规划纲要",
    "publish": "2026-05-25",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "河南省人民政府办公厅",
    "doc_no": "",
@@ -5051,6 +5087,12 @@
    "title": "广东省国民经济和社会发展第十五个五年规划纲要",
    "name": "广东十五五规划纲要",
    "publish": "2026-03-26",
+   "release_date": "",
+   "sign_date": "2026-03-26",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://news.southcn.com/node_54a44f01a2/2bf8334eac.shtml",
+    "sign_date": "部分：取自核验「落款日期」；https://news.southcn.com/node_54a44f01a2/2bf8334eac.shtml"
+   },
    "effective": "2026",
    "issuer": "广东省人民政府",
    "doc_no": "粤府〔2026〕24号",
@@ -5328,6 +5370,12 @@
    "title": "四川省国民经济和社会发展第十五个五年规划纲要",
    "name": "四川十五五规划纲要",
    "publish": "2026-04-13",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.sc.gov.cn/10462/c110462/2026/4/13/194255c7ca3a4e729936691ada7b5b0e.shtml",
+    "sign_date": "部分：核验「落款日期」为「无此字段」；https://www.sc.gov.cn/10462/c110462/2026/4/13/194255c7ca3a4e729936691ada7b5b0e.shtml"
+   },
    "effective": "2026",
    "issuer": "四川省人民政府",
    "doc_no": "",
@@ -6202,6 +6250,12 @@
    "title": "上海市国民经济和社会发展第十五个五年规划纲要",
    "name": "上海十五五规划纲要",
    "publish": "2026-02-10",
+   "release_date": "2026-02-10",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.shanghai.gov.cn/nw12344/20260210/86c10a3ea525407e84d4d7354c8fcb4e.html",
+    "sign_date": "已核：核验「落款日期」为「无此字段」；https://www.shanghai.gov.cn/nw12344/20260210/86c10a3ea525407e84d4d7354c8fcb4e.html"
+   },
    "effective": "2026",
    "issuer": "上海市人民政府",
    "doc_no": "",
@@ -6423,6 +6477,12 @@
    "title": "中共广东省委关于制定广东省国民经济和社会发展第十五个五年规划的建议",
    "name": "广东省委十五五规划建议",
    "publish": "2025-12-08",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gd.gov.cn/zzzq/gdyw/content/post_4809757.html",
+    "sign_date": "部分：核验「落款日期」为「无此字段」；https://www.gd.gov.cn/zzzq/gdyw/content/post_4809757.html"
+   },
    "effective": "",
    "issuer": "中国共产党广东省第十三届委员会第七次全体会议",
    "doc_no": "",
@@ -7350,6 +7410,12 @@
    "title": "知识产权保护和运用“十五五”规划",
    "name": "知识产权十五五规划",
    "publish": "2026-07-27",
+   "release_date": "2026-07-31",
+   "sign_date": "2026-07-27",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7077200.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7077200.htm"
+   },
    "effective": "2026",
    "issuer": "国务院",
    "doc_no": "国发〔2026〕30号",
@@ -7457,6 +7523,12 @@
    "title": "数字江苏建设“十五五”规划",
    "name": "数字江苏十五五规划",
    "publish": "2026-10-28",
+   "release_date": "",
+   "sign_date": "2026-10-28",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.jiangsu.gov.cn/art/2026/11/17/art_46144_11861186.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.jiangsu.gov.cn/art/2026/11/17/art_46144_11861186.html"
+   },
    "effective": "2026",
    "issuer": "江苏省人民政府办公厅",
    "doc_no": "苏政办发〔2026〕53号",
@@ -7625,6 +7697,12 @@
    "title": "数字广东建设“十五五”规划",
    "name": "数字广东十五五规划",
    "publish": "2026-10-31",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "部分：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "广东省人民政府",
    "doc_no": "粤府〔2026〕85号",
@@ -7665,6 +7743,12 @@
    "title": "城市更新“十五五”规划",
    "name": "城市更新十五五规划",
    "publish": "2026-05-22",
+   "release_date": "2026-05-28",
+   "sign_date": "2026-05-22",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202605/content_7070540.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202605/content_7070540.htm"
+   },
    "effective": "2026",
    "issuer": "国务院",
    "doc_no": "国发〔2026〕12号",
@@ -7805,6 +7889,12 @@
    "title": "实施就业优先战略“十五五”规划",
    "name": "就业优先十五五规划",
    "publish": "2026-06-11",
+   "release_date": "2026-06-17",
+   "sign_date": "2026-06-11",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202606/content_7072482.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202606/content_7072482.htm"
+   },
    "effective": "2026",
    "issuer": "国务院",
    "doc_no": "国发〔2026〕16号",
@@ -7967,6 +8057,12 @@
    "title": "教育发展“十五五”规划",
    "name": "教育发展十五五规划",
    "publish": "2026-06-22",
+   "release_date": "2026-06-29",
+   "sign_date": "2026-06-22",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202606/content_7073641.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202606/content_7073641.htm"
+   },
    "effective": "2026",
    "issuer": "国务院",
    "doc_no": "",
@@ -8063,6 +8159,12 @@
    "title": "国民健康“十五五”规划",
    "name": "国民健康十五五规划",
    "publish": "2026-07-07",
+   "release_date": "2026-07-13",
+   "sign_date": "2026-07-07",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7075214.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7075214.htm"
+   },
    "effective": "2026",
    "issuer": "国务院",
    "doc_no": "",
@@ -8183,6 +8285,12 @@
    "title": "加快农业农村现代化“十五五”规划",
    "name": "农业农村现代化十五五规划",
    "publish": "2026-05-26",
+   "release_date": "2026-06-02",
+   "sign_date": "2026-05-26",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202606/content_7070902.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202606/content_7070902.htm"
+   },
    "effective": "2026",
    "issuer": "国务院",
    "doc_no": "",
@@ -8323,6 +8431,12 @@
    "title": "新型能源体系建设“十五五”规划",
    "name": "新型能源体系十五五规划",
    "publish": "2026-06-13",
+   "release_date": "2026-06-25",
+   "sign_date": "2026-06-13",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7074220.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7074220.htm"
+   },
    "effective": "2026",
    "issuer": "国家发展改革委、国家能源局",
    "doc_no": "发改能源〔2026〕884号",
@@ -8454,6 +8568,12 @@
    "title": "新型电力系统建设“十五五”规划",
    "name": "新型电力系统十五五规划",
    "publish": "2026-08-03",
+   "release_date": "2026-08-03",
+   "sign_date": "2026-07-21",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202608/content_7077425.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202608/content_7077425.htm"
+   },
    "effective": "2026",
    "issuer": "国家发展改革委、国家能源局",
    "doc_no": "发改能源〔2026〕942号",
@@ -8638,6 +8758,12 @@
    "title": "可再生能源发展“十五五”规划",
    "name": "可再生能源十五五规划",
    "publish": "2026-07-23",
+   "release_date": "2026-07-23",
+   "sign_date": "2026-07-06",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076403.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076403.htm"
+   },
    "effective": "2026",
    "issuer": "国家发展改革委、国家能源局",
    "doc_no": "发改能源〔2026〕1067号",
@@ -8776,6 +8902,12 @@
    "title": "促进中小企业发展“十五五”规划",
    "name": "中小企业发展十五五规划",
    "publish": "2026-09-23",
+   "release_date": "2026-09-03",
+   "sign_date": "2026-09-01",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.miit.gov.cn/jgsj/qyj/gzdt/art/2026/art_5a30412ba768423c87993adf38734c85.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.miit.gov.cn/jgsj/qyj/gzdt/art/2026/art_5a30412ba768423c87993adf38734c85.html"
+   },
    "effective": "2026",
    "issuer": "工业和信息化部、国家发展改革委、科技部、财政部等十部门",
    "doc_no": "",
@@ -8845,6 +8977,12 @@
    "title": "工业绿色低碳发展“十五五”规划",
    "name": "工业绿色低碳十五五规划",
    "publish": "2026-07-15",
+   "release_date": "",
+   "sign_date": "2026-07-15",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202607/content_7077146.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7077146.htm"
+   },
    "effective": "2026-07-15",
    "issuer": "工业和信息化部",
    "doc_no": "工信部规〔2026〕169号",
@@ -8994,6 +9132,12 @@
    "title": "北京市国民经济和社会发展第十五个五年规划纲要",
    "name": "北京十五五规划纲要",
    "publish": "2026-04-08",
+   "release_date": "2026-04-08",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.beijing.gov.cn/zhengce/zhengcefagui/202604/t20260407_4576089.html",
+    "sign_date": "已核：核验「落款日期」为「无此字段」；https://www.beijing.gov.cn/zhengce/zhengcefagui/202604/t20260407_4576089.html"
+   },
    "effective": "2026",
    "issuer": "北京市人民政府",
    "doc_no": "",
@@ -9805,6 +9949,12 @@
    "title": "湖北省国民经济和社会发展第十五个五年规划纲要",
    "name": "湖北十五五规划纲要",
    "publish": "2026-04-23",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.hubei.gov.cn/zwgk/hbyw/hbywqb/202604/t20260423_5920799.shtml",
+    "sign_date": "部分：核验「落款日期」为「无此字段」；https://www.hubei.gov.cn/zwgk/hbyw/hbywqb/202604/t20260423_5920799.shtml"
+   },
    "effective": "2026",
    "issuer": "湖北省人民政府",
    "doc_no": "",
@@ -10048,6 +10198,12 @@
    "title": "福建省国民经济和社会发展第十五个五年规划纲要",
    "name": "福建十五五规划纲要",
    "publish": "2026-03-20",
+   "release_date": "2026-03-20",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：取自核验「官方发布日期或对外公布日期」；https://fdi.swt.fujian.gov.cn/regulations-show-29943.html",
+    "sign_date": "部分：核验「落款日期」为「无此字段」；https://fdi.swt.fujian.gov.cn/regulations-show-29943.html"
+   },
    "effective": "2026",
    "issuer": "福建省人民政府",
    "doc_no": "",
@@ -11017,6 +11173,12 @@
    "title": "湖南省国民经济和社会发展第十五个五年规划纲要",
    "name": "湖南十五五规划纲要",
    "publish": "2026-03-26",
+   "release_date": "",
+   "sign_date": "2026-03-26",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.hunan.gov.cn/hnszf/xxgk/wjk/szfwj/202604/t20260412_33952633.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.hunan.gov.cn/hnszf/xxgk/wjk/szfwj/202604/t20260412_33952633.html"
+   },
    "effective": "2026",
    "issuer": "湖南省人民政府",
    "doc_no": "湘政发〔2026〕4号",
@@ -11938,6 +12100,12 @@
    "title": "安徽省国民经济和社会发展第十五个五年规划纲要",
    "name": "安徽十五五规划纲要",
    "publish": "2026-03-26",
+   "release_date": "",
+   "sign_date": "2026-03-14",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「待核实」；https://www.ahjd.gov.cn/OpennessContent/show/3693224.html",
+    "sign_date": "部分：取自核验「落款日期」；https://www.ahjd.gov.cn/OpennessContent/show/3693224.html"
+   },
    "effective": "2026",
    "issuer": "安徽省人民政府",
    "doc_no": "皖政〔2026〕18号",
@@ -13002,6 +13170,12 @@
    "title": "河北省国民经济和社会发展第十五个五年规划纲要",
    "name": "河北十五五规划纲要",
    "publish": "2026-04-28",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "河北省人民政府",
    "doc_no": "",
@@ -13983,6 +14157,12 @@
    "title": "重庆市国民经济和社会发展第十五个五年规划纲要",
    "name": "重庆十五五规划纲要",
    "publish": "2026-02-12",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "重庆市人民政府",
    "doc_no": "渝府发〔2026〕7号",
@@ -14809,6 +14989,12 @@
    "title": "陕西省国民经济和社会发展第十五个五年规划纲要",
    "name": "陕西十五五规划纲要",
    "publish": "2026-04-02",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "陕西省人民政府",
    "doc_no": "",
@@ -15772,6 +15958,12 @@
    "title": "天津市国民经济和社会发展第十五个五年规划纲要",
    "name": "天津十五五规划纲要",
    "publish": "2026-01-29",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.tj.gov.cn/sy/ztzl/ztlbone/jcqxpfjsww/ghgy/202609/t20260923_7380551.html",
+    "sign_date": "已核：核验「落款日期」为「无此字段」；https://www.tj.gov.cn/sy/ztzl/ztlbone/jcqxpfjsww/ghgy/202609/t20260923_7380551.html"
+   },
    "effective": "2026-01-29",
    "issuer": "天津市人民政府（市十八届人大四次会议批准）",
    "doc_no": "",
@@ -15997,6 +16189,12 @@
    "title": "辽宁省国民经济和社会发展第十五个五年规划纲要",
    "name": "辽宁十五五规划纲要",
    "publish": "2026-05-15",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "部分：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "辽宁省人民政府",
    "doc_no": "辽政发〔2026〕6号",
@@ -16030,6 +16228,12 @@
    "title": "吉林省国民经济和社会发展第十五个五年规划纲要",
    "name": "吉林十五五规划纲要",
    "publish": "2026-03-19",
+   "release_date": "2026-04-03",
+   "sign_date": "2026-03-19",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://xxgk.jl.gov.cn/szf/gkml/202604/t20260403_9478891.html",
+    "sign_date": "已核：取自核验「落款日期」；https://xxgk.jl.gov.cn/szf/gkml/202604/t20260403_9478891.html"
+   },
    "effective": "2026-03-19",
    "issuer": "吉林省人民政府",
    "doc_no": "吉政发〔2026〕4号",
@@ -16255,6 +16459,12 @@
    "title": "黑龙江省国民经济和社会发展第十五个五年规划纲要",
    "name": "黑龙江十五五规划纲要",
    "publish": "2026-03-20",
+   "release_date": "",
+   "sign_date": "2026-03-20",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.hlj.gov.cn/hlj/c108376/202603/c00_31926227.shtml",
+    "sign_date": "已核：取自核验「落款日期」；https://www.hlj.gov.cn/hlj/c108376/202603/c00_31926227.shtml"
+   },
    "effective": "2026-03-20",
    "issuer": "黑龙江省人民政府",
    "doc_no": "黑政发〔2026〕4号",
@@ -17045,6 +17255,12 @@
    "title": "山西省国民经济和社会发展第十五个五年规划纲要",
    "name": "山西十五五规划纲要",
    "publish": "2026-04-22",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "2026-04-22",
    "issuer": "山西省人民政府",
    "doc_no": "",
@@ -17266,6 +17482,12 @@
    "title": "内蒙古自治区国民经济和社会发展第十五个五年规划纲要",
    "name": "内蒙古十五五规划纲要",
    "publish": "2026-03-05",
+   "release_date": "",
+   "sign_date": "2026-02-14",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.xlgl.gov.cn/eportal/ui?articleKey=f668043b3307436fb2ce53f6758729d5&columnId=b0c9e83fbf414eae961c861167111788&pageId=e6671ac9d21949249d4ddf591dd94e5d",
+    "sign_date": "部分：取自核验「落款日期」；https://www.xlgl.gov.cn/eportal/ui?articleKey=f668043b3307436fb2ce53f6758729d5&columnId=b0c9e83fbf414eae961c861167111788&pageId=e6671ac9d21949249d4ddf591dd94e5d"
+   },
    "effective": "2026-03-05",
    "issuer": "内蒙古自治区人民政府",
    "doc_no": "内政发〔2026〕1号",
@@ -17991,6 +18213,12 @@
    "title": "江西省国民经济和社会发展第十五个五年规划纲要",
    "name": "江西十五五规划纲要",
    "publish": "2026-05-15",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」；https://www.xingguo.gov.cn/xgxxxgk/c116796/202605/63b64a51da5d4d6eae8a6192874ea05e.shtml",
+    "sign_date": "待核实：核验「落款日期」为「待核实」；https://www.xingguo.gov.cn/xgxxxgk/c116796/202605/63b64a51da5d4d6eae8a6192874ea05e.shtml"
+   },
    "effective": "2026-05-15",
    "issuer": "江西省人民政府",
    "doc_no": "赣府发〔2026〕2号",
@@ -18833,6 +19061,12 @@
    "title": "广西壮族自治区国民经济和社会发展第十五个五年规划纲要",
    "name": "广西十五五规划纲要",
    "publish": "2026-04-06",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "部分：核验「落款日期」为「待核实」"
+   },
    "effective": "2026-04-06",
    "issuer": "广西壮族自治区人民政府",
    "doc_no": "桂政发〔2026〕15号",
@@ -19727,6 +19961,12 @@
    "title": "海南省国民经济和社会发展第十五个五年规划纲要",
    "name": "海南十五五规划纲要",
    "publish": "2026-02-19",
+   "release_date": "",
+   "sign_date": "2026-02-19",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://new.tzxm.gov.cn/zckd/fzgh/202603/t20260304_1404009.shtml",
+    "sign_date": "已核：取自核验「落款日期」；https://new.tzxm.gov.cn/zckd/fzgh/202603/t20260304_1404009.shtml"
+   },
    "effective": "2026-02-19",
    "issuer": "海南省人民政府",
    "doc_no": "琼府〔2026〕10号",
@@ -20426,6 +20666,12 @@
    "title": "贵州省国民经济和社会发展第十五个五年规划纲要",
    "name": "贵州十五五规划纲要",
    "publish": "2026-01-31",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://szb.eyesnews.cn/pc/cont/202602/14/content_173730.html",
+    "sign_date": "部分：核验「落款日期」为「无此字段」；https://szb.eyesnews.cn/pc/cont/202602/14/content_173730.html"
+   },
    "effective": "2026-01-31",
    "issuer": "贵州省人民政府（省十四届人大四次会议通过）",
    "doc_no": "",
@@ -21168,6 +21414,12 @@
    "title": "云南省国民经济和社会发展第十五个五年规划纲要",
    "name": "云南十五五规划纲要",
    "publish": "2026-03-03",
+   "release_date": "2026-03-03",
+   "sign_date": "2026-02-14",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.yn.gov.cn/zwgk/zcwj/yzf/202603/t20260303_324572.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.yn.gov.cn/zwgk/zcwj/yzf/202603/t20260303_324572.html"
+   },
    "effective": "2026-03-03",
    "issuer": "云南省人民政府",
    "doc_no": "云政发〔2026〕9号",
@@ -22089,6 +22341,12 @@
    "title": "西藏自治区国民经济和社会发展第十五个五年规划纲要",
    "name": "西藏十五五规划纲要",
    "publish": "2026-04-15",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://new.tzxm.gov.cn/zckd/fzgh/202604/t20260415_1404694.shtml",
+    "sign_date": "部分：核验「落款日期」为「无此字段」；https://new.tzxm.gov.cn/zckd/fzgh/202604/t20260415_1404694.shtml"
+   },
    "effective": "2026-04-15",
    "issuer": "西藏自治区人民政府",
    "doc_no": "",
@@ -22732,6 +22990,12 @@
    "title": "甘肃省国民经济和社会发展第十五个五年规划纲要",
    "name": "甘肃十五五规划纲要",
    "publish": "2026-03-26",
+   "release_date": "",
+   "sign_date": "2026-03-26",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://gov.gscn.com.cn/system/2026/04/07/013481196.shtml",
+    "sign_date": "部分：取自核验「落款日期」；https://gov.gscn.com.cn/system/2026/04/07/013481196.shtml"
+   },
    "effective": "2026",
    "issuer": "甘肃省人民政府",
    "doc_no": "甘政发〔2026〕22号",
@@ -23587,6 +23851,12 @@
    "title": "青海省国民经济和社会发展第十五个五年规划纲要",
    "name": "青海十五五规划纲要",
    "publish": "2026-02-06",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.sohu.com/a/984499641_121106869",
+    "sign_date": "部分：核验「落款日期」为「无此字段」；https://www.sohu.com/a/984499641_121106869"
+   },
    "effective": "2026-02-06",
    "issuer": "青海省人民政府",
    "doc_no": "",
@@ -24026,6 +24296,12 @@
    "title": "宁夏回族自治区国民经济和社会发展第十五个五年规划纲要",
    "name": "宁夏十五五规划纲要",
    "publish": "2026-04-15",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.sohu.com/a/1010006813_121106869",
+    "sign_date": "部分：核验「落款日期」为「无此字段」；https://www.sohu.com/a/1010006813_121106869"
+   },
    "effective": "2026-04-15",
    "issuer": "宁夏回族自治区人民政府（自治区十三届人大四次会议批准）",
    "doc_no": "",
@@ -24907,6 +25183,12 @@
    "title": "新疆维吾尔自治区国民经济和社会发展第十五个五年规划纲要",
    "name": "新疆十五五规划纲要",
    "publish": "2026",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "新疆维吾尔自治区人民政府",
    "doc_no": "",
@@ -24945,6 +25227,12 @@
    "title": "现代化应急体系建设“十五五”规划",
    "name": "现代化应急体系十五五规划",
    "publish": "2026-05-30",
+   "release_date": "2026-06-08",
+   "sign_date": "2026-05-30",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202606/content_7071452.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202606/content_7071452.htm"
+   },
    "effective": "2026",
    "issuer": "国务院",
    "doc_no": "国发〔2026〕15号",
@@ -25063,6 +25351,12 @@
    "title": "美丽中国建设“十五五”规划",
    "name": "美丽中国建设十五五规划",
    "publish": "2026-06-21",
+   "release_date": "2026-07-03",
+   "sign_date": "2026-06-21",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7074200.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7074200.htm"
+   },
    "effective": "2026",
    "issuer": "国务院",
    "doc_no": "国发〔2026〕20号",
@@ -25201,6 +25495,12 @@
    "title": "“十五五”碳达峰行动方案",
    "name": "十五五碳达峰行动方案",
    "publish": "2026-07-05",
+   "release_date": "2026-07-09",
+   "sign_date": "2026-07-05",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7074827.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7074827.htm"
+   },
    "effective": "2026",
    "issuer": "国务院",
    "doc_no": "国发〔2026〕22号",
@@ -25318,6 +25618,12 @@
    "title": "旅游强国建设“十五五”规划",
    "name": "旅游强国建设十五五规划",
    "publish": "2026-07-06",
+   "release_date": "",
+   "sign_date": "2026-07-06",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202607/content_7074649.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7074649.htm"
+   },
    "effective": "2026",
    "issuer": "文化和旅游部（国务院同意）",
    "doc_no": "文旅资源发〔2026〕42号",
@@ -25468,6 +25774,12 @@
    "title": "残疾人保障和发展“十五五”规划",
    "name": "残疾人保障发展十五五规划",
    "publish": "2026-07-01",
+   "release_date": "",
+   "sign_date": "2026-07-01",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/yaowen/liebiao/202607/content_7074166.htm",
+    "sign_date": "部分：取自核验「落款日期」；https://www.gov.cn/yaowen/liebiao/202607/content_7074166.htm"
+   },
    "effective": "2026",
    "issuer": "国务院残疾人工作委员会",
    "doc_no": "残工委发〔2026〕4号",
@@ -25552,6 +25864,12 @@
    "title": "疾病预防控制“十五五”规划",
    "name": "疾病预防控制十五五规划",
    "publish": "2026-07-21",
+   "release_date": "",
+   "sign_date": "2026-07-21",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202607/content_7074675.htm",
+    "sign_date": "部分：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7074675.htm"
+   },
    "effective": "2026",
    "issuer": "国家疾控局等部门（国务院批复）",
    "doc_no": "国疾控规财发〔2026〕17号",
@@ -25649,6 +25967,12 @@
    "title": "中医药振兴发展“十五五”规划",
    "name": "中医药振兴发展十五五规划",
    "publish": "2026-07-16",
+   "release_date": "",
+   "sign_date": "2026-07-16",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076394.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076394.htm"
+   },
    "effective": "2026",
    "issuer": "国家中医药局、国家发展改革委（国务院批复）",
    "doc_no": "国中医药规财发〔2026〕8号",
@@ -25821,6 +26145,12 @@
    "title": "综合交通枢纽发展“十五五”规划",
    "name": "综合交通枢纽十五五规划",
    "publish": "2026-10-23",
+   "release_date": "2026-10-23",
+   "sign_date": "2026-09-10",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202610/content_7084174.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202610/content_7084174.htm"
+   },
    "effective": "2026",
    "issuer": "交通运输部、国家发展改革委、财政部等八部门",
    "doc_no": "交规划发〔2026〕118号",
@@ -25949,6 +26279,12 @@
    "title": "体育强国建设“十五五”规划",
    "name": "体育强国建设十五五规划",
    "publish": "2026-07-08",
+   "release_date": "",
+   "sign_date": "2026-07-08",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076303.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076303.htm"
+   },
    "effective": "2026",
    "issuer": "国家体育总局（国务院同意）",
    "doc_no": "体发字〔2026〕1号",
@@ -26111,6 +26447,12 @@
    "title": "服务贸易发展“十五五”规划",
    "name": "服务贸易发展十五五规划",
    "publish": "2026-11-19",
+   "release_date": "",
+   "sign_date": "2026-11-19",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202611/content_7087391.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202611/content_7087391.htm"
+   },
    "effective": "2026",
    "issuer": "商务部、中央宣传部、中央网信办等八部门",
    "doc_no": "商服贸发〔2026〕212号",
@@ -26249,6 +26591,12 @@
    "title": "信息通信行业发展“十五五”规划",
    "name": "信息通信行业十五五规划",
    "publish": "2026-08-12",
+   "release_date": "",
+   "sign_date": "2026-08-12",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202609/content_7080376.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202609/content_7080376.htm"
+   },
    "effective": "2026",
    "issuer": "工业和信息化部",
    "doc_no": "工信部规〔2026〕188号",
@@ -26318,6 +26666,12 @@
    "title": "循环经济发展“十五五”规划",
    "name": "循环经济发展十五五规划",
    "publish": "2026-06-30",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「待核实」；https://www.gov.cn/lianbo/202607/content_7074215.htm",
+    "sign_date": "部分：核验「落款日期」为「无此字段」；https://www.gov.cn/lianbo/202607/content_7074215.htm"
+   },
    "effective": "2026-06-30",
    "issuer": "国家发展改革委（国务院同意）",
    "doc_no": "",
@@ -26391,6 +26745,12 @@
    "title": "文化和旅游发展“十五五”规划",
    "name": "文化和旅游发展十五五规划",
    "publish": "2026-09-16",
+   "release_date": "",
+   "sign_date": "2026-09-11",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202609/content_7081315.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202609/content_7081315.htm"
+   },
    "effective": "2026-09-16",
    "issuer": "文化和旅游部",
    "doc_no": "文旅政法发〔2026〕60号",
@@ -26537,6 +26897,12 @@
    "title": "综合交通运输标准化发展“十五五”规划",
    "name": "综合交通标准化十五五规划",
    "publish": "2026-08-11",
+   "release_date": "",
+   "sign_date": "2026-07-20",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202608/content_7078452.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202608/content_7078452.htm"
+   },
    "effective": "2026-08-11",
    "issuer": "交通运输部、市场监管总局、国家铁路局、中国民航局、国家邮政局",
    "doc_no": "交科技发〔2026〕89号",
@@ -26653,39 +27019,6 @@
    }
   },
   {
-   "src_id": "national-special-transport-sys",
-   "id": 62,
-   "level": "national_special",
-   "department": "region_urban",
-   "dept_detail": {},
-   "title": "现代综合交通运输体系发展“十五五”规划",
-   "name": "现代综合交通体系十五五规划",
-   "publish": "2026",
-   "effective": "2026",
-   "issuer": "国务院／交通运输部",
-   "doc_no": "",
-   "events": [
-    {
-     "date": "2026",
-     "event": "国务院／交通运输部印发（已建档，正文待按需补充）"
-    }
-   ],
-   "cycle": "15th",
-   "cycle_label": "十五五",
-   "region": "全国",
-   "preamble": [],
-   "articles": [],
-   "sections": [],
-   "file": "",
-   "versions": [],
-   "source": {
-    "name": "交通运输部官网（见《综合交通枢纽发展“十五五”规划》序言引用）",
-    "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202610/t20261023_4226569.html",
-    "collected": "2026-11-26",
-    "note": "国家级专项规划档案占位：已由多份交通专项规划序言明确引用，全文待公开后补充"
-   }
-  },
-  {
    "src_id": "national-special-soil-water",
    "id": 63,
    "level": "national_special",
@@ -26694,6 +27027,12 @@
    "title": "土壤、地下水和农业农村生态环境保护“十五五”规划",
    "name": "土壤地下水生态十五五规划",
    "publish": "2026-07-14",
+   "release_date": "",
+   "sign_date": "2026-07-13",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202607/content_7075972.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7075972.htm"
+   },
    "effective": "2026-07-14",
    "issuer": "生态环境部、国家发展改革委、自然资源部、住房城乡建设部、水利部、农业农村部",
    "doc_no": "环土壤〔2026〕40号",
@@ -26811,6 +27150,12 @@
    "title": "全民健身计划（2026—2030年）",
    "name": "全民健身十五五计划",
    "publish": "2026-07-19",
+   "release_date": "2026-07-23",
+   "sign_date": "2026-07-19",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076421.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076421.htm"
+   },
    "effective": "2026-07-19",
    "issuer": "国务院",
    "doc_no": "国发〔2026〕26号",
@@ -31109,6 +31454,12 @@
    "title": "中共江苏省委关于制定江苏省国民经济和社会发展第十五个五年规划的建议",
    "name": "江苏省委十五五规划建议",
    "publish": "2025-12-11",
+   "release_date": "2025-12-11",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.jssjw.gov.cn/art/2025/12/11/art_230_112195.html",
+    "sign_date": "已核：核验「落款日期」为「无此字段」；https://www.jssjw.gov.cn/art/2025/12/11/art_230_112195.html"
+   },
    "effective": "",
    "issuer": "中国共产党江苏省第十四届委员会第十次全体会议",
    "doc_no": "",
@@ -31298,6 +31649,12 @@
    "title": "中共浙江省委关于制定浙江省国民经济和社会发展第十五个五年规划的建议",
    "name": "浙江省委十五五规划建议",
    "publish": "2025-12-03",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://zjnews.zjol.com.cn/zjnews/202512/t20251203_31378324.shtml",
+    "sign_date": "部分：核验「落款日期」为「无此字段」；https://zjnews.zjol.com.cn/zjnews/202512/t20251203_31378324.shtml"
+   },
    "effective": "",
    "issuer": "中国共产党浙江省第十五届委员会第八次全体会议",
    "doc_no": "",
@@ -32180,6 +32537,12 @@
    "title": "中共山东省委关于制定山东省国民经济和社会发展第十五个五年规划的建议",
    "name": "山东省委十五五规划建议",
    "publish": "2025-12-08",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "",
    "issuer": "中国共产党山东省第十二届委员会第十次全体会议",
    "doc_no": "",
@@ -33138,6 +33501,12 @@
    "title": "中共上海市委关于制定上海市国民经济和社会发展第十五个五年规划的建议",
    "name": "上海市委十五五规划建议",
    "publish": "2026-01-19",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "",
    "issuer": "中国共产党上海市第十二届委员会第八次全体会议",
    "doc_no": "",
@@ -33804,6 +34173,12 @@
    "title": "中共北京市委关于制定北京市国民经济和社会发展第十五个五年规划的建议",
    "name": "北京市委十五五规划建议",
    "publish": "2025-11-26",
+   "release_date": "2025-11-26",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.beijing.gov.cn/zhengce/zhengcefagui/202511/t20251126_4305109.html",
+    "sign_date": "已核：核验「落款日期」为「无此字段」；https://www.beijing.gov.cn/zhengce/zhengcefagui/202511/t20251126_4305109.html"
+   },
    "effective": "",
    "issuer": "中国共产党北京市第十三届委员会第七次全体会议",
    "doc_no": "",
@@ -34575,6 +34950,12 @@
    "title": "文化遗产保护传承“十五五”规划",
    "name": "文化遗产保护传承十五五规划",
    "publish": "2026-09-29",
+   "release_date": "2026-09-29",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/202609/content_7082363.htm",
+    "sign_date": "已核：核验「落款日期」为「无此字段」；https://www.gov.cn/zhengce/202609/content_7082363.htm"
+   },
    "effective": "2026",
    "issuer": "中共中央办公厅、国务院办公厅",
    "doc_no": "",
@@ -34745,6 +35126,12 @@
    "title": "产业基础能力提升“十五五”规划",
    "name": "产业基础能力提升十五五规划",
    "publish": "2026-09-01",
+   "release_date": "2026-10-22",
+   "sign_date": "2026-09-01",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.miit.gov.cn/jgsj/ghs/wjfb/art/2026/art_3c850bb629b941cb87da44790511e4e7.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.miit.gov.cn/jgsj/ghs/wjfb/art/2026/art_3c850bb629b941cb87da44790511e4e7.html"
+   },
    "effective": "2026",
    "issuer": "工业和信息化部等8部门",
    "doc_no": "工信部联规〔2026〕208号",
@@ -34818,6 +35205,12 @@
    "title": "绿色交通发展“十五五”规划",
    "name": "绿色交通发展十五五规划",
    "publish": "2026-08-10",
+   "release_date": "2026-11-20",
+   "sign_date": "2026-08-10",
+   "date_sources": {
+    "release_date": "部分：取自核验「官方发布日期或对外公布日期」；https://xxgk.mot.gov.cn/jigou/zhghs/202611/t20261120_4228121.html",
+    "sign_date": "部分：取自核验「落款日期」；https://xxgk.mot.gov.cn/jigou/zhghs/202611/t20261120_4228121.html"
+   },
    "effective": "2026",
    "issuer": "交通运输部、国家铁路局、中国民用航空局、国家邮政局",
    "doc_no": "交规划发〔2026〕101号",
@@ -34934,6 +35327,12 @@
    "title": "铁路科技创新“十五五”规划",
    "name": "铁路科技创新十五五规划",
    "publish": "2026-09-11",
+   "release_date": "",
+   "sign_date": "2026-09-11",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202610/content_7083092.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202610/content_7083092.htm"
+   },
    "effective": "2026",
    "issuer": "国家铁路局",
    "doc_no": "",
@@ -35016,6 +35415,12 @@
    "title": "新型电池产业发展“十五五”规划",
    "name": "新型电池产业发展十五五规划",
    "publish": "2026-09-14",
+   "release_date": "2026-09-28",
+   "sign_date": "2026-09-14",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_255ea93df118460fa105c46c2f546d9a.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_255ea93df118460fa105c46c2f546d9a.html"
+   },
    "effective": "2026",
    "issuer": "工业和信息化部等7部门",
    "doc_no": "工信部联规〔2026〕220号",
@@ -35088,6 +35493,12 @@
    "title": "全国心理健康和精神卫生“十五五”规划",
    "name": "全国心理健康和精神卫生十五五规划",
    "publish": "2026-11-20",
+   "release_date": "",
+   "sign_date": "2026-11-20",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202611/content_7087390.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202611/content_7087390.htm"
+   },
    "effective": "2026",
    "issuer": "国家卫生健康委等24部门",
    "doc_no": "国卫医政发〔2026〕26号",
@@ -35162,6 +35573,12 @@
    "title": "全民医疗保障“十五五”规划",
    "name": "全民医疗保障十五五规划",
    "publish": "2026-08-19",
+   "release_date": "2026-08-19",
+   "sign_date": "2026-07-27",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202608/content_7078568.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202608/content_7078568.htm"
+   },
    "effective": "2026",
    "issuer": "国家医疗保障局",
    "doc_no": "医保发〔2026〕17号",
@@ -35291,6 +35708,12 @@
    "title": "国家应对气候变化“十五五”规划",
    "name": "国家应对气候变化十五五规划",
    "publish": "2026-07-24",
+   "release_date": "",
+   "sign_date": "2026-07-24",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076966.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076966.htm"
+   },
    "effective": "2026",
    "issuer": "生态环境部、外交部、国家发展改革委等19部门",
    "doc_no": "环气候〔2026〕42号",
@@ -35443,6 +35866,12 @@
    "title": "生态保护“十五五”规划",
    "name": "生态保护十五五规划",
    "publish": "2026-08-06",
+   "release_date": "",
+   "sign_date": "2026-08-06",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.gov.cn/zhengce/zhengceku/202608/content_7077908.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202608/content_7077908.htm"
+   },
    "effective": "2026",
    "issuer": "生态环境部等6部门（财政部会签）",
    "doc_no": "环生态〔2026〕47号",
@@ -35584,6 +36013,12 @@
    "title": "综合运输服务发展“十五五”规划",
    "name": "综合运输服务发展十五五规划",
    "publish": "2026-07-24",
+   "release_date": "2026-07-24",
+   "sign_date": "2026-07-17",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076565.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202607/content_7076565.htm"
+   },
    "effective": "2026",
    "issuer": "交通运输部、国家铁路局、中国民用航空局、国家邮政局",
    "doc_no": "交运发〔2026〕86号",
@@ -35743,6 +36178,12 @@
    "title": "非物质文化遗产保护传承“十五五”规划",
    "name": "非物质文化遗产保护传承十五五规划",
    "publish": "2026-09-20",
+   "release_date": "2026-09-21",
+   "sign_date": "2026-09-20",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202609/content_7081712.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202609/content_7081712.htm"
+   },
    "effective": "2026",
    "issuer": "文化和旅游部",
    "doc_no": "文旅非遗发〔2026〕64号",
@@ -35815,6 +36256,12 @@
    "title": "广东省促进就业“十五五”规划",
    "name": "广东促进就业十五五规划",
    "publish": "2026-09-23",
+   "release_date": "",
+   "sign_date": "2026-09-23",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.lufengshi.gov.cn/swlufeng/zwgk/zcfg/gdsfg/content/post_1283470.html",
+    "sign_date": "部分：取自核验「落款日期」；https://www.lufengshi.gov.cn/swlufeng/zwgk/zcfg/gdsfg/content/post_1283470.html"
+   },
    "effective": "2026",
    "issuer": "广东省人力资源和社会保障厅",
    "doc_no": "粤人社发〔2026〕25号",
@@ -35944,6 +36391,12 @@
    "title": "江苏省“十五五”海洋经济发展规划",
    "name": "江苏海洋经济十五五规划",
    "publish": "2026-09-06",
+   "release_date": "2026-09-22",
+   "sign_date": "2026-09-06",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://hyfzj.nantong.gov.cn/ntshyj/zcwj/content/23f6f9eb-6e7a-4afa-86c3-8c91adfa9130.html",
+    "sign_date": "已核：取自核验「落款日期」；https://hyfzj.nantong.gov.cn/ntshyj/zcwj/content/23f6f9eb-6e7a-4afa-86c3-8c91adfa9130.html"
+   },
    "effective": "2026",
    "issuer": "江苏省人民政府办公厅",
    "doc_no": "苏政办发〔2026〕41号",
@@ -36073,6 +36526,12 @@
    "title": "江苏省“十五五”老龄事业发展规划",
    "name": "江苏老龄事业十五五规划",
    "publish": "2026-11-06",
+   "release_date": "",
+   "sign_date": "2026-11-06",
+   "date_sources": {
+    "release_date": "部分：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.cncaprc.gov.cn/xwllxw/774037.jhtml",
+    "sign_date": "部分：取自核验「落款日期」；https://www.cncaprc.gov.cn/xwllxw/774037.jhtml"
+   },
    "effective": "2026",
    "issuer": "江苏省人民政府办公厅",
    "doc_no": "苏政办发〔2026〕56号",
@@ -36202,6 +36661,12 @@
    "title": "江苏省“十五五”气象发展规划",
    "name": "江苏气象发展十五五规划",
    "publish": "2026-08-18",
+   "release_date": "",
+   "sign_date": "2026-08-18",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.jiangsu.gov.cn/art/2026/9/15/art_64797_11830148.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.jiangsu.gov.cn/art/2026/9/15/art_64797_11830148.html"
+   },
    "effective": "2026",
    "issuer": "江苏省人民政府办公厅、中国气象局办公室",
    "doc_no": "苏政办发〔2026〕37号",
@@ -36340,6 +36805,12 @@
    "title": "山东省数字强省建设“十五五”规划",
    "name": "数字山东十五五规划",
    "publish": "2026-10-09",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "山东省人民政府",
    "doc_no": "",
@@ -36468,6 +36939,12 @@
    "title": "山东省民政事业发展“十五五”规划",
    "name": "山东民政事业十五五规划",
    "publish": "2026-07-24",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "山东省民政厅、山东省发展和改革委员会",
    "doc_no": "",
@@ -36563,6 +37040,12 @@
    "title": "山东省教育事业发展“十五五”规划",
    "name": "山东教育事业十五五规划",
    "publish": "2026-10-20",
+   "release_date": "",
+   "sign_date": "",
+   "date_sources": {
+    "release_date": "待核实：核验「官方发布日期或对外公布日期」为「待核实」",
+    "sign_date": "待核实：核验「落款日期」为「待核实」"
+   },
    "effective": "2026",
    "issuer": "山东省人民政府",
    "doc_no": "鲁政发〔2026〕25号",
@@ -36658,6 +37141,12 @@
    "title": "美丽上海建设“十五五”规划",
    "name": "美丽上海十五五规划",
    "publish": "2026-09-01",
+   "release_date": "",
+   "sign_date": "2026-09-01",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.shanghai.gov.cn/202619zfwj/20261015/4d8a6cdb86bd43099c9d378680942252.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.shanghai.gov.cn/202619zfwj/20261015/4d8a6cdb86bd43099c9d378680942252.html"
+   },
    "effective": "2026",
    "issuer": "上海市人民政府",
    "doc_no": "沪府发〔2026〕16号",
@@ -36796,6 +37285,12 @@
    "title": "上海市公共服务发展“十五五”规划",
    "name": "上海公共服务十五五规划",
    "publish": "2026-07-28",
+   "release_date": "",
+   "sign_date": "2026-07-28",
+   "date_sources": {
+    "release_date": "已核：核验「官方发布日期或对外公布日期」为「无此字段」；https://www.shanghai.gov.cn/202618zfwj/20260923/66e537874abd4b0baf0ac8e52c0d11ab.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.shanghai.gov.cn/202618zfwj/20260923/66e537874abd4b0baf0ac8e52c0d11ab.html"
+   },
    "effective": "2026",
    "issuer": "上海市人民政府",
    "doc_no": "沪府发〔2026〕13号",
@@ -36868,6 +37363,12 @@
    "title": "上海市疾病预防控制发展“十五五”规划",
    "name": "上海疾病预防控制十五五规划",
    "publish": "2026-08-31",
+   "release_date": "2026-09-18",
+   "sign_date": "2026-08-31",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.shanghai.gov.cn/gwk/search/content/36a3cfdb04f64f90bdfb5c27debc478c",
+    "sign_date": "已核：取自核验「落款日期」；https://www.shanghai.gov.cn/gwk/search/content/36a3cfdb04f64f90bdfb5c27debc478c"
+   },
    "effective": "2026",
    "issuer": "上海市疾病预防控制局、上海市卫生健康委员会",
    "doc_no": "沪疾控局发〔2026〕17号",
@@ -36931,6 +37432,12 @@
    "title": "北京市“十五五”时期现代化产业体系发展规划",
    "name": "北京现代化产业体系十五五规划",
    "publish": "2026-07-28",
+   "release_date": "2026-07-30",
+   "sign_date": "2026-07-28",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.beijing.gov.cn/zhengce/zhengcefagui/202607/t20260730_4801188.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.beijing.gov.cn/zhengce/zhengcefagui/202607/t20260730_4801188.html"
+   },
    "effective": "2026",
    "issuer": "北京市人民政府",
    "doc_no": "京政发〔2026〕12号",
@@ -37026,6 +37533,12 @@
    "title": "“十五五”时期数智北京发展规划",
    "name": "数智北京十五五规划",
    "publish": "2026-09-27",
+   "release_date": "2026-09-30",
+   "sign_date": "2026-09-27",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.beijing.gov.cn/zhengce/zhengcefagui/202609/t20260930_4887486.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.beijing.gov.cn/zhengce/zhengcefagui/202609/t20260930_4887486.html"
+   },
    "effective": "2026",
    "issuer": "北京市人民政府",
    "doc_no": "京政发〔2026〕24号",
@@ -37144,6 +37657,12 @@
    "title": "北京市“十五五”时期新型能源体系规划",
    "name": "北京新型能源体系十五五规划",
    "publish": "2026-10-24",
+   "release_date": "2026-10-28",
+   "sign_date": "2026-10-24",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.beijing.gov.cn/zhengce/zhengcefagui/202610/t20261028_4921372.html",
+    "sign_date": "已核：取自核验「落款日期」；https://www.beijing.gov.cn/zhengce/zhengcefagui/202610/t20261028_4921372.html"
+   },
    "effective": "2026",
    "issuer": "北京市人民政府",
    "doc_no": "京政发〔2026〕31号",
@@ -54828,6 +55347,12 @@
    "title": "生物制造产业发展“十五五”规划",
    "name": "生物制造产业发展十五五规划",
    "publish": "2026-09-15",
+   "release_date": "2026-11-30",
+   "sign_date": "2026-09-15",
+   "date_sources": {
+    "release_date": "已核：取自核验「官方发布日期或对外公布日期」；https://www.gov.cn/zhengce/zhengceku/202611/content_7087661.htm",
+    "sign_date": "已核：取自核验「落款日期」；https://www.gov.cn/zhengce/zhengceku/202611/content_7087661.htm"
+   },
    "effective": "2026",
    "issuer": "工业和信息化部、国家发展改革委、教育部、中国科学院",
    "doc_no": "工信部联规〔2026〕227号",

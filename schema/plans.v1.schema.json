@@ -109,6 +109,16 @@
           "title": { "type": "string", "minLength": 1 },
           "name": { "type": "string", "minLength": 1 },
           "publish": { "type": "string" },
+          "release_date": { "type": "string", "description": "对外公布日期（YYYY-MM-DD）；无已核日期则为空字符串，界面显示为 —" },
+          "sign_date": { "type": "string", "description": "正文落款日期（YYYY-MM-DD）；无此字段或未核到则为空字符串，界面显示为 —。不得用成文日期填入。" },
+          "date_sources": {
+            "type": "object",
+            "description": "release_date / sign_date 的核验来源说明（取值字段与核验页）",
+            "properties": {
+              "release_date": { "type": "string" },
+              "sign_date": { "type": "string" }
+            }
+          },
           "effective": { "type": "string" },
           "issuer": { "type": "string" },
           "doc_no": { "type": "string" },

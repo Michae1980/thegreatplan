@@ -301,7 +301,11 @@
     .section-label { font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.03em; margin: 16px 0 8px; display: flex; align-items: center; justify-content: space-between; }
     .hero-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px 18px; }
     .hero-title { font-size: 18px; font-weight: 600; margin: 0 0 8px; line-height: 1.4; }
-    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 6px 14px; font-size: 12.5px; color: var(--ink-secondary); margin-top: 10px; }
+    .meta-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 12.5px; color: var(--ink-secondary); margin-top: 10px; align-items: start; }
+    .meta-grid .meta-short { width: max-content; max-width: 100%; white-space: nowrap; }
+    .meta-grid .meta-issuer { min-width: 0; }
+    .meta-grid .meta-issuer strong { overflow-wrap: break-word; word-break: normal; }
+    .meta-grid .meta-shorts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; }
     .meta-grid div strong { color: var(--ink); font-weight: 500; }
     .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; align-items: center; }
     .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; padding: 2px 9px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--border); color: var(--ink-secondary); }
@@ -808,7 +812,7 @@
         <div class="table-scroll" id="tableScroll">
           <div class="ledger-wrap">
             <table class="ledger-table">
-              <thead><tr><th>规划名称</th><th>层级 / 领域</th><th>期次 · 地区</th><th>文号</th><th>发布日</th><th>收录</th><th>章条 / 衔接</th><th>操作</th></tr></thead>
+              <thead><tr><th>规划名称</th><th>层级 / 领域</th><th>期次 · 地区</th><th>文号</th><th>发布日期</th><th>落款日期</th><th>收录</th><th>章条 / 衔接</th><th>操作</th></tr></thead>
               <tbody id="tableBody"></tbody>
             </table>
           </div>
@@ -985,6 +989,10 @@
           <div class="local-field">
             <label for="lePubDate">发布日期</label>
             <input id="lePubDate" type="text" placeholder="YYYY-MM-DD" />
+          </div>
+          <div class="local-field">
+            <label for="leSignDate">落款日期</label>
+            <input id="leSignDate" type="text" placeholder="YYYY-MM-DD，没有则留空显示为 —" />
           </div>
           <div class="local-field">
             <label for="leEffDate">规划期 / 生效日期</label>
@@ -1242,6 +1250,17 @@
 
     function escapeHTML(str) {
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function displayMetaDate(v) {
+      const s = (v == null ? "" : String(v)).trim();
+      if (!s || s === "待核实" || s === "—") return "—";
+      return s;
+    }
+    function isSortableDate(v) {
+      return typeof v === "string" && /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(v);
+    }
+    function wrapIssuer(s) {
+      return escapeHTML(s).replace(/、/g, "、\u200B");
     }
 
     // 规划文件简称与实务同义词词典
@@ -1608,7 +1627,7 @@
         matched = matched.filter(d => ((metaMaskByDoc[d.id] || 0) | (fulltextHitMap[d.id]?.unionMask || 0)) === parsedQ.allMask);
       }
 
-      const docDateKey = d => (d.effective_date !== "待核实" ? d.effective_date : (d.pub_date !== "待核实" ? d.pub_date : "0000-00-00"));
+      const docDateKey = d => (isSortableDate(d.effective_date) ? d.effective_date : (isSortableDate(d.pub_date) ? d.pub_date : "0000-00-00"));
       matched = matched.slice().sort((a, b) => {
         if (hasQ) {
           const dt = (titleScoreByDoc[b.id] || 0) - (titleScoreByDoc[a.id] || 0);
@@ -1722,7 +1741,7 @@
 
     function renderTableView(docs) {
       const tbody = document.getElementById("tableBody");
-      if (!docs.length) { tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:36px;color:var(--ink-muted);">暂无匹配规划文件。</td></tr>`; return; }
+      if (!docs.length) { tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:36px;color:var(--ink-muted);">暂无匹配规划文件。</td></tr>`; return; }
       const q = state.searchQuery.trim();
       tbody.innerHTML = docs.slice(0, 400).map(d => {
         const ft = fulltextHitMap[d.id];
@@ -1732,7 +1751,8 @@
           <td style="white-space:nowrap;">${renderFrameworkBadge(d)} <span class="pill dom-${d.domain}">${DOMAIN_SHORT[d.domain]}</span></td>
           <td style="white-space:nowrap;color:var(--ink-secondary);">${escapeHTML(d.topic_label)} · ${escapeHTML(d.region || "全国")}</td>
           <td style="white-space:nowrap;color:var(--ink-secondary);">${hasValidDocNo(d) ? highlightText(d.doc_no, q) : "—"}</td>
-          <td style="white-space:nowrap;color:var(--ink-muted);">${d.pub_date !== "待核实" ? escapeHTML(d.pub_date) : "—"}</td>
+          <td style="white-space:nowrap;color:var(--ink-muted);">${escapeHTML(displayMetaDate(d.pub_date))}</td>
+          <td style="white-space:nowrap;color:var(--ink-muted);">${escapeHTML(displayMetaDate(d.sign_date))}</td>
           <td style="white-space:nowrap;"><span class="pill st-${d.status}">${STATUS_LABELS[d.status]}</span></td>
           <td style="white-space:nowrap;color:var(--ink-muted);">${d.article_count} 章 / ${d.total_degree} 衔接</td>
           <td style="white-space:nowrap;"><button class="mini-btn primary" onclick="event.stopPropagation(); openInGraph(${d.id})">图谱</button></td>
@@ -2147,10 +2167,13 @@
               <span class="chip">期次：${escapeHTML(d.topic_label)}</span><span class="chip">地区：${escapeHTML(d.region || "全国")}</span>
             </div>
             <div class="meta-grid">
-              <div>文号：<strong>${escapeHTML(d.doc_no)}</strong></div>
-              <div>发布机构：<strong>${escapeHTML(d.issuer)}</strong></div>
-              <div>发布日期：<strong>${escapeHTML(d.pub_date)}</strong></div>
-              <div>规划期：<strong>${escapeHTML(d.effective_date !== "待核实" ? d.effective_date : "—")}</strong></div>
+              <div class="meta-short">文号：<strong>${escapeHTML(d.doc_no)}</strong></div>
+              <div class="meta-issuer">发布机构：<strong>${wrapIssuer(d.issuer)}</strong></div>
+              <div class="meta-shorts">
+                <div class="meta-short">发布日期：<strong>${escapeHTML(displayMetaDate(d.pub_date))}</strong></div>
+                <div class="meta-short">落款日期：<strong>${escapeHTML(displayMetaDate(d.sign_date))}</strong></div>
+                <div class="meta-short">规划期：<strong>${escapeHTML(displayMetaDate(d.effective_date))}</strong></div>
+              </div>
             </div>
             <div class="meta-row">
               <span class="chip">来源：<a href="${escapeHTML(d.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(d.source_name)} ↗</a></span>
@@ -3729,7 +3752,8 @@
         cycle: tid,
         region: cd.region || "全国",
         issuer: cd.issuer || "个人工作区",
-        pub_date: cd.pub_date || "待核实",
+        pub_date: cd.pub_date || "—",
+        sign_date: cd.sign_date || "—",
         effective_date: cd.effective_date || "待核实",
         source_name: cd.source_name || "本地个人工作区",
         source_url: cd.source_url || "",
@@ -3821,7 +3845,7 @@
         if (tid === null) return;
         const d = officialMap.get(tid);
         const f = ov.fields || {};
-        ["title", "doc_no", "issuer", "pub_date", "effective_date", "status", "framework", "domain", "topic_id", "region", "summary", "source_name"].forEach(k => {
+        ["title", "doc_no", "issuer", "pub_date", "sign_date", "effective_date", "status", "framework", "domain", "topic_id", "region", "summary", "source_name"].forEach(k => {
           if (f[k] !== undefined && f[k] !== null) d[k] = f[k];
         });
         if (f.title) d.display_title = f.title;
@@ -4011,7 +4035,8 @@
       document.getElementById("leDocNo").value = d ? (d.doc_no || "") : "";
       document.getElementById("leIssuer").value = d ? (d.issuer || "") : "";
       document.getElementById("leRegion").value = d ? (d.region || "全国") : "全国";
-      document.getElementById("lePubDate").value = d ? (d.pub_date || "") : "";
+      document.getElementById("lePubDate").value = d ? (displayMetaDate(d.pub_date) === "—" ? "" : (d.pub_date || "")) : "";
+      document.getElementById("leSignDate").value = d ? (displayMetaDate(d.sign_date) === "—" ? "" : (d.sign_date || "")) : "";
       document.getElementById("leEffDate").value = d ? (d.effective_date || "") : "";
       document.getElementById("leFramework").value = d ? (d.framework || FRAMEWORK_META[0].id) : (state.frameworkFilter === "all" ? FRAMEWORK_META[0].id : state.frameworkFilter);
       document.getElementById("leDomain").value = d ? (d.domain || DATA.taxonomy.domains[0].id) : (state.domainFilter === "all" ? DATA.taxonomy.domains[0].id : state.domainFilter);
@@ -4222,7 +4247,8 @@
         doc_no: (document.getElementById("leDocNo").value || "").trim() || "待核实",
         issuer: (document.getElementById("leIssuer").value || "").trim() || "未标注",
         region: (document.getElementById("leRegion").value || "").trim() || "全国",
-        pub_date: (document.getElementById("lePubDate").value || "").trim() || "待核实",
+        pub_date: (document.getElementById("lePubDate").value || "").trim() || "—",
+        sign_date: (document.getElementById("leSignDate").value || "").trim() || "—",
         effective_date: (document.getElementById("leEffDate").value || "").trim() || "待核实",
         framework: document.getElementById("leFramework").value || FRAMEWORK_META[0].id,
         domain: document.getElementById("leDomain").value || DATA.taxonomy.domains[0].id,
