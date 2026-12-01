@@ -166,9 +166,9 @@ def build_pwa_assets() -> None:
             {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png"},
         ],
     }
-    sw_js = """const CACHE = "thegreatplan-v2";
+    sw_js = """const CACHE = "thegreatplan-v3";
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./data/macro.js", "./icon.svg", "./icon-192.png", "./icon-512.png"])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./data/macro.js", "./data/supplements.js", "./icon.svg", "./icon-192.png", "./icon-512.png"])));
   self.skipWaiting();
 });
 self.addEventListener("activate", e => {
@@ -756,6 +756,34 @@ def main() -> None:
             "regions": len(macro_raw.get("regions", [])),
         }
 
+    # ---------- 10) 编译补充说明与资料库 supplements.js 与本地图片资产 ----------
+    sup_src = ROOT / "data" / "supplements.json"
+    sup_assets_src = ROOT / "data" / "supplements_assets"
+    sup_assets_dst = SITE / "assets" / "supplements"
+    sup_stats = {"items": 0, "docs": 0, "images": 0}
+    if sup_src.exists():
+        sup_raw = json.loads(sup_src.read_text(encoding="utf-8"))
+        sup_js = "window.THEGREATPLAN_SUPPLEMENTS=" + json.dumps(sup_raw, ensure_ascii=False, separators=(",", ":")) + ";"
+        (data_out / "supplements.js").write_text(sup_js, encoding="utf-8")
+        sup_items = sup_raw.get("items", [])
+        if sup_assets_src.exists():
+            sup_assets_dst.mkdir(parents=True, exist_ok=True)
+            live_img_names = {Path(rel).name for it in sup_items for rel in (it.get("images") or [])}
+            for old_f in sup_assets_dst.glob("*"):
+                if old_f.is_file() and old_f.name not in live_img_names:
+                    old_f.unlink()
+            copied_imgs = 0
+            for fn in sorted(live_img_names):
+                sf = sup_assets_src / fn
+                if sf.exists():
+                    df = sup_assets_dst / fn
+                    if not df.exists() or df.stat().st_size != sf.stat().st_size or df.stat().st_mtime < sf.stat().st_mtime:
+                        shutil.copy2(sf, df)
+                    copied_imgs += 1
+            sup_stats["images"] = copied_imgs
+        sup_stats["items"] = len(sup_items)
+        sup_stats["docs"] = len({x.get("doc_id") for x in sup_items if x.get("doc_id")})
+
     if TEMPLATE.exists():
         shutil.copy2(TEMPLATE, SITE / "index.html")
     build_pwa_assets()
@@ -773,6 +801,9 @@ def main() -> None:
         "index_js_kb": round(len(index_js.encode("utf-8")) / 1024, 1),
         "indicator_records": ind_stats["records"],
         "indicator_decompositions": ind_stats["decompositions"],
+        "supplement_items": sup_stats["items"],
+        "supplement_docs": sup_stats["docs"],
+        "supplement_images": sup_stats["images"],
         "macro_indicators": macro_stats["indicators"],
         "macro_regions": macro_stats["regions"],
     }

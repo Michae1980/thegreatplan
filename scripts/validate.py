@@ -399,6 +399,48 @@ def main() -> None:
             if "./data/macro.js" not in html_txt:
                 errors.append("site/index.html does not load ./data/macro.js")
 
+    # 10) 补充说明与资料库完整性校验
+    sup_js_path = SITE / "data" / "supplements.js"
+    sup_items_cnt = 0
+    sup_docs_cnt = 0
+    sup_imgs_cnt = 0
+    if not sup_js_path.exists():
+        errors.append("Missing site/data/supplements.js")
+    else:
+        sup_raw_js = sup_js_path.read_text(encoding="utf-8")
+        ms = re.search(r"window\.THEGREATPLAN_SUPPLEMENTS\s*=\s*(\{.*\})\s*;?\s*$", sup_raw_js, re.S)
+        if not ms:
+            errors.append("Failed to parse window.THEGREATPLAN_SUPPLEMENTS")
+        else:
+            sup_data = json.loads(ms.group(1))
+            valid_sup_types = {t["id"] for t in sup_data.get("types", []) if isinstance(t, dict) and "id" in t}
+            seen_sids: set[str] = set()
+            sup_items = sup_data.get("items", [])
+            sup_items_cnt = len(sup_items)
+            sup_docs_cnt = len({x.get("doc_id") for x in sup_items if x.get("doc_id") in doc_ids})
+            for si in sup_items:
+                sid = si.get("id")
+                if not sid or sid in seen_sids:
+                    errors.append(f"Duplicate or missing supplement id: {sid}")
+                else:
+                    seen_sids.add(sid)
+                if si.get("doc_id") not in doc_ids:
+                    errors.append(f"Supplement {sid} references missing doc_id {si.get('doc_id')}")
+                if valid_sup_types and si.get("type") not in valid_sup_types:
+                    errors.append(f"Supplement {sid} has invalid type: {si.get('type')}")
+                imgs = si.get("images") or []
+                content_txt = (si.get("content") or "").strip()
+                if not imgs and not content_txt:
+                    errors.append(f"Supplement {sid} has neither embedded images nor fulltext content")
+                for rel_img in imgs:
+                    img_path = SITE / rel_img.lstrip("./")
+                    if not img_path.exists():
+                        errors.append(f"Supplement {sid} missing local image asset: {rel_img}")
+                    else:
+                        sup_imgs_cnt += 1
+            if "./data/supplements.js" not in html_txt:
+                errors.append("site/index.html does not load ./data/supplements.js")
+
     report = {
         "site_dir": "site/",
         "schema_plans_docs": schema_stats["plans_docs"],
@@ -413,6 +455,9 @@ def main() -> None:
         "indicator_records": ind_records_cnt,
         "indicator_decompositions": ind_decomp_cnt,
         "macro_indicators": macro_ind_cnt,
+        "supplement_items": sup_items_cnt,
+        "supplement_docs": sup_docs_cnt,
+        "supplement_images": sup_imgs_cnt,
         "missing_docs": missing_docs,
         "missing_shards": missing_shards,
         "dangling_links": dangling_links,
