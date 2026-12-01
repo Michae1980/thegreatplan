@@ -329,8 +329,41 @@
     .in-doc-controls { display: grid; grid-template-columns: 1fr 220px; gap: 8px; position: sticky; top: -18px; z-index: 6; background: var(--surface); padding: 10px 0; margin: 0 0 10px; border-bottom: 1px solid var(--border); }
     .in-doc-search, .toc-select { width: 100%; border: 1px solid var(--border-strong); border-radius: 8px; padding: 7px 11px; font-size: 13px; outline: none; background: var(--surface); color: var(--ink); }
     .in-doc-search:focus, .toc-select:focus { border-color: var(--primary); }
+    .articles-split { display: flex; align-items: flex-start; gap: 14px; }
+    .inline-toc { width: 196px; flex: 0 0 196px; position: sticky; top: 44px; max-height: calc(100dvh - 230px); overflow-y: auto; background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 8px 6px 10px; font-size: 11.5px; line-height: 1.4; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+    .inline-toc::-webkit-scrollbar { width: 4px; }
+    .inline-toc::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .inline-toc.collapsed { display: none; }
+    .inline-toc-head { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 6px; margin-bottom: 4px; border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.02em; }
+    .inline-toc-close { border: none; background: transparent; color: var(--ink-muted); cursor: pointer; font-size: 13px; line-height: 1; padding: 0 2px; border-radius: 4px; }
+    .inline-toc-close:hover { background: #e2e8f0; color: var(--ink); }
+    .inline-toc-list { display: flex; flex-direction: column; gap: 1px; }
+    .inline-toc-group { display: block; width: 100%; border: none; background: transparent; text-align: left; padding: 5px 6px 3px; margin-top: 4px; border-radius: 6px; cursor: pointer; font-size: 11.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background 0.12s ease, color 0.12s ease; }
+    .inline-toc-group:first-child { margin-top: 0; }
+    .inline-toc-group:hover { background: var(--primary-soft); color: var(--primary); }
+    .inline-toc-item { display: block; width: 100%; border: none; border-left: 2px solid transparent; background: transparent; text-align: left; padding: 3.5px 6px 3.5px 8px; border-radius: 0 6px 6px 0; cursor: pointer; font-size: 11.5px; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease; }
+    .inline-toc-item.lvl-parent { font-weight: 600; color: var(--ink); margin-top: 2px; }
+    .inline-toc-item.nested { padding-left: 14px; font-size: 11px; }
+    .inline-toc-item.lvl-3 { padding-left: 16px; font-size: 11px; color: var(--ink-secondary); }
+    .inline-toc-item.lvl-4 { padding-left: 24px; font-size: 10.5px; color: var(--ink-muted); }
+    .inline-toc-item.lvl-box { padding-left: 18px; font-size: 10.5px; color: #92400e; }
+    .inline-toc-item:hover { background: var(--primary-soft); color: var(--primary); }
+    .inline-toc-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; border-left-color: var(--primary); }
+    .toc-anchor { scroll-margin-top: 64px; transition: background 0.25s ease; }
+    .toc-anchor.flash-target { background: #dbeafe; border-radius: 6px; }
+    .articles-main { flex: 1; min-width: 0; }
+    @media (max-width: 980px) { .inline-toc { display: none !important; } }
+    .app.mode-mobile .inline-toc { display: none !important; }
 
-    .article-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 11px; background: var(--surface); transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+    .preamble-card { border: 1px solid #fde68a; border-left: 3.5px solid #d97706; border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 14px; background: linear-gradient(180deg, #fffdf7 0%, #fffbeb 100%); transition: border-color 0.25s ease, box-shadow 0.25s ease; scroll-margin-top: 62px; }
+    .preamble-card.flash-target { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
+    .preamble-badge { font-size: 13px; font-weight: 700; color: #b45309; letter-spacing: 0.02em; }
+    .art-group-header { font-size: 15.5px; font-weight: 700; color: var(--ink); margin: 20px 0 10px; padding: 8px 13px; border-radius: 9px; background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%); border: 1px solid #dbeafe; border-left: 4px solid var(--primary); line-height: 1.45; display: flex; align-items: center; justify-content: space-between; gap: 8px; scroll-margin-top: 62px; }
+    .art-group-header:first-child { margin-top: 4px; }
+    .art-group-lead { border: 1px solid #e2e8f0; border-left: 3px solid #93c5fd; border-radius: var(--radius-md); padding: 12px 16px; margin: -4px 0 11px; background: #f8faff; transition: border-color 0.25s ease, box-shadow 0.25s ease; scroll-margin-top: 62px; }
+    .art-group-lead.flash-target { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); background: var(--primary-soft); }
+    .art-group-lead-tag { font-size: 11.5px; font-weight: 600; color: #475569; background: #e2e8f0; padding: 1px 8px; border-radius: 999px; }
+    .article-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 11px; background: var(--surface); transition: border-color 0.25s ease, box-shadow 0.25s ease; scroll-margin-top: 62px; }
     .article-card.flash-target { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); background: var(--primary-soft); }
     .article-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .article-no { font-size: 13.5px; font-weight: 600; color: var(--primary); }
@@ -1229,6 +1262,7 @@
       inDocQuery: "",
       onlyLinkedArticles: false,
       termHighlight: true,
+      inlineTocOpen: true,
       artSize: (() => { try { const v = Number(localStorage.getItem("thegreatplan_art_size")); return (v >= 13 && v <= 19) ? v : 14.5; } catch (e) { return 14.5; } })(),
       expandedArtLinks: new Set(),
       articleRenderLimit: 80,
@@ -2066,12 +2100,56 @@
         });
       }).join("");
     }
-    function renderArticleBody(rawText, q, doc) {
+    function extractArticleSubheads(rawText) {
+      const lines = String(rawText || "").split("\n");
+      const out = [];
+      let i = 0, subIdx = 0;
+      while (i < lines.length) {
+        const ln = lines[i].trim();
+        if (!ln) { i++; continue; }
+        if (ln.startsWith("|") && i + 1 < lines.length && /^\|[\s\-:|]+\|$/.test(lines[i + 1].trim())) {
+          i += 2;
+          while (i < lines.length && lines[i].trim().startsWith("|")) i++;
+          continue;
+        }
+        if (/^第[一二三四五六七八九十]+节/.test(ln)) {
+          let titleLine = ln;
+          if (ln.length <= 6 && i + 1 < lines.length) {
+            const nxt = lines[i + 1].trim();
+            if (nxt && nxt.length <= 36 && !/[。！？]$/.test(nxt) && !nxt.startsWith("|")) { titleLine = `${ln} ${nxt}`; i++; }
+          }
+          out.push({ subIdx: subIdx++, kind: "sub", label: titleLine });
+          i++; continue;
+        }
+        if (/^专栏\s*[\d０-９]+/.test(ln)) {
+          out.push({ subIdx: subIdx++, kind: "box", label: ln });
+          i++; continue;
+        }
+        if (/^（[一二三四五六七八九十]+）/.test(ln) && ln.length <= 48 && !/[。！？]$/.test(ln)) {
+          out.push({ subIdx: subIdx++, kind: "minor", label: ln });
+          i++; continue;
+        }
+        const mMinorInline = ln.match(/^（([一二三四五六七八九十]+)）\s*([^。！？：；\n]{2,26})。/);
+        if (mMinorInline) {
+          out.push({ subIdx: subIdx++, kind: "minor", label: `（${mMinorInline[1]}）${mMinorInline[2]}` });
+          i++; continue;
+        }
+        const mNum = ln.match(/^(\d{1,2})[.、．]\s*([^。！？：；\n]{2,26})。/);
+        if (mNum) {
+          out.push({ subIdx: subIdx++, kind: "num", label: `${mNum[1]}. ${mNum[2]}` });
+          i++; continue;
+        }
+        i++;
+      }
+      return out;
+    }
+    function renderArticleBody(rawText, q, doc, artIdx = null) {
       const lines = String(rawText || "").split("\n");
       const blocks = [];
       const parseRow = ln => ln.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
       const fmt = s => applyLawTermHighlights(highlightText(s, q), doc);
-      let i = 0;
+      let i = 0, subIdx = 0;
+      const nextAnchorId = () => (artIdx === null ? "" : ` id="art-sub-${artIdx}-${subIdx++}"`);
       while (i < lines.length) {
         const ln = lines[i].trim();
         if (!ln) { i++; continue; }
@@ -2094,15 +2172,23 @@
             const nxt = lines[i + 1].trim();
             if (nxt && nxt.length <= 36 && !/[。！？]$/.test(nxt) && !nxt.startsWith("|")) { titleLine = `${ln} ${nxt}`; i++; }
           }
-          blocks.push(`<div class="art-subhead">${fmt(titleLine)}</div>`);
+          blocks.push(`<div class="art-subhead toc-anchor"${nextAnchorId()}>${fmt(titleLine)}</div>`);
           i++; continue;
         }
-        if (/^(专栏\s*[\d０-９]+|表\s*[\d０-９]+|图\s*[\d０-９]+)/.test(ln)) {
+        if (/^专栏\s*[\d０-９]+/.test(ln)) {
+          blocks.push(`<div class="art-box-title toc-anchor"${nextAnchorId()}>${fmt(ln)}</div>`);
+          i++; continue;
+        }
+        if (/^(表\s*[\d０-９]+|图\s*[\d０-９]+)/.test(ln)) {
           blocks.push(`<div class="art-box-title">${fmt(ln)}</div>`);
           i++; continue;
         }
-        if (/^（[一二三四五六七八九十]+）/.test(ln) && ln.length <= 42 && !/[。！？]$/.test(ln)) {
-          blocks.push(`<div class="art-minor-head">${fmt(ln)}</div>`);
+        if (/^（[一二三四五六七八九十]+）/.test(ln) && ln.length <= 48 && !/[。！？]$/.test(ln)) {
+          blocks.push(`<div class="art-minor-head toc-anchor"${nextAnchorId()}>${fmt(ln)}</div>`);
+          i++; continue;
+        }
+        if (/^（([一二三四五六七八九十]+)）\s*([^。！？：；\n]{2,26})。/.test(ln) || /^(\d{1,2})[.、．]\s*([^。！？：；\n]{2,26})。/.test(ln)) {
+          blocks.push(`<p class="art-para toc-anchor"${nextAnchorId()}>${fmt(ln)}</p>`);
           i++; continue;
         }
         if (/^注[:：]/.test(ln)) {
@@ -2115,6 +2201,16 @@
       return blocks.join("");
     }
     function toggleTermHighlight() { state.termHighlight = !state.termHighlight; renderDrawer(); }
+    function toggleInlineToc() {
+      state.inlineTocOpen = !state.inlineTocOpen;
+      const tocEl = document.getElementById("inlineToc");
+      const btnEl = document.getElementById("inlineTocToggleBtn");
+      if (tocEl) tocEl.classList.toggle("collapsed", !state.inlineTocOpen);
+      if (btnEl) {
+        btnEl.classList.toggle("primary", state.inlineTocOpen);
+        btnEl.textContent = state.inlineTocOpen ? "📑 目录：开" : "📑 目录：关";
+      }
+    }
     function applyArtSize() { document.documentElement.style.setProperty("--art-size", `${state.artSize}px`); }
     function setArtSize(delta) {
       state.artSize = Math.max(13, Math.min(19, +(state.artSize + delta).toFixed(1)));
@@ -2190,6 +2286,7 @@
             <span style="display:inline-flex;align-items:center;gap:6px;font-weight:400;">
               <span id="articleMatchCount"></span>
               <span class="font-size-group" title="调节正文字号（当前 ${state.artSize}px）"><button type="button" class="mini-btn" onclick="setArtSize(-1)" ${state.artSize <= 13 ? "disabled" : ""}>A−</button><button type="button" class="mini-btn" onclick="setArtSize(1)" ${state.artSize >= 19 ? "disabled" : ""}>A＋</button></span>
+              <button type="button" class="mini-btn ${state.inlineTocOpen ? "primary" : ""}" id="inlineTocToggleBtn" onclick="toggleInlineToc()" title="显示或隐藏正文左侧动态目录">${state.inlineTocOpen ? "📑 目录：开" : "📑 目录：关"}</button>
               <button type="button" class="mini-btn ${state.termHighlight ? "primary" : ""}" onclick="toggleTermHighlight()">${state.termHighlight ? "✨ 术语标亮：开" : "✨ 术语标亮：关"}</button>
               <button type="button" class="mini-btn" id="onlyLinkedArtsBtn" style="display:none" onclick="toggleOnlyLinkedArticles()"></button>
             </span>
@@ -2199,13 +2296,17 @@
             <input class="in-doc-search" id="inDocSearchInput" type="search" value="${escapeHTML(state.inDocQuery)}" placeholder="在本文件章条中检索关键词..." />
             <select class="toc-select" id="articleTocSelect"><option value="">目录跳转...</option></select>
           </div>
-          <div id="articlesContainer"><div class="empty-state" style="min-height:120px;">正在加载正文章条...</div></div>
+          <div class="articles-split" id="articlesSplit">
+            <aside class="inline-toc ${state.inlineTocOpen ? "" : "collapsed"}" id="inlineToc" aria-label="本文动态目录"></aside>
+            <div class="articles-main" id="articlesContainer"><div class="empty-state" style="min-height:120px;">正在加载正文章条...</div></div>
+          </div>
         `;
-        document.getElementById("inDocSearchInput").oninput = e => { state.inDocQuery = e.target.value; state.articleRenderLimit = 80; renderArticlesList(d, (docArticlesCache[d.id]?.articles) || []); };
+        document.getElementById("inDocSearchInput").oninput = e => { state.inDocQuery = e.target.value; state.articleRenderLimit = 80; const p = docArticlesCache[d.id] || {}; renderArticlesList(d, p.articles || [], p.preamble || []); };
         loadDocPayload(d.id, payload => {
           if (state.selectedDocId === d.id && state.activeTab === "detail") {
-            populateArticleToc(d, payload.articles || []);
-            renderArticlesList(d, payload.articles || []);
+            populateArticleToc(d, payload.articles || [], payload.preamble || []);
+            renderInlineToc(d, payload.articles || [], payload.preamble || []);
+            renderArticlesList(d, payload.articles || [], payload.preamble || []);
           }
         });
       } else {
@@ -2270,34 +2371,181 @@
       setTimeout(() => { const el = document.getElementById(`rel-group-${tierKey}`); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.add("flash-group"); setTimeout(() => el.classList.remove("flash-group"), 1400); } }, 40);
     }
 
-    function populateArticleToc(doc, articles) {
+    function populateArticleToc(doc, articles, preamble = []) {
       const sel = document.getElementById("articleTocSelect");
       if (!sel) return;
-      sel.innerHTML = `<option value="">目录跳转（${articles.length} 条）</option>`;
-      const seenGroups = new Set();
-      articles.forEach((a, idx) => {
-        if (a.heading && !seenGroups.has(a.heading)) {
-          seenGroups.add(a.heading);
-          sel.add(new Option(`§ ${a.heading.slice(0, 18)}（${a.no}）`, String(idx)));
-        } else if (articles.length <= 120 || idx % 20 === 0) {
-          sel.add(new Option(`${a.no}`, String(idx)));
-        }
-      });
+      const preItems = (Array.isArray(preamble) ? preamble : []).map(x => String(x || "").trim()).filter(Boolean);
+      sel.innerHTML = `<option value="">目录跳转（${articles.length} 条${preItems.length ? " · 含序言" : ""}）</option>`;
+      if (preItems.length) sel.add(new Option("序言 / 前言", "preamble"));
+      const hasGroups = articles.some(a => a.heading);
+      if (hasGroups) {
+        let curGroup = null, curOptGroup = null;
+        articles.forEach((a, idx) => {
+          const grp = a.heading || "其他";
+          if (grp !== curGroup) {
+            curGroup = grp;
+            curOptGroup = document.createElement("optgroup");
+            curOptGroup.label = grp.length > 30 ? `${grp.slice(0, 30)}…` : grp;
+            sel.appendChild(curOptGroup);
+          }
+          const lbl = a.kind === "head" ? "【导语】" : (a.no || `第${a.seq}条`);
+          if (articles.length <= 200 || a.kind === "head" || idx % 10 === 0) {
+            curOptGroup.appendChild(new Option(lbl.length > 34 ? `${lbl.slice(0, 34)}…` : lbl, String(idx)));
+          }
+        });
+      } else {
+        articles.forEach((a, idx) => {
+          if (articles.length <= 200 || idx % 20 === 0) {
+            const lbl = a.no || `第${a.seq}条`;
+            sel.add(new Option(lbl.length > 34 ? `${lbl.slice(0, 34)}…` : lbl, String(idx)));
+          }
+        });
+      }
       sel.onchange = e => {
         if (e.target.value === "") return;
+        if (e.target.value === "preamble") {
+          const preCard = document.getElementById("art-card-preamble");
+          if (preCard) { preCard.scrollIntoView({ behavior: "smooth", block: "center" }); preCard.classList.add("flash-target"); setTimeout(() => preCard.classList.remove("flash-target"), 1600); }
+          return;
+        }
         const idx = Number(e.target.value);
         if (idx >= state.articleRenderLimit) state.articleRenderLimit = idx + 30;
-        renderArticlesList(doc, articles);
+        renderArticlesList(doc, articles, preamble);
         const card = document.getElementById(`art-card-${idx}`);
         if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("flash-target"); setTimeout(() => card.classList.remove("flash-target"), 1600); }
       };
     }
 
-    function renderArticlesList(doc, articles) {
+    let inlineTocSpyBound = false, inlineTocRaf = 0;
+    function updateInlineTocActive() {
+      const toc = document.getElementById("inlineToc");
+      const body = document.getElementById("drawerBody");
+      const box = document.getElementById("articlesContainer");
+      if (!toc || !body || !box || toc.classList.contains("collapsed")) return;
+      const tocBtns = toc.querySelectorAll(".inline-toc-item[data-toc-id]");
+      if (!tocBtns.length) return;
+      const tocIdSet = new Set([...tocBtns].map(b => b.dataset.tocId));
+      const anchors = [...box.querySelectorAll('[id^="art-card-"], [id^="art-sub-"]')].filter(el => tocIdSet.has(el.id));
+      if (!anchors.length) return;
+      const threshold = body.getBoundingClientRect().top + 110;
+      let activeId = anchors[0].id;
+      for (let i = 0; i < anchors.length; i++) {
+        if (anchors[i].getBoundingClientRect().top <= threshold) activeId = anchors[i].id;
+        else break;
+      }
+      let activeBtn = null;
+      tocBtns.forEach(btn => {
+        const on = btn.dataset.tocId === activeId;
+        btn.classList.toggle("active", on);
+        if (on) activeBtn = btn;
+      });
+      if (activeBtn) {
+        const tr = toc.getBoundingClientRect(), br = activeBtn.getBoundingClientRect();
+        if (br.top < tr.top + 28 || br.bottom > tr.bottom - 10) {
+          activeBtn.scrollIntoView({ block: "nearest" });
+        }
+      }
+    }
+    function bindInlineTocScrollSpy() {
+      const body = document.getElementById("drawerBody");
+      if (!body || inlineTocSpyBound) return;
+      inlineTocSpyBound = true;
+      body.addEventListener("scroll", () => {
+        if (inlineTocRaf) return;
+        inlineTocRaf = requestAnimationFrame(() => { inlineTocRaf = 0; updateInlineTocActive(); });
+      }, { passive: true });
+    }
+    function scrollToInlineTocTarget(docId, target, isGroup = false, subId = "") {
+      const doc = docById[docId];
+      const p = docArticlesCache[docId] || {};
+      if (target === "preamble") {
+        const el = document.getElementById("art-card-preamble");
+        if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.add("flash-target"); setTimeout(() => el.classList.remove("flash-target"), 1400); }
+        setTimeout(updateInlineTocActive, 220);
+        return;
+      }
+      const idx = Number(target);
+      if (idx >= state.articleRenderLimit) {
+        state.articleRenderLimit = idx + 30;
+        renderArticlesList(doc, p.articles || [], p.preamble || []);
+      }
+      const el = (subId && document.getElementById(subId)) || (isGroup && document.getElementById(`art-group-${idx}`)) || document.getElementById(`art-card-${idx}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.classList.add("flash-target");
+        setTimeout(() => el.classList.remove("flash-target"), 1400);
+      }
+      setTimeout(updateInlineTocActive, 220);
+    }
+    function renderInlineToc(doc, articles, preamble = []) {
+      const toc = document.getElementById("inlineToc");
+      if (!toc) return;
+      const preItems = (Array.isArray(preamble) ? preamble : []).map(x => String(x || "").trim()).filter(Boolean);
+      if (!articles.length && !preItems.length) { toc.innerHTML = ""; toc.style.display = "none"; return; }
+      toc.style.display = "";
+      const rows = [];
+      if (preItems.length) {
+        rows.push(`<button type="button" class="inline-toc-item" data-toc-id="art-card-preamble" title="序言 / 前言" onclick="scrollToInlineTocTarget(${doc.id}, 'preamble')">序言 / 前言</button>`);
+      }
+      const hasGroups = articles.some(a => a.heading);
+      const includeNumSub = articles.length <= 20;
+      const subListByArt = articles.map(a => extractArticleSubheads(a.text));
+      const baseSubCount = subListByArt.reduce((s, arr) => s + arr.filter(x => x.kind === "sub" || x.kind === "minor").length, 0);
+      const includeBoxes = (articles.length + baseSubCount) <= 260;
+      const pushSubs = (idx, subs, extraIndent) => {
+        subs.forEach(sh => {
+          if (sh.kind === "num" && !includeNumSub) return;
+          if (sh.kind === "box" && !includeBoxes) return;
+          const sid = `art-sub-${idx}-${sh.subIdx}`;
+          let cls = "inline-toc-item lvl-3";
+          if (sh.kind === "num") cls = "inline-toc-item lvl-4";
+          else if (sh.kind === "box") cls = "inline-toc-item lvl-box";
+          else if (extraIndent) cls = "inline-toc-item lvl-4";
+          rows.push(`<button type="button" class="${cls}" data-toc-id="${sid}" title="${escapeHTML(sh.label)}" onclick="scrollToInlineTocTarget(${doc.id}, ${idx}, false, '${sid}')">${escapeHTML(sh.label)}</button>`);
+        });
+      };
+      if (hasGroups) {
+        let lastGrp = "";
+        articles.forEach((a, idx) => {
+          if (a.heading && a.heading !== lastGrp) {
+            lastGrp = a.heading;
+            rows.push(`<button type="button" class="inline-toc-group" data-toc-group="${idx}" title="${escapeHTML(a.heading)}" onclick="scrollToInlineTocTarget(${doc.id}, ${idx}, true)">${escapeHTML(a.heading)}</button>`);
+          }
+          const lbl = a.kind === "head" ? "本节导语" : (a.no || `第${a.seq}条`);
+          rows.push(`<button type="button" class="inline-toc-item nested" data-toc-id="art-card-${idx}" title="${escapeHTML(lbl)}" onclick="scrollToInlineTocTarget(${doc.id}, ${idx}, false)">${escapeHTML(lbl)}</button>`);
+          pushSubs(idx, subListByArt[idx], true);
+        });
+      } else {
+        articles.forEach((a, idx) => {
+          const lbl = a.no || `第${a.seq}条`;
+          const subs = subListByArt[idx];
+          const hasVisibleSubs = subs.some(sh => sh.kind === "sub" || sh.kind === "minor" || (sh.kind === "num" && includeNumSub) || (sh.kind === "box" && includeBoxes));
+          rows.push(`<button type="button" class="inline-toc-item ${hasVisibleSubs ? "lvl-parent" : ""}" data-toc-id="art-card-${idx}" title="${escapeHTML(lbl)}" onclick="scrollToInlineTocTarget(${doc.id}, ${idx}, false)">${escapeHTML(lbl)}</button>`);
+          pushSubs(idx, subs, false);
+        });
+      }
+      toc.innerHTML = `<div class="inline-toc-head"><span>本文目录</span><button type="button" class="inline-toc-close" title="收起目录" onclick="toggleInlineToc()">×</button></div><div class="inline-toc-list">${rows.join("")}</div>`;
+      bindInlineTocScrollSpy();
+      requestAnimationFrame(updateInlineTocActive);
+    }
+
+    function renderArticlesList(doc, articles, preamble = []) {
       const box = document.getElementById("articlesContainer"), countEl = document.getElementById("articleMatchCount");
       if (!box) return;
-      if (!articles.length) { box.innerHTML = `<div class="empty-state">本件暂无正文（档案待补充）。</div>`; return; }
+      const preItems = (Array.isArray(preamble) ? preamble : []).map(x => String(x || "").trim()).filter(Boolean);
+      if (!articles.length && !preItems.length) { box.innerHTML = `<div class="empty-state">本件暂无正文（档案待补充）。</div>`; return; }
       const q = state.inDocQuery.trim(), parsed = parseSearchQuery(q);
+      const preFullText = preItems.join("\n");
+      const showPreamble = preItems.length > 0 && !state.onlyLinkedArticles && (!parsed.groups.length || getMatchMask(preFullText.toLowerCase(), parsed.groups) !== 0);
+      const preambleHTML = showPreamble ? `<div class="preamble-card" id="art-card-preamble">
+        <div class="article-head">
+          <span class="preamble-badge">序言 / 前言</span>
+          <span class="article-head-actions">
+            <button class="mini-btn" onclick="copyCitation(${doc.id}, '序言')">📋 复制引用</button>
+          </span>
+        </div>
+        <div class="article-text">${renderArticleBody(preFullText, q, doc)}</div>
+      </div>` : "";
       let filtered = articles.map((a, idx) => ({ a, idx }));
       if (parsed.groups.length) {
         filtered = filtered.filter(x => getMatchMask(`${x.a.no || ""} ${x.a.heading || ""} ${x.a.text || ""}`.toLowerCase(), parsed.groups) !== 0);
@@ -2311,10 +2559,16 @@
         } else linkedBtn.style.display = "none";
       }
       if (state.onlyLinkedArticles && linkedTotal > 0) filtered = filtered.filter(x => x.a.links && x.a.links.length > 0);
-      if (countEl) countEl.textContent = (parsed.groups.length || state.onlyLinkedArticles) ? `显示 ${filtered.length}/${articles.length} 条` : "";
+      if (countEl) countEl.textContent = (parsed.groups.length || state.onlyLinkedArticles) ? `显示 ${filtered.length}/${articles.length} 条${showPreamble && parsed.groups.length ? "（含序言）" : ""}` : "";
 
       const slice = filtered.slice(0, state.articleRenderLimit);
-      box.innerHTML = slice.map(({ a, idx }) => {
+      let lastGroup = "";
+      const cardsHTML = slice.map(({ a, idx }) => {
+        let groupHeaderHTML = "";
+        if (a.heading && a.heading !== lastGroup) {
+          lastGroup = a.heading;
+          groupHeaderHTML = `<div class="art-group-header" id="art-group-${idx}"><span>${highlightText(a.heading, q)}</span></div>`;
+        }
         const aLinks = Array.isArray(a.links) ? a.links : [];
         const isOpen = state.expandedArtLinks.has(a.id);
         const drawerHTML = (isOpen && aLinks.length) ? `<div class="art-links-drawer">${aLinks.slice(0, 6).map(lk => {
@@ -2322,23 +2576,37 @@
           const tCls = (lk.tier || "L3").toLowerCase();
           return `<div class="art-link-row tl-${tCls}"><div class="art-link-main"><div class="art-link-title"><span class="tier-tag t-${tCls}" style="margin-right:5px;">${lk.tier || "L3"}</span>${escapeHTML(td.display_title || td.title)} <span style="font-weight:400;color:var(--ink-muted);">${escapeHTML(lk.target_art_no || "")}</span></div>${lk.note ? `<div class="art-link-note">${escapeHTML(lk.note)}</div>` : ""}</div><button type="button" class="mini-btn primary" onclick="jumpToDocArticle(${td.id}, ${lk.target_seq || 1})">定位</button></div>`;
         }).join("")}</div>` : "";
-        return `<div class="article-card" id="art-card-${idx}">
+        if (a.kind === "head") {
+          return `${groupHeaderHTML}<div class="art-group-lead" id="art-card-${idx}">
+            <div class="article-head">
+              <span class="art-group-lead-tag">本节导语</span>
+              <span class="article-head-actions">
+                ${aLinks.length ? `<button type="button" class="art-link-btn ${isOpen ? "open" : ""}" onclick="toggleArtLinks(${doc.id}, ${a.id})">🔗 关联 ${aLinks.length}</button>` : ""}
+                <button class="mini-btn" onclick="copyCitation(${doc.id}, '${escapeHTML(a.no).replace(/'/g, "\\'")}')">📋 复制引用</button>
+              </span>
+            </div>
+            <div class="article-text">${renderArticleBody(a.text, q, doc, idx)}</div>
+            ${drawerHTML}
+          </div>`;
+        }
+        return `${groupHeaderHTML}<div class="article-card" id="art-card-${idx}">
           <div class="article-head">
-            <span class="article-no">${highlightText(a.no || `第${a.seq}条`, q)}${a.heading ? ` · ${highlightText(a.heading, q)}` : ""}</span>
+            <span class="article-no">${highlightText(a.no || `第${a.seq}条`, q)}</span>
             <span class="article-head-actions">
               ${aLinks.length ? `<button type="button" class="art-link-btn ${isOpen ? "open" : ""}" onclick="toggleArtLinks(${doc.id}, ${a.id})">🔗 关联 ${aLinks.length}</button>` : ""}
               <button class="mini-btn" onclick="copyCitation(${doc.id}, '${escapeHTML(a.no).replace(/'/g, "\\'")}')">📋 复制引用</button>
             </span>
           </div>
-          <div class="article-text">${renderArticleBody(a.text, q, doc)}</div>
+          <div class="article-text">${renderArticleBody(a.text, q, doc, idx)}</div>
           ${drawerHTML}
         </div>`;
-      }).join("") + (filtered.length > state.articleRenderLimit
+      }).join("");
+      box.innerHTML = preambleHTML + cardsHTML + (filtered.length > state.articleRenderLimit
         ? `<div style="text-align:center;margin:10px 0;"><button class="toggle-btn active" onclick="expandMoreArticles(${doc.id})">展开更多章条（剩余 ${filtered.length - state.articleRenderLimit} 章）</button></div>` : "");
     }
-    function toggleArtLinks(docId, artId) { if (state.expandedArtLinks.has(artId)) state.expandedArtLinks.delete(artId); else state.expandedArtLinks.add(artId); renderArticlesList(docById[docId], docArticlesCache[docId]?.articles || []); }
-    function toggleOnlyLinkedArticles() { state.onlyLinkedArticles = !state.onlyLinkedArticles; state.articleRenderLimit = 80; renderArticlesList(docById[state.selectedDocId], docArticlesCache[state.selectedDocId]?.articles || []); }
-    function expandMoreArticles(docId) { state.articleRenderLimit += 120; renderArticlesList(docById[docId], docArticlesCache[docId]?.articles || []); }
+    function toggleArtLinks(docId, artId) { if (state.expandedArtLinks.has(artId)) state.expandedArtLinks.delete(artId); else state.expandedArtLinks.add(artId); const p = docArticlesCache[docId] || {}; renderArticlesList(docById[docId], p.articles || [], p.preamble || []); }
+    function toggleOnlyLinkedArticles() { state.onlyLinkedArticles = !state.onlyLinkedArticles; state.articleRenderLimit = 80; const p = docArticlesCache[state.selectedDocId] || {}; renderArticlesList(docById[state.selectedDocId], p.articles || [], p.preamble || []); }
+    function expandMoreArticles(docId) { state.articleRenderLimit += 120; const p = docArticlesCache[docId] || {}; renderArticlesList(docById[docId], p.articles || [], p.preamble || []); }
 
     async function copyCitation(docId, artNo) {
       const d = docById[docId]; if (!d) return;
@@ -2383,7 +2651,7 @@
       loadDocPayload(id, payload => {
         const arts = payload.articles || [];
         let idx = arts.findIndex(a => a.seq === seq); if (idx < 0) idx = 0;
-        if (idx >= state.articleRenderLimit) { state.articleRenderLimit = idx + 20; renderArticlesList(docById[id], arts); }
+        if (idx >= state.articleRenderLimit) { state.articleRenderLimit = idx + 20; renderArticlesList(docById[id], arts, payload.preamble || []); }
         setTimeout(() => { const el = document.getElementById(`art-card-${idx}`); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash-target"); setTimeout(() => el.classList.remove("flash-target"), 1800); } }, 60);
       });
     }

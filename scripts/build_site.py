@@ -453,11 +453,16 @@ def main() -> None:
                 "seq": a["seq"],
                 "no": art_no,
                 "heading": grp,
+                "kind": a.get("kind", "article"),
                 "text": txt,
                 "links": a.get("links") or [],
             })
             if txt:
                 ft_buckets[d["department"]].append([did, art_no, grp, txt])
+
+        pre_text = "\n".join(p.strip() for p in (d.get("preamble") or []) if p and p.strip())
+        if pre_text:
+            ft_buckets[d["department"]].append([did, "序言", "", pre_text])
 
         payload = {"id": did, "preamble": d.get("preamble") or [], "articles": doc_articles_out}
         (data_out / "docs" / f"doc_{did}.js").write_text(

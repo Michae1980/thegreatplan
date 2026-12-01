@@ -75,7 +75,7 @@ DEPARTMENTS = [
 
 CN_NUM = "一二三四五六七八九十"
 PIAN_RE = re.compile(r"^第([" + CN_NUM + r"]+)篇(?:\s+|　+|$)(.*)$")
-ZHANG_RE = re.compile(r"^第([" + CN_NUM + r"]+)章(?:\s+|　+|$)(.*)$")
+ZHANG_RE = re.compile(r"^第([" + CN_NUM + r"]+)章(?:\s+|　+|$|(?=[^\s，。；：、！？]{2,32}$))(.*)$")
 JIE_RE = re.compile(r"^第([" + CN_NUM + r"]+)节(?:\s+|　+|$)(.*)$")
 BIGNUM_RE = re.compile(r"^([" + CN_NUM + r"]{1,3})、\s*(.+)$")
 STRUCT_LINE_RE = re.compile(
@@ -495,7 +495,7 @@ def parse_advice(text: str) -> tuple[str, list[dict]]:
             arts.append({
                 "no": u["no"], "num": cn2int(re.match(r"^([" + CN_NUM + r"]{1,3})、", u["no"]).group(1)),
                 "sub": "", "title": u["title"], "text": merge_wrapped_lines(lead),
-                "group": "", "path": [], "kind": "head",
+                "group": group, "path": [group], "kind": "head",
             })
         i = 1
         while i + 1 < len(paras):
@@ -941,7 +941,7 @@ def main() -> None:
          {"name": "生态环境部（转载国务院印发）", "url": "https://www.mee.gov.cn/zcwj/gwywj/202607/t20260714_1161655.shtml", "collected": "2026-11-26", "note": "国务院2026年7月5日印发（国发〔2026〕22号）；含2030年碳达峰与新能源核心约束性及预期性量化目标"}),
         ("national-special-tourism", "旅游强国建设“十五五”规划", "旅游强国建设十五五规划", "文旅资源发〔2026〕42号",
          "文化和旅游部（国务院同意）", "2026-07-06", "economy", "plan15_sp_tourism.html",
-         r"为贯彻落实党中央、国务院决策部署，加快建设旅游强国", r"责任编辑|新华网版权|纠错|分享到",
+         r"旅游业日益成为新兴的战略性支柱产业|为贯彻落实党中央、国务院决策部署，加快建设旅游强国", r"责任编辑|新华网版权|纠错|分享到",
          {"name": "新华网（转载文化和旅游部印发全文）", "url": "https://www.xinhuanet.com/culture/20260713/7017938c7be547eab43109bdd495bd0f/c.html", "collected": "2026-11-26", "note": "国务院同意，文旅部2026年7月6日印发（文旅资源发〔2026〕42号）；含2030年国内及入境旅游量化目标"}),
         ("national-special-disability", "残疾人保障和发展“十五五”规划", "残疾人保障发展十五五规划", "残工委发〔2026〕4号",
          "国务院残疾人工作委员会", "2026-07-01", "livelihood", "plan15_sp_disability.html",
@@ -957,7 +957,7 @@ def main() -> None:
          {"name": "国家发展改革委（国家级专项规划专栏）", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407869.html", "collected": "2026-11-26", "note": "国务院批复同意（国函〔2026〕71号），2026年7月16日印发"}),
         ("national-special-transport-hub", "综合交通枢纽发展“十五五”规划", "综合交通枢纽十五五规划", "交规划发〔2026〕118号",
          "交通运输部、国家发展改革委、财政部等八部门", "2026-10-23", "region_urban", "plan15_sp_transport_hub.html",
-         r"为贯彻落实党中央、国务院|根据《中华人民共和国国民经济和社会发展第十五个五年规划纲要》", r"相关文档|联系我们|主办单位:交通运输部",
+         r"综合交通枢纽是各方式衔接转换的设施和服务系统|为贯彻落实党中央、国务院|根据《中华人民共和国国民经济和社会发展第十五个五年规划纲要》", r"相关文档|联系我们|主办单位:交通运输部",
          {"name": "交通运输部官网", "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202610/t20261023_4226569.html", "collected": "2026-11-26", "note": "交通运输部、发改委、财政部等八部门2026年10月23日联合印发（交规划发〔2026〕118号）"}),
     ]
     for src_id, title, name, doc_no, issuer, pub, dept, fname, s_pat, e_pat, src in batch2_html:

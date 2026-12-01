@@ -230,6 +230,7 @@ def main() -> None:
     missing_shards = 0
     max_ft_kb = 0.0
     total_ft_rows = 0
+    total_ft_art_rows = 0
     ft_shard_paths: list[Path] = []
     for sh in ft_shards:
         fp = SITE / "data" / sh["file"]
@@ -247,12 +248,14 @@ def main() -> None:
         if not m_ft:
             errors.append(f"Failed to parse fulltext shard: {sh['file']}")
         else:
-            total_ft_rows += len(json.loads(m_ft.group(1)))
+            rows = json.loads(m_ft.group(1))
+            total_ft_rows += len(rows)
+            total_ft_art_rows += sum(1 for r in rows if len(r) > 1 and r[1] != "序言")
     if missing_shards:
         errors.append(f"Missing {missing_shards} fulltext shards")
     expected_arts = int(data.get("meta", {}).get("article_count", 0))
-    if expected_arts and total_ft_rows != expected_arts:
-        errors.append(f"Fulltext shard rows ({total_ft_rows}) != meta.article_count ({expected_arts})")
+    if expected_arts and total_ft_art_rows != expected_arts:
+        errors.append(f"Fulltext shard article rows ({total_ft_art_rows}) != meta.article_count ({expected_arts})")
 
     # 3) 隐私泄露（全站产物与全部分片绝对路径扫描）
     local_path_re = re.compile(r"(/Users/[^\s\"'<>]+|/home/[^\s\"'<>]+|[A-Za-z]:\\Users\\[^\s\"'<>]+)")
