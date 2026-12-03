@@ -26,11 +26,16 @@ YMD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def display_release_date(d: dict) -> str:
-    """界面「发布日期」：十五五已核文档用 release_date（无则 —）；其余期次沿用 publish。"""
+    """界面「发布日期」：优先取 release_date，无则回退至精确到日的 publish。"""
+    v = (d.get("release_date") or "").strip()
+    if YMD_RE.match(v):
+        return v
+    pb = (d.get("publish") or "").strip()
+    if YMD_RE.match(pb):
+        return pb
     if "release_date" in d:
-        v = (d.get("release_date") or "").strip()
-        return v if YMD_RE.match(v) else "—"
-    return d.get("publish") or "待核实"
+        return "—"
+    return pb or "待核实"
 
 
 def display_sign_date(d: dict) -> str:
@@ -166,9 +171,9 @@ def build_pwa_assets() -> None:
             {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png"},
         ],
     }
-    sw_js = """const CACHE = "thegreatplan-v3";
+    sw_js = """const CACHE = "thegreatplan-v6";
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./data/macro.js", "./data/supplements.js", "./icon.svg", "./icon-192.png", "./icon-512.png"])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./data/macro.js", "./data/supplements.js", "./data/panorama.js", "./icon.svg", "./icon-192.png", "./icon-512.png"])));
   self.skipWaiting();
 });
 self.addEventListener("activate", e => {
@@ -502,6 +507,7 @@ def main() -> None:
             "issuer": d.get("issuer") or "待核实",
             "pub_date": display_release_date(d),
             "sign_date": display_sign_date(d),
+            "pass_date": next((ev.get("date", "").strip() for ev in (d.get("events") or []) if YMD_RE.match((ev.get("date") or "").strip())), ""),
             "effective_date": d.get("effective") or "待核实",
             "status": status,
             "region": region,
@@ -784,8 +790,26 @@ def main() -> None:
         sup_stats["items"] = len(sup_items)
         sup_stats["docs"] = len({x.get("doc_id") for x in sup_items if x.get("doc_id")})
 
+    pano_src = ROOT / "prototype" / "panorama.js"
+    if pano_src.exists():
+        shutil.copy2(pano_src, data_out / "panorama.js")
+
+    pano_assets_src = ROOT / "data" / "panorama_assets"
+    pano_assets_dst = SITE / "assets" / "panorama"
+    if pano_assets_src.exists():
+        pano_assets_dst.mkdir(parents=True, exist_ok=True)
+        for sf in sorted(pano_assets_src.glob("*")):
+            if sf.is_file():
+                df = pano_assets_dst / sf.name
+                if not df.exists() or df.stat().st_size != sf.stat().st_size or df.stat().st_mtime < sf.stat().st_mtime:
+                    shutil.copy2(sf, df)
+
     if TEMPLATE.exists():
-        shutil.copy2(TEMPLATE, SITE / "index.html")
+        build_ver = datetime.now().strftime("%Y%m%d%H%M%S")
+        html_txt = TEMPLATE.read_text(encoding="utf-8")
+        for fn in ("index.js", "indicators.js", "macro.js", "supplements.js", "panorama.js"):
+            html_txt = html_txt.replace(f'src="./data/{fn}"', f'src="./data/{fn}?v={build_ver}"')
+        (SITE / "index.html").write_text(html_txt, encoding="utf-8")
     build_pwa_assets()
 
     stats = {

@@ -441,6 +441,12 @@ def main() -> None:
             if "./data/supplements.js" not in html_txt:
                 errors.append("site/index.html does not load ./data/supplements.js")
 
+    # 11) 发布图景展示台脚本校验
+    if not (SITE / "data" / "panorama.js").exists():
+        errors.append("Missing site/data/panorama.js")
+    elif "./data/panorama.js" not in html_txt:
+        errors.append("site/index.html does not load ./data/panorama.js")
+
     report = {
         "site_dir": "site/",
         "schema_plans_docs": schema_stats["plans_docs"],

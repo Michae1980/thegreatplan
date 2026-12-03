@@ -534,12 +534,45 @@
     /* 4. 精简居中主页（与 finlex-site 同源视觉语言） */
     .home-view { display: none; flex: 1; overflow-y: auto; background: radial-gradient(circle at 50% 24%, #eff6ff 0%, #f8fafc 46%, #f6f7fb 100%); }
     .app.page-home .home-view { display: flex; flex-direction: column; }
-    .app.page-home .topbar, .app.page-home .workspace, .app.page-home .mobile-nav, .app.page-home .indicators-view, .app.page-home .macro-view { display: none !important; }
+    .app.page-home .topbar, .app.page-home .workspace, .app.page-home .mobile-nav, .app.page-home .indicators-view, .app.page-home .macro-view, .app.page-home .panorama-view { display: none !important; }
     .indicators-view, .macro-view { display: none; flex: 1; overflow-y: auto; background: var(--bg); }
+    .panorama-view { display: none; flex: 1; min-height: 0; overflow: hidden; background: #0b1220; position: relative; }
     .app.page-indicators .indicators-view { display: flex; flex-direction: column; }
-    .app.page-indicators .home-view, .app.page-indicators .workspace, .app.page-indicators .mobile-nav, .app.page-indicators .filterbar, .app.page-indicators .macro-view { display: none !important; }
+    .app.page-indicators .home-view, .app.page-indicators .workspace, .app.page-indicators .mobile-nav, .app.page-indicators .filterbar, .app.page-indicators .macro-view, .app.page-indicators .panorama-view { display: none !important; }
     .app.page-macro .macro-view { display: flex; flex-direction: column; }
-    .app.page-macro .home-view, .app.page-macro .workspace, .app.page-macro .mobile-nav, .app.page-macro .filterbar, .app.page-macro .indicators-view { display: none !important; }
+    .app.page-macro .home-view, .app.page-macro .workspace, .app.page-macro .mobile-nav, .app.page-macro .filterbar, .app.page-macro .indicators-view, .app.page-macro .panorama-view { display: none !important; }
+    .app.page-panorama .panorama-view { display: flex; flex-direction: column; }
+    .app.page-panorama .home-view, .app.page-panorama .workspace, .app.page-panorama .mobile-nav, .app.page-panorama .filterbar, .app.page-panorama .indicators-view, .app.page-panorama .macro-view { display: none !important; }
+    .pano-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: var(--surface); border-bottom: 1px solid var(--border); z-index: 12; flex-shrink: 0; }
+    .pano-mode-tabs { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 10px; background: #e2e8f0; border: 1px solid var(--border-strong); }
+    .pano-mode-btn { border: none; background: transparent; color: var(--ink-secondary); padding: 5px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.14s ease; }
+    .pano-mode-btn:hover { color: var(--primary); background: rgba(255,255,255,0.65); }
+    .pano-mode-btn.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+    .pano-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .pano-controls select, .pano-controls input { border: 1px solid var(--border-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 12px; padding: 4px 8px; outline: none; }
+    .pano-controls input { width: 150px; }
+    .pano-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; user-select: none; }
+    .pano-stage canvas#panoCanvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    .pano-tooltip { position: absolute; display: none; pointer-events: none; z-index: 25; width: 320px; max-width: calc(100% - 24px); background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px); border: 1px solid rgba(180, 145, 96, 0.48); border-radius: 12px; padding: 11px 13px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22); }
+    .pano-detail-card { position: absolute; top: 14px; right: 14px; width: 320px; max-width: calc(100% - 28px); max-height: calc(100% - 120px); overflow-y: auto; z-index: 24; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); border: 1px solid var(--border-strong); border-radius: 13px; padding: 14px 16px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22); display: none; flex-direction: column; gap: 8px; }
+    .pano-detail-card.open { display: flex; }
+    .pano-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pano-detail-title { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .pano-detail-meta { font-size: 12px; color: var(--ink-secondary); display: flex; flex-direction: column; gap: 3px; }
+    .pano-detail-sum { margin: 0; font-size: 12px; color: var(--ink-secondary); line-height: 1.6; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .pano-detail-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .pano-minimap { position: absolute; right: 14px; bottom: 14px; z-index: 20; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.45); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.24); cursor: crosshair; }
+    .pano-hud-bottom { position: absolute; left: 14px; bottom: 14px; z-index: 18; display: flex; flex-direction: column; gap: 5px; pointer-events: none; max-width: calc(100% - 250px); }
+    .pano-legend { pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 9px; background: rgba(15, 23, 42, 0.8); color: #f8fafc; font-size: 11px; backdrop-filter: blur(8px); width: fit-content; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .pano-leg-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; border: 1px solid transparent; background: transparent; color: #f8fafc; font-size: 11px; padding: 2px 7px; border-radius: 6px; cursor: pointer; transition: all 0.14s ease; font-family: inherit; }
+    .pano-leg-item:hover { background: rgba(255, 255, 255, 0.14); }
+    .pano-leg-item.active { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.52); font-weight: 700; }
+    .pano-leg-item.dimmed { opacity: 0.42; }
+    .pano-gesture-hint { padding: 3px 10px; border-radius: 8px; background: rgba(15, 23, 42, 0.66); color: #cbd5e1; font-size: 11px; backdrop-filter: blur(6px); width: fit-content; }
+    .pano-playback { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 16px; background: var(--surface); border-top: 1px solid var(--border); z-index: 12; flex-shrink: 0; font-size: 12px; }
+    .pano-play-slider { flex: 1; min-width: 180px; accent-color: var(--primary); cursor: pointer; }
+    .pano-play-date { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 165px; }
+    .pano-play-count { color: var(--ink-muted); font-size: 11.5px; white-space: nowrap; }
     .ind-shell { width: 100%; max-width: 1380px; margin: 0 auto; padding: 18px 20px 36px; display: flex; flex-direction: column; gap: 12px; }
     .ind-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
     .ind-head h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); }
@@ -775,6 +808,7 @@
 
         <div class="home-enter-row">
           <button type="button" class="home-enter-btn primary" onclick="enterWorkspace({clearQuery:true})">进入完整工作台 →</button>
+          <button type="button" class="home-enter-btn" onclick="openPanoramaPage('2d')">🌌 发布图景</button>
           <button type="button" class="home-enter-btn" onclick="openIndicatorsPage('matrix')">📊 量化指标分析</button>
           <button type="button" class="home-enter-btn" onclick="openMacroPage('trend')">📉 宏观经济统计</button>
           <button type="button" class="home-enter-btn" onclick="enterWorkspace({viewMode:'graph',clearQuery:true})">🕸 关联图谱视图</button>
@@ -810,6 +844,7 @@
 
         <div class="device-controls">
           <button class="toggle-btn" onclick="openHomePage()" title="返回概览主页">🏠 主页</button>
+          <button class="toggle-btn" id="panoramaNavBtn" onclick="togglePanoramaPage()" title="进入独立规划发布图景展示台（2D长卷 / 2.5D沙盘 / 3D星图）">🌌 发布图景</button>
           <button class="toggle-btn" id="indicatorsNavBtn" onclick="toggleIndicatorsPage()" title="进入独立量化指标对标与分解分析区">📊 量化指标</button>
           <button class="toggle-btn" id="macroNavBtn" onclick="toggleMacroPage()" title="进入独立宏观经济年度统计与规划对标区">📉 宏观统计</button>
           <button class="toggle-btn mobile-or-tablet-only" id="filterToggleBtn">筛选</button>
@@ -1000,6 +1035,54 @@
         <div class="ind-cov-box" id="macroSourcesBox"></div>
       </div>
     </section>
+
+    <section class="panorama-view" id="panoramaView" aria-label="规划发布图景展示台">
+      <div class="pano-toolbar">
+        <div class="pano-mode-tabs" id="panoModeTabs" role="tablist" aria-label="切换展示空间方案">
+          <button type="button" class="pano-mode-btn active" data-pmode="2d" onclick="setPanoMode('2d')">📜 方案A · 2D 无限长卷</button>
+          <button type="button" class="pano-mode-btn" data-pmode="2.5d" onclick="setPanoMode('2.5d')">🏙 方案B · 2.5D 立体沙盘</button>
+          <button type="button" class="pano-mode-btn" data-pmode="3d" onclick="setPanoMode('3d')">🌌 方案C · 3D 时空星图</button>
+        </div>
+        <div class="pano-controls">
+          <select id="panoCycleSelect" onchange="setPanoCycle(this.value)" aria-label="筛选规划期次">
+            <option value="15th">十五五·主线</option>
+            <option value="14th">十四五·对照</option>
+            <option value="all">全部期次</option>
+          </select>
+          <select id="panoDomainSelect" onchange="setPanoDomain(this.value)" aria-label="筛选领域">
+            <option value="all">全部领域</option>
+          </select>
+          <select id="panoScrollSelect" onchange="setPanoScrollBg(this.value)" aria-label="切换长卷背景画作" title="切换方案A背景画卷">
+            <option value="qianli">🎨 画卷：千里江山图</option>
+            <option value="qingming">🎨 画卷：清明上河图</option>
+          </select>
+          <button type="button" class="toggle-btn" id="panoLaneToggleBtn" onclick="togglePanoLaneBy()">纵轴：权威层级</button>
+          <button type="button" class="toggle-btn active" id="panoUndatedBtn" onclick="togglePanoUndated()">含待核实日期</button>
+          <input type="search" id="panoSearchInput" placeholder="高亮检索规划..." oninput="setPanoQuery(this.value)" />
+          <button type="button" class="toggle-btn" onclick="resetPanoCamera()" title="重置视角到默认全景">⟲ 重置视角</button>
+          <button type="button" class="toggle-btn" onclick="exportPanoPNG()" title="导出当前视图为高清PNG图片">📷 导出图</button>
+          <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})">📋 返回工作台</button>
+        </div>
+      </div>
+      <div class="pano-stage">
+        <canvas id="panoCanvas"></canvas>
+        <div class="pano-tooltip" id="panoTooltip"></div>
+        <aside class="pano-detail-card" id="panoDetailCard" aria-label="规划详情浮层"></aside>
+        <canvas class="pano-minimap" id="panoMinimap" title="点击或拖动缩略图快速漫游"></canvas>
+        <div class="pano-hud-bottom">
+          <div class="pano-legend" id="panoLegend"></div>
+          <div class="pano-gesture-hint" id="panoGestureHint"></div>
+        </div>
+      </div>
+      <div class="pano-playback">
+        <button type="button" class="mini-btn primary" id="panoPlayBtn" onclick="togglePanoPlay()">▶ 演进回放</button>
+        <button type="button" class="mini-btn" id="panoSpeedBtn" onclick="cyclePanoSpeed()" title="切换回放倍速">1x</button>
+        <span class="pano-play-date" id="panoPlayDate"></span>
+        <input type="range" class="pano-play-slider" id="panoPlaySlider" min="10" max="1000" value="1000" oninput="scrubPanoPlay(this.value)" aria-label="发布时间演进进度" />
+        <span class="pano-play-count" id="panoPlayCount"></span>
+        <button type="button" class="mini-btn" onclick="showAllPanoPlay()">显示全部</button>
+      </div>
+    </section>
   </div>
 
   <div class="modal-backdrop" id="complianceModal" role="dialog" aria-modal="true">
@@ -1164,6 +1247,7 @@
   <script src="./data/indicators.js"></script>
   <script src="./data/macro.js"></script>
   <script src="./data/supplements.js"></script>
+  <script src="./data/panorama.js"></script>
   <script>
     const DATA = window.THEGREATPLAN_INDEX;
     const IND_DATA = window.THEGREATPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [] };
@@ -4028,10 +4112,13 @@
       root.classList.toggle("page-home", state.pageMode === "home");
       root.classList.toggle("page-indicators", state.pageMode === "indicators");
       root.classList.toggle("page-macro", state.pageMode === "macro");
+      root.classList.toggle("page-panorama", state.pageMode === "panorama");
       const indBtn = document.getElementById("indicatorsNavBtn");
       if (indBtn) indBtn.classList.toggle("active", state.pageMode === "indicators");
       const macBtn = document.getElementById("macroNavBtn");
       if (macBtn) macBtn.classList.toggle("active", state.pageMode === "macro");
+      const panoBtn = document.getElementById("panoramaNavBtn");
+      if (panoBtn) panoBtn.classList.toggle("active", state.pageMode === "panorama");
       syncStateToURL();
     }
     function openHomePage() { state.pageMode = "home"; closeSearchSuggestions(); closeHomeSuggestions(); applyPageMode(); }
@@ -4101,6 +4188,9 @@
         if (macroState.period && macroState.period !== "all") p.set("mper", macroState.period);
         if (macroState.freq && macroState.freq !== "annual") p.set("mfreq", macroState.freq);
         if (macroState.selectedId) p.set("mind", macroState.selectedId);
+      } else if (state.pageMode === "panorama") {
+        p.set("mode", "panorama");
+        if (typeof panoState !== "undefined" && panoState.mode !== "2d") p.set("pmode", panoState.mode);
       } else if (state.pageMode === "workspace") {
         if (state.topicFilter !== "15th") p.set("topic", state.topicFilter);
         if (state.frameworkFilter !== "all") p.set("fw", state.frameworkFilter);
@@ -5037,6 +5127,8 @@
       if (p.get("mper")) macroState.period = p.get("mper");
       if (p.get("mfreq") === "quarterly" || p.get("mfreq") === "annual") macroState.freq = p.get("mfreq");
       openMacroPage(p.get("mtab") || "trend");
+    } else if (p.get("mode") === "panorama") {
+      openPanoramaPage(p.get("pmode") || "2d");
     } else if (["mode", "topic", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
       const initDocId = p.get("doc") ? Number(p.get("doc")) : undefined;
       const initTopic = p.get("topic") || (initDocId && docById[initDocId] ? docById[initDocId].topic_id : "15th");
