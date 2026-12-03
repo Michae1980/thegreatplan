@@ -548,6 +548,10 @@
     .pano-mode-btn { border: none; background: transparent; color: var(--ink-secondary); padding: 5px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.14s ease; }
     .pano-mode-btn:hover { color: var(--primary); background: rgba(255,255,255,0.65); }
     .pano-mode-btn.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+    .pano-preset-group { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 8px; background: #e2e8f0; border: 1px solid var(--border-strong); }
+    .pano-preset-btn { border: none; background: transparent; color: var(--ink-secondary); padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.14s ease; }
+    .pano-preset-btn:hover { color: var(--primary); background: rgba(255,255,255,0.65); }
+    .pano-preset-btn.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
     .pano-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .pano-controls select, .pano-controls input { border: 1px solid var(--border-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 12px; padding: 4px 8px; outline: none; }
     .pano-controls input { width: 150px; }
@@ -844,7 +848,7 @@
 
         <div class="device-controls">
           <button class="toggle-btn" onclick="openHomePage()" title="返回概览主页">🏠 主页</button>
-          <button class="toggle-btn" id="panoramaNavBtn" onclick="togglePanoramaPage()" title="进入独立规划发布图景展示台（2D长卷 / 2.5D沙盘 / 3D星图）">🌌 发布图景</button>
+          <button class="toggle-btn" id="panoramaNavBtn" onclick="togglePanoramaPage()" title="进入独立规划发布图景展示台（无限长卷 / 规划星图）">🌌 发布图景</button>
           <button class="toggle-btn" id="indicatorsNavBtn" onclick="toggleIndicatorsPage()" title="进入独立量化指标对标与分解分析区">📊 量化指标</button>
           <button class="toggle-btn" id="macroNavBtn" onclick="toggleMacroPage()" title="进入独立宏观经济年度统计与规划对标区">📉 宏观统计</button>
           <button class="toggle-btn mobile-or-tablet-only" id="filterToggleBtn">筛选</button>
@@ -1038,12 +1042,16 @@
 
     <section class="panorama-view" id="panoramaView" aria-label="规划发布图景展示台">
       <div class="pano-toolbar">
-        <div class="pano-mode-tabs" id="panoModeTabs" role="tablist" aria-label="切换展示空间方案">
-          <button type="button" class="pano-mode-btn active" data-pmode="2d" onclick="setPanoMode('2d')">📜 方案A · 2D 无限长卷</button>
-          <button type="button" class="pano-mode-btn" data-pmode="2.5d" onclick="setPanoMode('2.5d')">🏙 方案B · 2.5D 立体沙盘</button>
-          <button type="button" class="pano-mode-btn" data-pmode="3d" onclick="setPanoMode('3d')">🌌 方案C · 3D 时空星图</button>
+        <div class="pano-mode-tabs" id="panoModeTabs" role="tablist" aria-label="切换展示空间视图">
+          <button type="button" class="pano-mode-btn active" data-pmode="2d" onclick="setPanoMode('2d')">📜 无限长卷</button>
+          <button type="button" class="pano-mode-btn" data-pmode="3d" onclick="setPanoMode('3d')">🌌 规划星图</button>
         </div>
         <div class="pano-controls">
+          <div class="pano-preset-group" id="pano3dPresets" style="display:none" role="group" aria-label="规划星图视角预设">
+            <button type="button" class="pano-preset-btn" data-preset="top" onclick="animatePano3DPreset('top')" title="俯视椭圆银河星系（中央中枢 + 7大区域按2025 GDP由内向外排布）">🪐 俯视星系</button>
+            <button type="button" class="pano-preset-btn active" data-preset="oblique" onclick="animatePano3DPreset('oblique')" title="立体斜视银河盘面与9大产业层次">✨ 立体斜视</button>
+            <button type="button" class="pano-preset-btn" data-preset="side" onclick="animatePano3DPreset('side')" title="侧视展开9大产业类别（消除椭圆轨道景深）">📊 侧视产业</button>
+          </div>
           <select id="panoCycleSelect" onchange="setPanoCycle(this.value)" aria-label="筛选规划期次">
             <option value="15th">十五五·主线</option>
             <option value="14th">十四五·对照</option>
@@ -1052,11 +1060,10 @@
           <select id="panoDomainSelect" onchange="setPanoDomain(this.value)" aria-label="筛选领域">
             <option value="all">全部领域</option>
           </select>
-          <select id="panoScrollSelect" onchange="setPanoScrollBg(this.value)" aria-label="切换长卷背景画作" title="切换方案A背景画卷">
+          <select id="panoScrollSelect" onchange="setPanoScrollBg(this.value)" aria-label="切换长卷背景画作" title="切换无限长卷背景画卷">
             <option value="qianli">🎨 画卷：千里江山图</option>
             <option value="qingming">🎨 画卷：清明上河图</option>
           </select>
-          <button type="button" class="toggle-btn" id="panoLaneToggleBtn" onclick="togglePanoLaneBy()">纵轴：权威层级</button>
           <button type="button" class="toggle-btn active" id="panoUndatedBtn" onclick="togglePanoUndated()">含待核实日期</button>
           <input type="search" id="panoSearchInput" placeholder="高亮检索规划..." oninput="setPanoQuery(this.value)" />
           <button type="button" class="toggle-btn" onclick="resetPanoCamera()" title="重置视角到默认全景">⟲ 重置视角</button>
@@ -1074,7 +1081,7 @@
           <div class="pano-gesture-hint" id="panoGestureHint"></div>
         </div>
       </div>
-      <div class="pano-playback">
+      <div class="pano-playback" id="panoPlaybackBar">
         <button type="button" class="mini-btn primary" id="panoPlayBtn" onclick="togglePanoPlay()">▶ 演进回放</button>
         <button type="button" class="mini-btn" id="panoSpeedBtn" onclick="cyclePanoSpeed()" title="切换回放倍速">1x</button>
         <span class="pano-play-date" id="panoPlayDate"></span>

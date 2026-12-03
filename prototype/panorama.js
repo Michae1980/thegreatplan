@@ -1,8 +1,7 @@
 /* 「五年规划通」独立发布图景展示台引擎
- * 支持三种超大空间视图：
- *   1) 2d   - 无限长卷画卷（千里江山图/清明上河图背景 + 单画幅紧凑排布 + 层级强色标 + 极简标签 + 悬停详卡）
- *   2) 2.5d - 立体政策沙盘（等距投影建筑群 + 拔地而起生长动画 + 传导抛物线）
- *   3) 3d   - 时空星图走廊（纯离线3D透视引擎 + 360°轨道旋转 + 时间环 + 光束连线）
+ * 支持两种超大空间视图：
+ *   1) 2d - 无限长卷（千里江山图/清明上河图背景 + 单画幅紧凑排布 + 底部日期标尺 + 卷轴徐徐展开动画）
+ *   2) 3d - 规划星图（横向：椭圆银河系深空星图，中央扩容双环 + 7大地理区域按2025 GDP由内向外排布；纵向：9大产业类别无景深平滑展开）
  */
 (function () {
   "use strict";
@@ -25,16 +24,93 @@
     provincial_outline: { fill: "#059669", soft: "#ecfdf5", stroke: "#34d399", text: "#065f46", label: "省级纲要" },
     provincial_special: { fill: "#0891b2", soft: "#ecfeff", stroke: "#22d3ee", text: "#155e75", label: "省级专项" }
   };
-  const DOMAIN_COLORS = {
-    comprehensive: "#475569",
-    economy: "#d97706",
-    tech_edu: "#2563eb",
-    digital: "#0284c7",
-    livelihood: "#7c3aed",
-    ecology: "#16a34a",
-    region_urban: "#ea580c",
-    opening: "#059669",
-    security: "#e11d48"
+
+  const DOMAIN_ORDER = [
+    "comprehensive",
+    "economy",
+    "tech_edu",
+    "digital",
+    "livelihood",
+    "ecology",
+    "region_urban",
+    "opening",
+    "security"
+  ];
+  const DOMAIN_META = {
+    comprehensive: { label: "综合总纲", color: "#cbd5e1", glow: "rgba(203, 213, 225, 0.55)" },
+    economy:       { label: "经济产业", color: "#fbbf24", glow: "rgba(251, 191, 36, 0.55)" },
+    tech_edu:      { label: "科技教育", color: "#60a5fa", glow: "rgba(96, 165, 250, 0.55)" },
+    digital:       { label: "数字智能", color: "#22d3ee", glow: "rgba(34, 211, 238, 0.55)" },
+    livelihood:    { label: "民生人口", color: "#c084fc", glow: "rgba(192, 132, 252, 0.55)" },
+    ecology:       { label: "生态环境", color: "#4ade80", glow: "rgba(74, 222, 128, 0.55)" },
+    region_urban:  { label: "区域城乡", color: "#fb923c", glow: "rgba(251, 146, 60, 0.55)" },
+    opening:       { label: "开放合作", color: "#34d399", glow: "rgba(52, 211, 153, 0.55)" },
+    security:      { label: "安全治理", color: "#fb7185", glow: "rgba(251, 113, 133, 0.55)" }
+  };
+
+  // 2025年全国31省区市官方GDP排名（单位：万亿元）
+  const PROVINCE_GDP_2025 = [
+    { name: "广东", gdp: 14.58, macro: "south" },
+    { name: "江苏", gdp: 14.24, macro: "east" },
+    { name: "山东", gdp: 10.32, macro: "east" },
+    { name: "浙江", gdp: 9.45,  macro: "east" },
+    { name: "四川", gdp: 6.77,  macro: "southwest" },
+    { name: "河南", gdp: 6.66,  macro: "central" },
+    { name: "湖北", gdp: 6.27,  macro: "central" },
+    { name: "福建", gdp: 6.02,  macro: "east" },
+    { name: "上海", gdp: 5.67,  macro: "east" },
+    { name: "湖南", gdp: 5.53,  macro: "central" },
+    { name: "安徽", gdp: 5.30,  macro: "east" },
+    { name: "北京", gdp: 5.21,  macro: "north" },
+    { name: "河北", gdp: 4.93,  macro: "north" },
+    { name: "陕西", gdp: 3.66,  macro: "northwest" },
+    { name: "江西", gdp: 3.60,  macro: "east" },
+    { name: "重庆", gdp: 3.38,  macro: "southwest" },
+    { name: "辽宁", gdp: 3.32,  macro: "northeast" },
+    { name: "云南", gdp: 3.28,  macro: "southwest" },
+    { name: "广西", gdp: 2.97,  macro: "south" },
+    { name: "内蒙古", gdp: 2.67, macro: "north" },
+    { name: "山西", gdp: 2.55,  macro: "north" },
+    { name: "贵州", gdp: 2.36,  macro: "southwest" },
+    { name: "新疆", gdp: 2.15,  macro: "northwest" },
+    { name: "天津", gdp: 1.85,  macro: "north" },
+    { name: "黑龙江", gdp: 1.69, macro: "northeast" },
+    { name: "吉林", gdp: 1.50,  macro: "northeast" },
+    { name: "甘肃", gdp: 1.37,  macro: "northwest" },
+    { name: "海南", gdp: 0.81,  macro: "south" },
+    { name: "宁夏", gdp: 0.57,  macro: "northwest" },
+    { name: "青海", gdp: 0.41,  macro: "northwest" },
+    { name: "西藏", gdp: 0.30,  macro: "southwest" }
+  ];
+
+  const PROVINCE_INFO_MAP = Object.fromEntries(
+    PROVINCE_GDP_2025.map((p, idx) => [p.name, { ...p, rank: idx + 1 }])
+  );
+
+  // 银河系椭圆扁率（长轴 rx : 短轴 rz = 1 : 0.65，贴合真实椭圆星系盘面）
+  const GALAXY_ELLIPSE_RATIO = 0.65;
+
+  // 7大地理区域星环：严格按2025区域GDP总量由内向外排布，均衡信息密度
+  // 中央核心大幅扩容（rx=0/68 + 国家专项双椭圆环 rx=175/275），7大区域从 rx=385 向外延展至 rx=835
+  const MACRO_REGIONS = [
+    { id: "east",      name: "华东", gdp: 54.60, rx: 385, tint: "rgba(56, 189, 248, 1)",  labelAngle: -0.36, phaseOffset: 0.12 },
+    { id: "central",   name: "华中", gdp: 18.46, rx: 460, tint: "rgba(129, 140, 248, 1)", labelAngle: 0.42,  phaseOffset: 1.15 },
+    { id: "south",     name: "华南", gdp: 18.36, rx: 535, tint: "rgba(52, 211, 153, 1)",  labelAngle: -0.82, phaseOffset: 2.18 },
+    { id: "north",     name: "华北", gdp: 17.21, rx: 610, tint: "rgba(251, 191, 36, 1)",  labelAngle: 2.68,  phaseOffset: 3.30 },
+    { id: "southwest", name: "西南", gdp: 16.09, rx: 685, tint: "rgba(192, 132, 252, 1)", labelAngle: 1.98,  phaseOffset: 4.25 },
+    { id: "northwest", name: "西北", gdp: 8.16,  rx: 760, tint: "rgba(251, 146, 60, 1)",  labelAngle: -2.42, phaseOffset: 5.15 },
+    { id: "northeast", name: "东北", gdp: 6.51,  rx: 835, tint: "rgba(148, 163, 184, 1)", labelAngle: -1.32, phaseOffset: 0.68 }
+  ].map((r, idx) => ({
+    ...r,
+    rank: idx + 1,
+    rz: Math.round(r.rx * GALAXY_ELLIPSE_RATIO)
+  }));
+  const MACRO_REGION_MAP = Object.fromEntries(MACRO_REGIONS.map(r => [r.id, r]));
+
+  const PRESETS_3D = {
+    top:     { yaw: -0.18, pitch: 1.44, dist: 1680, panX: 0, panY: 0 },
+    oblique: { yaw: -0.26, pitch: 0.66, dist: 1580, panX: 0, panY: 22 },
+    side:    { yaw: -0.26, pitch: 0.0,  dist: 1260, panX: 30, panY: 0 }
   };
 
   const SCROLL_BACKDROPS = {
@@ -57,25 +133,23 @@
   };
 
   const panoState = {
-    mode: "2d",          // "2d" | "2.5d" | "3d"
+    mode: "2d",          // "2d" | "3d"
     scrollBg: "qianli",  // "qianli" | "qingming"
     cycle: "15th",       // "15th" | "14th" | "all"
-    laneBy: "level",     // "level" | "domain" (2.5d & 3d)
-    levelFilter: "all",  // interactive legend highlight/filter
+    levelFilter: "all",  // 2d: framework filter; 3d: domain filter
     domain: "all",
     showUndated: true,
     query: "",
     selectedId: null,
     hoveredId: null,
-    playProgress: 1.0,   // 0..1
+    playProgress: 1.0,   // 0..1 (2d playback)
     playing: false,
     playSpeed: 1,
     rafId: 0,
     lastFrameTs: 0,
-    // Camera per mode
     cam2d: { x: 0, y: 0, zoom: 0.92, initialized: false },
-    camIso: { x: 0, y: 0, zoom: 0.85, initialized: false },
-    cam3d: { yaw: -0.58, pitch: 0.34, dist: 1220, panX: 0, panY: 0, initialized: false }
+    cam3d: { yaw: -0.26, pitch: 0.66, dist: 1580, panX: 0, panY: 22, initialized: false },
+    camAnim: null
   };
   window.panoState = panoState;
 
@@ -85,6 +159,9 @@
     edges: [],
     lanes: [],
     months: [],
+    regionOrbits: [],
+    provClusters: [],
+    domainTiers: [],
     minTs: 0,
     maxTs: 1,
     datedCount: 0,
@@ -100,11 +177,36 @@
     worldH: 520
   };
 
-  let hitBoxes = []; // screen-space hit targets sorted front-to-back
+  let hitBoxes = [];
   let stars3d = null;
+  let galaxyDust = null;
+  let nebulaPuffs = null;
   let pointerState = { down: false, dragging: false, button: 0, shift: false, startX: 0, startY: 0, lastX: 0, lastY: 0 };
   let minimapDrag = false;
   let bound = false;
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function normalizeProvinceName(region) {
+    const s = String(region || "").trim();
+    if (!s || s === "全国" || s === "中央" || s === "国家") return "全国";
+    for (let i = 0; i < PROVINCE_GDP_2025.length; i++) {
+      const p = PROVINCE_GDP_2025[i].name;
+      if (s === p || s.startsWith(p)) return p;
+    }
+    return s.replace(/(?:省|市|壮族自治区|回族自治区|维吾尔自治区|自治区)$/, "");
+  }
 
   function ensureScrollImage(key) {
     const cfg = SCROLL_BACKDROPS[key] || SCROLL_BACKDROPS.qianli;
@@ -149,15 +251,19 @@
     return { ts: null, str: "待核实日期", tag: "待核实", undated: true };
   }
 
-  function getNodeColor(n) {
-    if (panoState.mode !== "2d" && panoState.laneBy === "domain") {
-      return DOMAIN_COLORS[n.doc.domain] || "#2563eb";
-    }
-    return (LEVEL_COLORS[n.doc.framework] || LEVEL_COLORS.national_special).fill;
-  }
-
   function getLevelMeta(fw) {
     return LEVEL_COLORS[fw] || LEVEL_COLORS.national_special;
+  }
+
+  function getDomainMeta(domId) {
+    return DOMAIN_META[domId] || DOMAIN_META.comprehensive;
+  }
+
+  function getNodeColor(n) {
+    if (panoState.mode === "3d") {
+      return getDomainMeta(n.doc.domain).color;
+    }
+    return getLevelMeta(n.doc.framework).fill;
   }
 
   function makeCompactLabel(doc) {
@@ -205,29 +311,30 @@
       if (panoState.cycle !== "all" && (d.cycle || d.topic_id) !== panoState.cycle) return false;
       if (panoState.domain !== "all" && d.domain !== panoState.domain) return false;
       const dt = resolveDocDate(d);
-      if (dt.undated && !panoState.showUndated) return false;
+      if (panoState.mode === "2d" && dt.undated && !panoState.showUndated) return false;
       return true;
     });
 
-    const lanes = (panoState.mode !== "2d" && panoState.laneBy === "domain")
-      ? (DATA.taxonomy.domains || []).map((dom, idx) => ({
-          id: dom.id,
-          label: dom.short || dom.label,
-          color: DOMAIN_COLORS[dom.id] || "#2563eb",
+    const lanes = panoState.mode === "3d"
+      ? DOMAIN_ORDER.map((did, idx) => ({
+          id: did,
+          label: getDomainMeta(did).label,
+          color: getDomainMeta(did).color,
           idx
         }))
       : LEVEL_ORDER.map((lid, idx) => ({
           id: lid,
-          label: (LEVEL_COLORS[lid] && LEVEL_COLORS[lid].label) || lid,
-          color: (LEVEL_COLORS[lid] && LEVEL_COLORS[lid].fill) || "#2563eb",
+          label: getLevelMeta(lid).label,
+          color: getLevelMeta(lid).fill,
           idx
         }));
-    const laneIdxById = Object.fromEntries(lanes.map((l, i) => [l.id, i]));
 
     const rawNodes = filtered.map(d => {
       const dt = resolveDocDate(d);
-      const laneKey = (panoState.mode !== "2d" && panoState.laneBy === "domain") ? d.domain : d.framework;
-      const laneIdx = laneIdxById[laneKey] !== undefined ? laneIdxById[laneKey] : 0;
+      const provName = normalizeProvinceName(d.region);
+      const pInfo = PROVINCE_INFO_MAP[provName] || null;
+      const macroObj = pInfo ? MACRO_REGION_MAP[pInfo.macro] : null;
+      const domIdx = Math.max(0, DOMAIN_ORDER.indexOf(d.domain));
       const matchesQ = !q || `${d.title} ${d.display_title || ""} ${d.doc_no || ""} ${d.issuer || ""} ${d.region || ""}`.toLowerCase().includes(q);
       const sups = supMap[d.id] || [];
       const compactLabel = makeCompactLabel(d);
@@ -242,18 +349,27 @@
         dateStr: dt.str,
         dateTag: dt.tag,
         undated: dt.undated,
-        laneIdx,
-        laneKey,
+        provName,
+        gdpRank: pInfo ? pInfo.rank : 0,
+        gdpVal: pInfo ? pInfo.gdp : null,
+        macroId: macroObj ? macroObj.id : "national",
+        macroName: macroObj ? macroObj.name : "全国中枢",
+        macroRank: macroObj ? macroObj.rank : 0,
+        macroGdp: macroObj ? macroObj.gdp : null,
+        domIdx,
         matchesQ,
         hasSup: sups.length > 0,
         supCount: sups.length,
         t: 0,
         x2d: 0, y2d: 0,
-        isoU: 0, isoV: 0, isoH: 30,
-        x3d: 0, y3d: 0, z3d: 0, r3d: 8
+        // 3D Star Map dual coordinates: Elliptical Galaxy (gx, gy, gz) <-> Side Industry (sideX, sy)
+        gx: 0, gy: 0, gz: 0,
+        sideX: 0, sy: 0,
+        r3d: 8
       };
     });
 
+    // ==================== 2D 无限长卷坐标 ====================
     const datedNodes = rawNodes.filter(n => !n.undated);
     const undatedNodes = rawNodes.filter(n => n.undated);
     let minTs = datedNodes.length ? Math.min(...datedNodes.map(n => n.ts)) : Date.UTC(2025, 9, 1);
@@ -267,7 +383,6 @@
     const axisMax = maxTs + padRight;
     const months = buildMonthTicks(axisMin, axisMax);
 
-    // 2D 紧凑单画幅长卷尺寸（彻底取消6条独立泳道，日期标尺统一置于长卷下方）
     const leftMargin = 78;
     const timelineW = Math.max(2300, Math.min(4400, months.length * 220));
     const undatedGap = undatedNodes.length ? 84 : 0;
@@ -279,7 +394,6 @@
     const bandBottom = 412;
     const worldH = 502;
 
-    // 1) 为所有有日期规划计算统一紧凑排布（不再硬分泳道，仅保留柔和层级纵序偏好 + 无重叠紧密填充）
     const trackCount = 12;
     const trackStep = (bandBottom - bandTop - 24) / (trackCount - 1);
     const trackYs = Array.from({ length: trackCount }, (_, i) => bandTop + 12 + i * trackStep);
@@ -299,7 +413,6 @@
       const rawX = leftMargin + n.t * timelineW;
       const halfW = n.pillW / 2;
       const pref = prefTrackByFw[n.doc.framework] !== undefined ? prefTrackByFw[n.doc.framework] : 5;
-      // 从偏好行向两侧交替搜索第一个不碰撞的轨道
       const order = [pref];
       for (let d = 1; d < trackCount; d++) {
         if (pref - d >= 0) order.push(pref - d);
@@ -317,7 +430,6 @@
       }
       let placedX = rawX;
       if (!foundFree) {
-        // 所有行在同日极度密集时，选右边界最靠左的行略微顺延
         let bestR = 0, bestRight = Infinity;
         for (let r = 0; r < trackCount; r++) {
           if (trackRight[r] < bestRight) { bestRight = trackRight[r]; bestR = r; }
@@ -330,7 +442,6 @@
       trackRight[chosen] = placedX + halfW;
     });
 
-    // 2) 待核实精确日期区：紧凑多列排布在同一画幅高度内
     const sortedUndated = undatedNodes.slice().sort((a, b) => a.doc.authority_rank - b.doc.authority_rank || a.id - b.id);
     const dockStartX = leftMargin + timelineW + undatedGap + 78;
     const maxPerCol = Math.max(1, Math.ceil(sortedUndated.length / Math.max(1, undatedCols)));
@@ -343,36 +454,150 @@
       n.y2d = bandTop + 18 + row * uStepY;
     });
 
-    // 3) 2.5D & 3D 坐标（保留原有立体沙盘与星图逻辑）
-    const byLane = Array.from({ length: lanes.length }, () => []);
-    rawNodes.forEach(n => byLane[n.laneIdx].push(n));
-    const maxArts = Math.max(12, ...rawNodes.map(n => n.doc.article_count || 0));
-    const laneCount = Math.max(1, lanes.length);
-    byLane.forEach((list, lIdx) => {
-      list.forEach((n, idxInLane) => {
-        const uNorm = n.undated ? (1.06 + (idxInLane % 4) * 0.045) : n.t;
-        const laneSpread = ((idxInLane % 3) - 1) * 0.24;
-        n.isoU = (uNorm - 0.5) * 26;
-        n.isoV = (lIdx - (laneCount - 1) / 2) * 2.55 + laneSpread;
-        const artFactor = Math.sqrt((n.doc.article_count || 2) / maxArts);
-        const degFactor = Math.min(1, (n.doc.total_degree || 1) / 25);
-        const authBonus = n.doc.framework === "central_advice" ? 36 : (n.doc.framework === "national_outline" ? 44 : 0);
-        n.isoH = Math.round(20 + artFactor * 52 + degFactor * 26 + authBonus);
+    // ==================== 3D 椭圆银河星图坐标 ====================
+    // A) 横向椭圆星系布局：扩容中央双环 + 7大地理区域按2025 GDP由内向外排布
+    const centralAdvice = [];
+    const nationalOutlines = [];
+    const nationalSpecials = [];
+    const byMacro = {};
 
-        n.z3d = (uNorm - 0.5) * 1240;
-        const altNorm = panoState.laneBy === "level"
-          ? (1 - lIdx / Math.max(1, laneCount - 1)) * 2 - 1
-          : ((lIdx % 3) - 1) * 0.6;
-        n.y3d = altNorm * 230 + ((idxInLane % 3) - 1) * 24;
-        const domIdx = (DATA.taxonomy.domains || []).findIndex(dm => dm.id === n.doc.domain);
-        const xSpread = panoState.laneBy === "level"
-          ? ((domIdx >= 0 ? domIdx : (idxInLane % 9)) - 4) * 72 + ((idxInLane % 5) - 2) * 18
-          : (lIdx - (laneCount - 1) / 2) * 95 + ((idxInLane % 4) - 1.5) * 22;
-        n.x3d = xSpread;
-        n.r3d = n.doc.framework === "central_advice" || n.doc.framework === "national_outline"
-          ? 14
-          : Math.max(6, Math.min(11.5, 6 + Math.sqrt(n.doc.total_degree || 1) * 1.1));
+    rawNodes.forEach(n => {
+      const fw = n.doc.framework;
+      if (n.macroId === "national") {
+        if (fw === "central_advice") centralAdvice.push(n);
+        else if (fw === "national_outline") nationalOutlines.push(n);
+        else nationalSpecials.push(n);
+      } else {
+        (byMacro[n.macroId] = byMacro[n.macroId] || []).push(n);
+      }
+    });
+
+    // 1. 银心核球：中央建议在原点，国家纲要在近核椭圆轨 (rx=68, rz=44)
+    centralAdvice.forEach((n, i) => {
+      const rx = centralAdvice.length > 1 ? 22 : 0;
+      const rz = rx * GALAXY_ELLIPSE_RATIO;
+      const ang = (i / Math.max(1, centralAdvice.length)) * Math.PI * 2;
+      n.gx = Math.cos(ang) * rx;
+      n.gz = Math.sin(ang) * rz;
+    });
+    nationalOutlines.forEach((n, i) => {
+      const rx = 68, rz = Math.round(rx * GALAXY_ELLIPSE_RATIO);
+      const ang = -Math.PI * 0.18 + (i / Math.max(1, nationalOutlines.length)) * Math.PI * 2;
+      n.gx = Math.cos(ang) * rx;
+      n.gz = Math.sin(ang) * rz;
+    });
+
+    // 2. 国家专项双扩容椭圆环 (rx=175 & rx=275)，彻底舒展39件中央专项文件
+    nationalSpecials.sort((a, b) => a.domIdx - b.domIdx || a.id - b.id);
+    const innerNatCount = Math.min(16, Math.round(nationalSpecials.length * 0.41));
+    nationalSpecials.forEach((n, i) => {
+      const isInner = i < innerNatCount;
+      const ringN = isInner ? innerNatCount : Math.max(1, nationalSpecials.length - innerNatCount);
+      const idxInRing = isInner ? i : (i - innerNatCount);
+      const rx = isInner ? 175 : 275;
+      const rz = Math.round(rx * GALAXY_ELLIPSE_RATIO);
+      // 略带椭圆弧长微调，使星点视觉间距更均匀
+      const ang = (idxInRing / ringN) * Math.PI * 2 + (isInner ? 0.14 : 0.34);
+      n.gx = Math.cos(ang) * rx;
+      n.gz = Math.sin(ang) * rz;
+    });
+
+    // 3. 7大区域椭圆星环（按2025区域GDP由内向外：华东 -> 华中 -> 华南 -> 华北 -> 西南 -> 西北 -> 东北）
+    // 同一区域内，按省份GDP顺序均匀铺开在整条椭圆轨道上，同一省份多规划形成相邻星团亮弧
+    const regionOrbits = [];
+    const provClusters = [];
+    MACRO_REGIONS.forEach(reg => {
+      const list = byMacro[reg.id] || [];
+      regionOrbits.push({ ...reg, count: list.length });
+      if (!list.length) return;
+
+      // 按省分组，并按省2025 GDP从高到低排序
+      const provMap = new Map();
+      list.forEach(n => {
+        if (!provMap.has(n.provName)) provMap.set(n.provName, []);
+        provMap.get(n.provName).push(n);
       });
+      const provEntries = [...provMap.entries()].sort((a, b) => {
+        const ra = (PROVINCE_INFO_MAP[a[0]] && PROVINCE_INFO_MAP[a[0]].rank) || 99;
+        const rb = (PROVINCE_INFO_MAP[b[0]] && PROVINCE_INFO_MAP[b[0]].rank) || 99;
+        return ra - rb;
+      });
+
+      // 为每个省按其规划件数分配椭圆弧段权重（保证单件省之间也有优雅间隙，多件省舒展不挤）
+      const totalWeight = provEntries.reduce((acc, [, arr]) => acc + arr.length + 0.85, 0);
+      let cursorAng = reg.phaseOffset;
+      provEntries.forEach(([pName, arr]) => {
+        arr.sort((a, b) => a.doc.authority_rank - b.doc.authority_rank || a.domIdx - b.domIdx || a.id - b.id);
+        const segSpan = ((arr.length + 0.85) / totalWeight) * Math.PI * 2;
+        const innerSpan = arr.length > 1
+          ? Math.min(segSpan * 0.72, (arr.length - 1) * Math.min(0.22, 62 / reg.rx))
+          : 0;
+        const centerAng = cursorAng + segSpan * 0.5;
+        const startAng = centerAng - innerSpan * 0.5;
+
+        arr.forEach((n, idx) => {
+          const ang = arr.length > 1 ? (startAng + (idx / (arr.length - 1)) * innerSpan) : centerAng;
+          n.gx = Math.cos(ang) * reg.rx;
+          n.gz = Math.sin(ang) * reg.rz;
+        });
+
+        provClusters.push({
+          macroId: reg.id,
+          provName: pName,
+          rx: reg.rx,
+          rz: reg.rz,
+          startAng,
+          endAng: startAng + innerSpan,
+          midAng: centerAng,
+          count: arr.length,
+          tint: reg.tint
+        });
+
+        cursorAng += segSpan;
+      });
+    });
+
+    // B) 纵向 9 大产业类别分层（消除横向椭圆轨道景深，侧视完全平铺在相机正交平面）
+    const byDomain = Array.from({ length: DOMAIN_ORDER.length }, () => []);
+    rawNodes.forEach(n => byDomain[n.domIdx].push(n));
+
+    const tierStepY = 70; // 9层 => +280 .. -280
+    const domainTiers = DOMAIN_ORDER.map((did, idx) => {
+      const list = byDomain[idx];
+      // 按全国(0) -> 区域GDP序 -> 省GDP排名从左到右排列
+      list.sort((a, b) => a.macroRank - b.macroRank || a.gdpRank - b.gdpRank || a.doc.authority_rank - b.doc.authority_rank || a.id - b.id);
+      const baseY = (4 - idx) * tierStepY;
+      const twoRows = list.length > 16;
+      const perRow = twoRows ? Math.ceil(list.length / 2) : list.length;
+      const maxSpanX = 880;
+      const stepX = perRow > 1 ? Math.min(54, maxSpanX / (perRow - 1)) : 0;
+
+      list.forEach((n, i) => {
+        const row = twoRows ? (i % 2) : 0;
+        const col = twoRows ? Math.floor(i / 2) : i;
+        const rowCount = twoRows ? Math.ceil((list.length - row) / 2) : list.length;
+        const rowSpan = (rowCount - 1) * stepX;
+        n.sideX = -rowSpan / 2 + col * stepX;
+        n.sy = baseY + (twoRows ? (row === 0 ? 13 : -13) : 0);
+        // 银河盘面轻微厚度（斜视呈现真实星系立体银盘，侧视丝滑展开至9层产业高度）
+        n.gy = (4 - idx) * 9;
+        // 权威层级决定星体星等大小
+        const fw = n.doc.framework;
+        if (fw === "central_advice") n.r3d = 15.0;
+        else if (fw === "national_outline") n.r3d = 12.8;
+        else if (fw === "provincial_outline") n.r3d = 8.4;
+        else if (fw === "national_special") n.r3d = 7.8;
+        else if (fw === "provincial_advice") n.r3d = 7.5;
+        else n.r3d = 6.8;
+      });
+
+      return {
+        id: did,
+        label: getDomainMeta(did).label,
+        color: getDomainMeta(did).color,
+        y: baseY,
+        count: list.length
+      };
     });
 
     const nodeById = Object.fromEntries(rawNodes.map(n => [n.id, n]));
@@ -384,6 +609,9 @@
       edges,
       lanes,
       months,
+      regionOrbits,
+      provClusters,
+      domainTiers,
       minTs: axisMin,
       maxTs: axisMax,
       datedCount: datedNodes.length,
@@ -407,6 +635,7 @@
   }
 
   function isNodeVisibleAtPlay(n) {
+    if (panoState.mode === "3d") return true;
     if (panoState.playProgress >= 0.999) return true;
     if (n.undated) return false;
     return n.t <= panoState.playProgress;
@@ -414,7 +643,7 @@
 
   function isNodeDimmedByLegend(n) {
     if (panoState.levelFilter === "all") return false;
-    if (panoState.mode !== "2d" && panoState.laneBy === "domain") {
+    if (panoState.mode === "3d") {
       return n.doc.domain !== panoState.levelFilter;
     }
     return n.doc.framework !== panoState.levelFilter;
@@ -447,7 +676,7 @@
     return str.length > maxLen ? str.slice(0, maxLen - 1) + "…" : str;
   }
 
-  // ==================== 方案 A: 2D 无限画卷长卷 ====================
+  // ==================== 视图 1: 无限长卷 ====================
   function drawScrollBackdrop(ctx, frameX, frameY, frameW, frameH) {
     const cfg = ensureScrollImage(panoState.scrollBg);
     ctx.save();
@@ -472,11 +701,9 @@
         x += tileW - 1;
         flip = !flip;
       }
-      // 柔和宣纸轻纱层，保留青绿山水/市井笔触的同时提升彩色规划节点对比度
       ctx.fillStyle = cfg.veil;
       ctx.fillRect(frameX, frameY, frameW, frameH);
     } else {
-      // 加载中或回退：青绿宣纸渐变
       const g = ctx.createLinearGradient(frameX, frameY, frameX, frameY + frameH);
       g.addColorStop(0, "#ede5d2");
       g.addColorStop(0.5, "#e2eadf");
@@ -486,7 +713,6 @@
     }
     ctx.restore();
 
-    // 古籍手卷上下装裱金边
     ctx.strokeStyle = "rgba(180, 138, 78, 0.7)";
     ctx.lineWidth = 2;
     roundRectPath(ctx, frameX, frameY, frameW, frameH, 8);
@@ -513,12 +739,10 @@
     const rollThick = isLeftCap ? 0 : Math.round(4 + Math.max(0, Math.min(1, remainingRatio)) * 16);
 
     ctx.save();
-    // 1) 投射到展台的立体阴影
     ctx.fillStyle = "rgba(56, 36, 16, 0.24)";
     roundRectPath(ctx, x + (isLeftCap ? -2 : 4), topY + 3, rodW + rollThick + 8, height + 2, 5);
     ctx.fill();
 
-    // 2) 未展开的卷纸层叠厚度（仅右侧活动卷轴在回放展开时显现，随进度变薄）
     if (!isLeftCap && rollThick > 3) {
       const paperG = ctx.createLinearGradient(x, topY, x + rollThick, topY);
       paperG.addColorStop(0, "#d7c7a3");
@@ -538,7 +762,6 @@
       }
     }
 
-    // 3) 紫檀/红木卷轴主杆
     const rodX = isLeftCap ? (x - rodW + 2) : (x + rollThick - 2);
     const woodG = ctx.createLinearGradient(rodX, topY, rodX + rodW, topY);
     woodG.addColorStop(0, "#3b2010");
@@ -550,7 +773,6 @@
     roundRectPath(ctx, rodX, topY - 4, rodW, height + 8, 4);
     ctx.fill();
 
-    // 4) 上下温润玉轴头
     const capW = rodW + 4;
     const capX = rodX - 2;
     const jadeG = ctx.createLinearGradient(capX, topY, capX + capW, topY);
@@ -570,7 +792,6 @@
     roundRectPath(ctx, capX, topY + height + 2, capW, capH, 4);
     ctx.stroke();
 
-    // 5) 展开过程中的实时朱砂日期印章（紧跟在卷轴下方）
     if (dateLabel) {
       ctx.font = "700 11.5px -apple-system,PingFang SC,sans-serif";
       const tw = ctx.measureText(dateLabel).width + 16;
@@ -591,7 +812,6 @@
   function draw2D(ctx, W, H) {
     const cam = panoState.cam2d;
     if (!cam.initialized) {
-      // 默认固定在左上角，纵向一屏完整展示画卷 + 底部日期标尺
       const fitY = (H - 68) / model.worldH;
       const fitZ = Math.max(0.62, Math.min(1.16, fitY));
       cam.zoom = fitZ;
@@ -601,7 +821,6 @@
     }
     clampCam2D(W, H);
 
-    // 展厅温润古绢底色
     const stageBg = ctx.createLinearGradient(0, 0, 0, H);
     stageBg.addColorStop(0, "#ede6d6");
     stageBg.addColorStop(1, "#e5dcc8");
@@ -624,10 +843,8 @@
       ? Math.max(scrollX + 26, Math.min(scrollX + scrollW, leftMargin + panoState.playProgress * timelineW + 26))
       : (scrollX + scrollW);
 
-    // 左侧固定卷首轴（始终锚定在画卷最左端）
     drawScrollRoller(ctx, scrollX, scrollY, scrollH, 0, true, null);
 
-    // 剪裁区域：演进回放时仅展开至 unrollX，形成真实的卷轴徐徐展开效果
     ctx.save();
     if (isUnrolling) {
       ctx.beginPath();
@@ -635,10 +852,8 @@
       ctx.clip();
     }
 
-    // 1) 渲染《千里江山图》或《清明上河图》画卷底图
     drawScrollBackdrop(ctx, scrollX, scrollY, scrollW, scrollH);
 
-    // 2) 待核实精确日期区（仅当存在无日期规划时渲染）
     if (undatedW > 0) {
       const dx = leftMargin + timelineW + undatedGap - 10;
       roundRectPath(ctx, dx, bandTop - 8, undatedW + 14, (bandBottom - bandTop) + 14, 8);
@@ -654,7 +869,6 @@
       ctx.fillText(`⏳ 待核实日期（${model.undatedCount}件）`, dx + 10, scrollBottom + 24);
     }
 
-    // 3) 画卷内部极淡月份经线 + 长卷下方统一日期标尺与月度件数
     const rulerY = scrollBottom + 10;
     ctx.strokeStyle = "rgba(160, 120, 62, 0.55)";
     ctx.lineWidth = 1.2 / cam.zoom;
@@ -674,7 +888,6 @@
 
     months.forEach(m => {
       const mx = leftMargin + ((m.ts - model.minTs) / (model.maxTs - model.minTs)) * timelineW;
-      // 画卷内极淡垂直经线
       ctx.strokeStyle = m.yearStart ? "rgba(180, 83, 9, 0.32)" : "rgba(71, 85, 105, 0.18)";
       ctx.lineWidth = (m.yearStart ? 1.4 : 0.8) / cam.zoom;
       ctx.beginPath();
@@ -682,7 +895,6 @@
       ctx.lineTo(mx, rulerY + 5);
       ctx.stroke();
 
-      // 长卷下方日期印章标牌
       const lbl = m.label;
       const fs = Math.max(10.5, Math.min(13, 11.2 / cam.zoom));
       ctx.font = `${m.yearStart ? "700" : "600"} ${fs}px -apple-system,PingFang SC,sans-serif`;
@@ -697,7 +909,6 @@
       ctx.fillStyle = m.yearStart ? "#fffbeb" : "#334155";
       ctx.fillText(lbl, mx + 3, boxY + fs + 1.5);
 
-      // 日期下方紧跟月度件数微条
       const cnt = monthCounts[m.label] || 0;
       if (cnt > 0) {
         const barW = Math.max(16, (cnt / maxMC) * 44);
@@ -711,7 +922,6 @@
       }
     });
 
-    // 4) 政策传导弧线（聚焦或悬停时高亮，平时保持画面极致干净）
     const nb = getSelectedNeighborhood();
     const activeFocusId = panoState.selectedId || panoState.hoveredId;
     if (activeFocusId) {
@@ -733,7 +943,6 @@
       });
     }
 
-    // 5) 极简规划节点（强层级色标 + 精简短标题，卷轴扫过时柔和淡入）
     hitBoxes = [];
     const zoom = cam.zoom;
     const drawOrder = model.nodes.filter(isNodeVisibleAtPlay).sort((a, b) => {
@@ -820,9 +1029,8 @@
       ctx.globalAlpha = 1;
     });
 
-    ctx.restore(); // 结束卷轴展开剪裁
+    ctx.restore();
 
-    // 6) 右侧卷轴木轴（回放时随 playProgress 向右徐徐展开，全览时停驻卷尾）
     const curDateBadge = isUnrolling
       ? formatTs(model.minTs + panoState.playProgress * (model.maxTs - model.minTs))
       : null;
@@ -870,214 +1078,68 @@
     mctx.strokeRect(vx, vy, vw, vh);
   }
 
-  // ==================== 方案 B: 2.5D 等距立体沙盘 ====================
-  function isoProject(u, v, z, cam, W, H) {
-    const tileW = 46 * cam.zoom;
-    const tileH = 24 * cam.zoom;
-    const sx = W * 0.5 + cam.x + (u - v * 1.15) * tileW;
-    const sy = H * 0.56 + cam.y + (u * 0.42 + v * 1.15) * tileH - z * cam.zoom;
-    return { x: sx, y: sy };
-  }
+  // ==================== 视图 2: 深空椭圆银河星图（中央扩容 + 7大区域 × 9大产业平滑形变） ====================
+  function ensureStars3D() {
+    if (stars3d && galaxyDust && nebulaPuffs) return;
+    stars3d = [];
+    galaxyDust = [];
+    nebulaPuffs = [];
+    let seed = 7919;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
-  function shadeHex(hex, factor) {
-    const h = hex.replace("#", "");
-    const r = Math.min(255, Math.max(0, Math.round(parseInt(h.slice(0, 2), 16) * factor)));
-    const g = Math.min(255, Math.max(0, Math.round(parseInt(h.slice(2, 4), 16) * factor)));
-    const b = Math.min(255, Math.max(0, Math.round(parseInt(h.slice(4, 6), 16) * factor)));
-    return `rgb(${r},${g},${b})`;
-  }
-
-  function draw25D(ctx, W, H) {
-    const cam = panoState.camIso;
-    if (!cam.initialized) {
-      cam.zoom = Math.max(0.55, Math.min(0.95, W / 1450));
-      cam.x = 0;
-      cam.y = 20;
-      cam.initialized = true;
-    }
-
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0b1220");
-    bg.addColorStop(1, "#17253d");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
-
-    const laneCount = model.lanes.length;
-    const vMin = -(laneCount - 1) * 1.35 - 1.4;
-    const vMax = (laneCount - 1) * 1.35 + 1.4;
-    const uMin = -14.2, uMax = 16.5;
-
-    const c1 = isoProject(uMin, vMin, 0, cam, W, H);
-    const c2 = isoProject(uMax, vMin, 0, cam, W, H);
-    const c3 = isoProject(uMax, vMax, 0, cam, W, H);
-    const c4 = isoProject(uMin, vMax, 0, cam, W, H);
-    ctx.beginPath();
-    ctx.moveTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y); ctx.lineTo(c4.x, c4.y);
-    ctx.closePath();
-    ctx.fillStyle = "rgba(30, 41, 59, 0.72)";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    model.lanes.forEach((ln, idx) => {
-      const v = (idx - (laneCount - 1) / 2) * 2.55;
-      const pA = isoProject(uMin, v, 0, cam, W, H);
-      const pB = isoProject(uMax, v, 0, cam, W, H);
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
-
-      ctx.fillStyle = ln.color;
-      ctx.beginPath(); ctx.arc(pA.x - 14, pA.y, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "600 11.5px -apple-system,PingFang SC,sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText(ln.label, pA.x - 22, pA.y + 4);
-      ctx.textAlign = "left";
-    });
-
-    model.months.forEach((m, i) => {
-      const t = (m.ts - model.minTs) / (model.maxTs - model.minTs);
-      const u = (t - 0.5) * 26;
-      const pA = isoProject(u, vMin, 0, cam, W, H);
-      const pB = isoProject(u, vMax, 0, cam, W, H);
-      ctx.strokeStyle = m.yearStart ? "rgba(96, 165, 250, 0.4)" : "rgba(148, 163, 184, 0.14)";
-      ctx.lineWidth = m.yearStart ? 1.5 : 1;
-      ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
-      if (i % (model.months.length > 14 ? 2 : 1) === 0 || m.yearStart) {
-        ctx.fillStyle = m.yearStart ? "#93c5fd" : "#94a3b8";
-        ctx.font = `${m.yearStart ? "700" : "500"} 11px -apple-system,PingFang SC,sans-serif`;
-        ctx.fillText(m.label, pB.x - 16, pB.y + 16);
-      }
-    });
-
-    const nb = getSelectedNeighborhood();
-    const sorted = model.nodes
-      .filter(isNodeVisibleAtPlay)
-      .slice()
-      .sort((a, b) => (a.isoU * 0.42 + a.isoV * 1.15) - (b.isoU * 0.42 + b.isoV * 1.15));
-
-    hitBoxes = [];
-    const bw = 13 * cam.zoom;
-    const bh = 7.5 * cam.zoom;
-    const labelRects = [];
-
-    sorted.forEach(n => {
-      const isSel = n.id === panoState.selectedId;
-      const isHov = n.id === panoState.hoveredId;
-      const isNeighbor = nb && (nb.up.has(n.id) || nb.down.has(n.id));
-      const dimmed = (!n.matchesQ) || isNodeDimmedByLegend(n) || (nb && !isSel && !isNeighbor);
-      let grow = 1;
-      if (panoState.playProgress < 0.999 && !n.undated) {
-        grow = Math.max(0.08, Math.min(1, (panoState.playProgress - n.t) / 0.06));
-      }
-      const h = n.isoH * grow;
-      const col = getNodeColor(n);
-      const base = isoProject(n.isoU, n.isoV, 0, cam, W, H);
-      const top = isoProject(n.isoU, n.isoV, h, cam, W, H);
-
-      ctx.globalAlpha = dimmed ? 0.18 : 1;
-
-      if (isSel || isHov || n.doc.authority_rank <= 2) {
-        ctx.beginPath();
-        ctx.ellipse(base.x, base.y, bw * 1.45, bh * 1.45, 0, 0, Math.PI * 2);
-        ctx.fillStyle = isSel ? "rgba(250, 204, 21, 0.35)" : "rgba(96, 165, 250, 0.22)";
-        ctx.fill();
-      }
-
-      ctx.beginPath();
-      ctx.moveTo(top.x - bw, top.y);
-      ctx.lineTo(top.x, top.y + bh);
-      ctx.lineTo(base.x, base.y + bh);
-      ctx.lineTo(base.x - bw, base.y);
-      ctx.closePath();
-      ctx.fillStyle = shadeHex(col, 0.68);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(top.x + bw, top.y);
-      ctx.lineTo(top.x, top.y + bh);
-      ctx.lineTo(base.x, base.y + bh);
-      ctx.lineTo(base.x + bw, base.y);
-      ctx.closePath();
-      ctx.fillStyle = shadeHex(col, 0.88);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(top.x, top.y - bh);
-      ctx.lineTo(top.x + bw, top.y);
-      ctx.lineTo(top.x, top.y + bh);
-      ctx.lineTo(top.x - bw, top.y);
-      ctx.closePath();
-      ctx.fillStyle = isSel ? "#fde047" : shadeHex(col, 1.18);
-      ctx.fill();
-      ctx.strokeStyle = isSel || isHov ? "#ffffff" : "rgba(255,255,255,0.35)";
-      ctx.lineWidth = isSel || isHov ? 1.8 : 0.8;
-      ctx.stroke();
-
-      hitBoxes.push({ id: n.id, x: top.x - bw - 3, y: top.y - bh - 3, w: (bw + 3) * 2, h: (base.y - top.y) + bh * 2 + 6 });
-
-      const mustLabel = isSel || isHov || isNeighbor || n.doc.authority_rank <= 2;
-      if (mustLabel || (cam.zoom >= 0.82 && !dimmed)) {
-        const lbl = truncText(n.shortTitle, 11);
-        const lw = lbl.length * 11 + 14;
-        const lx = top.x - lw / 2, ly = top.y - bh - 22;
-        const collides = !mustLabel && labelRects.some(r => !(lx + lw < r.x || lx > r.x + r.w || ly + 18 < r.y || ly > r.y + r.h));
-        if (!collides) {
-          labelRects.push({ x: lx, y: ly, w: lw, h: 18 });
-          roundRectPath(ctx, lx, ly, lw, 18, 5);
-          ctx.fillStyle = isSel ? "rgba(37, 99, 235, 0.94)" : "rgba(15, 23, 42, 0.82)";
-          ctx.fill();
-          ctx.strokeStyle = isSel ? "#93c5fd" : "rgba(148,163,184,0.35)";
-          ctx.lineWidth = 1;
-          ctx.stroke();
-          ctx.fillStyle = "#f8fafc";
-          ctx.font = `${isSel ? "700" : "500"} 10.5px -apple-system,PingFang SC,sans-serif`;
-          ctx.textAlign = "center";
-          ctx.fillText(lbl, top.x, ly + 13);
-          ctx.textAlign = "left";
-        }
-      }
-      ctx.globalAlpha = 1;
-    });
-
-    const focusId = panoState.selectedId || panoState.hoveredId;
-    if (focusId && model.nodeById[focusId]) {
-      model.edges.forEach(e => {
-        if (e.from_doc_id !== focusId && e.to_doc_id !== focusId) return;
-        const fn = model.nodeById[e.from_doc_id], tn = model.nodeById[e.to_doc_id];
-        if (!fn || !tn || !isNodeVisibleAtPlay(fn) || !isNodeVisibleAtPlay(tn)) return;
-        const p1 = isoProject(fn.isoU, fn.isoV, fn.isoH + 4, cam, W, H);
-        const p2 = isoProject(tn.isoU, tn.isoV, tn.isoH + 4, cam, W, H);
-        const mx = (p1.x + p2.x) / 2;
-        const my = Math.min(p1.y, p2.y) - Math.max(36, Math.hypot(p2.x - p1.x, p2.y - p1.y) * 0.22);
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.quadraticCurveTo(mx, my, p2.x, p2.y);
-        ctx.strokeStyle = e.tier === "L1" ? "#34d399" : (e.tier === "L2" ? "#60a5fa" : "#fbbf24");
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
+    // 1) 深空恒星背景（不同色温：蓝白、暖金、淡紫、银白）
+    const starTints = [
+      [226, 232, 240],
+      [191, 219, 254],
+      [254, 243, 199],
+      [233, 213, 255],
+      [186, 230, 253]
+    ];
+    for (let i = 0; i < 320; i++) {
+      const tint = starTints[i % starTints.length];
+      stars3d.push({
+        x: (rnd() - 0.5) * 4200,
+        y: (rnd() - 0.5) * 2600,
+        z: (rnd() - 0.5) * 4200,
+        r: 0.45 + Math.pow(rnd(), 2.2) * 1.9,
+        a: 0.22 + rnd() * 0.65,
+        rgb: tint,
+        sparkle: i % 19 === 0
       });
     }
 
-    const mm = document.getElementById("panoMinimap");
-    if (mm) mm.style.display = "none";
-  }
+    // 2) 四条椭圆对数旋臂星尘（完全匹配 GALAXY_ELLIPSE_RATIO = 0.65）
+    for (let i = 0; i < 520; i++) {
+      const arm = i % 4;
+      const frac = Math.pow(rnd(), 0.78);
+      const rad = 55 + frac * 845;
+      const spread = (rnd() - 0.5) * (0.48 + frac * 0.42);
+      const twist = frac * 3.35 + (arm * Math.PI) / 2 + spread;
+      const ySpread = (1 - frac * 0.55) * 34;
+      galaxyDust.push({
+        x: Math.cos(twist) * rad,
+        y: (rnd() - 0.5) * ySpread,
+        z: Math.sin(twist) * rad * GALAXY_ELLIPSE_RATIO,
+        r: 0.55 + Math.pow(rnd(), 1.8) * 1.85,
+        a: (0.36 - frac * 0.22) * (0.55 + rnd() * 0.65),
+        zone: frac < 0.28 ? 0 : (frac < 0.62 ? 1 : 2) // 0=金核 1=青蓝旋臂 2=紫蓝外缘
+      });
+    }
 
-  // ==================== 方案 C: 3D 时空星图走廊 ====================
-  function ensureStars3D() {
-    if (stars3d) return;
-    stars3d = [];
-    let seed = 4219;
-    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    for (let i = 0; i < 160; i++) {
-      stars3d.push({
-        x: (rnd() - 0.5) * 2600,
-        y: (rnd() - 0.5) * 1600,
-        z: (rnd() - 0.5) * 2600,
-        r: 0.6 + rnd() * 1.4,
-        a: 0.25 + rnd() * 0.55
+    // 3) 银河旋臂柔光星云团（赋予真实深空星云的层次感与氛围）
+    for (let i = 0; i < 36; i++) {
+      const arm = i % 4;
+      const frac = 0.14 + (Math.floor(i / 4) / 9) * 0.78;
+      const rad = frac * 820;
+      const twist = frac * 3.35 + (arm * Math.PI) / 2;
+      nebulaPuffs.push({
+        x: Math.cos(twist) * rad,
+        y: (rnd() - 0.5) * 18,
+        z: Math.sin(twist) * rad * GALAXY_ELLIPSE_RATIO,
+        radius: 120 + rnd() * 140,
+        tint: frac < 0.34
+          ? "rgba(251, 191, 36, 0.065)"
+          : (arm % 2 === 0 ? "rgba(56, 189, 248, 0.055)" : "rgba(139, 92, 246, 0.055)")
       });
     }
   }
@@ -1089,8 +1151,8 @@
     const z1 = x * sy + z * cy;
     const y2 = y * cp - z1 * sp;
     const z2 = y * sp + z1 * cp + cam.dist;
-    if (z2 < 60) return null;
-    const fov = Math.min(W, H) * 0.92;
+    if (z2 < 80) return null;
+    const fov = Math.min(W, H) * 0.96;
     const scale = fov / z2;
     return {
       x: W * 0.5 + cam.panX + x1 * scale,
@@ -1100,76 +1162,313 @@
     };
   }
 
+  function drawStarFlare(ctx, x, y, len, color, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const gH = ctx.createLinearGradient(x - len, y, x + len, y);
+    gH.addColorStop(0, "rgba(255,255,255,0)");
+    gH.addColorStop(0.5, color);
+    gH.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.strokeStyle = gH;
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(x - len, y);
+    ctx.lineTo(x + len, y);
+    ctx.stroke();
+
+    const gV = ctx.createLinearGradient(x, y - len * 0.85, x, y + len * 0.85);
+    gV.addColorStop(0, "rgba(255,255,255,0)");
+    gV.addColorStop(0.5, color);
+    gV.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.strokeStyle = gV;
+    ctx.beginPath();
+    ctx.moveTo(x, y - len * 0.85);
+    ctx.lineTo(x, y + len * 0.85);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function strokeEllipticalOrbit(ctx, rx, rz, cam, W, H, segs) {
+    ctx.beginPath();
+    let started = false;
+    for (let s = 0; s <= segs; s++) {
+      const ang = (s / segs) * Math.PI * 2;
+      const p = project3D(Math.cos(ang) * rx, 0, Math.sin(ang) * rz, cam, W, H);
+      if (!p) { started = false; continue; }
+      if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+
+  function updatePresetButtonsUI() {
+    const grp = document.getElementById("pano3dPresets");
+    if (!grp) return;
+    const p = Math.abs(panoState.cam3d.pitch);
+    const active = p >= 1.12 ? "top" : (p <= 0.24 ? "side" : "oblique");
+    grp.querySelectorAll(".pano-preset-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.preset === active);
+    });
+  }
+
   function draw3D(ctx, W, H) {
     ensureStars3D();
     const cam = panoState.cam3d;
     if (!cam.initialized) {
-      cam.yaw = -0.58; cam.pitch = 0.32; cam.dist = 1280; cam.panX = 0; cam.panY = 0;
+      cam.yaw = PRESETS_3D.oblique.yaw;
+      cam.pitch = PRESETS_3D.oblique.pitch;
+      cam.dist = PRESETS_3D.oblique.dist;
+      cam.panX = PRESETS_3D.oblique.panX;
+      cam.panY = PRESETS_3D.oblique.panY;
       cam.initialized = true;
     }
 
-    const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
-    bg.addColorStop(0, "#0f172a");
-    bg.addColorStop(0.55, "#070c1c");
-    bg.addColorStop(1, "#030612");
+    // 视角平滑形变系数：俯视(sideT=0) -> 斜视 -> 侧视(sideT=1)
+    const sideT = 1 - smoothstep(0.14, 0.96, Math.abs(cam.pitch));
+    const galaxyAlpha = 1 - smoothstep(0.12, 0.72, sideT);
+    const industryAlpha = smoothstep(0.28, 0.88, sideT);
+    const cy = Math.cos(cam.yaw);
+    const sy = Math.sin(cam.yaw);
+
+    // 1) 深邃宇宙背景 + 远景双色星云辉光
+    const bg = ctx.createRadialGradient(W * 0.5, H * 0.48, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+    bg.addColorStop(0, "#0b132b");
+    bg.addColorStop(0.42, "#050918");
+    bg.addColorStop(0.78, "#020510");
+    bg.addColorStop(1, "#010208");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
+    // 宇宙背景星云氛围（左上蓝青 + 右下紫金）
+    const neb1 = ctx.createRadialGradient(W * 0.24, H * 0.30, 10, W * 0.24, H * 0.30, W * 0.44);
+    neb1.addColorStop(0, "rgba(30, 64, 175, 0.14)");
+    neb1.addColorStop(0.55, "rgba(14, 116, 144, 0.05)");
+    neb1.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = neb1;
+    ctx.fillRect(0, 0, W, H);
+
+    const neb2 = ctx.createRadialGradient(W * 0.78, H * 0.68, 10, W * 0.78, H * 0.68, W * 0.46);
+    neb2.addColorStop(0, "rgba(109, 40, 217, 0.13)");
+    neb2.addColorStop(0.5, "rgba(180, 83, 9, 0.045)");
+    neb2.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = neb2;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2) 深空背景星海
     stars3d.forEach(st => {
       const p = project3D(st.x, st.y, st.z, cam, W, H);
-      if (!p || p.x < 0 || p.x > W || p.y < 0 || p.y > H) return;
-      ctx.fillStyle = `rgba(226, 232, 240, ${st.a})`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, st.r, 0, Math.PI * 2); ctx.fill();
-    });
-
-    const zStart = project3D(0, 0, -660, cam, W, H);
-    const zEnd = project3D(0, 0, 700, cam, W, H);
-    if (zStart && zEnd) {
-      ctx.strokeStyle = "rgba(96, 165, 250, 0.35)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(zStart.x, zStart.y); ctx.lineTo(zEnd.x, zEnd.y); ctx.stroke();
-    }
-
-    model.months.forEach((m, idx) => {
-      const t = (m.ts - model.minTs) / (model.maxTs - model.minTs);
-      const mz = (t - 0.5) * 1240;
-      const segs = 28;
-      const radX = 360, radY = 260;
+      if (!p || p.x < -4 || p.x > W + 4 || p.y < -4 || p.y > H + 4) return;
+      ctx.fillStyle = `rgba(${st.rgb[0]}, ${st.rgb[1]}, ${st.rgb[2]}, ${st.a})`;
       ctx.beginPath();
-      let started = false;
-      for (let s = 0; s <= segs; s++) {
-        const ang = (s / segs) * Math.PI * 2;
-        const p = project3D(Math.cos(ang) * radX, Math.sin(ang) * radY, mz, cam, W, H);
-        if (!p) { started = false; continue; }
-        if (!started) { ctx.moveTo(p.x, p.y); started = true; }
-        else ctx.lineTo(p.x, p.y);
+      ctx.arc(p.x, p.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (st.sparkle && st.r > 1.2) {
+        drawStarFlare(ctx, p.x, p.y, st.r * 4.5, `rgba(${st.rgb[0]}, ${st.rgb[1]}, ${st.rgb[2]}, 0.75)`, st.a * 0.65);
       }
-      ctx.strokeStyle = m.yearStart ? "rgba(96, 165, 250, 0.28)" : "rgba(148, 163, 184, 0.11)";
-      ctx.lineWidth = m.yearStart ? 1.4 : 0.8;
-      ctx.stroke();
-
-      if (idx % (model.months.length > 14 ? 2 : 1) === 0 || m.yearStart) {
-        const tp = project3D(-radX - 24, -radY * 0.72, mz, cam, W, H);
-        if (tp) {
-          ctx.fillStyle = m.yearStart ? "#93c5fd" : "rgba(148,163,184,0.75)";
-          ctx.font = `${m.yearStart ? "700" : "500"} 11px -apple-system,PingFang SC,sans-serif`;
-          ctx.fillText(m.label, tp.x, tp.y);
-        }
-      }
-    });
-
-    const nb = getSelectedNeighborhood();
-    const projected = [];
-    const projMap = {};
-    model.nodes.forEach(n => {
-      if (!isNodeVisibleAtPlay(n)) return;
-      const p = project3D(n.x3d, n.y3d, n.z3d, cam, W, H);
-      if (!p) return;
-      projected.push({ n, p });
-      projMap[n.id] = p;
     });
 
     const focusId = panoState.selectedId || panoState.hoveredId;
+    const focusNode = focusId ? model.nodeById[focusId] : null;
+    const focusMacroId = focusNode ? focusNode.macroId : null;
+
+    // 3) 椭圆银河系星云盘面、旋臂与7大区域椭圆轨道（随 galaxyAlpha 丝滑淡入淡出）
+    if (galaxyAlpha > 0.01) {
+      ctx.save();
+
+      // 3a. 银河旋臂柔光星云团（additive 叠加感）
+      ctx.globalCompositeOperation = "lighter";
+      nebulaPuffs.forEach(pf => {
+        const p = project3D(pf.x, pf.y, pf.z, cam, W, H);
+        if (!p || p.x < -200 || p.x > W + 200 || p.y < -200 || p.y > H + 200) return;
+        const rad = Math.max(24, pf.radius * p.scale);
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+        g.addColorStop(0, pf.tint);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.globalAlpha = galaxyAlpha;
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 3b. 银心核球宏大光晕（覆盖扩容后的中央核心区域）
+      const sunP = project3D(0, 0, 0, cam, W, H);
+      if (sunP) {
+        const bulgeR = Math.max(60, 290 * sunP.scale);
+        const bulgeG = ctx.createRadialGradient(sunP.x, sunP.y, 4, sunP.x, sunP.y, bulgeR);
+        bulgeG.addColorStop(0, `rgba(255, 250, 220, ${0.46 * galaxyAlpha})`);
+        bulgeG.addColorStop(0.18, `rgba(251, 191, 36, ${0.24 * galaxyAlpha})`);
+        bulgeG.addColorStop(0.46, `rgba(217, 119, 6, ${0.10 * galaxyAlpha})`);
+        bulgeG.addColorStop(0.76, `rgba(56, 189, 248, ${0.045 * galaxyAlpha})`);
+        bulgeG.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = bulgeG;
+        ctx.beginPath();
+        ctx.arc(sunP.x, sunP.y, bulgeR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+
+      // 3c. 四条椭圆旋臂星尘粒子
+      galaxyDust.forEach(d => {
+        const p = project3D(d.x, d.y, d.z, cam, W, H);
+        if (!p || p.x < -8 || p.x > W + 8 || p.y < -8 || p.y > H + 8) return;
+        const color = d.zone === 0
+          ? `rgba(254, 240, 170, ${d.a * galaxyAlpha})`
+          : (d.zone === 1
+            ? `rgba(147, 197, 253, ${d.a * galaxyAlpha})`
+            : `rgba(196, 181, 253, ${d.a * galaxyAlpha})`);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(0.6, d.r * p.scale * 1.15), 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 3d. 中央扩容椭圆星环（银心伴星环 rx=68 + 国家专项双扩容环 rx=175, 275）
+      const natFocus = focusMacroId === "national";
+      [
+        { rx: 68,  w: 1.2, alpha: natFocus ? 0.62 : 0.34, col: "253, 224, 71" },
+        { rx: 175, w: 1.0, alpha: natFocus ? 0.50 : 0.22, col: "251, 191, 36" },
+        { rx: 275, w: 1.1, alpha: natFocus ? 0.54 : 0.24, col: "96, 165, 250" }
+      ].forEach(ring => {
+        ctx.strokeStyle = `rgba(${ring.col}, ${ring.alpha * galaxyAlpha})`;
+        ctx.lineWidth = ring.w;
+        strokeEllipticalOrbit(ctx, ring.rx, Math.round(ring.rx * GALAXY_ELLIPSE_RATIO), cam, W, H, 72);
+      });
+
+      // 中央专项区标注
+      const natLblP = project3D(275 + 10, 0, -Math.round(275 * GALAXY_ELLIPSE_RATIO) * 0.25, cam, W, H);
+      if (natLblP && galaxyAlpha > 0.28) {
+        ctx.fillStyle = `rgba(253, 224, 71, ${0.78 * galaxyAlpha})`;
+        ctx.font = "600 10.5px -apple-system,PingFang SC,sans-serif";
+        ctx.fillText("✦ 全国中枢 · 国家专项双环", natLblP.x + 6, natLblP.y);
+      }
+
+      // 3e. 7大地理区域椭圆轨道（华东→华中→华南→华北→西南→西北→东北）
+      model.regionOrbits.forEach(reg => {
+        const isFocusReg = focusMacroId && focusMacroId === reg.id;
+        ctx.strokeStyle = isFocusReg
+          ? reg.tint.replace(", 1)", `, ${0.78 * galaxyAlpha})`)
+          : reg.tint.replace(", 1)", `, ${(reg.rank <= 3 ? 0.26 : 0.17) * galaxyAlpha})`);
+        ctx.lineWidth = isFocusReg ? 2.1 : (reg.rank <= 3 ? 1.15 : 0.9);
+        strokeEllipticalOrbit(ctx, reg.rx, reg.rz, cam, W, H, 84);
+
+        // 区域名称 + 2025 GDP 标牌（均匀错落排布在各椭圆轨道外缘）
+        const lx = Math.cos(reg.labelAngle) * (reg.rx + 12);
+        const lz = Math.sin(reg.labelAngle) * (reg.rz + 10);
+        const lp = project3D(lx, 0, lz, cam, W, H);
+        if (lp && lp.x > 12 && lp.x < W - 90 && lp.y > 18 && lp.y < H - 36) {
+          const txt = `${reg.name} · ${reg.gdp.toFixed(1)}万亿`;
+          ctx.font = `${isFocusReg ? "700" : "600"} ${isFocusReg ? 12 : 10.8}px -apple-system,PingFang SC,sans-serif`;
+          const tw = ctx.measureText(txt).width + 12;
+          const bx = lp.x - tw * 0.5, by = lp.y - 10;
+          roundRectPath(ctx, bx, by, tw, 19, 9.5);
+          ctx.fillStyle = isFocusReg
+            ? `rgba(15, 23, 42, ${0.88 * galaxyAlpha})`
+            : `rgba(8, 15, 34, ${0.68 * galaxyAlpha})`;
+          ctx.fill();
+          ctx.strokeStyle = reg.tint.replace(", 1)", `, ${(isFocusReg ? 0.85 : 0.36) * galaxyAlpha})`);
+          ctx.lineWidth = isFocusReg ? 1.3 : 0.8;
+          ctx.stroke();
+          ctx.fillStyle = isFocusReg
+            ? `rgba(255, 255, 255, ${0.98 * galaxyAlpha})`
+            : reg.tint.replace(", 1)", `, ${0.90 * galaxyAlpha})`);
+          ctx.fillText(txt, bx + 6, by + 13.5);
+        }
+      });
+
+      // 3f. 同一省份多规划的星弧微光连线
+      model.provClusters.forEach(cl => {
+        if (cl.count <= 1) return;
+        const isFoc = focusNode && focusNode.provName === cl.provName;
+        ctx.beginPath();
+        const segs = Math.max(8, cl.count * 4);
+        let aStart = false;
+        for (let s = 0; s <= segs; s++) {
+          const ang = lerp(cl.startAng - 0.025, cl.endAng + 0.025, s / segs);
+          const p = project3D(Math.cos(ang) * cl.rx, 0, Math.sin(ang) * cl.rz, cam, W, H);
+          if (!p) { aStart = false; continue; }
+          if (!aStart) { ctx.moveTo(p.x, p.y); aStart = true; }
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.strokeStyle = isFoc
+          ? `rgba(253, 224, 71, ${0.95 * galaxyAlpha})`
+          : cl.tint.replace(", 1)", `, ${0.42 * galaxyAlpha})`);
+        ctx.lineWidth = isFoc ? 3.0 : 1.9;
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    // 4) 侧视 9 大产业类别分层带（随 industryAlpha 丝滑淡入，完全平铺在相机正交平面）
+    if (industryAlpha > 0.01) {
+      ctx.save();
+      const bandHalfW = 490;
+      const pTopL = project3D(-bandHalfW * cy, 325, bandHalfW * sy, cam, W, H);
+      const pTopR = project3D(bandHalfW * cy, 325, -bandHalfW * sy, cam, W, H);
+      if (pTopL && pTopR) {
+        ctx.fillStyle = `rgba(148, 163, 184, ${0.78 * industryAlpha})`;
+        ctx.font = "600 11px -apple-system,PingFang SC,sans-serif";
+        ctx.fillText("◀ 全国中枢 · 华东 · 华中 · 华南 · 华北 · 西南 · 西北 · 东北（已消除椭圆轨道景深）▶", (pTopL.x + pTopR.x) / 2 - 225, Math.max(24, pTopL.y - 6));
+      }
+
+      model.domainTiers.forEach(tier => {
+        const pL = project3D(-bandHalfW * cy, tier.y, bandHalfW * sy, cam, W, H);
+        const pR = project3D(bandHalfW * cy, tier.y, -bandHalfW * sy, cam, W, H);
+        if (!pL || !pR) return;
+        const bandH = Math.max(28, 62 * pL.scale);
+        const isLegendAct = panoState.levelFilter === tier.id;
+
+        roundRectPath(ctx, pL.x - 16, pL.y - bandH / 2, (pR.x - pL.x) + 32, bandH, 8);
+        ctx.fillStyle = isLegendAct
+          ? `rgba(30, 41, 59, ${0.65 * industryAlpha})`
+          : `rgba(15, 23, 42, ${0.36 * industryAlpha})`;
+        ctx.fill();
+        ctx.strokeStyle = isLegendAct
+          ? tier.color
+          : `rgba(148, 163, 184, ${0.15 * industryAlpha})`;
+        ctx.globalAlpha = isLegendAct ? industryAlpha : 1;
+        ctx.lineWidth = isLegendAct ? 1.4 : 0.8;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        const tagX = Math.max(14, pL.x - 108);
+        ctx.beginPath();
+        ctx.arc(tagX + 6, pL.y, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = tier.color;
+        ctx.globalAlpha = industryAlpha;
+        ctx.fill();
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = "700 11.5px -apple-system,PingFang SC,sans-serif";
+        ctx.fillText(tier.label, tagX + 15, pL.y + 4);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "500 10.5px -apple-system,PingFang SC,sans-serif";
+        ctx.fillText(`${tier.count}`, tagX + 66, pL.y + 4);
+        ctx.globalAlpha = 1;
+      });
+      ctx.restore();
+    }
+
+    // 5) 动态插值计算每个规划星体的实时 3D 坐标并投影
+    const nb = getSelectedNeighborhood();
+    const projected = [];
+    const projMap = {};
+
+    model.nodes.forEach(n => {
+      const sideWorldX = n.sideX * cy;
+      const sideWorldZ = -n.sideX * sy;
+      const wx = lerp(n.gx, sideWorldX, sideT);
+      const wy = lerp(n.gy, n.sy, sideT);
+      const wz = lerp(n.gz, sideWorldZ, sideT);
+      const p = project3D(wx, wy, wz, cam, W, H);
+      if (!p) return;
+      projected.push({ n, p, wx, wy, wz });
+      projMap[n.id] = p;
+    });
+
+    // 6) 政策传导星光连线（聚焦/悬停高亮全部关联，平时仅以极柔和丝光呈现核心L1脉络）
     model.edges.forEach(e => {
       const p1 = projMap[e.from_doc_id], p2 = projMap[e.to_doc_id];
       if (!p1 || !p2) return;
@@ -1177,82 +1476,126 @@
       if (!isRel && e.tier !== "L1") return;
       ctx.beginPath();
       const mx = (p1.x + p2.x) / 2;
-      const my = (p1.y + p2.y) / 2 - (isRel ? 28 : 10);
+      const my = (p1.y + p2.y) / 2 - (isRel ? 28 : 8);
       ctx.moveTo(p1.x, p1.y);
       ctx.quadraticCurveTo(mx, my, p2.x, p2.y);
       if (isRel) {
         ctx.strokeStyle = e.tier === "L1" ? "#34d399" : (e.tier === "L2" ? "#60a5fa" : "#fbbf24");
-        ctx.lineWidth = 2.1;
-        ctx.globalAlpha = 0.9;
+        ctx.lineWidth = 2.0;
+        ctx.globalAlpha = 0.92;
       } else {
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
-        ctx.lineWidth = 0.9;
-        ctx.globalAlpha = 0.7;
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.11)";
+        ctx.lineWidth = 0.7;
+        ctx.globalAlpha = 0.45 * (1 - sideT * 0.7);
       }
       ctx.stroke();
       ctx.globalAlpha = 1;
     });
 
+    // 7) 按景深从远到近绘制恒星节点（星光辉晕 + 白炽星核 + 十字星芒）
     projected.sort((a, b) => b.p.depth - a.p.depth);
     hitBoxes = [];
     const labelRects = [];
 
     projected.forEach(({ n, p }) => {
-      const col = getNodeColor(n);
+      const dm = getDomainMeta(n.doc.domain);
+      const col = dm.color;
       const isSel = n.id === panoState.selectedId;
       const isHov = n.id === panoState.hoveredId;
+      const isSunCore = n.doc.framework === "central_advice" || n.doc.framework === "national_outline";
+      const isProvOutline = n.doc.framework === "provincial_outline";
       const isNeighbor = nb && (nb.up.has(n.id) || nb.down.has(n.id));
       const dimmed = (!n.matchesQ) || isNodeDimmedByLegend(n) || (nb && !isSel && !isNeighbor);
-      const r = Math.max(3.5, n.r3d * p.scale * 1.15);
+      const r = Math.max(3.6, n.r3d * p.scale * 1.15);
 
-      ctx.globalAlpha = dimmed ? 0.16 : 1;
+      ctx.globalAlpha = dimmed ? 0.14 : 1;
 
-      const baseP = project3D(n.x3d, -260, n.z3d, cam, W, H);
-      if (baseP && !dimmed) {
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
-        ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(baseP.x, baseP.y); ctx.stroke();
-      }
-
-      const haloR = r * (isSel ? 3.2 : (isHov ? 2.6 : 2.1));
-      const grad = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, haloR);
-      grad.addColorStop(0, isSel ? "#fef08a" : col);
-      grad.addColorStop(0.45, col);
+      // 柔和恒星光晕
+      const haloR = r * (isSel ? 3.8 : (isSunCore ? 3.6 : (isHov ? 3.2 : 2.5)));
+      const grad = ctx.createRadialGradient(p.x, p.y, r * 0.12, p.x, p.y, haloR);
+      grad.addColorStop(0, isSel ? "#ffffff" : (isSunCore ? "#fef9c3" : "#ffffff"));
+      grad.addColorStop(0.28, isSel ? "#fde047" : (isSunCore ? "#fbbf24" : col));
+      grad.addColorStop(0.62, isSunCore ? "rgba(245, 158, 11, 0.25)" : dm.glow.replace(/0\.\d+\)/, "0.18)"));
       grad.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
+      ctx.fill();
 
+      // 十字星芒（银心核心、省级纲要亮星、悬停与选中节点）
+      if (!dimmed && (isSunCore || isSel || isHov || (isProvOutline && p.scale > 0.62))) {
+        const flareLen = r * (isSunCore ? 3.6 : (isSel || isHov ? 3.2 : 2.0));
+        drawStarFlare(ctx, p.x, p.y, flareLen, isSunCore || isSel ? "#fef08a" : "#e2e8f0", isSunCore || isSel ? 0.92 : 0.45);
+      }
+
+      // 省级纲要与选中态精致星环
+      if (isProvOutline || isSel) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r + (isSel ? 3.0 : 2.0), 0, Math.PI * 2);
+        ctx.strokeStyle = isSel ? "#fef08a" : "rgba(248, 250, 252, 0.35)";
+        ctx.lineWidth = isSel ? 1.4 : 0.9;
+        ctx.stroke();
+      }
+
+      // 恒星核心（通透白炽中心 + 产业色外缘）
+      const coreG = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+      coreG.addColorStop(0, "#ffffff");
+      coreG.addColorStop(0.55, isSunCore ? "#fef08a" : "#f8fafc");
+      coreG.addColorStop(1, isSunCore ? "#f59e0b" : col);
       ctx.beginPath();
       ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = isSel ? "#fef08a" : "#ffffff";
+      ctx.fillStyle = coreG;
       ctx.fill();
-      ctx.strokeStyle = col;
-      ctx.lineWidth = Math.max(1.5, r * 0.35);
-      ctx.stroke();
 
       const hr = Math.max(10, r + 5);
       hitBoxes.push({ id: n.id, x: p.x - hr, y: p.y - hr, w: hr * 2, h: hr * 2 });
 
-      const mustLabel = isSel || isHov || isNeighbor || n.doc.authority_rank <= 2;
-      if (mustLabel || (!dimmed && p.scale > 0.62)) {
-        const lbl = truncText(n.shortTitle, 11);
-        const lw = lbl.length * 10.5 + 12;
-        const lx = p.x + r + 6, ly = p.y - 9;
-        const collides = !mustLabel && labelRects.some(rc => !(lx + lw < rc.x || lx > rc.x + rc.w || ly + 17 < rc.y || ly > rc.y + rc.h));
+      const mustLabel = isSel || isHov || isNeighbor || isSunCore;
+      const showMinorLabel = !dimmed && (
+        (sideT > 0.65 && p.scale > 0.56) ||
+        (sideT <= 0.65 && isProvOutline && p.scale > 0.50)
+      );
+      if (mustLabel || showMinorLabel) {
+        const lbl = truncText(n.compactLabel, 8);
+        const lw = lbl.length * 10.2 + 12;
+        const lx = p.x + r + 5, ly = p.y - 8;
+        const collides = !mustLabel && labelRects.some(rc => !(lx + lw < rc.x || lx > rc.x + rc.w || ly + 16 < rc.y || ly > rc.y + rc.h));
         if (!collides) {
-          labelRects.push({ x: lx, y: ly, w: lw, h: 17 });
+          labelRects.push({ x: lx, y: ly, w: lw, h: 16 });
           if (isSel || isHov) {
             roundRectPath(ctx, lx - 4, ly - 1, lw + 4, 18, 5);
-            ctx.fillStyle = isSel ? "rgba(37, 99, 235, 0.9)" : "rgba(15, 23, 42, 0.85)";
+            ctx.fillStyle = isSel ? "rgba(37, 99, 235, 0.92)" : "rgba(15, 23, 42, 0.88)";
             ctx.fill();
           }
-          ctx.fillStyle = isSel ? "#ffffff" : "#e2e8f0";
-          ctx.font = `${mustLabel ? "700" : "500"} 11px -apple-system,PingFang SC,sans-serif`;
+          ctx.fillStyle = isSel ? "#ffffff" : (isSunCore ? "#fef08a" : "#e2e8f0");
+          ctx.font = `${mustLabel ? "700" : "500"} 10.8px -apple-system,PingFang SC,sans-serif`;
           ctx.fillText(lbl, lx, ly + 12);
         }
       }
       ctx.globalAlpha = 1;
     });
+
+    // 右上角轻量视角状态标尺
+    if (!panoState.selectedId) {
+      const modeText = sideT < 0.18
+        ? "🪐 俯视银河 · 椭圆星系（中央双环 + 7大区域按GDP由内向外）"
+        : (sideT > 0.82
+          ? "📊 侧视产业 · 纵向 9 大产业类别分层（零轨道景深）"
+          : `✨ 立体斜视 · 俯仰过渡 ${Math.round(sideT * 100)}%（上下拖拽平滑切换）`);
+      ctx.font = "600 11.5px -apple-system,PingFang SC,sans-serif";
+      const tw = ctx.measureText(modeText).width + 20;
+      const bx = W - tw - 16, by = 14;
+      roundRectPath(ctx, bx, by, tw, 26, 8);
+      ctx.fillStyle = "rgba(8, 15, 34, 0.78)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillText(modeText, bx + 10, by + 17);
+    }
+
+    updatePresetButtonsUI();
 
     const mm = document.getElementById("panoMinimap");
     if (mm) mm.style.display = "none";
@@ -1279,7 +1622,6 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     if (panoState.mode === "2d") draw2D(ctx, W, H);
-    else if (panoState.mode === "2.5d") draw25D(ctx, W, H);
     else draw3D(ctx, W, H);
   }
 
@@ -1291,6 +1633,13 @@
     return null;
   }
 
+  function formatRegionGdpBadge(n) {
+    if (n.gdpRank > 0 && n.gdpVal !== null) {
+      return `<span style="font-size:10.5px;padding:1px 6px;border-radius:99px;background:#fffbeb;color:#92400e;border:1px solid #fde68a;font-weight:600;">${escapeHTML(n.macroName)} · 2025 GDP #${n.gdpRank} (${n.gdpVal.toFixed(2)}万亿)</span>`;
+    }
+    return `<span style="font-size:10.5px;padding:1px 6px;border-radius:99px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;font-weight:600;">银心中枢 · 全国核心</span>`;
+  }
+
   function renderTooltip(nodeId, clientX, clientY) {
     const tip = document.getElementById("panoTooltip");
     if (!tip) return;
@@ -1298,7 +1647,7 @@
     const n = model.nodeById[nodeId];
     const d = n.doc;
     const lv = getLevelMeta(d.framework);
-    const domLbl = (typeof DOMAIN_SHORT !== "undefined" && DOMAIN_SHORT[d.domain]) || d.domain || "";
+    const dm = getDomainMeta(d.domain);
     const nb = getSelectedNeighborhood(d.id);
     const upCnt = nb ? nb.up.size : 0;
     const dnCnt = nb ? nb.down.size : 0;
@@ -1313,8 +1662,10 @@
         <span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:${lv.soft};color:${lv.text};border:1px solid ${lv.stroke};">
           <span style="width:6px;height:6px;border-radius:50%;background:${lv.fill};"></span>${escapeHTML(lv.label)}
         </span>
-        ${domLbl ? `<span style="font-size:10.5px;padding:1px 6px;border-radius:99px;background:#f1f5f9;color:#334155;">${escapeHTML(domLbl)}</span>` : ""}
-        ${d.region ? `<span style="font-size:10.5px;color:#64748b;">${escapeHTML(d.region)}</span>` : ""}
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:1px 6px;border-radius:99px;background:#f1f5f9;color:#334155;font-weight:600;">
+          <span style="width:6px;height:6px;border-radius:50%;background:${dm.color};"></span>${escapeHTML(dm.label)}
+        </span>
+        ${panoState.mode === "3d" ? formatRegionGdpBadge(n) : (d.region ? `<span style="font-size:10.5px;color:#64748b;">${escapeHTML(d.region)}</span>` : "")}
         ${n.hasSup ? `<span style="font-size:10.5px;padding:1px 6px;border-radius:99px;background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-weight:600;">🖼 ${n.supCount}份图解/解读</span>` : ""}
       </div>
       <div style="font-weight:700;font-size:13px;color:#0f172a;line-height:1.42;margin-bottom:6px;">${escapeHTML(d.title)}</div>
@@ -1350,14 +1701,25 @@
     const upCnt = nb ? nb.up.size : 0;
     const dnCnt = nb ? nb.down.size : 0;
     const lvMeta = getLevelMeta(d.framework);
+    const dmMeta = getDomainMeta(d.domain);
+    const gdpLine = n.gdpRank > 0 && n.gdpVal !== null
+      ? `<div><strong>星系轨道：</strong>${escapeHTML(n.macroName)}星环（区域总GDP ${n.macroGdp.toFixed(2)}万亿）· ${escapeHTML(n.provName)} 2025 GDP #${n.gdpRank}（${n.gdpVal.toFixed(2)}万亿）</div>`
+      : `<div><strong>星系轨道：</strong>银心中枢 · 全国核心轨道</div>`;
+
     card.innerHTML = `
       <div class="pano-detail-head">
-        <span class="pill fw-badge-${escapeHTML(d.framework)}">${escapeHTML(lvMeta.label)}</span>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+          <span class="pill fw-badge-${escapeHTML(d.framework)}">${escapeHTML(lvMeta.label)}</span>
+          <span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:1px 7px;border-radius:99px;background:#f1f5f9;color:#334155;font-weight:600;">
+            <span style="width:6px;height:6px;border-radius:50%;background:${dmMeta.color};"></span>${escapeHTML(dmMeta.label)}
+          </span>
+        </div>
         <button type="button" class="mini-btn" onclick="panoClearSelection()">✕</button>
       </div>
       <h3 class="pano-detail-title">${escapeHTML(d.title)}</h3>
       <div class="pano-detail-meta">
         <div><strong>${escapeHTML(n.dateTag)}：</strong>${escapeHTML(n.dateStr)}</div>
+        ${panoState.mode === "3d" ? gdpLine : ""}
         <div><strong>发布机构：</strong>${escapeHTML(d.issuer || "—")}</div>
         <div><strong>文号：</strong>${escapeHTML(d.doc_no || "—")} · <strong>地区：</strong>${escapeHTML(d.region || "全国")}</div>
         <div><strong>体量与传导：</strong>${d.article_count} 章 · 上位依据 ${upCnt} 件 · 下位承接 ${dnCnt} 件</div>
@@ -1398,21 +1760,22 @@
       scrollSel.style.display = is2d ? "" : "none";
       scrollSel.value = panoState.scrollBg;
     }
-    const laneBtn = document.getElementById("panoLaneToggleBtn");
-    if (laneBtn) {
-      laneBtn.style.display = is2d ? "none" : "";
-      laneBtn.textContent = panoState.laneBy === "level" ? "纵轴：权威层级" : "纵轴：9大领域";
-    }
+    const presetsEl = document.getElementById("pano3dPresets");
+    if (presetsEl) presetsEl.style.display = is2d ? "none" : "inline-flex";
+
+    const undBtn = document.getElementById("panoUndatedBtn");
+    if (undBtn) undBtn.style.display = is2d ? "" : "none";
+
+    const playBar = document.getElementById("panoPlaybackBar");
+    if (playBar) playBar.style.display = is2d ? "flex" : "none";
 
     const hint = document.getElementById("panoGestureHint");
     if (hint) {
       if (is2d) {
         const bgName = (SCROLL_BACKDROPS[panoState.scrollBg] || SCROLL_BACKDROPS.qianli).label;
         hint.textContent = `🖱 拖拽漫游《${bgName}》· 滚轮缩放 · 悬停看详卡 · 点击图例筛选层级 · 点击规划亮传导链`;
-      } else if (panoState.mode === "2.5d") {
-        hint.textContent = "🖱 拖拽漫游 · 滚轮缩放 · 柱高=章条体量与衔接度 · 拖动下方进度条看拔地而起";
       } else {
-        hint.textContent = "🖱 左键360°旋转 · Shift/右键平移 · 滚轮缩放 · Z轴=时间纵深 · Y轴=权威层级";
+        hint.textContent = "🖱 左右拖拽旋转椭圆银河 · 上下拖拽在「7大区域星环」与「9大产业分层」间丝滑切换 · Shift/右键平移 · 滚轮缩放";
       }
     }
 
@@ -1420,7 +1783,7 @@
     if (leg) {
       const items = model.lanes.map(ln => {
         const cnt = model.nodes.filter(n =>
-          (is2d || panoState.laneBy === "level") ? n.doc.framework === ln.id : n.doc.domain === ln.id
+          is2d ? n.doc.framework === ln.id : n.doc.domain === ln.id
         ).length;
         const isAct = panoState.levelFilter === ln.id;
         const isDim = panoState.levelFilter !== "all" && !isAct;
@@ -1431,9 +1794,18 @@
       }
       leg.innerHTML = items.join("");
     }
+
     document.querySelectorAll("#panoModeTabs .pano-mode-btn").forEach(b => {
       b.classList.toggle("active", b.dataset.pmode === panoState.mode);
     });
+    if (!is2d) updatePresetButtonsUI();
+  }
+
+  function cancelCamAnim() {
+    if (panoState.camAnim && panoState.camAnim.rafId) {
+      cancelAnimationFrame(panoState.camAnim.rafId);
+    }
+    panoState.camAnim = null;
   }
 
   function tickPlayback(ts) {
@@ -1442,7 +1814,6 @@
     const dt = Math.min(0.08, (ts - panoState.lastFrameTs) / 1000);
     panoState.lastFrameTs = ts;
     panoState.playProgress = Math.min(1, panoState.playProgress + dt * 0.085 * panoState.playSpeed);
-    // 方案A卷轴展开时，镜头柔和跟随右侧卷轴向右平移
     if (panoState.mode === "2d") {
       const canvas = document.getElementById("panoCanvas");
       const W = canvas && canvas.parentElement ? canvas.parentElement.clientWidth : 1200;
@@ -1475,6 +1846,7 @@
     canvas.addEventListener("contextmenu", e => e.preventDefault());
 
     canvas.addEventListener("mousedown", e => {
+      cancelCamAnim();
       pointerState = {
         down: true, dragging: false, button: e.button, shift: e.shiftKey,
         startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastY: e.clientY
@@ -1519,16 +1891,13 @@
       if (panoState.mode === "2d") {
         panoState.cam2d.x += dx;
         panoState.cam2d.y += dy;
-      } else if (panoState.mode === "2.5d") {
-        panoState.camIso.x += dx;
-        panoState.camIso.y += dy;
       } else {
         if (pointerState.button === 2 || pointerState.shift) {
           panoState.cam3d.panX += dx;
           panoState.cam3d.panY += dy;
         } else {
-          panoState.cam3d.yaw += dx * 0.006;
-          panoState.cam3d.pitch = Math.max(-1.25, Math.min(1.25, panoState.cam3d.pitch + dy * 0.006));
+          panoState.cam3d.yaw += dx * 0.0055;
+          panoState.cam3d.pitch = clamp(panoState.cam3d.pitch + dy * 0.0055, 0, 1.50);
         }
       }
       renderTooltip(null);
@@ -1552,6 +1921,7 @@
 
     canvas.addEventListener("wheel", e => {
       e.preventDefault();
+      cancelCamAnim();
       const factor = e.deltaY < 0 ? 1.12 : 0.89;
       const rect = canvas.getBoundingClientRect();
       const mx = e.clientX - rect.left;
@@ -1563,12 +1933,9 @@
         cam.x = mx - (mx - cam.x) * (newZ / oldZ);
         cam.y = my - (my - cam.y) * (newZ / oldZ);
         cam.zoom = newZ;
-      } else if (panoState.mode === "2.5d") {
-        const cam = panoState.camIso;
-        cam.zoom = Math.max(0.35, Math.min(2.0, cam.zoom * factor));
       } else {
         const cam = panoState.cam3d;
-        cam.dist = Math.max(460, Math.min(2400, cam.dist / factor));
+        cam.dist = clamp(cam.dist / factor, 560, 2900);
       }
       renderPanorama();
     }, { passive: false });
@@ -1611,8 +1978,6 @@
     if (cycSel) cycSel.value = panoState.cycle;
     const scrollSel = document.getElementById("panoScrollSelect");
     if (scrollSel) scrollSel.value = panoState.scrollBg;
-    const laneBtn = document.getElementById("panoLaneToggleBtn");
-    if (laneBtn) laneBtn.textContent = panoState.laneBy === "level" ? "纵轴：权威层级" : "纵轴：9大领域";
     const undBtn = document.getElementById("panoUndatedBtn");
     if (undBtn) {
       undBtn.classList.toggle("active", panoState.showUndated);
@@ -1622,7 +1987,8 @@
 
   // ==================== 对外公开 API ====================
   window.openPanoramaPage = function (mode) {
-    if (mode && ["2d", "2.5d", "3d"].includes(mode)) panoState.mode = mode;
+    if (mode === "2d" || mode === "3d") panoState.mode = mode;
+    else if (mode) panoState.mode = "2d";
     state.pageMode = "panorama";
     if (typeof closeSearchSuggestions === "function") closeSearchSuggestions();
     if (typeof closeHomeSuggestions === "function") closeHomeSuggestions();
@@ -1642,13 +2008,49 @@
   };
 
   window.setPanoMode = function (mode) {
-    if (!["2d", "2.5d", "3d"].includes(mode)) return;
+    if (mode !== "2d" && mode !== "3d") return;
+    cancelCamAnim();
     panoState.mode = mode;
     panoState.levelFilter = "all";
+    if (mode === "3d") panoState.playing = false;
     buildModel();
     updateHintAndLegend();
+    renderDetailCard();
     renderPanorama();
     if (typeof syncStateToURL === "function") syncStateToURL();
+  };
+
+  window.animatePano3DPreset = function (presetKey) {
+    const target = PRESETS_3D[presetKey];
+    if (!target || panoState.mode !== "3d") return;
+    cancelCamAnim();
+    const cam = panoState.cam3d;
+    const from = { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, panX: cam.panX, panY: cam.panY };
+    const to = {
+      yaw: presetKey === "side" ? cam.yaw : target.yaw,
+      pitch: target.pitch,
+      dist: target.dist,
+      panX: target.panX,
+      panY: target.panY
+    };
+    const startTs = performance.now();
+    const dur = 650;
+    const step = now => {
+      const u = clamp((now - startTs) / dur, 0, 1);
+      const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      cam.yaw = lerp(from.yaw, to.yaw, e);
+      cam.pitch = lerp(from.pitch, to.pitch, e);
+      cam.dist = lerp(from.dist, to.dist, e);
+      cam.panX = lerp(from.panX, to.panX, e);
+      cam.panY = lerp(from.panY, to.panY, e);
+      renderPanorama();
+      if (u < 1) {
+        panoState.camAnim.rafId = requestAnimationFrame(step);
+      } else {
+        panoState.camAnim = null;
+      }
+    };
+    panoState.camAnim = { rafId: requestAnimationFrame(step) };
   };
 
   window.setPanoScrollBg = function (val) {
@@ -1671,6 +2073,7 @@
     panoState.cam2d.initialized = false;
     buildModel();
     updateHintAndLegend();
+    renderDetailCard();
     renderPanorama();
   };
 
@@ -1678,16 +2081,7 @@
     panoState.domain = val;
     buildModel();
     updateHintAndLegend();
-    renderPanorama();
-  };
-
-  window.togglePanoLaneBy = function () {
-    panoState.laneBy = panoState.laneBy === "level" ? "domain" : "level";
-    panoState.levelFilter = "all";
-    panoState.cam2d.initialized = false;
-    populatePanoramaFilters();
-    buildModel();
-    updateHintAndLegend();
+    renderDetailCard();
     renderPanorama();
   };
 
@@ -1705,13 +2099,17 @@
   };
 
   window.resetPanoCamera = function () {
-    panoState.cam2d.initialized = false;
-    panoState.camIso.initialized = false;
-    panoState.cam3d.initialized = false;
-    renderPanorama();
+    cancelCamAnim();
+    if (panoState.mode === "3d") {
+      window.animatePano3DPreset("oblique");
+    } else {
+      panoState.cam2d.initialized = false;
+      renderPanorama();
+    }
   };
 
   window.togglePanoPlay = function () {
+    if (panoState.mode !== "2d") return;
     if (panoState.playing) {
       panoState.playing = false;
       updatePlaybackReadout();
@@ -1719,10 +2117,8 @@
     }
     if (panoState.playProgress >= 0.995) {
       panoState.playProgress = 0.015;
-      if (panoState.mode === "2d") {
-        panoState.cam2d.x = 22;
-        panoState.cam2d.y = 14;
-      }
+      panoState.cam2d.x = 22;
+      panoState.cam2d.y = 14;
     }
     panoState.playing = true;
     panoState.lastFrameTs = 0;
