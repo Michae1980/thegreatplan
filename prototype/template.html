@@ -88,6 +88,7 @@
           <button type="button" class="home-enter-btn" id="homeLocalWsBtn" onclick="openLocalWorkspaceModal()"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 个人工作区 <span class="local-badge-cnt" id="homeLocalWsCnt" style="display:none">0</span></button>
         </div>
 
+        <div class="home-map-wrap" id="homeProvMap" aria-label="全国31省区市规划收录覆盖热度图"></div>
 
         <footer class="home-footer">
           <span id="homeFooterMeta">支持离线使用 · 仅供参考</span>
@@ -2783,7 +2784,82 @@
           return `<button type="button" class="home-cycle-node${id === "15th" ? " latest" : ""}" onclick="enterWorkspace({topic:'${id}',clearQuery:true})">${escapeHTML(lbl)} <span class="home-cycle-cnt">${cntByCyc[id]}</span></button>`;
         }).join("");
       }
+      renderHomeProvinceMap();
       document.getElementById("homeFooterMeta").textContent = `最近构建 ${DATA.meta.built_at || ""} · 支持离线使用 · 仅供参考，正式引用以官方发布文本为准`;
+    }
+
+    // C2 主页中国 31 省区市地理拓扑覆盖热度图（10×8 网格）
+    const CHINA_TILE_COORDS = [
+      ["黑龙江", "黑", 9, 0],
+      ["新疆", "新", 0, 1], ["内蒙古", "蒙", 5, 1], ["吉林", "吉", 9, 1],
+      ["甘肃", "甘", 2, 2], ["宁夏", "宁", 3, 2], ["山西", "晋", 5, 2], ["河北", "冀", 6, 2], ["北京", "京", 7, 2], ["天津", "津", 8, 2], ["辽宁", "辽", 9, 2],
+      ["青海", "青", 1, 3], ["陕西", "陕", 4, 3], ["河南", "豫", 5, 3], ["山东", "鲁", 7, 3], ["江苏", "苏", 8, 3], ["上海", "沪", 9, 3],
+      ["西藏", "藏", 0, 4], ["四川", "川", 2, 4], ["重庆", "渝", 3, 4], ["湖北", "鄂", 5, 4], ["安徽", "皖", 7, 4], ["浙江", "浙", 8, 4],
+      ["云南", "云", 2, 5], ["贵州", "贵", 3, 5], ["湖南", "湘", 5, 5], ["江西", "赣", 6, 5], ["福建", "闽", 7, 5],
+      ["广西", "桂", 4, 6], ["广东", "粤", 6, 6],
+      ["海南", "琼", 5, 7]
+    ];
+    const _homeProvStats = {};
+    function updateHomeMapStatus(reg) {
+      const el = document.getElementById("homeMapStatus");
+      if (!el) return;
+      const st = _homeProvStats[reg];
+      if (!st) {
+        el.innerHTML = `<span>悬停省份查看收录深度与期次，点击一键直达该省全部规划文件</span><span style="color:var(--ink-muted);">全国 31/31 全文收录</span>`;
+        return;
+      }
+      const cycStr = st.cycles.map(c => TOPIC_LABELS[c] || c).join(" · ");
+      const rep = st.outline15 ? ` · 主文档：《${st.outline15.display_title}》` : "";
+      el.innerHTML = `<span><strong>${escapeHTML(reg)}</strong> · 共 <strong>${st.total}</strong> 件规划（${escapeHTML(cycStr)}）${escapeHTML(rep)}</span><span style="color:var(--primary);font-weight:600;flex-shrink:0;">点击直达 →</span>`;
+    }
+    function openProvinceFromHome(reg) {
+      const st = _homeProvStats[reg];
+      const targetDocId = st && st.outline15 ? st.outline15.id : (st && st.docs[0] ? st.docs[0].id : null);
+      enterWorkspace({ topic: "all", fw: "all", domain: "all", query: reg, docId: targetDocId, viewMode: "list" });
+    }
+    function renderHomeProvinceMap() {
+      const wrap = document.getElementById("homeProvMap");
+      if (!wrap) return;
+      Object.keys(_homeProvStats).forEach(k => delete _homeProvStats[k]);
+      const cycOrder = ["15th", "14th", "13th", "12th", "11th", "10th"];
+      CHINA_TILE_COORDS.forEach(([reg]) => {
+        const docs = DATA.documents.filter(d => d.region === reg);
+        const cycs = cycOrder.filter(c => docs.some(d => d.topic_id === c));
+        const outline15 = docs.find(d => d.topic_id === "15th" && d.framework === "provincial_outline") || docs[0] || null;
+        _homeProvStats[reg] = { total: docs.length, cycles: cycs, docs, outline15 };
+      });
+      const c15 = CHINA_TILE_COORDS.filter(([r]) => _homeProvStats[r].cycles.includes("15th")).length;
+      const c14 = CHINA_TILE_COORDS.filter(([r]) => _homeProvStats[r].cycles.includes("14th")).length;
+      const c13 = CHINA_TILE_COORDS.filter(([r]) => _homeProvStats[r].cycles.includes("13th")).length;
+      const tilesHTML = CHINA_TILE_COORDS.map(([reg, abbr, col, row]) => {
+        const st = _homeProvStats[reg];
+        const tier = st.total >= 6 ? "tier-3" : (st.total >= 3 ? "tier-2" : "tier-1");
+        const tip = `${reg}：${st.total} 件规划（${st.cycles.map(c => TOPIC_LABELS[c] || c).join("/")}）`;
+        return `<button type="button" class="prov-tile ${tier}" style="grid-column:${col + 1};grid-row:${row + 1};" title="${escapeHTML(tip)}" onmouseenter="updateHomeMapStatus('${reg}')" onfocus="updateHomeMapStatus('${reg}')" onclick="openProvinceFromHome('${reg}')"><span class="prov-tile-name">${escapeHTML(reg.length > 2 ? abbr : reg)}</span><span class="prov-tile-cnt">${st.total}</span></button>`;
+      }).join("");
+      wrap.innerHTML = `<details class="home-map-card" open>
+        <summary>
+          <span class="home-map-title"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg> 全国 31 省区市规划覆盖热度图</span>
+          <span class="home-map-badges">
+            <span class="home-map-badge">十五五 ${c15}/31</span>
+            <span class="home-map-badge">十四五 ${c14}/31</span>
+            <span class="home-map-badge">十三五 ${c13}/31</span>
+            <span>收起/展开 ▾</span>
+          </span>
+        </summary>
+        <div class="home-map-body">
+          <div class="home-map-legend">
+            <span class="home-map-legend-items">
+              <span><i class="home-map-swatch tier-3"></i>深度覆盖（6–10件）</span>
+              <span><i class="home-map-swatch tier-2"></i>三期贯通（3件）</span>
+              <span><i class="home-map-swatch tier-1"></i>双期覆盖（2件）</span>
+            </span>
+            <span>点击任意省份直达工作台与十五五纲要</span>
+          </div>
+          <div class="china-tile-grid" onmouseleave="updateHomeMapStatus('')">${tilesHTML}</div>
+          <div class="home-map-status" id="homeMapStatus"><span>悬停省份查看收录深度与期次，点击一键直达该省全部规划文件</span><span style="color:var(--ink-muted);">全国 31/31 全文收录</span></div>
+        </div>
+      </details>`;
     }
 
     const indState = {
