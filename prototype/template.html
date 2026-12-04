@@ -12,6 +12,40 @@
   <link rel="stylesheet" href="./assets/app.css" />
 </head>
 <body>
+  <svg id="uiIconSprite" style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9 15.8 7.1M8.2 13.1l7.6 3.8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></symbol>
+    <symbol id="i-panorama" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-22 12 12)"/><circle cx="19" cy="8.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M5 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5Z"/><path d="M5 8H3v9a2 2 0 0 0 2 2M9 9h6M9 13h6"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-18 12 12)"/></symbol>
+    <symbol id="i-bar" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+    <symbol id="i-trend-down" viewBox="0 0 24 24"><path d="M3 20h18M4 7l5 5 4-3 7 7"/><path d="M16 16h4v-4"/></symbol>
+    <symbol id="i-trend-up" viewBox="0 0 24 24"><path d="M3 20h18M4 16l5-5 4 3 7-7"/><path d="M16 7h4v4"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M5 8h14M7 20h10"/><path d="m5 8-2.5 5h5L5 8Zm14 0-2.5 5h5L19 8Z"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v6a4 4 0 0 0 4 4h6M6 10a4 4 0 0 1 4-2h6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 1 0 5.6 5.6l1.5-1.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20.5 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.6 1.6 0 0 1-2.3-2.3l7.8-7.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 10h18L12 4 3 10ZM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="14" r="3.2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 11v2a1 1 0 0 0 1 1h2l6 4V6L7 10H5a1 1 0 0 0-1 1Z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8 4h8l-1 5 3 3v2H6v-2l3-3-1-5Z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m16.5 4.5 3 3L8 19H5v-3L16.5 4.5Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M4 19h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M4 19h16"/></symbol>
+  </svg>
   <div class="app mode-desktop page-home" id="appRoot" data-mobile-pane="browse">
     <section class="home-view" id="homeView" aria-label="五年规划通主页">
       <div class="home-main">
@@ -35,7 +69,7 @@
               <option value="provincial_outline">省级纲要</option>
               <option value="provincial_special">省级专项规划</option>
             </select>
-            <button class="home-search-btn" id="homeSearchBtn" type="button" title="进入工作台检索">🔍</button>
+            <button class="home-search-btn" id="homeSearchBtn" type="button" title="进入工作台检索"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
           </div>
           <div class="search-suggest-pop" id="homeSuggestPop" role="listbox" aria-label="主页模糊检索建议"></div>
         </div>
@@ -47,11 +81,11 @@
 
         <div class="home-enter-row">
           <button type="button" class="home-enter-btn primary" onclick="enterWorkspace({clearQuery:true})">进入完整工作台 →</button>
-          <button type="button" class="home-enter-btn" onclick="openPanoramaPage('2d')">🌌 发布图景</button>
-          <button type="button" class="home-enter-btn" onclick="openIndicatorsPage('matrix')">📊 量化指标分析</button>
-          <button type="button" class="home-enter-btn" onclick="openMacroPage('trend')">📉 宏观经济统计</button>
-          <button type="button" class="home-enter-btn" onclick="enterWorkspace({viewMode:'graph',clearQuery:true})">🕸 关联图谱视图</button>
-          <button type="button" class="home-enter-btn" id="homeLocalWsBtn" onclick="openLocalWorkspaceModal()">📦 个人工作区 <span class="local-badge-cnt" id="homeLocalWsCnt" style="display:none">0</span></button>
+          <button type="button" class="home-enter-btn" onclick="openPanoramaPage('2d')"><svg class="ico" aria-hidden="true"><use href="#i-panorama"/></svg> 发布图景</button>
+          <button type="button" class="home-enter-btn" onclick="openIndicatorsPage('matrix')"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 量化指标分析</button>
+          <button type="button" class="home-enter-btn" onclick="openMacroPage('trend')"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg> 宏观经济统计</button>
+          <button type="button" class="home-enter-btn" onclick="enterWorkspace({viewMode:'graph',clearQuery:true})"><svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg> 关联图谱视图</button>
+          <button type="button" class="home-enter-btn" id="homeLocalWsBtn" onclick="openLocalWorkspaceModal()"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 个人工作区 <span class="local-badge-cnt" id="homeLocalWsCnt" style="display:none">0</span></button>
         </div>
 
 
@@ -76,7 +110,7 @@
         </div>
 
         <div class="hero-search" id="heroSearchWrap" role="search">
-          <span class="hero-search-icon" aria-hidden="true">🔍</span>
+          <span class="hero-search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
           <input class="hero-search-input" id="searchInput" type="search" autocomplete="off" placeholder="检索名称、文号、地区或正文…" />
           <button class="search-clear-btn" id="searchClearBtn" type="button" title="清空搜索" style="display:none">×</button>
           <span class="ft-badge" id="ftBadge" title="聚焦搜索框自动按当前领域载入正文分片">正文按需索引</span>
@@ -85,11 +119,11 @@
 
         <div class="device-controls">
           <nav class="main-nav" aria-label="主导航">
-            <button class="toggle-btn nav-btn" onclick="openHomePage()" title="返回概览主页">🏠<span class="btn-label">主页</span></button>
-            <button class="toggle-btn nav-btn" id="workspaceNavBtn" onclick="enterWorkspace({clearQuery:false})" title="规划阅读工作台">📋<span class="btn-label">工作台</span></button>
-            <button class="toggle-btn nav-btn" id="panoramaNavBtn" onclick="togglePanoramaPage()" title="进入独立规划发布图景展示台（无限长卷 / 规划星图）">🌌<span class="btn-label">发布图景</span></button>
-            <button class="toggle-btn nav-btn" id="indicatorsNavBtn" onclick="toggleIndicatorsPage()" title="进入独立量化指标对标与分解分析区">📊<span class="btn-label">量化指标</span></button>
-            <button class="toggle-btn nav-btn" id="macroNavBtn" onclick="toggleMacroPage()" title="进入独立宏观经济年度统计与规划对标区">📉<span class="btn-label">宏观统计</span></button>
+            <button class="toggle-btn nav-btn" onclick="openHomePage()" title="返回概览主页"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span class="btn-label">主页</span></button>
+            <button class="toggle-btn nav-btn" id="workspaceNavBtn" onclick="enterWorkspace({clearQuery:false})" title="规划阅读工作台"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="btn-label">工作台</span></button>
+            <button class="toggle-btn nav-btn" id="panoramaNavBtn" onclick="togglePanoramaPage()" title="进入独立规划发布图景展示台（无限长卷 / 规划星图）"><svg class="ico" aria-hidden="true"><use href="#i-panorama"/></svg><span class="btn-label">发布图景</span></button>
+            <button class="toggle-btn nav-btn" id="indicatorsNavBtn" onclick="toggleIndicatorsPage()" title="进入独立量化指标对标与分解分析区"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg><span class="btn-label">量化指标</span></button>
+            <button class="toggle-btn nav-btn" id="macroNavBtn" onclick="toggleMacroPage()" title="进入独立宏观经济年度统计与规划对标区"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg><span class="btn-label">宏观统计</span></button>
           </nav>
           <span class="nav-sep ws-only" aria-hidden="true"></span>
           <button class="toggle-btn mobile-or-tablet-only ws-only" id="filterToggleBtn">筛选</button>
@@ -98,9 +132,9 @@
             <button class="toggle-btn" id="moreMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" title="更多：新增、本地工作区、合规说明" onclick="toggleMoreMenu(event)">⋯<span class="btn-label">更多</span></button>
             <div class="more-pop" id="moreMenuPop" role="menu">
               <button class="more-item" role="menuitem" id="localAddBtn" onclick="closeMoreMenu(); openLocalEditorModal(null)" title="新增仅保存在本机的自定义规划或研究文件">＋ 新增本地文件</button>
-              <button class="more-item" role="menuitem" id="localWsBtn" onclick="closeMoreMenu(); openLocalWorkspaceModal()" title="管理本地修订、新增规划与 JSON 补丁包">📦 个人工作区<span class="local-badge-cnt" id="localWsCnt" style="display:none">0</span></button>
-              <button class="more-item" role="menuitem" id="themeToggleBtn" onclick="toggleTheme()" title="切换浅色 / 深色主题">🌙 切换深色模式</button>
-              <button class="more-item" role="menuitem" id="complianceBtn" title="查看免责声明与来源">⚖ 合规边界与来源</button>
+              <button class="more-item" role="menuitem" id="localWsBtn" onclick="closeMoreMenu(); openLocalWorkspaceModal()" title="管理本地修订、新增规划与 JSON 补丁包"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 个人工作区<span class="local-badge-cnt" id="localWsCnt" style="display:none">0</span></button>
+              <button class="more-item" role="menuitem" id="themeToggleBtn" onclick="toggleTheme()" title="切换浅色 / 深色主题"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg> 切换深色模式</button>
+              <button class="more-item" role="menuitem" id="complianceBtn" title="查看免责声明与来源"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg> 合规边界与来源</button>
             </div>
           </div>
         </div>
@@ -140,13 +174,13 @@
         <div class="canvas-subbar">
           <div class="view-controls">
             <div class="mode-switch" role="tablist">
-              <button class="mode-switch-btn active" id="listModeBtn">📋 卡片列表</button>
-              <button class="mode-switch-btn" id="tableModeBtn">📑 台账表格</button>
-              <button class="mode-switch-btn" id="graphModeBtn">🕸 聚焦图谱</button>
+              <button class="mode-switch-btn active" id="listModeBtn"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 卡片列表</button>
+              <button class="mode-switch-btn" id="tableModeBtn"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg> 台账表格</button>
+              <button class="mode-switch-btn" id="graphModeBtn"><svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg> 聚焦图谱</button>
             </div>
             <span class="view-badge" id="viewBadge"></span>
-            <button class="toggle-btn" id="focusOnlyBtn" style="display:none">🌐 全库结构矩阵</button>
-            <button class="toggle-btn" id="shareViewBtn">🔗 分享视图</button>
+            <button class="toggle-btn" id="focusOnlyBtn" style="display:none"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg> 全库结构矩阵</button>
+            <button class="toggle-btn" id="shareViewBtn"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg> 分享视图</button>
           </div>
           <div class="right-controls" id="graphControls" style="display:none">
             <div class="path-finder">
@@ -218,7 +252,7 @@
         </div>
         <div class="drawer-history-bar">
           <button type="button" class="mini-btn" id="navBackBtn" onclick="goBackDoc()" disabled>← 返回</button>
-          <select class="history-select" id="recentDocsSelect" onchange="jumpToRecentDoc(this.value)"><option value="">🕒 最近浏览（0 份）</option></select>
+          <select class="history-select" id="recentDocsSelect" onchange="jumpToRecentDoc(this.value)"><option value="">最近浏览（0 份）</option></select>
           <button type="button" class="mini-btn primary" id="comparePrevBtn" onclick="checkRelationWithPrevDoc()" style="display:none">⇄ 查与上份关联</button>
         </div>
         <div class="drawer-body" id="drawerBody"></div>
@@ -230,30 +264,30 @@
     </main>
 
     <nav class="mobile-nav" aria-label="移动端切换">
-      <button class="mobile-nav-btn active" data-pane="browse">📋 目录 / 图谱</button>
-      <button class="mobile-nav-btn" data-pane="detail">📄 章条原文</button>
-      <button class="mobile-nav-btn" data-pane="supplements">📎 补充资料</button>
-      <button class="mobile-nav-btn" data-pane="relations">🔗 关联依据</button>
+      <button class="mobile-nav-btn active" data-pane="browse"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 目录 / 图谱</button>
+      <button class="mobile-nav-btn" data-pane="detail"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 章条原文</button>
+      <button class="mobile-nav-btn" data-pane="supplements"><svg class="ico" aria-hidden="true"><use href="#i-clip"/></svg> 补充资料</button>
+      <button class="mobile-nav-btn" data-pane="relations"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg> 关联依据</button>
     </nav>
 
     <section class="indicators-view" id="indicatorsView" aria-label="十五五量化指标分析区">
       <div class="ind-shell">
         <div class="ind-head">
           <div>
-            <h2>📊 十五五量化指标分析区</h2>
+            <h2><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 十五五量化指标分析区</h2>
             <p class="ind-head-sub" id="indHeadSub">独立结构化指标库 · 支持单计划台账、国家—地方一致性对标、整体—专项指标分解追踪</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})">📋 返回规划阅读工作台</button>
+            <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 返回规划阅读工作台</button>
           </div>
         </div>
         <div class="ind-kpis" id="indKpis"></div>
         <div class="ind-tabs">
           <div class="ind-tab-group" id="indTabGroup">
-            <button type="button" class="ind-tab-btn active" data-itab="matrix" onclick="setIndTab('matrix')">⚖ 央地对标矩阵</button>
-            <button type="button" class="ind-tab-btn" data-itab="decomp" onclick="setIndTab('decomp')">🌿 整体 → 专项分解</button>
-            <button type="button" class="ind-tab-btn" data-itab="ledger" onclick="setIndTab('ledger')">📋 指标全景台账</button>
-            <button type="button" class="ind-tab-btn" data-itab="evolution" onclick="setIndTab('evolution')">📈 十四五 → 十五五 演进</button>
+            <button type="button" class="ind-tab-btn active" data-itab="matrix" onclick="setIndTab('matrix')"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg> 央地对标矩阵</button>
+            <button type="button" class="ind-tab-btn" data-itab="decomp" onclick="setIndTab('decomp')"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg> 整体 → 专项分解</button>
+            <button type="button" class="ind-tab-btn" data-itab="ledger" onclick="setIndTab('ledger')"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 指标全景台账</button>
+            <button type="button" class="ind-tab-btn" data-itab="evolution" onclick="setIndTab('evolution')"><svg class="ico" aria-hidden="true"><use href="#i-trend-up"/></svg> 十四五 → 十五五 演进</button>
           </div>
           <div class="ind-filters" id="indFilters"></div>
         </div>
@@ -266,21 +300,21 @@
       <div class="ind-shell">
         <div class="ind-head">
           <div>
-            <h2>📉 宏观经济统计区（年度 / 季度）</h2>
+            <h2><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg> 宏观经济统计区（年度 / 季度）</h2>
             <p class="ind-head-sub" id="macroHeadSub">国家统计局及部委官方宽口径统计库（规划覆盖 2000—至今）· 支持年度/季度双频切换与历次五年规划区间对标</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="toggle-btn" onclick="openIndicatorsPage('evolution')">📊 切换量化指标分析</button>
-            <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})">📋 返回规划阅读工作台</button>
+            <button type="button" class="toggle-btn" onclick="openIndicatorsPage('evolution')"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 切换量化指标分析</button>
+            <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 返回规划阅读工作台</button>
           </div>
         </div>
         <div class="ind-kpis" id="macroKpis"></div>
         <div class="macro-period-bar" id="macroPeriodBar"></div>
         <div class="ind-tabs">
           <div class="ind-tab-group" id="macroTabGroup">
-            <button type="button" class="ind-tab-btn active" data-mtab="trend" onclick="setMacroTab('trend')">📈 趋势与规划对标</button>
-            <button type="button" class="ind-tab-btn" data-mtab="matrix" onclick="setMacroTab('matrix')">🗺 区间/省际矩阵</button>
-            <button type="button" class="ind-tab-btn" data-mtab="ledger" onclick="setMacroTab('ledger')">📋 统计台账</button>
+            <button type="button" class="ind-tab-btn active" data-mtab="trend" onclick="setMacroTab('trend')"><svg class="ico" aria-hidden="true"><use href="#i-trend-up"/></svg> 趋势与规划对标</button>
+            <button type="button" class="ind-tab-btn" data-mtab="matrix" onclick="setMacroTab('matrix')"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg> 区间/省际矩阵</button>
+            <button type="button" class="ind-tab-btn" data-mtab="ledger" onclick="setMacroTab('ledger')"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 统计台账</button>
           </div>
           <div class="ind-filters" id="macroFilters"></div>
         </div>
@@ -292,14 +326,14 @@
     <section class="panorama-view" id="panoramaView" aria-label="规划发布图景展示台">
       <div class="pano-toolbar">
         <div class="pano-mode-tabs" id="panoModeTabs" role="tablist" aria-label="切换展示空间视图">
-          <button type="button" class="pano-mode-btn active" data-pmode="2d" onclick="setPanoMode('2d')">📜 无限长卷</button>
-          <button type="button" class="pano-mode-btn" data-pmode="3d" onclick="setPanoMode('3d')">🌌 规划星图</button>
+          <button type="button" class="pano-mode-btn active" data-pmode="2d" onclick="setPanoMode('2d')"><svg class="ico" aria-hidden="true"><use href="#i-scroll"/></svg> 无限长卷</button>
+          <button type="button" class="pano-mode-btn" data-pmode="3d" onclick="setPanoMode('3d')"><svg class="ico" aria-hidden="true"><use href="#i-panorama"/></svg> 规划星图</button>
         </div>
         <div class="pano-controls">
           <div class="pano-preset-group" id="pano3dPresets" style="display:none" role="group" aria-label="规划星图视角预设">
-            <button type="button" class="pano-preset-btn" data-preset="top" onclick="animatePano3DPreset('top')" title="俯视椭圆银河星系（中央中枢 + 7大区域按2025 GDP由内向外排布）">🪐 俯视星系</button>
-            <button type="button" class="pano-preset-btn active" data-preset="oblique" onclick="animatePano3DPreset('oblique')" title="立体斜视银河盘面与9大产业层次">✨ 立体斜视</button>
-            <button type="button" class="pano-preset-btn" data-preset="side" onclick="animatePano3DPreset('side')" title="侧视展开9大产业类别（消除椭圆轨道景深）">📊 侧视产业</button>
+            <button type="button" class="pano-preset-btn" data-preset="top" onclick="animatePano3DPreset('top')" title="俯视椭圆银河星系（中央中枢 + 7大区域按2025 GDP由内向外排布）"><svg class="ico" aria-hidden="true"><use href="#i-orbit"/></svg> 俯视星系</button>
+            <button type="button" class="pano-preset-btn active" data-preset="oblique" onclick="animatePano3DPreset('oblique')" title="立体斜视银河盘面与9大产业层次"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg> 立体斜视</button>
+            <button type="button" class="pano-preset-btn" data-preset="side" onclick="animatePano3DPreset('side')" title="侧视展开9大产业类别（消除椭圆轨道景深）"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 侧视产业</button>
           </div>
           <select id="panoCycleSelect" onchange="setPanoCycle(this.value)" aria-label="筛选规划期次">
             <option value="15th">十五五·主线</option>
@@ -310,14 +344,14 @@
             <option value="all">全部领域</option>
           </select>
           <select id="panoScrollSelect" onchange="setPanoScrollBg(this.value)" aria-label="切换长卷背景画作" title="切换无限长卷背景画卷">
-            <option value="qianli">🎨 画卷：千里江山图</option>
-            <option value="qingming">🎨 画卷：清明上河图</option>
+            <option value="qianli">画卷：千里江山图</option>
+            <option value="qingming">画卷：清明上河图</option>
           </select>
           <button type="button" class="toggle-btn active" id="panoUndatedBtn" onclick="togglePanoUndated()">含待核实日期</button>
           <input type="search" id="panoSearchInput" placeholder="高亮检索规划..." oninput="setPanoQuery(this.value)" />
           <button type="button" class="toggle-btn" onclick="resetPanoCamera()" title="重置视角到默认全景">⟲ 重置视角</button>
-          <button type="button" class="toggle-btn" onclick="exportPanoPNG()" title="导出当前视图为高清PNG图片">📷 导出图</button>
-          <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})">📋 返回工作台</button>
+          <button type="button" class="toggle-btn" onclick="exportPanoPNG()" title="导出当前视图为高清PNG图片"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg> 导出图</button>
+          <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 返回工作台</button>
         </div>
       </div>
       <div class="pano-stage">
@@ -357,16 +391,16 @@
   <div class="modal-backdrop" id="localWorkspaceModal" role="dialog" aria-modal="true" aria-labelledby="localWsModalTitle">
     <div class="modal-card wide">
       <div class="modal-head">
-        <h3 id="localWsModalTitle">📦 离线个人工作区（本地修订与自定义规划）</h3>
+        <h3 id="localWsModalTitle"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 离线个人工作区（本地修订与自定义规划）</h3>
         <button class="mini-btn" type="button" onclick="closeLocalWorkspaceModal()">关闭</button>
       </div>
       <div class="local-summary-bar" id="localWsSummary"></div>
       <div class="local-toolbar">
         <button class="mini-btn primary" type="button" onclick="openLocalEditorModal(null)">＋ 新增本地规划</button>
-        <button class="mini-btn" type="button" onclick="exportLocalPatch()">⬇ 导出 JSON 补丁包</button>
-        <button class="mini-btn" type="button" onclick="triggerImportLocalPatch('merge')">⬆ 导入补丁包（合并）</button>
-        <button class="mini-btn" type="button" onclick="triggerImportLocalPatch('replace')">⬆ 导入并覆盖</button>
-        <button class="mini-btn danger" type="button" onclick="clearAllLocalChanges()">🗑 清空本地改动</button>
+        <button class="mini-btn" type="button" onclick="exportLocalPatch()"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> 导出 JSON 补丁包</button>
+        <button class="mini-btn" type="button" onclick="triggerImportLocalPatch('merge')"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg> 导入补丁包（合并）</button>
+        <button class="mini-btn" type="button" onclick="triggerImportLocalPatch('replace')"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg> 导入并覆盖</button>
+        <button class="mini-btn danger" type="button" onclick="clearAllLocalChanges()"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> 清空本地改动</button>
       </div>
       <div class="local-item-list" id="localWsList"></div>
       <p style="font-size:11.5px; color:var(--ink-muted); margin:10px 0 0;">
@@ -378,7 +412,7 @@
   <div class="modal-backdrop" id="localEditorModal" role="dialog" aria-modal="true" aria-labelledby="localEditorTitle">
     <div class="modal-card wide">
       <div class="modal-head">
-        <h3 id="localEditorTitle">✎ 编辑本地规划</h3>
+        <h3 id="localEditorTitle"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg> 编辑本地规划</h3>
         <button class="mini-btn" type="button" onclick="closeLocalEditorModal()">关闭</button>
       </div>
       <div id="localEditorBanner" style="display:none; margin-bottom:10px; padding:8px 10px; border-radius:8px; background:var(--surface-subtle); border:1px solid var(--border); font-size:12px; color:var(--ink-secondary);"></div>
@@ -440,7 +474,7 @@
 
         <div class="local-section">
           <div class="local-section-head">
-            <h4>📄 正文章条 <span id="leArtCountHint" style="font-weight:400; color:var(--ink-muted); font-size:12px;"></span></h4>
+            <h4><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 正文章条 <span id="leArtCountHint" style="font-weight:400; color:var(--ink-muted); font-size:12px;"></span></h4>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button type="button" class="mini-btn" id="leLoadOfficialArtsBtn" style="display:none;" onclick="loadOfficialArticlesIntoEditor()">📥 载入官方章条以编辑</button>
               <button type="button" class="mini-btn" onclick="toggleBulkArticleParser()">⚡ 批量粘贴拆章</button>
@@ -462,7 +496,7 @@
 
         <div class="local-section">
           <div class="local-section-head">
-            <h4>🕸 自定义规划衔接（挂接到现有或本地文件）</h4>
+            <h4><svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg> 自定义规划衔接（挂接到现有或本地文件）</h4>
             <button type="button" class="mini-btn primary" onclick="addEditorLinkRow()">＋ 添加衔接边</button>
           </div>
           <div id="leLinksList"></div>
@@ -471,11 +505,11 @@
         <div class="local-editor-foot">
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="mini-btn danger" id="leRestoreBtn" style="display:none;" onclick="restoreCurrentEditorDoc()">↺ 还原官方版</button>
-            <button type="button" class="mini-btn danger" id="leDeleteBtn" style="display:none;" onclick="deleteCurrentEditorDoc()">🗑 删除本地文件</button>
+            <button type="button" class="mini-btn danger" id="leDeleteBtn" style="display:none;" onclick="deleteCurrentEditorDoc()"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> 删除本地文件</button>
           </div>
           <div style="display:flex; gap:8px;">
             <button type="button" class="mini-btn" onclick="closeLocalEditorModal()">取消</button>
-            <button type="submit" class="mini-btn primary">💾 保存到本地工作区</button>
+            <button type="submit" class="mini-btn primary"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> 保存到本地工作区</button>
           </div>
         </div>
       </form>
@@ -1341,7 +1375,7 @@
       const focusBtn = document.getElementById("focusOnlyBtn");
       focusBtn.style.display = isGraph ? "inline-flex" : "none";
       focusBtn.classList.toggle("active", isMatrix);
-      focusBtn.textContent = isMatrix ? "◎ 回到聚焦图谱" : "🌐 全库结构矩阵";
+      focusBtn.innerHTML = isMatrix ? '<svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg> 回到聚焦图谱' : '<svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg> 全库结构矩阵';
       document.getElementById("graphControls").style.display = (isGraph && state.focusOnly) ? "flex" : "none";
 
       const matchedIds = new Set(matched.map(d => d.id));
@@ -1403,7 +1437,7 @@
             <div class="doc-card-snippet">${highlightText(snippet, q)}</div>
             <div class="doc-card-foot">
               <span>${escapeHTML(d.topic_label)} · ${escapeHTML(d.region || "")} · ${d.article_count} 章 · 衔接 ${d.total_degree}</span>
-              <button class="mini-btn primary" onclick="event.stopPropagation(); openInGraph(${d.id})">🕸 聚焦图谱</button>
+              <button class="mini-btn primary" onclick="event.stopPropagation(); openInGraph(${d.id})"><svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg> 聚焦图谱</button>
             </div>
           </article>
         `;
@@ -1887,7 +1921,7 @@
       if (tocEl) tocEl.classList.toggle("collapsed", !state.inlineTocOpen);
       if (btnEl) {
         btnEl.classList.toggle("primary", state.inlineTocOpen);
-        btnEl.textContent = state.inlineTocOpen ? "📑 目录：开" : "📑 目录：关";
+        btnEl.innerHTML = state.inlineTocOpen ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：开' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：关';
       }
     }
     function applyArtSize() { document.documentElement.style.setProperty("--art-size", `${state.artSize}px`); }
@@ -1956,11 +1990,11 @@
             </div>
             <div class="meta-row">
               <span class="chip">来源：<a href="${escapeHTML(d.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(d.source_name)} ↗</a></span>
-              <button class="mini-btn primary" onclick="openInGraph(${d.id})">🕸 在图谱中聚焦</button>
-              <button class="mini-btn" onclick="copyCitation(${d.id}, '')">📋 复制标准引用</button>
-              <button class="mini-btn" onclick="openLocalEditorModal(${d.id})">✎ 本地编辑</button>
+              <button class="mini-btn primary" onclick="openInGraph(${d.id})"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-graph"/></svg> 在图谱中聚焦</button>
+              <button class="mini-btn" onclick="copyCitation(${d.id}, '')"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-list"/></svg> 复制标准引用</button>
+              <button class="mini-btn" onclick="openLocalEditorModal(${d.id})"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-edit"/></svg> 本地编辑</button>
               ${d._local_status === "modified" ? `<button class="mini-btn danger" onclick="restoreOfficialDoc(${d.id})">↺ 还原官方版</button>` : ""}
-              ${d._local_status === "custom" ? `<button class="mini-btn danger" onclick="deleteCustomLocalDoc(${d.id})">🗑 删除本地文件</button>` : ""}
+              ${d._local_status === "custom" ? `<button class="mini-btn danger" onclick="deleteCustomLocalDoc(${d.id})"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> 删除本地文件</button>` : ""}
             </div>
           </div>
           ${overviewStrip}
@@ -1969,8 +2003,8 @@
             <span style="display:inline-flex;align-items:center;gap:6px;font-weight:400;">
               <span id="articleMatchCount"></span>
               <span class="font-size-group" title="调节正文字号（当前 ${state.artSize}px）"><button type="button" class="mini-btn" onclick="setArtSize(-1)" ${state.artSize <= 13 ? "disabled" : ""}>A−</button><button type="button" class="mini-btn" onclick="setArtSize(1)" ${state.artSize >= 19 ? "disabled" : ""}>A＋</button></span>
-              <button type="button" class="mini-btn ${state.inlineTocOpen ? "primary" : ""}" id="inlineTocToggleBtn" onclick="toggleInlineToc()" title="显示或隐藏正文左侧动态目录">${state.inlineTocOpen ? "📑 目录：开" : "📑 目录：关"}</button>
-              <button type="button" class="mini-btn ${state.termHighlight ? "primary" : ""}" onclick="toggleTermHighlight()">${state.termHighlight ? "✨ 术语标亮：开" : "✨ 术语标亮：关"}</button>
+              <button type="button" class="mini-btn ${state.inlineTocOpen ? "primary" : ""}" id="inlineTocToggleBtn" onclick="toggleInlineToc()" title="显示或隐藏正文左侧动态目录">${state.inlineTocOpen ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：开' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：关'}</button>
+              <button type="button" class="mini-btn ${state.termHighlight ? "primary" : ""}" onclick="toggleTermHighlight()">${state.termHighlight ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-sparkle"/></svg> 术语标亮：开' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-sparkle"/></svg> 术语标亮：关'}</button>
               <button type="button" class="mini-btn" id="onlyLinkedArtsBtn" style="display:none" onclick="toggleOnlyLinkedArticles()"></button>
             </span>
           </div>
@@ -2363,7 +2397,7 @@
             <span class="inline-edit-hint">仅保存本段修订至本地工作区，不改变其他章条</span>
             <span class="inline-edit-tools">
               <button type="button" class="mini-btn" onclick="cancelInlineEdit(${doc.id})">取消</button>
-              <button type="button" class="mini-btn primary" onclick="saveInlineEdit(${doc.id}, ${isPre ? "'preamble'" : targetKey})">💾 保存本段</button>
+              <button type="button" class="mini-btn primary" onclick="saveInlineEdit(${doc.id}, ${isPre ? "'preamble'" : targetKey})"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-save"/></svg> 保存本段</button>
             </span>
           </div>
         </div>`;
@@ -2373,7 +2407,7 @@
           <span class="preamble-badge">序言 / 前言</span>
           <span class="article-head-actions">
             <button type="button" class="mini-btn ${editingKey === "preamble" ? "primary" : ""}" onclick="${editingKey === "preamble" ? `cancelInlineEdit(${doc.id})` : `startInlineEdit(${doc.id}, 'preamble')`}">${editingKey === "preamble" ? "取消编辑" : "✎ 编辑"}</button>
-            <button class="mini-btn" onclick="copyCitation(${doc.id}, '序言')">📋 复制引用</button>
+            <button class="mini-btn" onclick="copyCitation(${doc.id}, '序言')"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-list"/></svg> 复制引用</button>
           </span>
         </div>
         ${editingKey === "preamble" ? renderInlineEditor("preamble", null, preFullText) : `<div class="article-text">${renderArticleBody(preFullText, q, doc)}</div>`}
@@ -2387,7 +2421,7 @@
       if (linkedBtn) {
         if (linkedTotal > 0 && articles.length >= 6) {
           linkedBtn.style.display = "inline-flex"; linkedBtn.classList.toggle("primary", state.onlyLinkedArticles);
-          linkedBtn.textContent = `${state.onlyLinkedArticles ? "✓ " : "🔗 "}仅看有关联（${linkedTotal}）`;
+          linkedBtn.innerHTML = `${state.onlyLinkedArticles ? "✓ " : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-link"/></svg> '}仅看有关联（${linkedTotal}）`;
         } else linkedBtn.style.display = "none";
       }
       if (state.onlyLinkedArticles && linkedTotal > 0) filtered = filtered.filter(x => x.a.links && x.a.links.length > 0);
@@ -2417,7 +2451,7 @@
                 <span class="article-head-actions">
                   ${aLinks.length ? `<button type="button" class="art-link-btn ${isOpen ? "open" : ""}" onclick="toggleArtLinks(${doc.id}, ${a.id})">🔗 关联 ${aLinks.length}</button>` : ""}
                   ${editBtnHTML}
-                  <button class="mini-btn" onclick="copyCitation(${doc.id}, '${escapeHTML(a.no).replace(/'/g, "\\'")}')">📋 复制引用</button>
+                  <button class="mini-btn" onclick="copyCitation(${doc.id}, '${escapeHTML(a.no).replace(/'/g, "\\'")}')"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-list"/></svg> 复制引用</button>
                 </span>
               </div>
               ${isEditing ? renderInlineEditor(idx, a, a.text || "") : `<div class="article-text">${renderArticleBody(a.text, q, doc, idx)}</div>`}
@@ -2430,7 +2464,7 @@
               <span class="article-head-actions">
                 ${aLinks.length ? `<button type="button" class="art-link-btn ${isOpen ? "open" : ""}" onclick="toggleArtLinks(${doc.id}, ${a.id})">🔗 关联 ${aLinks.length}</button>` : ""}
                 ${editBtnHTML}
-                <button class="mini-btn" onclick="copyCitation(${doc.id}, '${escapeHTML(a.no).replace(/'/g, "\\'")}')">📋 复制引用</button>
+                <button class="mini-btn" onclick="copyCitation(${doc.id}, '${escapeHTML(a.no).replace(/'/g, "\\'")}')"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-list"/></svg> 复制引用</button>
               </span>
             </div>
             ${isEditing ? renderInlineEditor(idx, a, a.text || "") : `<div class="article-text">${renderArticleBody(a.text, q, doc, idx)}</div>`}
@@ -2612,7 +2646,7 @@
       const backBtn = document.getElementById("navBackBtn"), sel = document.getElementById("recentDocsSelect"), cmp = document.getElementById("comparePrevBtn");
       backBtn.disabled = !(state.navIndex > 0 && docById[state.navHistory[state.navIndex - 1]]);
       const recent = state.recentDocIds.filter(id => docById[id]);
-      sel.innerHTML = `<option value="">🕒 最近浏览（${recent.length} 份）</option>` + recent.map((id, i) => `<option value="${id}">${i + 1}. ${id === state.selectedDocId ? "[当前] " : ""}${escapeHTML(docById[id].display_title || docById[id].title)}</option>`).join("");
+      sel.innerHTML = `<option value="">最近浏览（${recent.length} 份）</option>` + recent.map((id, i) => `<option value="${id}">${i + 1}. ${id === state.selectedDocId ? "[当前] " : ""}${escapeHTML(docById[id].display_title || docById[id].title)}</option>`).join("");
       cmp.style.display = recent.length > 1 ? "inline-flex" : "none";
     }
     function goBackDoc() { if (state.navIndex <= 0) return; state.navIndex--; const id = state.navHistory[state.navIndex]; state.selectedDocId = id; recordDocVisit(id, { fromBack: true, keepRecentOrder: true }); updateView(state.viewMode === "graph", { keepSelected: true }); }
@@ -2715,7 +2749,7 @@
 
       stage.innerHTML = `<div class="orbit-news-hub" aria-label="规划进程动态滚动播报">
         <div class="news-hub-head">
-          <span class="news-hub-title">📢 十五五规划进程动态</span>
+          <span class="news-hub-title"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg> 十五五规划进程动态</span>
           <div class="news-hub-tabs" id="homeNewsTabs">
             <button type="button" class="news-tab-btn active" data-cat="all" onclick="setHomeNewsFilter('all')">全部</button>
             <button type="button" class="news-tab-btn" data-cat="enacted" onclick="setHomeNewsFilter('enacted')">规划进程</button>
@@ -2908,7 +2942,7 @@
 
         const headCols = outlineDocs.map((od, idx) => {
           const isNat = idx === 0 && natDoc && od.id === natDoc.id;
-          const shortLbl = isNat ? "🏛 国家纲要（基准）" : od.name.replace("十五五规划纲要", "纲要").replace("十五五规划", "专项");
+          const shortLbl = isNat ? "国家纲要（基准）" : od.name.replace("十五五规划纲要", "纲要").replace("十五五规划", "专项");
           let statHTML = "";
           if (!isNat) {
             const docRecs = rows.map(c => recByCanonDoc[`${c.id}__${od.id}`]).filter(Boolean);
@@ -2919,7 +2953,7 @@
           } else {
             statHTML = `<div class="ind-col-stat"><span style="color:#92400e;">2030全国基准</span></div>`;
           }
-          return `<th class="${isNat ? "col-sticky-2" : ""}" style="min-width:136px;">${escapeHTML(shortLbl)}${statHTML}</th>`;
+          return `<th class="${isNat ? "col-sticky-2" : ""}" style="min-width:136px;">${isNat ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-landmark"/></svg> ' : ""}${escapeHTML(shortLbl)}${statHTML}</th>`;
         }).join("");
 
         const bodyRows = rows.map(c => {
@@ -3024,8 +3058,8 @@
         const totalProvItems = provClosures.reduce((s, p) => s + (p.items ? p.items.length : 0), 0);
         const scopeBar = `<div class="decomp-subtabs" style="margin-bottom:8px;">
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <button type="button" class="ind-preset-btn ${indState.evoScope !== "provincial" ? "active" : ""}" onclick="indState.evoScope='national';indState.evoCat='all';renderIndicatorsView()">🏛 国家 20 项实绩闭环与演进 (${evos.length})</button>
-            <button type="button" class="ind-preset-btn ${indState.evoScope === "provincial" ? "active" : ""}" onclick="indState.evoScope='provincial';indState.evoAch='all';renderIndicatorsView()">🗺 6 重点省市十四五实绩闭环 (${totalProvItems})</button>
+            <button type="button" class="ind-preset-btn ${indState.evoScope !== "provincial" ? "active" : ""}" onclick="indState.evoScope='national';indState.evoCat='all';renderIndicatorsView()"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-landmark"/></svg> 国家 20 项实绩闭环与演进 (${evos.length})</button>
+            <button type="button" class="ind-preset-btn ${indState.evoScope === "provincial" ? "active" : ""}" onclick="indState.evoScope='provincial';indState.evoAch='all';renderIndicatorsView()"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-map"/></svg> 6 重点省市十四五实绩闭环 (${totalProvItems})</button>
           </div>
           <span style="font-size:11.5px;color:var(--ink-muted);">十四五规划目标 → 2025期末官方实绩 → 达成判定全量核验</span>
         </div>`;
@@ -3210,7 +3244,7 @@
         const partialList = cov.filter(c => c.status === "partial");
         const pendingList = cov.filter(c => !["complete", "partial"].includes(c.status));
         const stMap = { complete: "✓ 完整", partial: "◐ 正文核心", missing_table: "⏳ 官网未附表", omitted: "⚠ 公报删减", pending_ocr: "⏳ 扫描件待补" };
-        covEl.innerHTML = `<details><summary><span>📌 数据覆盖与口径说明（${escapeHTML(IND_DATA.cycle_label || "十五五")} · 完整表 ${completeList.length} 件 / 正文提取 ${partialList.length} 件 / 待补源 ${pendingList.length} 件）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">点击展开明细 ▾</span></summary>
+        covEl.innerHTML = `<details><summary><span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"/></svg> 数据覆盖与口径说明（${escapeHTML(IND_DATA.cycle_label || "十五五")} · 完整表 ${completeList.length} 件 / 正文提取 ${partialList.length} 件 / 待补源 ${pendingList.length} 件）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">点击展开明细 ▾</span></summary>
           <div class="ind-cov-groups">
             <div><strong>✓ 完整指标表（${completeList.length}）：</strong><div class="ind-cov-list">${completeList.map(c => `<span class="chip" title="${escapeHTML(c.note)}">${escapeHTML(c.doc_name)}</span>`).join("")}</div></div>
             <div><strong>◐ 正文提取核心指标（${partialList.length}）：</strong><div class="ind-cov-list">${partialList.map(c => `<span class="chip" title="${escapeHTML(c.note)}">${escapeHTML(c.doc_name)}</span>`).join("")}</div></div>
@@ -3575,7 +3609,7 @@
           <option value="general" ${macroState.planFilter === "general" ? "selected" : ""}>仅看通用宏观指标 (${inds.length - planLinkedCnt})</option>
         </select>
         <input type="search" value="${escapeHTML(macroState.query)}" placeholder="搜索指标名或说明..." oninput="macroState.query=this.value;renderMacroView()" />
-        <button type="button" class="toggle-btn" onclick="exportMacroCSV()" title="导出当前区间筛选指标为 CSV">⬇ 导出 CSV</button>`;
+        <button type="button" class="toggle-btn" onclick="exportMacroCSV()" title="导出当前区间筛选指标为 CSV"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-download"/></svg> 导出 CSV</button>`;
 
       const filtered = getFilteredMacroIndicators();
 
@@ -3801,7 +3835,7 @@
             </div>
           </div>`;
         };
-        srcEl.innerHTML = `<details><summary><span>📌 官方统计来源（共 ${srcEntries.length} 份：国家统计局/部委公报与快报 + 6 大重点省市统计公报）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">展开/收起 ▾</span></summary>
+        srcEl.innerHTML = `<details><summary><span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"/></svg> 官方统计来源（共 ${srcEntries.length} 份：国家统计局/部委公报与快报 + 6 大重点省市统计公报）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">展开/收起 ▾</span></summary>
           <div class="macro-src-groups">
             ${renderSrcGroup("🏛 国家统计局年度统计公报", gAnnual)}
             ${renderSrcGroup("📊 国家季度快报与部委专项公报", gNatOther)}
@@ -4832,7 +4866,7 @@
       const dark = mode === "dark";
       document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
       const b1 = document.getElementById("themeToggleBtn");
-      if (b1) b1.textContent = dark ? "☀ 切换浅色模式" : "🌙 切换深色模式";
+      if (b1) b1.innerHTML = dark ? '<svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> 切换浅色模式' : '<svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg> 切换深色模式';
       const b2 = document.getElementById("homeThemeBtn");
       if (b2) b2.textContent = dark ? "浅色模式" : "深色模式";
     }

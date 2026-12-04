@@ -905,3 +905,10 @@ html, body {
 .doc-card { content-visibility: auto; contain-intrinsic-size: auto 156px; }
 .ledger-table tbody tr { content-visibility: auto; contain-intrinsic-size: auto 44px; }
 .sentinel-bar { text-align: center; margin: 10px 0; grid-column: 1 / -1; }
+/* C1 单色线性 SVG Sprite 图标系统（继承 currentColor，自动适配浅色/深色与朱红激活态） */
+.ico { width: 1.06em; height: 1.06em; vertical-align: -0.16em; display: inline-block; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ico-sm { width: 0.94em; height: 0.94em; vertical-align: -0.13em; }
+.home-search-btn .ico { width: 17px; height: 17px; vertical-align: middle; }
+.hero-search-icon .ico { width: 15px; height: 15px; vertical-align: -0.18em; }
+.main-nav .nav-btn .ico { width: 15px; height: 15px; vertical-align: -0.18em; }
+.ind-head h2 .ico { width: 20px; height: 20px; vertical-align: -0.2em; color: var(--primary); margin-right: 4px; }
