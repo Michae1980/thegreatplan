@@ -949,3 +949,18 @@ html, body {
   .prov-tile-name { font-size: 10px; }
   .prov-tile-cnt { display: none; }
 }
+
+/* C3 移动端触控精修、安全区适配与返回顶部悬浮钮 */
+.mobile-nav-btn, .toggle-btn, .mini-btn, .prov-tile, .home-enter-btn, .ind-tab-btn { touch-action: manipulation; }
+.app.mode-mobile .mobile-nav-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.app.mode-mobile .drawer-body { padding: 12px 14px 24px; }
+.app.mode-mobile .drawer-footer { padding: 8px 14px; font-size: 11px; }
+.app.mode-mobile .in-doc-controls { grid-template-columns: 1fr; gap: 6px; top: -12px; }
+.app.mode-mobile.filters-open .filterbar { max-height: 55vh; overflow-y: auto; }
+.app.mode-mobile .ind-shell { padding: 10px 12px 24px; }
+.app.mode-mobile .ind-tab-group { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+.app.mode-mobile .ind-tab-btn { white-space: nowrap; flex-shrink: 0; }
+.scroll-top-fab { position: fixed; right: 18px; bottom: 72px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 700; box-shadow: var(--shadow-md); cursor: pointer; z-index: 55; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity 0.18s ease, transform 0.18s ease, border-color 0.15s ease, color 0.15s ease; }
+.scroll-top-fab.show { opacity: 0.94; pointer-events: auto; transform: translateY(0); }
+.scroll-top-fab:hover { border-color: var(--primary); color: var(--primary); }
+@media (min-width: 681px) { .scroll-top-fab { bottom: 26px; right: 24px; } }

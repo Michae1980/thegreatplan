@@ -2,14 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="五年规划通是中国历次五年计划（规划）文件离线优先知识库，覆盖全国及31省区市十五五、十四五、十三五规划全文、关联图谱、量化指标实绩闭环与宏观经济统计。" />
   <meta name="theme-color" content="#991b1b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="五年规划通" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>五年规划通 · 中国历次五年计划（规划）文件知识库</title>
-  <link rel="stylesheet" href="./assets/app.css?v=6b2c850674" />
+  <link rel="stylesheet" href="./assets/app.css?v=40a7a1b245" />
 </head>
 <body>
   <svg id="uiIconSprite" style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -533,8 +534,9 @@
     </div>
   </div>
   <div class="local-toast" id="localToast" aria-live="polite"></div>
+  <button type="button" class="scroll-top-fab" id="scrollTopFab" title="返回顶部" aria-label="返回顶部">↑</button>
 
-  <script src="./data/index.js?v=3452bcf4d1"></script>
+  <script src="./data/index.js?v=54ce66047a"></script>
   <script>
     const DATA = window.THEGREATPLAN_INDEX;
     // 非首屏数据模块按需加载（首屏仅加载 index.js，进入对应视图再载入）
@@ -4112,6 +4114,51 @@
       const checkMobile = () => document.getElementById("appRoot").classList.toggle("mode-mobile", window.innerWidth <= 680);
       window.addEventListener("resize", checkMobile);
       checkMobile();
+
+      // C3 移动端手势：工作台四栏左右轻扫切换 + 灯箱左右轻扫翻图 + 返回顶部悬浮钮
+      const MOBILE_PANES = ["browse", "detail", "supplements", "relations"];
+      let swX = 0, swY = 0, swActive = false;
+      const wsEl = document.querySelector(".workspace");
+      if (wsEl) {
+        wsEl.addEventListener("touchstart", ev => {
+          if (!document.getElementById("appRoot").classList.contains("mode-mobile") || ev.touches.length !== 1) { swActive = false; return; }
+          const tgt = ev.target;
+          if (tgt && tgt.closest && tgt.closest("input, textarea, select, .art-table-wrap, .ledger-wrap, .graph-scroll, .ind-table-wrap")) { swActive = false; return; }
+          swX = ev.touches[0].clientX; swY = ev.touches[0].clientY; swActive = true;
+        }, { passive: true });
+        wsEl.addEventListener("touchend", ev => {
+          if (!swActive || !ev.changedTouches || !ev.changedTouches.length) return;
+          swActive = false;
+          const dx = ev.changedTouches[0].clientX - swX;
+          const dy = ev.changedTouches[0].clientY - swY;
+          if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+          const curIdx = MOBILE_PANES.indexOf(state.mobilePane || "browse");
+          const nextIdx = dx < 0 ? Math.min(MOBILE_PANES.length - 1, curIdx + 1) : Math.max(0, curIdx - 1);
+          if (nextIdx !== curIdx) setMobilePane(MOBILE_PANES[nextIdx]);
+        }, { passive: true });
+      }
+      const lbEl = document.getElementById("imgLightboxModal");
+      if (lbEl) {
+        let lbX = 0, lbY = 0;
+        lbEl.addEventListener("touchstart", ev => { if (ev.touches.length === 1) { lbX = ev.touches[0].clientX; lbY = ev.touches[0].clientY; } }, { passive: true });
+        lbEl.addEventListener("touchend", ev => {
+          if (!ev.changedTouches || !ev.changedTouches.length) return;
+          const dx = ev.changedTouches[0].clientX - lbX, dy = ev.changedTouches[0].clientY - lbY;
+          if (Math.abs(dx) >= 56 && Math.abs(dx) > Math.abs(dy) * 1.5) stepImgLightbox(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+      const fab = document.getElementById("scrollTopFab");
+      let activeScroller = null;
+      const syncFab = sc => {
+        if (!fab) return;
+        activeScroller = sc;
+        fab.classList.toggle("show", Boolean(sc && sc.scrollTop > 380));
+      };
+      ["drawerBody", "listScroll", "indicatorsView", "macroView"].forEach(id => {
+        const sc = document.getElementById(id);
+        if (sc) sc.addEventListener("scroll", () => syncFab(sc), { passive: true });
+      });
+      if (fab) fab.onclick = () => { if (activeScroller) activeScroller.scrollTo({ top: 0, behavior: "smooth" }); };
     }
 
     // =========================================================================

@@ -503,6 +503,17 @@ def main() -> None:
     if data_dir_mb > 45.0:
         warnings.append(f"site/data/ exceeds 45 MB budget ({data_dir_mb} MB)")
 
+    # 13) C1-C3 界面与移动端体验门禁（SVG Sprite、31省热度图、SEO/安全区元标签、触摸手势）
+    for marker, desc in (
+        ('id="uiIconSprite"', "C1 SVG icon sprite"),
+        ("CHINA_TILE_COORDS", "C2 31-province coverage tile map"),
+        ('name="description"', "C3 meta description"),
+        ("viewport-fit=cover", "C3 viewport-fit=cover safe-area"),
+        ("touchstart", "C3 mobile touch swipe gestures"),
+    ):
+        if marker not in html_txt:
+            errors.append(f"Missing {desc} ({marker}) in site/index.html")
+
     report = {
         "site_dir": "site/",
         "schema_plans_docs": schema_stats["plans_docs"],

@@ -4,11 +4,11 @@
 //   带 ?v= 的数据与分片     缓存优先（版本号=内容哈希，内容不变即永久命中）
 //   其余同源静态资源       先返回缓存、后台更新（stale-while-revalidate）
 //   图片                   缓存优先，最多保留 IMG_LIMIT 张
-const SHELL = "tgp-shell-ceb3e259b7";
+const SHELL = "tgp-shell-bc83f751d3";
 const DATA = "tgp-data-v1";
 const IMG = "tgp-img-v1";
 const IMG_LIMIT = 160;
-const PRECACHE = ["./", "./index.html", "./assets/app.css?v=6b2c850674", "./data/index.js?v=3452bcf4d1", "./data/indicators.js?v=1e181f1a21", "./data/macro.js?v=ad4a8c1132", "./data/supplements.js?v=a8b2399c24", "./data/panorama.js?v=c6c8f7bab0", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const PRECACHE = ["./", "./index.html", "./assets/app.css?v=40a7a1b245", "./data/index.js?v=54ce66047a", "./data/indicators.js?v=1e181f1a21", "./data/macro.js?v=ad4a8c1132", "./data/supplements.js?v=a8b2399c24", "./data/panorama.js?v=c6c8f7bab0", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 const KEEP = new Set([SHELL, DATA, IMG]);
 
 self.addEventListener("install", e => {
