@@ -555,16 +555,41 @@ def main() -> None:
     # ---------- 4) 组装卡片与分片 ----------
     data_out = DATA_OUT
     (data_out / "docs").mkdir(parents=True, exist_ok=True)
-    (data_out / "ft").mkdir(parents=True, exist_ok=True)
-    for old_ft in (data_out / "ft").glob("ft_*.js"):
-        old_ft.unlink()
+    old_ft_dir = data_out / "ft"
+    if old_ft_dir.exists():
+        shutil.rmtree(old_ft_dir)
+    idx_dir = data_out / "idx"
+    idx_dir.mkdir(parents=True, exist_ok=True)
+    for old_idx in idx_dir.glob("idx_*.js"):
+        old_idx.unlink()
     live_ids = {d["id"] for d in raw_docs}
     for old_doc in (data_out / "docs").glob("doc_*.js"):
         m = re.fullmatch(r"doc_(\d+)\.js", old_doc.name)
         if m and int(m.group(1)) not in live_ids:
             old_doc.unlink()
 
-    ft_buckets: dict[str, list] = defaultdict(list)
+    # 构建期二元组倒排索引（替代 23MB 原文复制分片）：term -> {doc_idx: art_hit_count}
+    idx_doc_ids: list[int] = [d["id"] for d in raw_docs]
+    idx_term_doc_cnt: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    IDX_TOK_RE = re.compile(r"[\u4e00-\u9fff]+|[a-z0-9]+")
+
+    def _index_unit(doc_i: int, text: str) -> None:
+        if not text:
+            return
+        seen: set[str] = set()
+        for tok in IDX_TOK_RE.findall(text.lower()):
+            if ord(tok[0]) >= 0x4E00:
+                if len(tok) == 1:
+                    seen.add(tok)
+                else:
+                    for k in range(len(tok)):
+                        seen.add(tok[k])
+                        if k + 1 < len(tok):
+                            seen.add(tok[k : k + 2])
+            elif len(tok) >= 2:
+                seen.add(tok)
+        for term in seen:
+            idx_term_doc_cnt[term][doc_i] += 1
     doc_versions: dict[str, str] = {}
     index_docs: list[dict] = []
     degree: Counter = Counter()
@@ -591,7 +616,7 @@ def main() -> None:
             marker = "专栏1" if _did == 2 else ("十五五”经济社会发展主要指标" if _did == 3 else "专栏１")
             ind_md_by_doc_seq[(_did, _seq)] = (marker, "\n".join(lines_md))
 
-    for d in raw_docs:
+    for doc_i, d in enumerate(raw_docs):
         did = d["id"]
         lv_id = d["level"]
         arts = d.get("articles") or []
@@ -625,11 +650,11 @@ def main() -> None:
                 "links": a.get("links") or [],
             })
             if txt:
-                ft_buckets[d["department"]].append([did, art_no, grp, txt])
+                _index_unit(doc_i, f"{art_no} {grp} {txt}")
 
         pre_text = "\n".join(p.strip() for p in (d.get("preamble") or []) if p and p.strip())
         if pre_text:
-            ft_buckets[d["department"]].append([did, "序言", "", pre_text])
+            _index_unit(doc_i, pre_text)
 
         payload = {"id": did, "preamble": d.get("preamble") or [], "articles": doc_articles_out}
         doc_js = "window.__thegreatplanDocLoaded&&window.__thegreatplanDocLoaded(%d,%s);" % (
@@ -728,32 +753,40 @@ def main() -> None:
             "pairs": rec["pairs"],
         })
 
-    # ---------- 5) 全文检索分片（按领域分桶，每片 ≤ ~1.15 MB） ----------
-    ft_shards_meta = []
-    max_bytes = 1_150_000
-    for dept_id, rows in sorted(ft_buckets.items()):
-        chunk, chunk_bytes, part = [], 0, 0
+    # ---------- 5) 构建期二元组倒排索引（16 哈希桶 + VLQ 差值压缩，按词按需加载） ----------
+    VLQ_ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_"
 
-        def flush(chunk, part, dept_id):
-            sid = f"{dept_id}_{part}"
-            fname = f"ft/ft_{sid}.js"
-            content = 'window.__thegreatplanFtShardLoaded&&window.__thegreatplanFtShardLoaded("%s",%s);' % (
-                sid, json.dumps(chunk, ensure_ascii=False, separators=(",", ":")))
-            (data_out / fname).write_text(content, encoding="utf-8")
-            ft_shards_meta.append({"id": sid, "domain": dept_id, "file": fname, "v": content_ver(content),
-                                   "rows": len(chunk),
-                                   "kb": round(len(content.encode("utf-8")) / 1024, 1)})
+    def _vlq_encode(nums: list[int]) -> str:
+        out: list[str] = []
+        for n in nums:
+            while n >= 32:
+                out.append(VLQ_ALPHABET[(n & 31) | 32])
+                n >>= 5
+            out.append(VLQ_ALPHABET[n])
+        return "".join(out)
 
-        for row in rows:
-            sz = len(json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-            if chunk and chunk_bytes + sz > max_bytes:
-                flush(chunk, part, dept_id)
-                part += 1
-                chunk, chunk_bytes = [], 0
-            chunk.append(row)
-            chunk_bytes += sz
-        if chunk:
-            flush(chunk, part, dept_id)
+    idx_buckets: list[dict[str, str]] = [{} for _ in range(16)]
+    for term, dmap in idx_term_doc_cnt.items():
+        prev = 0
+        nums: list[int] = []
+        for di in sorted(dmap):
+            nums.append(di - prev)
+            nums.append(dmap[di])
+            prev = di
+        idx_buckets[ord(term[0]) & 15][term] = _vlq_encode(nums)
+
+    idx_shards_meta = []
+    for b_idx, bucket in enumerate(idx_buckets):
+        sid = f"{b_idx:x}"
+        fname = f"idx/idx_{sid}.js"
+        content = 'window.__thegreatplanIdxShardLoaded&&window.__thegreatplanIdxShardLoaded("%s",%s);' % (
+            sid, json.dumps(bucket, ensure_ascii=False, separators=(",", ":")))
+        (data_out / fname).write_text(content, encoding="utf-8")
+        idx_shards_meta.append({
+            "id": sid, "file": fname, "v": content_ver(content),
+            "terms": len(bucket),
+            "kb": round(len(content.encode("utf-8")) / 1024, 1),
+        })
 
     # ---------- 6) 首页动态（规划时间线，聚焦十五五主线） ----------
     home_news = []
@@ -795,7 +828,8 @@ def main() -> None:
             "raw_link_count": raw_link_count,
             "doc_link_count": len(doc_links),
             "connected_doc_count": connected_count,
-            "ft_shards": ft_shards_meta,
+            "idx_shards": idx_shards_meta,
+            "idx_doc_ids": idx_doc_ids,
             "doc_versions": doc_versions,
         },
         "taxonomy": {
@@ -981,9 +1015,20 @@ def main() -> None:
                 if not df.exists() or df.stat().st_size != sf.stat().st_size or df.stat().st_mtime < sf.stat().st_mtime:
                     shutil.copy2(sf, df)
 
+    app_css_src = ROOT / "prototype" / "app.css"
+    app_css_dst = SITE / "assets" / "app.css"
+    if app_css_src.exists():
+        app_css_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(app_css_src, app_css_dst)
+
     shell_assets: list[str] = []
     if TEMPLATE.exists():
         html_txt = TEMPLATE.read_text(encoding="utf-8")
+        if app_css_dst.exists():
+            css_ver = content_ver(app_css_dst.read_text(encoding="utf-8"))
+            css_url = f"./assets/app.css?v={css_ver}"
+            html_txt = html_txt.replace('"./assets/app.css"', f'"{css_url}"')
+            shell_assets.append(css_url)
         for fn in ("index.js", "indicators.js", "macro.js", "supplements.js", "panorama.js"):
             fp = data_out / fn
             ver = content_ver(fp.read_text(encoding="utf-8")) if fp.exists() else "0"
@@ -1002,8 +1047,10 @@ def main() -> None:
         "doc_links": len(doc_links),
         "tiers": dict(Counter(e["tier"] for e in doc_links)),
         "rel_kinds": dict(Counter(e["rel_kind"] for e in doc_links)),
-        "ft_shards": len(ft_shards_meta),
-        "ft_max_shard_kb": max((s["kb"] for s in ft_shards_meta), default=0),
+        "idx_shards": len(idx_shards_meta),
+        "idx_terms": sum(s["terms"] for s in idx_shards_meta),
+        "idx_total_kb": round(sum(s["kb"] for s in idx_shards_meta), 1),
+        "idx_max_shard_kb": max((s["kb"] for s in idx_shards_meta), default=0),
         "index_js_kb": round(len(index_js.encode("utf-8")) / 1024, 1),
         "indicator_records": ind_stats["records"],
         "indicator_decompositions": ind_stats["decompositions"],

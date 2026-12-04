@@ -226,36 +226,40 @@ def main() -> None:
     if missing_docs:
         errors.append(f"Missing {missing_docs} per-doc JS files")
 
-    ft_shards = data.get("meta", {}).get("ft_shards", [])
+    idx_shards = data.get("meta", {}).get("idx_shards", [])
+    idx_doc_ids = data.get("meta", {}).get("idx_doc_ids", [])
     missing_shards = 0
-    max_ft_kb = 0.0
-    total_ft_rows = 0
-    total_ft_art_rows = 0
-    ft_shard_paths: list[Path] = []
-    for sh in ft_shards:
+    max_idx_kb = 0.0
+    total_idx_terms = 0
+    idx_shard_paths: list[Path] = []
+    if (SITE / "data" / "ft").exists():
+        errors.append("Legacy site/data/ft directory still exists; should be replaced by site/data/idx")
+    if len(idx_doc_ids) != len(docs):
+        errors.append(f"meta.idx_doc_ids length ({len(idx_doc_ids)}) != documents ({len(docs)})")
+    if len(idx_shards) != 16:
+        errors.append(f"Expected 16 inverted index shards, got {len(idx_shards)}")
+    for sh in idx_shards:
         fp = SITE / "data" / sh["file"]
         if not fp.exists():
             missing_shards += 1
             continue
-        ft_shard_paths.append(fp)
+        idx_shard_paths.append(fp)
         kb = round(fp.stat().st_size / 1024, 1)
-        if kb > max_ft_kb:
-            max_ft_kb = kb
-        if kb > 2048:
-            warnings.append(f"Fulltext shard exceeds 2048 KB ({kb} KB): {sh['file']}")
-        ft_txt = fp.read_text(encoding="utf-8")
-        m_ft = re.search(r'window\.__thegreatplanFtShardLoaded\("[^"]+",(\[.*\])\);\s*$', ft_txt, re.S)
-        if not m_ft:
-            errors.append(f"Failed to parse fulltext shard: {sh['file']}")
+        if kb > max_idx_kb:
+            max_idx_kb = kb
+        if kb > 1024:
+            warnings.append(f"Inverted index shard exceeds 1024 KB ({kb} KB): {sh['file']}")
+        idx_txt = fp.read_text(encoding="utf-8")
+        m_idx = re.search(r'window\.__thegreatplanIdxShardLoaded\("[^"]+",(\{.*\})\);\s*$', idx_txt, re.S)
+        if not m_idx:
+            errors.append(f"Failed to parse inverted index shard: {sh['file']}")
         else:
-            rows = json.loads(m_ft.group(1))
-            total_ft_rows += len(rows)
-            total_ft_art_rows += sum(1 for r in rows if len(r) > 1 and r[1] != "序言")
+            bucket = json.loads(m_idx.group(1))
+            total_idx_terms += len(bucket)
     if missing_shards:
-        errors.append(f"Missing {missing_shards} fulltext shards")
-    expected_arts = int(data.get("meta", {}).get("article_count", 0))
-    if expected_arts and total_ft_art_rows != expected_arts:
-        errors.append(f"Fulltext shard article rows ({total_ft_art_rows}) != meta.article_count ({expected_arts})")
+        errors.append(f"Missing {missing_shards} inverted index shards")
+    if total_idx_terms < 50000:
+        errors.append(f"Inverted index term count unexpectedly low: {total_idx_terms}")
 
     # 3) 隐私泄露（全站产物与全部分片绝对路径扫描）
     local_path_re = re.compile(r"(/Users/[^\s\"'<>]+|/home/[^\s\"'<>]+|[A-Za-z]:\\Users\\[^\s\"'<>]+)")
@@ -265,7 +269,7 @@ def main() -> None:
         SITE / "manifest.webmanifest",
         SITE / "sw.js",
         index_js_path,
-        *ft_shard_paths,
+        *idx_shard_paths,
         *doc_shard_paths,
     ]
     for p in scan_targets:
@@ -441,11 +445,37 @@ def main() -> None:
             if "./data/supplements.js" not in html_txt:
                 errors.append("site/index.html does not load ./data/supplements.js")
 
-    # 11) 发布图景展示台脚本校验
+    # 11) 发布图景展示台脚本与独立样式表校验
     if not (SITE / "data" / "panorama.js").exists():
         errors.append("Missing site/data/panorama.js")
     elif "./data/panorama.js" not in html_txt:
         errors.append("site/index.html does not load ./data/panorama.js")
+
+    app_css_path = SITE / "assets" / "app.css"
+    app_css_kb = 0.0
+    if not app_css_path.exists():
+        errors.append("Missing site/assets/app.css")
+    else:
+        app_css_kb = round(app_css_path.stat().st_size / 1024, 1)
+        if "./assets/app.css" not in html_txt:
+            errors.append("site/index.html does not load ./assets/app.css")
+
+    # 12) B2 性能预算门禁（单文件、索引与 data 目录体积）
+    index_html_kb = round(index_html.stat().st_size / 1024, 1)
+    index_js_kb = round(index_js_path.stat().st_size / 1024, 1)
+    idx_total_kb = round(sum(p.stat().st_size for p in idx_shard_paths) / 1024, 1)
+    max_doc_kb = round(max((p.stat().st_size for p in doc_shard_paths), default=0) / 1024, 1)
+    data_dir_mb = round(sum(p.stat().st_size for p in (SITE / "data").rglob("*") if p.is_file()) / (1024 * 1024), 2)
+    if index_html_kb > 400:
+        warnings.append(f"site/index.html exceeds 400 KB budget ({index_html_kb} KB)")
+    if index_js_kb > 600:
+        warnings.append(f"site/data/index.js exceeds 600 KB budget ({index_js_kb} KB)")
+    if idx_total_kb > 10240:
+        warnings.append(f"site/data/idx/ exceeds 10 MB budget ({idx_total_kb} KB)")
+    if max_doc_kb > 600:
+        warnings.append(f"Single doc shard exceeds 600 KB budget ({max_doc_kb} KB)")
+    if data_dir_mb > 45.0:
+        warnings.append(f"site/data/ exceeds 45 MB budget ({data_dir_mb} MB)")
 
     report = {
         "site_dir": "site/",
@@ -456,7 +486,15 @@ def main() -> None:
         "connected": data["meta"]["connected_doc_count"],
         "articles": data["meta"]["article_count"],
         "doc_links": len(links),
-        "ft_shards": len(ft_shards),
+        "idx_shards": len(idx_shards),
+        "idx_terms": total_idx_terms,
+        "idx_total_kb": idx_total_kb,
+        "idx_max_shard_kb": max_idx_kb,
+        "index_html_kb": index_html_kb,
+        "app_css_kb": app_css_kb,
+        "index_js_kb": index_js_kb,
+        "max_doc_kb": max_doc_kb,
+        "data_dir_mb": data_dir_mb,
         "cycles": len(topics),
         "indicator_records": ind_records_cnt,
         "indicator_decompositions": ind_decomp_cnt,
