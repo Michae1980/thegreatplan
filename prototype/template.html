@@ -510,7 +510,7 @@
       panorama: "./data/panorama.js"
     };
     const _lazyPromises = {};
-    let IND_DATA = window.THEGREATPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [] };
+    let IND_DATA = window.THEGREATPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [], provincial_closures: [] };
     let MACRO_DATA = window.THEGREATPLAN_MACRO || { years: [], regions: [], categories: [], indicators: [], sources: {} };
     let SUP_DATA = window.THEGREATPLAN_SUPPLEMENTS || { types: [], items: [] };
     let SUP_TYPE_MAP = Object.fromEntries((SUP_DATA.types || []).map(t => [t.id, t]));
@@ -2758,7 +2758,7 @@
       selectedDocIds: null, preset: "complete",
       decompScope: "all", expandedDecompIds: new Set(["nat_06", "nat_04", "nat_20", "nat_15"]),
       ledgerSort: "default", ledgerLimit: 50,
-      evoFilter: "all", evoCat: "all"
+      evoScope: "national", evoFilter: "all", evoCat: "all", evoProv: "JS", evoAch: "all"
     };
     const DECOMP_TYPE_LABELS = { direct_inherit: "同口径承接", sub_metric: "拆分子指标", caliber_shift: "口径转换", national_task: "约束性任务下达", regional_quota: "总量配额分解" };
     const IND_REGION_PRESETS = [
@@ -3020,56 +3020,136 @@
         bodyEl.innerHTML = `${subbarHTML}<div class="decomp-grid">${cardsHTML || `<div class="empty-state">暂无匹配的分解链路。</div>`}</div>`;
       } else if (indState.tab === "evolution") {
         const evos = IND_DATA.cycle_comparisons || [];
-        const EVO_TYPES = [
-          { id: "all", label: "全部" },
-          { id: "continued_raised", label: "延续并提标" },
-          { id: "continued_same", label: "延续持平" },
-          { id: "caliber_upgraded", label: "口径升级" },
-          { id: "added_15th", label: "十五五新增" },
-          { id: "retired_14th", label: "十四五退出" }
-        ];
-        const evoTypeLabel = Object.fromEntries(EVO_TYPES.map(x => [x.id, x.label]));
-        const evoCats = [...new Set(evos.map(x => x.category))];
-        fEl.innerHTML = `
-          <select onchange="indState.evoCat=this.value;renderIndicatorsView()">
-            <option value="all">全部大类</option>${evoCats.map(c => `<option value="${escapeHTML(c)}" ${indState.evoCat === c ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
-          </select>
-          <input type="search" value="${escapeHTML(indState.query)}" placeholder="搜索指标名或演进说明..." oninput="indState.query=this.value;renderIndicatorsView()" />`;
-        const q = indState.query.trim().toLowerCase();
-        const filtered = evos.filter(x => (indState.evoFilter === "all" || x.change_type === indState.evoFilter)
-          && (indState.evoCat === "all" || x.category === indState.evoCat)
-          && (!q || `${x.name_14} ${x.name_15} ${x.note} ${x.category}`.toLowerCase().includes(q)));
-        const pillBar = `<div class="decomp-subtabs">
+        const provClosures = IND_DATA.provincial_closures || [];
+        const totalProvItems = provClosures.reduce((s, p) => s + (p.items ? p.items.length : 0), 0);
+        const scopeBar = `<div class="decomp-subtabs" style="margin-bottom:8px;">
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            ${EVO_TYPES.map(t => {
-              const c = t.id === "all" ? evos.length : evos.filter(x => x.change_type === t.id).length;
-              return `<button type="button" class="ind-preset-btn ${indState.evoFilter === t.id ? "active" : ""}" onclick="indState.evoFilter='${t.id}';renderIndicatorsView()">${escapeHTML(t.label)} (${c})</button>`;
-            }).join("")}
+            <button type="button" class="ind-preset-btn ${indState.evoScope !== "provincial" ? "active" : ""}" onclick="indState.evoScope='national';indState.evoCat='all';renderIndicatorsView()">🏛 国家 20 项实绩闭环与演进 (${evos.length})</button>
+            <button type="button" class="ind-preset-btn ${indState.evoScope === "provincial" ? "active" : ""}" onclick="indState.evoScope='provincial';indState.evoAch='all';renderIndicatorsView()">🗺 6 重点省市十四五实绩闭环 (${totalProvItems})</button>
           </div>
-          <span style="font-size:11.5px;color:var(--ink-muted);">基于发改委官方《十四五纲要》专栏1（20项）与《十五五纲要》专栏1（20项）逐项核校</span>
+          <span style="font-size:11.5px;color:var(--ink-muted);">十四五规划目标 → 2025期末官方实绩 → 达成判定全量核验</span>
         </div>`;
-        const rowsHTML = filtered.map(x => `<tr>
-          <td style="white-space:nowrap;">
-            <div style="font-weight:600;color:var(--ink);">${escapeHTML(x.category)}</div>
-            <div style="margin-top:4px;"><span class="evo-pill evo-${x.change_type}">${escapeHTML(evoTypeLabel[x.change_type] || x.change_type)}</span></div>
-          </td>
-          <td>
-            <div style="font-weight:600;color:var(--ink-secondary);">${escapeHTML(x.name_14)}</div>
-            ${x.doc_id_14 ? `<div class="ind-cell-sub">2020基期：${escapeHTML(x.base_2020)} · 十四五目标：<strong style="color:var(--ink);">${escapeHTML(x.target_14)}</strong> <span class="nat-pill ${x.nature_14 === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(x.nature_14)}</span></div>` : ""}
-          </td>
-          <td>
-            <div style="font-weight:600;color:var(--ink);">${escapeHTML(x.name_15)}</div>
-            ${x.doc_id_15 ? `<div class="ind-cell-sub">2025基期：${escapeHTML(x.base_2025)} · 十五五目标：<strong style="color:#b45309;">${escapeHTML(x.target_15)}</strong> <span class="nat-pill ${x.nature_15 === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(x.nature_15)}</span></div>` : ""}
-          </td>
-          <td style="max-width:340px;color:var(--ink-secondary);line-height:1.5;">${escapeHTML(x.note)}</td>
-          <td style="white-space:nowrap;">
-            <div style="display:flex;flex-direction:column;gap:4px;">
-              ${x.doc_id_14 ? `<button type="button" class="mini-btn" onclick="jumpFromIndicator(${x.doc_id_14},${x.seq_14 || 3})">十四五原文↗</button>` : ""}
-              ${x.doc_id_15 ? `<button type="button" class="mini-btn primary" onclick="jumpFromIndicator(${x.doc_id_15},${x.seq_15 || 3})">十五五原文↗</button>` : ""}
+        const q = indState.query.trim().toLowerCase();
+        if (indState.evoScope === "provincial" && provClosures.length) {
+          const curProv = provClosures.find(p => p.region_code === indState.evoProv) || provClosures[0];
+          const items = curProv.items || [];
+          const ACH_TYPES = [
+            { id: "all", label: "全部" },
+            { id: "exceeded", label: "超额完成" },
+            { id: "met", label: "如期达标" },
+            { id: "close", label: "基本达成/口径调整" },
+            { id: "pending", label: "待终核" }
+          ];
+          fEl.innerHTML = `
+            <select onchange="indState.evoAch=this.value;renderIndicatorsView()">
+              ${ACH_TYPES.map(t => `<option value="${t.id}" ${indState.evoAch === t.id ? "selected" : ""}>${escapeHTML(t.label)}</option>`).join("")}
+            </select>
+            <input type="search" value="${escapeHTML(indState.query)}" placeholder="搜索省级指标名、目标或实绩..." oninput="indState.query=this.value;renderIndicatorsView()" />`;
+          const provTabs = `<div class="decomp-subtabs">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${provClosures.map(p => `<button type="button" class="ind-preset-btn ${p.region_code === curProv.region_code ? "active" : ""}" onclick="indState.evoProv='${p.region_code}';indState.evoAch='all';renderIndicatorsView()">${escapeHTML(p.region)} (${(p.items || []).length}${p.coverage_type === "complete_table" ? "·完整表" : ""})</button>`).join("")}
             </div>
-          </td>
-        </tr>`).join("");
-        bodyEl.innerHTML = `${pillBar}<div class="ind-table-wrap"><table class="ind-table"><thead><tr><th>大类 / 演进</th><th>十四五（2021—2025）</th><th>十五五（2026—2030）</th><th>演进要点与制度变化</th><th>双期原文</th></tr></thead><tbody>${rowsHTML || `<tr><td colspan="5" style="text-align:center;padding:28px;color:var(--ink-muted);">暂无匹配的跨期演进指标。</td></tr>`}</tbody></table></div>`;
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="mini-btn" onclick="jumpFromIndicator(${curProv.doc_id_14},${curProv.seq_14 || 1})">${escapeHTML(curProv.region)}十四五原文↗</button>
+              <button type="button" class="mini-btn primary" onclick="jumpFromIndicator(${curProv.doc_id_15},${curProv.seq_15 || 1})">${escapeHTML(curProv.region)}十五五原文↗</button>
+            </div>
+          </div>`;
+          const cEx = items.filter(x => x.achievement_status === "exceeded").length;
+          const cMet = items.filter(x => x.achievement_status === "met").length;
+          const cCl = items.filter(x => x.achievement_status === "close").length;
+          const cPd = items.filter(x => x.achievement_status === "pending").length;
+          const summaryBar = `<div class="evo-summary-bar">
+            <div class="evo-summary-stats">
+              <strong>${escapeHTML(curProv.region)}十四五闭环（${items.length} 项）</strong>
+              <span class="ach-pill ach-exceeded">超额完成 ${cEx}</span>
+              <span class="ach-pill ach-met">如期达标 ${cMet}</span>
+              ${cCl ? `<span class="ach-pill ach-close">基本达成/口径调整 ${cCl}</span>` : ""}
+              ${cPd ? `<span class="ach-pill ach-pending">待国家终核 ${cPd}</span>` : ""}
+            </div>
+            <span style="font-size:11.5px;color:var(--ink-muted);">${escapeHTML(curProv.source_summary || "")}</span>
+          </div>`;
+          const filteredP = items.filter(x => (indState.evoAch === "all" || x.achievement_status === indState.evoAch)
+            && (!q || `${x.category} ${x.name} ${x.target_14} ${x.actual_2025} ${x.source} ${x.note || ""}`.toLowerCase().includes(q)));
+          const pRowsHTML = filteredP.map(x => `<tr>
+            <td style="white-space:nowrap;font-weight:600;color:var(--ink-secondary);">${escapeHTML(x.category)}</td>
+            <td><div style="font-weight:600;color:var(--ink);">${escapeHTML(x.name)}</div>${x.note ? `<div class="ind-cell-sub">${escapeHTML(x.note)}</div>` : ""}</td>
+            <td style="white-space:nowrap;"><span class="nat-pill ${x.nature === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(x.nature)}</span></td>
+            <td><strong style="color:var(--ink-secondary);">${escapeHTML(x.target_14)}</strong></td>
+            <td><strong style="color:#b45309;">${escapeHTML(x.actual_2025)}</strong></td>
+            <td style="white-space:nowrap;"><span class="ach-pill ach-${escapeHTML(x.achievement_status)}">${escapeHTML(x.achievement_label)}</span></td>
+            <td style="font-size:11.5px;color:var(--ink-muted);">${escapeHTML(x.source)}</td>
+          </tr>`).join("");
+          bodyEl.innerHTML = `${scopeBar}${provTabs}${summaryBar}<div class="ind-table-wrap"><table class="ind-table"><thead><tr><th>大类</th><th>指标名称</th><th>属性</th><th>十四五规划目标</th><th>2025期末实绩</th><th>达成判定</th><th>官方出处</th></tr></thead><tbody>${pRowsHTML || `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--ink-muted);">暂无匹配的省级闭环指标。</td></tr>`}</tbody></table></div>`;
+        } else {
+          const EVO_TYPES = [
+            { id: "all", label: "全部" },
+            { id: "continued_raised", label: "延续并提标" },
+            { id: "continued_same", label: "延续持平" },
+            { id: "caliber_upgraded", label: "口径升级" },
+            { id: "added_15th", label: "十五五新增" },
+            { id: "retired_14th", label: "十四五退出" }
+          ];
+          const evoTypeLabel = Object.fromEntries(EVO_TYPES.map(x => [x.id, x.label]));
+          const evoCats = [...new Set(evos.map(x => x.category))];
+          fEl.innerHTML = `
+            <select onchange="indState.evoCat=this.value;renderIndicatorsView()">
+              <option value="all">全部大类</option>${evoCats.map(c => `<option value="${escapeHTML(c)}" ${indState.evoCat === c ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
+            </select>
+            <input type="search" value="${escapeHTML(indState.query)}" placeholder="搜索指标名、实绩或演进说明..." oninput="indState.query=this.value;renderIndicatorsView()" />`;
+          const filtered = evos.filter(x => (indState.evoFilter === "all" || x.change_type === indState.evoFilter)
+            && (indState.evoCat === "all" || x.category === indState.evoCat)
+            && (!q || `${x.name_14} ${x.name_15} ${x.actual_14th_2025 || ""} ${x.note} ${x.category}`.toLowerCase().includes(q)));
+          const nEx = evos.filter(x => x.achievement_status === "exceeded").length;
+          const nMet = evos.filter(x => x.achievement_status === "met").length;
+          const nCl = evos.filter(x => x.achievement_status === "close").length;
+          const nAdd = evos.filter(x => x.achievement_status === "added_15th").length;
+          const natSummary = `<div class="evo-summary-bar">
+            <div class="evo-summary-stats">
+              <strong>国家十四五 20 项主要指标闭环</strong>
+              <span class="ach-pill ach-exceeded">超额完成 ${nEx}</span>
+              <span class="ach-pill ach-met">如期达标 ${nMet}</span>
+              ${nCl ? `<span class="ach-pill ach-close">基本达成 ${nCl}</span>` : ""}
+              ${nAdd ? `<span class="ach-pill ach-added_15th">十五五新增 ${nAdd}</span>` : ""}
+            </div>
+            <span style="font-size:11.5px;color:var(--ink-muted);">核验来源：国家《十五五纲要》专栏1、2026年政府工作报告与国家统计局2025统计公报</span>
+          </div>`;
+          const pillBar = `<div class="decomp-subtabs">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${EVO_TYPES.map(t => {
+                const c = t.id === "all" ? evos.length : evos.filter(x => x.change_type === t.id).length;
+                return `<button type="button" class="ind-preset-btn ${indState.evoFilter === t.id ? "active" : ""}" onclick="indState.evoFilter='${t.id}';renderIndicatorsView()">${escapeHTML(t.label)} (${c})</button>`;
+              }).join("")}
+            </div>
+            <span style="font-size:11.5px;color:var(--ink-muted);">《十四五纲要》专栏1（20项）→ 2025期末实绩 → 《十五五纲要》专栏1（20项）</span>
+          </div>`;
+          const rowsHTML = filtered.map(x => `<tr>
+            <td style="white-space:nowrap;">
+              <div style="font-weight:600;color:var(--ink);">${escapeHTML(x.category)}</div>
+              <div style="margin-top:4px;"><span class="evo-pill evo-${x.change_type}">${escapeHTML(evoTypeLabel[x.change_type] || x.change_type)}</span></div>
+            </td>
+            <td>
+              <div style="font-weight:600;color:var(--ink-secondary);">${escapeHTML(x.name_14)}</div>
+              ${x.doc_id_14 ? `<div class="ind-cell-sub">2020基期：${escapeHTML(x.base_2020)} · 十四五目标：<strong style="color:var(--ink);">${escapeHTML(x.target_14)}</strong> <span class="nat-pill ${x.nature_14 === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(x.nature_14)}</span></div>` : ""}
+            </td>
+            <td>
+              ${x.achievement_status ? `<div style="margin-bottom:3px;"><span class="ach-pill ach-${escapeHTML(x.achievement_status)}">${escapeHTML(x.achievement_label || x.achievement_status)}</span></div>` : ""}
+              <div style="font-weight:600;color:#b45309;font-size:12px;line-height:1.4;">${escapeHTML(x.actual_14th_2025 || "—")}</div>
+              ${x.actual_source ? `<div class="ind-cell-sub">${escapeHTML(x.actual_source)}</div>` : ""}
+            </td>
+            <td>
+              <div style="font-weight:600;color:var(--ink);">${escapeHTML(x.name_15)}</div>
+              ${x.doc_id_15 ? `<div class="ind-cell-sub">2025基期：${escapeHTML(x.base_2025)} · 十五五目标：<strong style="color:#b45309;">${escapeHTML(x.target_15)}</strong> <span class="nat-pill ${x.nature_15 === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(x.nature_15)}</span></div>` : ""}
+            </td>
+            <td style="max-width:290px;color:var(--ink-secondary);line-height:1.5;">${escapeHTML(x.note)}</td>
+            <td style="white-space:nowrap;">
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                ${x.doc_id_14 ? `<button type="button" class="mini-btn" onclick="jumpFromIndicator(${x.doc_id_14},${x.seq_14 || 3})">十四五原文↗</button>` : ""}
+                ${x.doc_id_15 ? `<button type="button" class="mini-btn primary" onclick="jumpFromIndicator(${x.doc_id_15},${x.seq_15 || 3})">十五五原文↗</button>` : ""}
+              </div>
+            </td>
+          </tr>`).join("");
+          bodyEl.innerHTML = `${scopeBar}${natSummary}${pillBar}<div class="ind-table-wrap"><table class="ind-table"><thead><tr><th>大类 / 演进</th><th>十四五目标（2021—2025）</th><th>2025期末实绩与达成</th><th>十五五目标（2026—2030）</th><th>演进要点与制度变化</th><th>双期原文</th></tr></thead><tbody>${rowsHTML || `<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--ink-muted);">暂无匹配的跨期演进指标。</td></tr>`}</tbody></table></div>`;
+        }
       } else {
         fEl.innerHTML = `
           <select onchange="indState.levelFilter=this.value;indState.docFilter='all';indState.ledgerLimit=50;renderIndicatorsView()">

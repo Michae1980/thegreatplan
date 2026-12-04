@@ -127,7 +127,38 @@
           "seq_15",
           "canonical_id",
           "note"
-        ]
+        ],
+        "properties": {
+          "actual_14th_2025": { "type": "string" },
+          "achievement_status": { "type": "string", "enum": ["exceeded", "met", "close", "pending", "added_15th"] },
+          "achievement_label": { "type": "string" },
+          "actual_source": { "type": "string" }
+        }
+      }
+    },
+    "provincial_closures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["region", "region_code", "doc_id_14", "seq_14", "doc_id_15", "seq_15", "coverage_type", "source_summary", "items"],
+        "properties": {
+          "region": { "type": "string", "minLength": 1 },
+          "region_code": { "type": "string", "minLength": 2 },
+          "doc_id_14": { "type": "integer", "minimum": 1 },
+          "seq_14": { "type": "integer", "minimum": 1 },
+          "doc_id_15": { "type": "integer", "minimum": 1 },
+          "seq_15": { "type": "integer", "minimum": 1 },
+          "coverage_type": { "type": "string", "enum": ["complete_table", "core_verified"] },
+          "source_summary": { "type": "string" },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "category", "name", "nature", "target_14", "actual_2025", "achievement_status", "achievement_label", "source"]
+            }
+          }
+        }
       }
     }
   }

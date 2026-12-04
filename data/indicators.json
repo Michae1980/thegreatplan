@@ -3,7 +3,7 @@
   "cycle": "15th",
   "cycle_label": "十五五",
   "period": "2026—2030",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-03",
   "coverage_notes": [
     {
       "doc_id": 2,
@@ -6004,7 +6004,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "gdp_growth",
-      "note": "连续两个五年规划未设固定GDP增速数值，保持弹性区间、各年度视情提出"
+      "note": "连续两个五年规划未设固定GDP增速数值，保持弹性区间、各年度视情提出",
+      "actual_14th_2025": "年均5.4%（2025年5.0%，总量破140万亿元）",
+      "achievement_status": "met",
+      "achievement_label": "如期达标",
+      "actual_source": "2026年政府工作报告"
     },
     {
       "id": "evo_02",
@@ -6023,7 +6027,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "labor_productivity",
-      "note": "保持“高于GDP增长”的相对效率导向，2025年实际增速达6.1%"
+      "note": "保持“高于GDP增长”的相对效率导向，2025年实际增速达6.1%",
+      "actual_14th_2025": "2025年6.1%（高于GDP增速）",
+      "achievement_status": "met",
+      "achievement_label": "如期达标",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_03",
@@ -6042,7 +6050,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "urbanization_rate",
-      "note": "十四五超额完成65%目标（2025年达67.9%），十五五进一步提升至71%"
+      "note": "十四五超额完成65%目标（2025年达67.9%），十五五进一步提升至71%",
+      "actual_14th_2025": "67.9%（较目标高2.9个百分点）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_04",
@@ -6061,7 +6073,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "rd_growth",
-      "note": "延续年均＞7%的高强度研发投入导向，2025年实际增速达9.1%"
+      "note": "延续年均＞7%的高强度研发投入导向，2025年实际增速达9.1%",
+      "actual_14th_2025": "年均10%（2025年9.1%，投入强度显著高于十三五）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "2026年政府工作报告"
     },
     {
       "id": "evo_05",
@@ -6080,7 +6096,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "high_value_patent",
-      "note": "十四五大幅超额完成12件目标（2025年达16件），十五五跃升至＞22件"
+      "note": "十四五大幅超额完成12件目标（2025年达16件），十五五跃升至＞22件",
+      "actual_14th_2025": "16件（较目标高4件）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_06",
@@ -6099,7 +6119,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "digital_core_gdp",
-      "note": "十四五顺利突破10%（2025年达10.5%*），十五五再上台阶至12.5%"
+      "note": "十四五顺利突破10%（2025年达10.5%*），十五五再上台阶至12.5%",
+      "actual_14th_2025": "10.5%*（较目标高0.5个百分点）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_07",
@@ -6118,7 +6142,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "income_growth",
-      "note": "表述由“基本同步”升级为“同步”，去掉“基本”二字，强化居民增收导向"
+      "note": "表述由“基本同步”升级为“同步”，去掉“基本”二字，强化居民增收导向",
+      "actual_14th_2025": "年均5.4%（2025年5.0%，与GDP增长同步）",
+      "achievement_status": "met",
+      "achievement_label": "如期达标",
+      "actual_source": "2026年政府工作报告"
     },
     {
       "id": "evo_08",
@@ -6137,7 +6165,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "unemployment_rate",
-      "note": "延续＜5.5%的充分就业底线目标，2025年稳定在5.2%"
+      "note": "延续＜5.5%的充分就业底线目标，2025年稳定在5.2%",
+      "actual_14th_2025": "5.2%（持续低于5.5%上限）",
+      "achievement_status": "met",
+      "achievement_label": "如期达标",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_09",
@@ -6156,7 +6188,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "avg_education_years",
-      "note": "十四五精准达成11.3年约束目标，十五五继续提至11.7年（维持约束性）"
+      "note": "十四五精准达成11.3年约束目标，十五五继续提至11.7年（维持约束性）",
+      "actual_14th_2025": "11.3年（精准达成约束性目标）",
+      "achievement_status": "met",
+      "achievement_label": "如期达标",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_10",
@@ -6175,7 +6211,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "physicians_per_1k",
-      "note": "口径升级：医师由“执业（助理）医师”收严为“执业医师”，并新增注册护士数指标（4.3→5.1人）"
+      "note": "口径升级：医师由“执业（助理）医师”收严为“执业医师”，并新增注册护士数指标（4.3→5.1人）",
+      "actual_14th_2025": "执业医师3.1人 / 注册护士4.3人（十五五口径升级）",
+      "achievement_status": "met",
+      "achievement_label": "如期达标",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_11",
@@ -6194,7 +6234,11 @@
       "doc_id_15": null,
       "seq_15": null,
       "canonical_id": "",
-      "note": "基本养老保险已完成广覆盖目标，十五五退出主指标表，政策重心转向养老照护质量"
+      "note": "基本养老保险已完成广覆盖目标，十五五退出主指标表，政策重心转向养老照护质量",
+      "actual_14th_2025": "超过95%",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "国家统计局“十四五”成就系列报告"
     },
     {
       "id": "evo_12",
@@ -6213,7 +6257,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "nursing_bed_share",
-      "note": "十五五新增指标，聚焦失能照护与老龄化刚性服务供给，接替十四五养老参保率指标"
+      "note": "十五五新增指标，聚焦失能照护与老龄化刚性服务供给，接替十四五养老参保率指标",
+      "actual_14th_2025": "—（十五五新增，2025年基数68%）",
+      "achievement_status": "added_15th",
+      "achievement_label": "十五五新增",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_13",
@@ -6232,7 +6280,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "infant_care_gain",
-      "note": "口径升级：由供给侧“每千人口托位数”转为需求侧实际使用率“入托率提高〔6〕个百分点”"
+      "note": "口径升级：由供给侧“每千人口托位数”转为需求侧实际使用率“入托率提高〔6〕个百分点”",
+      "actual_14th_2025": "4.73个（托位总数666万个，较目标高0.23个）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "国家统计局《中国儿童发展纲要》中期监测报告"
     },
     {
       "id": "evo_14",
@@ -6251,7 +6303,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "life_expectancy",
-      "note": "十四五超额提升至79.25岁，十五五改为明确终值目标80岁"
+      "note": "十四五超额提升至79.25岁，十五五改为明确终值目标80岁",
+      "actual_14th_2025": "79.25岁（较2020年提高1.95岁）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_15",
@@ -6270,7 +6326,11 @@
       "doc_id_15": null,
       "seq_15": null,
       "canonical_id": "",
-      "note": "标志性制度转型：能耗强度约束退出主指标表，全面转向碳排放双控与非化石能源消费比重约束"
+      "note": "标志性制度转型：能耗强度约束退出主指标表，全面转向碳排放双控与非化石能源消费比重约束",
+      "actual_14th_2025": "〔＞16%〕（扣除原料用能及非化石能源）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "国家统计局“十四五”成就综述"
     },
     {
       "id": "evo_16",
@@ -6289,7 +6349,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "non_fossil_share",
-      "note": "十五五新增约束性指标，直指2030年碳达峰目标，与碳排降幅共同构成双碳核心硬约束"
+      "note": "十五五新增约束性指标，直指2030年碳达峰目标，与碳排降幅共同构成双碳核心硬约束",
+      "actual_14th_2025": "—（十五五新增，2025年基数21.7%）",
+      "achievement_status": "added_15th",
+      "achievement_label": "十五五新增",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_17",
@@ -6308,7 +6372,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "co2_per_gdp_drop",
-      "note": "延续高强度约束性降碳要求，2025年5年累计实降17.7%，十五五继续设定〔17〕%硬约束"
+      "note": "延续高强度约束性降碳要求，2025年5年累计实降17.7%，十五五继续设定〔17〕%硬约束",
+      "actual_14th_2025": "〔17.7%〕（距18%目标差0.3个百分点）",
+      "achievement_status": "close",
+      "achievement_label": "基本达成",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_18",
@@ -6327,7 +6395,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "pm25_concentration",
-      "note": "口径升级：由优良天数比率转为更精准的PM2.5年均浓度约束（28→＜27微克/立方米）"
+      "note": "口径升级：由优良天数比率转为更精准的PM2.5年均浓度约束（28→＜27微克/立方米）",
+      "actual_14th_2025": "89.3%（较目标高1.8个百分点；十五五改用PM2.5）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "2026年政府工作报告"
     },
     {
       "id": "evo_19",
@@ -6346,7 +6418,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "good_water_ratio",
-      "note": "指标名称精简为“优良水体比例”并调整监测考核口径，继续维持85%约束性目标"
+      "note": "指标名称精简为“优良水体比例”并调整监测考核口径，继续维持85%约束性目标",
+      "actual_14th_2025": "91.4%（较目标高6.4个百分点；十五五改用优良水体）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "国家统计局《2025年统计公报》"
     },
     {
       "id": "evo_20",
@@ -6365,7 +6441,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "forest_coverage",
-      "note": "十四五超额完成24.1%目标（达25.1%*），十五五继续提至25.8%（维持约束性）"
+      "note": "十四五超额完成24.1%目标（达25.1%*），十五五继续提至25.8%（维持约束性）",
+      "actual_14th_2025": "25.1%*（较目标高1个百分点）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_21",
@@ -6384,7 +6464,11 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "grain_capacity",
-      "note": "十四五＞6.5亿吨折合1.3万亿斤，十五五改以万亿斤计并大幅提至1.45万亿斤左右"
+      "note": "十四五＞6.5亿吨折合1.3万亿斤，十五五改以万亿斤计并大幅提至1.45万亿斤左右",
+      "actual_14th_2025": "1.39万亿斤（约6.95亿吨，超6.5亿吨目标）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "国家《十五五规划纲要》专栏1"
     },
     {
       "id": "evo_22",
@@ -6403,7 +6487,1117 @@
       "doc_id_15": 2,
       "seq_15": 3,
       "canonical_id": "energy_capacity",
-      "note": "十四五实际跃升至51.3亿吨标准煤，十五五进一步提至58亿吨标准煤（约束性）"
+      "note": "十四五实际跃升至51.3亿吨标准煤，十五五进一步提至58亿吨标准煤（约束性）",
+      "actual_14th_2025": "51.3亿吨标准煤（超46亿吨标煤目标）",
+      "achievement_status": "exceeded",
+      "achievement_label": "超额完成",
+      "actual_source": "国家《十五五规划纲要》专栏1"
+    }
+  ],
+  "provincial_closures": [
+    {
+      "region": "江苏",
+      "region_code": "JS",
+      "doc_id_14": 105,
+      "seq_14": 4,
+      "doc_id_15": 3,
+      "seq_15": 1,
+      "coverage_type": "complete_table",
+      "source_summary": "《江苏省“十五五”规划纲要》第一章表1（官方完整28项“十四五”主要指标完成情况）",
+      "items": [
+        {
+          "id": "pc_js_01",
+          "category": "经济强",
+          "name": "地区生产总值增长（%）",
+          "nature": "预期性",
+          "target_14": "5.5左右",
+          "actual_2025": "5.7",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_02",
+          "category": "经济强",
+          "name": "全员劳动生产率增长（%）",
+          "nature": "预期性",
+          "target_14": "5.5左右",
+          "actual_2025": "5.9",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_03",
+          "category": "经济强",
+          "name": "研发经费投入增长（%）",
+          "nature": "预期性",
+          "target_14": "6.5左右",
+          "actual_2025": "10左右",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_04",
+          "category": "经济强",
+          "name": "每万人口高价值发明专利拥有量（件）",
+          "nature": "预期性",
+          "target_14": "17.17",
+          "actual_2025": "34.2",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_05",
+          "category": "经济强",
+          "name": "制造业增加值占比（%）",
+          "nature": "预期性",
+          "target_14": "保持基本稳定",
+          "actual_2025": "33.5",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_06",
+          "category": "经济强",
+          "name": "高新技术产业产值占规上工业产值比重（%）",
+          "nature": "预期性",
+          "target_14": "48.5",
+          "actual_2025": "52.1",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_07",
+          "category": "经济强",
+          "name": "数字经济核心产业增加值占GDP比重（%）",
+          "nature": "预期性",
+          "target_14": "＞10",
+          "actual_2025": "12",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_08",
+          "category": "经济强",
+          "name": "常住人口城镇化率（%）",
+          "nature": "预期性",
+          "target_14": "＞75",
+          "actual_2025": "76.2",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_09",
+          "category": "百姓富",
+          "name": "居民人均可支配收入增长（%）",
+          "nature": "预期性",
+          "target_14": "5.5左右",
+          "actual_2025": "6",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_10",
+          "category": "百姓富",
+          "name": "城镇调查失业率（%）",
+          "nature": "预期性",
+          "target_14": "5.0左右",
+          "actual_2025": "4.6",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_11",
+          "category": "百姓富",
+          "name": "人均预期寿命（岁）",
+          "nature": "预期性",
+          "target_14": "80左右",
+          "actual_2025": "80.7",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_12",
+          "category": "百姓富",
+          "name": "每千人口拥有执业（助理）医师数（人）",
+          "nature": "预期性",
+          "target_14": "3.9",
+          "actual_2025": "3.9",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_13",
+          "category": "百姓富",
+          "name": "城乡基本养老保险参保缴费率（%）",
+          "nature": "预期性",
+          "target_14": "＞90",
+          "actual_2025": "＞90",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_14",
+          "category": "百姓富",
+          "name": "每千人口拥有3岁以下婴幼儿托位数（个）",
+          "nature": "预期性",
+          "target_14": "4.5左右",
+          "actual_2025": "4.7",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_15",
+          "category": "百姓富",
+          "name": "接受上门服务的居家老年人数占比（%）",
+          "nature": "预期性",
+          "target_14": "18左右",
+          "actual_2025": "18",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_16",
+          "category": "环境美",
+          "name": "单位地区生产总值能源消耗降低（%）",
+          "nature": "约束性",
+          "target_14": "【14】",
+          "actual_2025": "【＞14】",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_17",
+          "category": "环境美",
+          "name": "单位地区生产总值二氧化碳排放降低（%）",
+          "nature": "约束性",
+          "target_14": "【20.5】",
+          "actual_2025": "【—】",
+          "achievement_status": "pending",
+          "achievement_label": "待国家终核",
+          "source": "江苏十五五纲要表1",
+          "note": "原文标注【—】，待国家统一核算"
+        },
+        {
+          "id": "pc_js_18",
+          "category": "环境美",
+          "name": "非化石能源占一次能源消费比重（%）",
+          "nature": "约束性",
+          "target_14": "18",
+          "actual_2025": "20",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_19",
+          "category": "环境美",
+          "name": "地表水达到或好于Ⅲ类水体比例（%）",
+          "nature": "约束性",
+          "target_14": "87左右",
+          "actual_2025": "94.8",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_20",
+          "category": "环境美",
+          "name": "地级及以上城市空气质量优良天数比例（%）",
+          "nature": "约束性",
+          "target_14": "82左右",
+          "actual_2025": "83.8",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_21",
+          "category": "环境美",
+          "name": "林木覆盖率（%）",
+          "nature": "约束性",
+          "target_14": "24.1",
+          "actual_2025": "24.12",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_22",
+          "category": "社会文明程度高",
+          "name": "劳动年龄人口平均受教育年限（年）",
+          "nature": "约束性",
+          "target_14": "12.3",
+          "actual_2025": "＞12",
+          "achievement_status": "close",
+          "achievement_label": "基本达成",
+          "source": "江苏十五五纲要表1",
+          "note": "纲要表1公布完成值为＞12年"
+        },
+        {
+          "id": "pc_js_23",
+          "category": "社会文明程度高",
+          "name": "法治建设满意度",
+          "nature": "预期性",
+          "target_14": "＞90",
+          "actual_2025": "92.86",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_24",
+          "category": "社会文明程度高",
+          "name": "社会文明程度指数",
+          "nature": "预期性",
+          "target_14": "＞90",
+          "actual_2025": "91.59",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_25",
+          "category": "安全保障",
+          "name": "耕地保有量（万亩）",
+          "nature": "约束性",
+          "target_14": "5977",
+          "actual_2025": "6254.24",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_26",
+          "category": "安全保障",
+          "name": "粮食综合生产能力（亿斤）",
+          "nature": "约束性",
+          "target_14": "＞740",
+          "actual_2025": "763",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_27",
+          "category": "安全保障",
+          "name": "生产安全事故起数和死亡人数下降（%）",
+          "nature": "约束性",
+          "target_14": "【＞15】",
+          "actual_2025": "【65.34】/【58.27】",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        },
+        {
+          "id": "pc_js_28",
+          "category": "安全保障",
+          "name": "群众安全感（%）",
+          "nature": "预期性",
+          "target_14": "＞95",
+          "actual_2025": "98.95",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "江苏十五五纲要表1",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "region": "北京",
+      "region_code": "BJ",
+      "doc_id_14": 109,
+      "seq_14": 3,
+      "doc_id_15": 24,
+      "seq_15": 1,
+      "coverage_type": "core_verified",
+      "source_summary": "《北京市“十五五”规划纲要》第一章/第三章基期表与北京市2025年统计公报（12项核心可比指标）",
+      "items": [
+        {
+          "id": "pc_bj_01",
+          "category": "创新发展",
+          "name": "地区生产总值年均增速（%）",
+          "nature": "预期性",
+          "target_14": "5左右",
+          "actual_2025": "年均5.2%（2025年5.4%，总量5.21万亿元）",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "北京十五五纲要第一章",
+          "note": ""
+        },
+        {
+          "id": "pc_bj_02",
+          "category": "创新发展",
+          "name": "全社会R&D经费支出占GDP比重（%）",
+          "nature": "预期性",
+          "target_14": "6左右",
+          "actual_2025": "6左右*（2025年科技公报7.1%）",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "北京十五五纲要第三章/科技公报",
+          "note": ""
+        },
+        {
+          "id": "pc_bj_03",
+          "category": "创新发展",
+          "name": "每万人口高价值发明专利拥有量（件）",
+          "nature": "预期性",
+          "target_14": "82左右",
+          "actual_2025": "180.7",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "北京十五五纲要第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_bj_04",
+          "category": "创新发展",
+          "name": "全员劳动生产率（万元/人）",
+          "nature": "预期性",
+          "target_14": "35左右",
+          "actual_2025": "＞46.5*",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "北京十五五纲要第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_bj_05",
+          "category": "创新发展",
+          "name": "数字经济增加值年均增速（%）",
+          "nature": "预期性",
+          "target_14": "7.5左右",
+          "actual_2025": "8.7",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "北京十五五纲要第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_bj_06",
+          "category": "共享发展",
+          "name": "全市居民人均可支配收入年均增速（%）",
+          "nature": "预期性",
+          "target_14": "与经济增长基本同步",
+          "actual_2025": "超8.9万元（2025年4.4%）",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "北京十五五纲要第一章/第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_bj_07",
+          "category": "共享发展",
+          "name": "城镇调查失业率（%）",
+          "nature": "预期性",
+          "target_14": "＜5",
+          "actual_2025": "4.1（五年始终低于5%）",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "北京十五五纲要第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_bj_08",
+          "category": "绿色发展",
+          "name": "细颗粒物（PM2.5）年均浓度（微克/立方米）",
+          "nature": "约束性",
+          "target_14": "达到国家要求",
+          "actual_2025": "27（连续5年稳定达标）",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "北京十五五纲要第一章/第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_bj_09",
+          "category": "减量提质",
+          "name": "常住人口规模（万人）",
+          "nature": "约束性",
+          "target_14": "≤2300",
+          "actual_2025": "2180.0",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "北京市2025年统计公报",
+          "note": ""
+        },
+        {
+          "id": "pc_bj_10",
+          "category": "安全稳定",
+          "name": "单位GDP生产安全事故死亡率（人/百亿元）",
+          "nature": "约束性",
+          "target_14": "＜0.9",
+          "actual_2025": "0.6",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "北京十五五纲要第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_bj_11",
+          "category": "安全稳定",
+          "name": "食品安全抽检合格率（%）",
+          "nature": "约束性",
+          "target_14": "＞98.5",
+          "actual_2025": "＞98.5",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "北京十五五纲要第一章",
+          "note": ""
+        },
+        {
+          "id": "pc_bj_12",
+          "category": "安全稳定",
+          "name": "药品抽验合格率（%）",
+          "nature": "约束性",
+          "target_14": "＞99",
+          "actual_2025": "＞99",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "北京十五五纲要第一章",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "region": "上海",
+      "region_code": "SH",
+      "doc_id_14": 108,
+      "seq_14": 2,
+      "doc_id_15": 9,
+      "seq_15": 1,
+      "coverage_type": "core_verified",
+      "source_summary": "《上海市“十五五”规划纲要》第一章“十四五”发展成就与上海市2025年统计公报（11项核心可比指标）",
+      "items": [
+        {
+          "id": "pc_sh_01",
+          "category": "经济发展",
+          "name": "全市生产总值年均增长率（%）",
+          "nature": "预期性",
+          "target_14": "5左右",
+          "actual_2025": "年均4.9%（2025年5.4%，总量5.67万亿元）",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "上海十五五纲要第一章",
+          "note": ""
+        },
+        {
+          "id": "pc_sh_02",
+          "category": "经济发展",
+          "name": "全员劳动生产率（万元/人）",
+          "nature": "预期性",
+          "target_14": "36左右",
+          "actual_2025": "＞42",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "上海十五五纲要第一章",
+          "note": ""
+        },
+        {
+          "id": "pc_sh_03",
+          "category": "经济发展",
+          "name": "单位建设用地生产总值提升（%）",
+          "nature": "预期性",
+          "target_14": "【20】",
+          "actual_2025": "【24左右】",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "上海十五五纲要第一章",
+          "note": ""
+        },
+        {
+          "id": "pc_sh_04",
+          "category": "城市功能",
+          "name": "金融市场交易总额（万亿元）",
+          "nature": "预期性",
+          "target_14": "2800左右",
+          "actual_2025": "突破4000",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "上海十五五纲要第一章",
+          "note": ""
+        },
+        {
+          "id": "pc_sh_05",
+          "category": "改革开放",
+          "name": "在沪跨国公司地区总部数量（家）",
+          "nature": "预期性",
+          "target_14": "累计达到1000",
+          "actual_2025": "突破1000",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "上海十五五纲要第一章",
+          "note": ""
+        },
+        {
+          "id": "pc_sh_06",
+          "category": "创新驱动",
+          "name": "全社会R&D经费支出占GDP比例（%）",
+          "nature": "预期性",
+          "target_14": "4.5左右",
+          "actual_2025": "4.5左右（2025年4.55%）",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "上海十五五纲要第一章/2025公报",
+          "note": ""
+        },
+        {
+          "id": "pc_sh_07",
+          "category": "创新驱动",
+          "name": "每万人口高价值发明专利拥有量（件）",
+          "nature": "预期性",
+          "target_14": "30左右",
+          "actual_2025": "65",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "上海十五五纲要第一章",
+          "note": ""
+        },
+        {
+          "id": "pc_sh_08",
+          "category": "民生福祉",
+          "name": "居民人均可支配收入（万元）",
+          "nature": "预期性",
+          "target_14": "与经济增长基本同步",
+          "actual_2025": "9.2万元（城乡收入比缩至2∶1）",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "上海十五五纲要第一章",
+          "note": ""
+        },
+        {
+          "id": "pc_sh_09",
+          "category": "民生福祉",
+          "name": "城镇调查失业率（%）",
+          "nature": "预期性",
+          "target_14": "控制在合理区间",
+          "actual_2025": "4.2（年均新增就业61.4万个）",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "上海市2025年统计公报",
+          "note": ""
+        },
+        {
+          "id": "pc_sh_10",
+          "category": "生态环境",
+          "name": "细颗粒物（PM2.5）年均浓度（微克/立方米）",
+          "nature": "约束性",
+          "target_14": "全面稳定达到国家二级标准",
+          "actual_2025": "26.3（较2020年32下降5.7）",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "上海十五五纲要第一章",
+          "note": ""
+        },
+        {
+          "id": "pc_sh_11",
+          "category": "改革开放",
+          "name": "实际使用外资（亿美元）",
+          "nature": "预期性",
+          "target_14": "保持高水平利用外资",
+          "actual_2025": "五年累计超1000亿美元",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "上海十五五纲要第一章",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "region": "浙江",
+      "region_code": "ZJ",
+      "doc_id_14": 107,
+      "seq_14": 1,
+      "doc_id_15": 4,
+      "seq_15": 3,
+      "coverage_type": "core_verified",
+      "source_summary": "《浙江省“十五五”规划纲要》指标基期表与浙江省2025年统计公报（13项核心可比指标）",
+      "items": [
+        {
+          "id": "pc_zj_01",
+          "category": "经济发展",
+          "name": "地区生产总值（GDP）增长（%）",
+          "nature": "预期性",
+          "target_14": "5.5以上",
+          "actual_2025": "5.5左右（2021—2025年均5.7%，总量9.45万亿元）",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "浙江十五五纲要/2025公报",
+          "note": ""
+        },
+        {
+          "id": "pc_zj_02",
+          "category": "经济发展",
+          "name": "常住人口城镇化率（%）",
+          "nature": "预期性",
+          "target_14": "75左右",
+          "actual_2025": "76.4（纲要基数76左右）",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "浙江省2025年统计公报",
+          "note": ""
+        },
+        {
+          "id": "pc_zj_03",
+          "category": "科技创新",
+          "name": "R&D经费支出占GDP比重（%）",
+          "nature": "预期性",
+          "target_14": "3.3左右",
+          "actual_2025": "3.36",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "浙江省2025年统计公报",
+          "note": ""
+        },
+        {
+          "id": "pc_zj_04",
+          "category": "科技创新",
+          "name": "每万人高价值发明专利拥有量（件）",
+          "nature": "预期性",
+          "target_14": "持续提升（2020基数10.3）",
+          "actual_2025": "24.3",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "浙江十五五纲要第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_zj_05",
+          "category": "科技创新",
+          "name": "数字经济核心产业增加值占GDP比重（%）",
+          "nature": "预期性",
+          "target_14": "高于10.9（2020基数）",
+          "actual_2025": "13",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "浙江十五五纲要第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_zj_06",
+          "category": "改革开放",
+          "name": "货物贸易进出口额（亿元）",
+          "nature": "预期性",
+          "target_14": "40000",
+          "actual_2025": "55461",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "浙江省2025年统计公报",
+          "note": ""
+        },
+        {
+          "id": "pc_zj_07",
+          "category": "社会民生",
+          "name": "城镇调查失业率（%）",
+          "nature": "预期性",
+          "target_14": "5.5左右",
+          "actual_2025": "4.6",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "浙江十五五纲要第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_zj_08",
+          "category": "社会民生",
+          "name": "劳动年龄人口平均受教育年限（年）",
+          "nature": "约束性",
+          "target_14": "11.3",
+          "actual_2025": "11.5",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "浙江十五五纲要第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_zj_09",
+          "category": "社会民生",
+          "name": "人均预期寿命（岁）",
+          "nature": "预期性",
+          "target_14": "80以上",
+          "actual_2025": "82.5",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "浙江十五五纲要第三章",
+          "note": ""
+        },
+        {
+          "id": "pc_zj_10",
+          "category": "社会民生",
+          "name": "居民人均可支配收入（元）",
+          "nature": "预期性",
+          "target_14": "年均增长5.5以上",
+          "actual_2025": "70240（城乡收入倍差缩至1.81左右）",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "浙江十五五纲要/2025公报",
+          "note": ""
+        },
+        {
+          "id": "pc_zj_11",
+          "category": "生态环境",
+          "name": "地级及以上城市PM2.5平均浓度（微克/立方米）",
+          "nature": "约束性",
+          "target_14": "27以下",
+          "actual_2025": "24.9（纲要基数26以下）",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "浙江省2025年统计公报",
+          "note": ""
+        },
+        {
+          "id": "pc_zj_12",
+          "category": "生态环境",
+          "name": "森林覆盖率（%）",
+          "nature": "约束性",
+          "target_14": "61.5",
+          "actual_2025": "58.55",
+          "achievement_status": "close",
+          "achievement_label": "口径调整",
+          "source": "浙江十五五纲要第三章",
+          "note": "受国土三调森林资源统计口径修正影响"
+        },
+        {
+          "id": "pc_zj_13",
+          "category": "安全保障",
+          "name": "粮食综合生产能力（亿斤）",
+          "nature": "约束性",
+          "target_14": "300（1500万吨）",
+          "actual_2025": "300",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "浙江十五五纲要第三章",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "region": "山东",
+      "region_code": "SD",
+      "doc_id_14": 106,
+      "seq_14": 6,
+      "doc_id_15": 5,
+      "seq_15": 5,
+      "coverage_type": "core_verified",
+      "source_summary": "《山东省“十五五”规划纲要》专栏1基期表与山东省2025年统计公报（13项核心可比指标）",
+      "items": [
+        {
+          "id": "pc_sd_01",
+          "category": "经济发展",
+          "name": "地区生产总值增速（%）",
+          "nature": "预期性",
+          "target_14": "5.5",
+          "actual_2025": "2025年5.5%（2021—2025年均5.9%，总量10.32万亿元）",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "山东十五五纲要专栏1/2025公报",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_02",
+          "category": "经济发展",
+          "name": "全员劳动生产率增速（%）",
+          "nature": "预期性",
+          "target_14": "＞5.5",
+          "actual_2025": "5.8*",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "山东十五五纲要专栏1",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_03",
+          "category": "经济发展",
+          "name": "常住人口城镇化率（%）",
+          "nature": "预期性",
+          "target_14": "65左右",
+          "actual_2025": "67.54",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "山东十五五纲要专栏1",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_04",
+          "category": "创新驱动",
+          "name": "全社会研发经费投入增长（%）",
+          "nature": "预期性",
+          "target_14": "9.3左右",
+          "actual_2025": "8.9*",
+          "achievement_status": "close",
+          "achievement_label": "基本达成",
+          "source": "山东十五五纲要专栏1",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_05",
+          "category": "创新驱动",
+          "name": "每万人口高价值发明专利拥有量（件）",
+          "nature": "预期性",
+          "target_14": "10（2020年3.88+累计6.12）",
+          "actual_2025": "12.28",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "山东十五五纲要专栏1",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_06",
+          "category": "创新驱动",
+          "name": "数字经济核心产业增加值占GDP比重（%）",
+          "nature": "预期性",
+          "target_14": "10左右",
+          "actual_2025": "10",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "山东十五五纲要专栏1",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_07",
+          "category": "民生福祉",
+          "name": "居民人均可支配收入增长（%）",
+          "nature": "预期性",
+          "target_14": "＞5.5",
+          "actual_2025": "2025年5%（人均可支配收入44180元）",
+          "achievement_status": "close",
+          "achievement_label": "基本达成",
+          "source": "山东十五五纲要专栏1/2025公报",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_08",
+          "category": "民生福祉",
+          "name": "城镇调查失业率（%）",
+          "nature": "预期性",
+          "target_14": "＜5.5",
+          "actual_2025": "5.3",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "山东十五五纲要专栏1",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_09",
+          "category": "民生福祉",
+          "name": "劳动年龄人口平均受教育年限（年）",
+          "nature": "约束性",
+          "target_14": "11.3",
+          "actual_2025": "11.5",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "山东十五五纲要专栏1",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_10",
+          "category": "民生福祉",
+          "name": "人均预期寿命（岁）",
+          "nature": "预期性",
+          "target_14": "80左右",
+          "actual_2025": "80.5*",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "山东十五五纲要专栏1",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_11",
+          "category": "绿色生态",
+          "name": "单位GDP二氧化碳排放降低（%）",
+          "nature": "约束性",
+          "target_14": "完成国家分解任务",
+          "actual_2025": "〔＞20.5〕",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "山东十五五纲要专栏1",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_12",
+          "category": "安全保障",
+          "name": "粮食综合生产能力（亿斤）",
+          "nature": "约束性",
+          "target_14": "1100（5500万吨）",
+          "actual_2025": "1142（5710.6万吨）",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "山东十五五纲要专栏1",
+          "note": ""
+        },
+        {
+          "id": "pc_sd_13",
+          "category": "安全保障",
+          "name": "能源综合生产能力（亿吨标准煤）",
+          "nature": "约束性",
+          "target_14": "1.25",
+          "actual_2025": "1.6左右",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "山东十五五纲要专栏1",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "region": "广东",
+      "region_code": "GD",
+      "doc_id_14": 104,
+      "seq_14": 2,
+      "doc_id_15": 7,
+      "seq_15": 1,
+      "coverage_type": "core_verified",
+      "source_summary": "《广东省“十五五”规划纲要》第一章“十四五”成就与广东省2025年统计公报（9项核心可比指标）",
+      "items": [
+        {
+          "id": "pc_gd_01",
+          "category": "经济发展",
+          "name": "地区生产总值增长（%）",
+          "nature": "预期性",
+          "target_14": "5.0左右",
+          "actual_2025": "2021—2025年均4.4%（2025年14.58万亿元，连续37年全国首位）",
+          "achievement_status": "close",
+          "achievement_label": "基本达成",
+          "source": "广东十五五纲要第一章/2025公报",
+          "note": ""
+        },
+        {
+          "id": "pc_gd_02",
+          "category": "经济发展",
+          "name": "常住人口城镇化率（%）",
+          "nature": "预期性",
+          "target_14": "74.8",
+          "actual_2025": "76.58",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "广东省2025年统计公报",
+          "note": ""
+        },
+        {
+          "id": "pc_gd_03",
+          "category": "创新驱动",
+          "name": "全社会R&D经费支出占GDP比重（%）",
+          "nature": "预期性",
+          "target_14": "持续提升（2020年2.90%）",
+          "actual_2025": "3.78（区域创新能力连居全国第一）",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "广东省2025年统计公报/十五五纲要",
+          "note": ""
+        },
+        {
+          "id": "pc_gd_04",
+          "category": "民生福祉",
+          "name": "居民人均可支配收入增长（%）",
+          "nature": "预期性",
+          "target_14": "5.0左右（与GDP基本同步）",
+          "actual_2025": "53669元（增速高于经济增速，2025年实际4.5%）",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "广东十五五纲要第一章/2025公报",
+          "note": ""
+        },
+        {
+          "id": "pc_gd_05",
+          "category": "民生福祉",
+          "name": "城镇调查失业率（%）",
+          "nature": "预期性",
+          "target_14": "5.5左右",
+          "actual_2025": "5.0（城镇新增就业累计超700万人）",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "广东省2025年统计公报/十五五纲要",
+          "note": ""
+        },
+        {
+          "id": "pc_gd_06",
+          "category": "民生福祉",
+          "name": "基本养老保险制度覆盖",
+          "nature": "预期性",
+          "target_14": "参保率累计提升5个百分点",
+          "actual_2025": "基本养老保险制度实现全覆盖",
+          "achievement_status": "met",
+          "achievement_label": "如期达标",
+          "source": "广东十五五纲要第一章",
+          "note": ""
+        },
+        {
+          "id": "pc_gd_07",
+          "category": "绿色生态",
+          "name": "大气与水环境质量（PM2.5）",
+          "nature": "约束性",
+          "target_14": "按国家核定目标执行",
+          "actual_2025": "PM2.5降至21.0微克/立方米，大气/水环境创有记录最好水平",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "广东十五五纲要第一章/2025公报",
+          "note": ""
+        },
+        {
+          "id": "pc_gd_08",
+          "category": "安全保障",
+          "name": "粮食综合生产能力（万吨）",
+          "nature": "约束性",
+          "target_14": "1200",
+          "actual_2025": "1318.76",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "广东省2025年统计公报",
+          "note": ""
+        },
+        {
+          "id": "pc_gd_09",
+          "category": "对外开放",
+          "name": "货物贸易进出口总额（万亿元）",
+          "nature": "预期性",
+          "target_14": "巩固全国第一外贸大省地位",
+          "actual_2025": "9.49万亿元（连续40年居全国第一）",
+          "achievement_status": "exceeded",
+          "achievement_label": "超额完成",
+          "source": "广东十五五纲要第一章",
+          "note": ""
+        }
+      ]
     }
   ]
 }

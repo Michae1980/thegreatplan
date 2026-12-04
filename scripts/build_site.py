@@ -945,10 +945,15 @@ def main() -> None:
             "decomposition_links": ind_raw.get("decomposition_links", []),
             "coverage_notes": cov_enriched,
             "cycle_comparisons": ind_raw.get("cycle_comparisons", []),
+            "provincial_closures": ind_raw.get("provincial_closures", []),
         }
         ind_js = "window.THEGREATPLAN_INDICATORS=" + json.dumps(ind_payload, ensure_ascii=False, separators=(",", ":")) + ";"
         (data_out / "indicators.js").write_text(ind_js, encoding="utf-8")
-        ind_stats = {"records": len(enriched_records), "decompositions": len(ind_payload["decomposition_links"])}
+        ind_stats = {
+            "records": len(enriched_records),
+            "decompositions": len(ind_payload["decomposition_links"]),
+            "provincial_closures": sum(len(p.get("items", [])) for p in ind_payload["provincial_closures"]),
+        }
 
     # ---------- 9) 编译独立宏观经济年度统计库 macro.js ----------
     macro_src = ROOT / "data" / "macro.json"
@@ -1054,6 +1059,7 @@ def main() -> None:
         "index_js_kb": round(len(index_js.encode("utf-8")) / 1024, 1),
         "indicator_records": ind_stats["records"],
         "indicator_decompositions": ind_stats["decompositions"],
+        "provincial_closure_items": ind_stats.get("provincial_closures", 0),
         "supplement_items": sup_stats["items"],
         "supplement_docs": sup_stats["docs"],
         "supplement_images": sup_stats["images"],

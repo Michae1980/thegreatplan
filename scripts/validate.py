@@ -116,6 +116,24 @@ def validate_source_schemas(errors: list[str]) -> dict[str, int]:
         for dl in ind.get("decomposition_links", []):
             if dl.get("parent_record_id") not in rec_ids or dl.get("child_record_id") not in rec_ids:
                 errors.append(f"data/indicators.json decomposition {dl.get('id')} has dangling record ref")
+        valid_ach = {"exceeded", "met", "close", "pending", "added_15th"}
+        for cc in ind.get("cycle_comparisons", []):
+            ast = cc.get("achievement_status")
+            if ast and ast not in valid_ach:
+                errors.append(f"data/indicators.json cycle_comparison {cc.get('id')} invalid achievement_status: {ast}")
+        pc_ids: set[str] = set()
+        for pc in ind.get("provincial_closures", []):
+            for dk in ("doc_id_14", "doc_id_15"):
+                if plan_doc_ids and pc.get(dk) not in plan_doc_ids:
+                    errors.append(f"data/indicators.json provincial_closure {pc.get('region')} dangling {dk}: {pc.get(dk)}")
+            for it in pc.get("items", []):
+                iid = it.get("id")
+                if not iid or iid in pc_ids:
+                    errors.append(f"data/indicators.json duplicate or missing provincial_closure item id: {iid}")
+                else:
+                    pc_ids.add(iid)
+                if it.get("achievement_status") not in valid_ach:
+                    errors.append(f"data/indicators.json provincial_closure item {iid} invalid achievement_status: {it.get('achievement_status')}")
 
     # 3) data/macro.json
     macro_path = DATA_DIR / "macro.json"
@@ -359,6 +377,8 @@ def main() -> None:
     ind_js_path = SITE / "data" / "indicators.js"
     ind_records_cnt = 0
     ind_decomp_cnt = 0
+    prov_closure_provs = 0
+    prov_closure_items = 0
     if not ind_js_path.exists():
         errors.append("Missing site/data/indicators.js")
     else:
@@ -382,6 +402,12 @@ def main() -> None:
             for dl in decomps:
                 if dl["parent_record_id"] not in rids or dl["child_record_id"] not in rids:
                     errors.append(f"Decomposition {dl['id']} has dangling record reference")
+            prov_closures = ind_data.get("provincial_closures", [])
+            prov_closure_provs = len(prov_closures)
+            prov_closure_items = sum(len(p.get("items", [])) for p in prov_closures)
+            for pc in prov_closures:
+                if pc.get("doc_id_14") not in doc_ids or pc.get("doc_id_15") not in doc_ids:
+                    errors.append(f"Provincial closure {pc.get('region')} references missing doc_id")
             if "./data/indicators.js" not in html_txt:
                 errors.append("site/index.html does not load ./data/indicators.js")
 
@@ -498,6 +524,8 @@ def main() -> None:
         "cycles": len(topics),
         "indicator_records": ind_records_cnt,
         "indicator_decompositions": ind_decomp_cnt,
+        "provincial_closure_provs": prov_closure_provs,
+        "provincial_closure_items": prov_closure_items,
         "macro_indicators": macro_ind_cnt,
         "supplement_items": sup_items_cnt,
         "supplement_docs": sup_docs_cnt,
