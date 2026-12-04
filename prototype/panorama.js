@@ -1045,7 +1045,7 @@
     if (!mm) return;
     mm.style.display = panoState.mode === "2d" ? "block" : "none";
     if (panoState.mode !== "2d") return;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const mw = 216, mh = 64;
     if (mm.width !== mw * dpr || mm.height !== mh * dpr) {
       mm.width = mw * dpr; mm.height = mh * dpr;
@@ -1230,29 +1230,35 @@
     const cy = Math.cos(cam.yaw);
     const sy = Math.sin(cam.yaw);
 
-    // 1) 深邃宇宙背景 + 远景双色星云辉光
-    const bg = ctx.createRadialGradient(W * 0.5, H * 0.48, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
-    bg.addColorStop(0, "#0b132b");
-    bg.addColorStop(0.42, "#050918");
-    bg.addColorStop(0.78, "#020510");
-    bg.addColorStop(1, "#010208");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
+    // 1) 深邃宇宙背景 + 远景双色星云辉光（离屏缓存，尺寸未变时单次 blit）
+    if (!draw3D._bgCanvas || draw3D._bgW !== W || draw3D._bgH !== H) {
+      const oc = document.createElement("canvas");
+      oc.width = W; oc.height = H;
+      const octx = oc.getContext("2d");
+      const bg = octx.createRadialGradient(W * 0.5, H * 0.48, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+      bg.addColorStop(0, "#0b132b");
+      bg.addColorStop(0.42, "#050918");
+      bg.addColorStop(0.78, "#020510");
+      bg.addColorStop(1, "#010208");
+      octx.fillStyle = bg;
+      octx.fillRect(0, 0, W, H);
 
-    // 宇宙背景星云氛围（左上蓝青 + 右下紫金）
-    const neb1 = ctx.createRadialGradient(W * 0.24, H * 0.30, 10, W * 0.24, H * 0.30, W * 0.44);
-    neb1.addColorStop(0, "rgba(30, 64, 175, 0.14)");
-    neb1.addColorStop(0.55, "rgba(14, 116, 144, 0.05)");
-    neb1.addColorStop(1, "rgba(0, 0, 0, 0)");
-    ctx.fillStyle = neb1;
-    ctx.fillRect(0, 0, W, H);
+      const neb1 = octx.createRadialGradient(W * 0.24, H * 0.30, 10, W * 0.24, H * 0.30, W * 0.44);
+      neb1.addColorStop(0, "rgba(30, 64, 175, 0.14)");
+      neb1.addColorStop(0.55, "rgba(14, 116, 144, 0.05)");
+      neb1.addColorStop(1, "rgba(0, 0, 0, 0)");
+      octx.fillStyle = neb1;
+      octx.fillRect(0, 0, W, H);
 
-    const neb2 = ctx.createRadialGradient(W * 0.78, H * 0.68, 10, W * 0.78, H * 0.68, W * 0.46);
-    neb2.addColorStop(0, "rgba(109, 40, 217, 0.13)");
-    neb2.addColorStop(0.5, "rgba(180, 83, 9, 0.045)");
-    neb2.addColorStop(1, "rgba(0, 0, 0, 0)");
-    ctx.fillStyle = neb2;
-    ctx.fillRect(0, 0, W, H);
+      const neb2 = octx.createRadialGradient(W * 0.78, H * 0.68, 10, W * 0.78, H * 0.68, W * 0.46);
+      neb2.addColorStop(0, "rgba(109, 40, 217, 0.13)");
+      neb2.addColorStop(0.5, "rgba(180, 83, 9, 0.045)");
+      neb2.addColorStop(1, "rgba(0, 0, 0, 0)");
+      octx.fillStyle = neb2;
+      octx.fillRect(0, 0, W, H);
+      draw3D._bgCanvas = oc; draw3D._bgW = W; draw3D._bgH = H;
+    }
+    ctx.drawImage(draw3D._bgCanvas, 0, 0, W, H);
 
     // 2) 深空背景星海
     stars3d.forEach(st => {
@@ -1558,13 +1564,25 @@
       if (mustLabel || showMinorLabel) {
         const lbl = truncText(n.compactLabel, 8);
         const lw = lbl.length * 10.2 + 12;
-        const lx = p.x + r + 5, ly = p.y - 8;
-        const collides = !mustLabel && labelRects.some(rc => !(lx + lw < rc.x || lx > rc.x + rc.w || ly + 16 < rc.y || ly > rc.y + rc.h));
-        if (!collides) {
+        const candidates = isSunCore
+          ? (n.framework === "central_advice"
+              ? [{ x: p.x - lw / 2, y: p.y - r - 28 }, { x: p.x + r + 10, y: p.y - r - 24 }]
+              : [{ x: p.x - lw / 2, y: p.y + r + 14 }, { x: p.x - r - lw - 10, y: p.y + r + 10 }])
+          : [
+              { x: p.x + r + 5, y: p.y - 8 },
+              { x: p.x + r + 5, y: p.y + r + 4 },
+              { x: p.x - r - lw - 4, y: p.y - 8 },
+              { x: p.x - lw / 2, y: p.y - r - 20 }
+            ];
+        const hitsAny = (cx, cy) => labelRects.some(rc => !(cx + lw < rc.x || cx > rc.x + rc.w || cy + 16 < rc.y || cy > rc.y + rc.h));
+        let chosen = candidates.find(c => !hitsAny(c.x, c.y));
+        if (!chosen && mustLabel) chosen = candidates[1];
+        if (chosen) {
+          const lx = chosen.x, ly = chosen.y;
           labelRects.push({ x: lx, y: ly, w: lw, h: 16 });
-          if (isSel || isHov) {
+          if (isSel || isHov || isSunCore) {
             roundRectPath(ctx, lx - 4, ly - 1, lw + 4, 18, 5);
-            ctx.fillStyle = isSel ? "rgba(37, 99, 235, 0.92)" : "rgba(15, 23, 42, 0.88)";
+            ctx.fillStyle = isSel ? "rgba(185, 28, 28, 0.92)" : (isHov ? "rgba(15, 23, 42, 0.90)" : "rgba(8, 15, 34, 0.80)");
             ctx.fill();
           }
           ctx.fillStyle = isSel ? "#ffffff" : (isSunCore ? "#fef08a" : "#e2e8f0");
@@ -1611,7 +1629,7 @@
     const H = stage.clientHeight;
     if (W < 40 || H < 40) return;
 
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
@@ -1838,6 +1856,13 @@
 
   function bindPanoramaEvents() {
     if (bound) return;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && panoState.playing) {
+        panoState.playing = false;
+        if (panoState.rafId) { cancelAnimationFrame(panoState.rafId); panoState.rafId = 0; }
+        updatePlaybackReadout();
+      }
+    });
     bound = true;
     const canvas = document.getElementById("panoCanvas");
     const mm = document.getElementById("panoMinimap");

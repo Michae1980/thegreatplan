@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -42,6 +43,48 @@ def display_sign_date(d: dict) -> str:
     """界面「落款日期」：仅在已写入 YYYY-MM-DD 时展示，否则为 —。不以成文日期替代。"""
     v = (d.get("sign_date") or "").strip()
     return v if YMD_RE.match(v) else "—"
+
+
+PERIOD_RE = re.compile(r"(?:19|20)\d{2}\s*[—–\-～~至]+\s*(?:19|20)\d{2}")
+CYCLE_MARK_RE = re.compile(r"[“\"]?(十[一二三四五]?五|[一二三四五六七八九]五)[”\"]?|第[一二三四五六七八九十]+个五年")
+NO_DOC_NO_LEVELS = {
+    "central_advice": "无（党的中央全会通过，不设文号）",
+    "provincial_advice": "无（省级党委全会通过，不设文号）",
+    "national_outline": "无（全国人民代表大会批准，不设文号）",
+}
+
+
+def display_plan_period(d: dict, cycle_period: dict[str, str]) -> str:
+    """界面「规划期」：只用可判定的来源，不臆造。
+
+    1) effective 已是「YYYY—YYYY」区间；2) 标题自带区间；
+    3) 建议/纲要，或标题含期次标记（如“十五五”）的规划，规划期即该期次区间；
+    4) 其余标「待核实」。
+    """
+    eff = (d.get("effective") or "").strip()
+    m = PERIOD_RE.search(eff)
+    if m:
+        return re.sub(r"\s*[—–\-～~至]+\s*", "—", m.group(0))
+    m = PERIOD_RE.search(d.get("title") or "")
+    if m:
+        return re.sub(r"\s*[—–\-～~至]+\s*", "—", m.group(0))
+    period = cycle_period.get(d.get("cycle") or "", "")
+    if period and (d.get("level", "").endswith(("_advice", "_outline")) or CYCLE_MARK_RE.search(d.get("title") or "")):
+        return period
+    return "待核实"
+
+
+def display_doc_no(d: dict) -> str:
+    """界面「文号」：建议与国家纲要本身不设文号，明示而非显示「待核实」。"""
+    v = (d.get("doc_no") or "").strip()
+    if v:
+        return v
+    return NO_DOC_NO_LEVELS.get(d.get("level", ""), "待核实")
+
+
+def content_ver(text: str) -> str:
+    """内容哈希版本号（10 位），用于 ?v= 缓存键：内容不变则版本不变。"""
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
 
 
 def norm_title(s: str) -> str:
@@ -145,12 +188,150 @@ def _generate_pwa_png(path: Path, size: int) -> None:
     path.write_bytes(png)
 
 
-def build_pwa_assets() -> None:
+PREVIEW_WIDTH = 720
+PREVIEW_MAX_RATIO = 1.6  # 预览图最大高宽比：长图只截取首屏，点击再加载全图
+FULL_JPEG_QUALITY = 80
+
+
+def optimize_supplement_image(src: Path, dst: Path, preview: Path) -> None:
+    """复制或压缩补充资料图片，并生成首屏预览 WebP。
+
+    Pillow 为可选依赖：未安装时退回原样复制、不生成预览，前端自动回退到原图。
+    仅当源文件比产物新时才重新处理，保证增量构建。
+    """
+    up_to_date = dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime
+    preview_ok = preview.exists() and preview.stat().st_mtime >= src.stat().st_mtime
+    if up_to_date and preview_ok:
+        return
+    try:
+        from PIL import Image  # type: ignore
+    except ImportError:
+        if not up_to_date:
+            shutil.copy2(src, dst)
+        return
+    with Image.open(src) as im:
+        rgb = im.convert("RGB")
+        w, h = rgb.size
+        if not up_to_date:
+            if src.suffix.lower() in (".jpg", ".jpeg"):
+                import io
+                buf = io.BytesIO()
+                rgb.save(buf, "JPEG", quality=FULL_JPEG_QUALITY, progressive=True, optimize=True)
+                data = buf.getvalue()
+                if len(data) < src.stat().st_size * 0.95:
+                    dst.write_bytes(data)
+                else:
+                    shutil.copy2(src, dst)
+            else:
+                shutil.copy2(src, dst)
+        if not preview_ok:
+            pw = min(w, PREVIEW_WIDTH)
+            ph_full = max(1, round(h * pw / w))
+            ph = min(ph_full, round(pw * PREVIEW_MAX_RATIO))
+            # 先按比例裁出首屏区域再缩放，避免对超长图整体缩放的开销
+            crop_h = min(h, round(ph * w / pw))
+            pv = rgb.crop((0, 0, w, crop_h)).resize((pw, ph), Image.LANCZOS)
+            pv.save(preview, "WEBP", quality=78, method=6)
+
+
+SW_TEMPLATE = r"""// 由 scripts/build_site.py 生成，勿手改。
+// 缓存策略：
+//   页面（HTML）           网络优先，离线回退缓存
+//   带 ?v= 的数据与分片     缓存优先（版本号=内容哈希，内容不变即永久命中）
+//   其余同源静态资源       先返回缓存、后台更新（stale-while-revalidate）
+//   图片                   缓存优先，最多保留 IMG_LIMIT 张
+const SHELL = "tgp-shell-__SHELL_VER__";
+const DATA = "tgp-data-v1";
+const IMG = "tgp-img-v1";
+const IMG_LIMIT = 160;
+const PRECACHE = __PRECACHE__;
+const KEEP = new Set([SHELL, DATA, IMG]);
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil(
+    caches.keys()
+      .then(ks => Promise.all(ks.filter(k => !KEEP.has(k)).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+function okToCache(res) { return res && res.status === 200 && res.type === "basic"; }
+
+// 同一路径只保留最新版本，避免 ?v= 旧版本条目无限累积
+async function putVersioned(cacheName, req, res) {
+  const cache = await caches.open(cacheName);
+  const path = new URL(req.url).pathname;
+  const keys = await cache.keys();
+  await Promise.all(keys.filter(k => new URL(k.url).pathname === path && k.url !== req.url).map(k => cache.delete(k)));
+  await cache.put(req, res);
+}
+
+async function trimCache(cacheName, limit) {
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  for (let i = 0; i < keys.length - limit; i++) await cache.delete(keys[i]);
+}
+
+async function networkFirst(req) {
+  try {
+    const res = await fetch(req);
+    if (okToCache(res)) { const c = await caches.open(SHELL); c.put(req, res.clone()); }
+    return res;
+  } catch (err) {
+    return (await caches.match(req, { ignoreSearch: true })) || (await caches.match("./index.html")) || Response.error();
+  }
+}
+
+async function cacheFirst(req, cacheName, versioned) {
+  const hit = await caches.match(req);
+  if (hit) return hit;
+  try {
+    const res = await fetch(req);
+    if (okToCache(res)) {
+      const copy = res.clone();
+      if (versioned) putVersioned(cacheName, req, copy);
+      else caches.open(cacheName).then(c => c.put(req, copy)).then(() => cacheName === IMG && trimCache(IMG, IMG_LIMIT));
+    }
+    return res;
+  } catch (err) {
+    // 离线且精确版本未命中时，退回同路径的任意旧版本
+    return (await caches.match(req, { ignoreSearch: true })) || Response.error();
+  }
+}
+
+async function staleWhileRevalidate(req, event) {
+  const hit = await caches.match(req);
+  const update = fetch(req).then(res => {
+    if (okToCache(res)) { const copy = res.clone(); caches.open(DATA).then(c => c.put(req, copy)); }
+    return res;
+  }).catch(() => hit);
+  if (hit) { event.waitUntil(update.catch(() => {})); return hit; }
+  return update;
+}
+
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (req.mode === "navigate" || req.destination === "document") { e.respondWith(networkFirst(req)); return; }
+  if (req.destination === "image" || /\.(?:jpe?g|png|webp|gif|svg)$/i.test(url.pathname)) { e.respondWith(cacheFirst(req, IMG, false)); return; }
+  if (url.searchParams.has("v")) { e.respondWith(cacheFirst(req, DATA, true)); return; }
+  e.respondWith(staleWhileRevalidate(req, e));
+});
+"""
+
+
+def build_pwa_assets(shell_ver: str, precache: list[str]) -> None:
     icon_svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#b45309"/>
-      <stop offset="100%" stop-color="#d97706"/>
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="url(#g)"/>
@@ -163,36 +344,15 @@ def build_pwa_assets() -> None:
         "short_name": "五年规划通",
         "start_url": "./index.html",
         "display": "standalone",
-        "background_color": "#f8f6f1",
-        "theme_color": "#b45309",
+        "background_color": "#f8f7f4",
+        "theme_color": "#991b1b",
         "icons": [
             {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml"},
             {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"},
             {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png"},
         ],
     }
-    sw_js = """const CACHE = "thegreatplan-v6";
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./data/index.js", "./data/indicators.js", "./data/macro.js", "./data/supplements.js", "./data/panorama.js", "./icon.svg", "./icon-192.png", "./icon-512.png"])));
-  self.skipWaiting();
-});
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
-  self.clients.claim();
-});
-self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    fetch(e.request).then(res => {
-      if (res && res.status === 200 && res.type === "basic") {
-        const clone = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, clone));
-      }
-      return res;
-    }).catch(() => caches.match(e.request))
-  );
-});
-"""
+    sw_js = SW_TEMPLATE.replace("__SHELL_VER__", shell_ver).replace("__PRECACHE__", json.dumps(precache, ensure_ascii=False))
     (SITE / "icon.svg").write_text(icon_svg, encoding="utf-8")
     for sz in (192, 512):
         icon_path = SITE / f"icon-{sz}.png"
@@ -212,6 +372,7 @@ def main() -> None:
 
     LEVEL_RANK = {x["id"]: x["rank"] for x in levels}
     CYCLE_LABEL = {c["id"]: c["label"] for c in cycles}
+    CYCLE_PERIOD = {c["id"]: c.get("period", "") for c in cycles}
     DOC_STATUS = {"full": "in_force", "archive": "upcoming"}
 
     for d in raw_docs:
@@ -404,6 +565,7 @@ def main() -> None:
             old_doc.unlink()
 
     ft_buckets: dict[str, list] = defaultdict(list)
+    doc_versions: dict[str, str] = {}
     index_docs: list[dict] = []
     degree: Counter = Counter()
     for (fid, tid), rec in edges.items():
@@ -411,30 +573,30 @@ def main() -> None:
         degree[tid] += rec["count"]
 
     total_articles = 0
+    # 预加载已核验的标准指标库，用于将 PDF 纲要中被压平的十五五主指标表替换为规范 Markdown 表格
+    ind_md_by_doc_seq: dict[tuple[int, int], tuple[str, str]] = {}
+    ind_src_pre = ROOT / "data" / "indicators.json"
+    if ind_src_pre.exists():
+        _ind = json.loads(ind_src_pre.read_text(encoding="utf-8"))
+        _cm = {m["id"]: m for m in _ind.get("canonical_metrics", [])}
+        _grp_recs: dict[tuple[int, int], list[dict]] = defaultdict(list)
+        for _r in _ind.get("indicator_records", []):
+            if _r["doc_id"] in (2, 3, 5):
+                _grp_recs[(_r["doc_id"], _r["article_seq"])].append(_r)
+        for (_did, _seq), _rlist in _grp_recs.items():
+            lines_md = ["| 类别 | 指标 | 2025年 | 2030年 | 年均/累计 | 属性 |", "| --- | --- | --- | --- | --- | --- |"]
+            for _r in _rlist:
+                _cat = _cm.get(_r["canonical_id"], {}).get("category", "")
+                lines_md.append(f"| {_cat} | {_r['raw_name']} | {_r.get('base_2025') or '—'} | {_r.get('target_2030') or '—'} | {_r.get('annual_or_cum') or '—'} | {_r.get('nature') or ''} |")
+            marker = "专栏1" if _did == 2 else ("十五五”经济社会发展主要指标" if _did == 3 else "专栏１")
+            ind_md_by_doc_seq[(_did, _seq)] = (marker, "\n".join(lines_md))
+
     for d in raw_docs:
         did = d["id"]
         lv_id = d["level"]
         arts = d.get("articles") or []
         total_articles += len(arts)
         status_full = d.get("status_full", "full" if arts else "archive")
-
-        # 预加载已核验的标准指标库，用于将 PDF 纲要中被压平的十五五主指标表替换为规范 Markdown 表格
-        ind_md_by_doc_seq: dict[tuple[int, int], tuple[str, str]] = {}
-        ind_src_pre = ROOT / "data" / "indicators.json"
-        if ind_src_pre.exists():
-            _ind = json.loads(ind_src_pre.read_text(encoding="utf-8"))
-            _cm = {m["id"]: m for m in _ind.get("canonical_metrics", [])}
-            _grp_recs: dict[tuple[int, int], list[dict]] = defaultdict(list)
-            for _r in _ind.get("indicator_records", []):
-                if _r["doc_id"] in (2, 3, 5):
-                    _grp_recs[(_r["doc_id"], _r["article_seq"])].append(_r)
-            for (_did, _seq), _rlist in _grp_recs.items():
-                lines_md = ["| 类别 | 指标 | 2025年 | 2030年 | 年均/累计 | 属性 |", "| --- | --- | --- | --- | --- | --- |"]
-                for _r in _rlist:
-                    _cat = _cm.get(_r["canonical_id"], {}).get("category", "")
-                    lines_md.append(f"| {_cat} | {_r['raw_name']} | {_r.get('base_2025') or '—'} | {_r.get('target_2030') or '—'} | {_r.get('annual_or_cum') or '—'} | {_r.get('nature') or ''} |")
-                marker = "专栏1" if _did == 2 else ("十五五”经济社会发展主要指标" if _did == 3 else "专栏１")
-                ind_md_by_doc_seq[(_did, _seq)] = (marker, "\n".join(lines_md))
 
         doc_articles_out = []
         for a in arts:
@@ -470,11 +632,12 @@ def main() -> None:
             ft_buckets[d["department"]].append([did, "序言", "", pre_text])
 
         payload = {"id": did, "preamble": d.get("preamble") or [], "articles": doc_articles_out}
-        (data_out / "docs" / f"doc_{did}.js").write_text(
-            "window.__thegreatplanDocLoaded&&window.__thegreatplanDocLoaded(%d,%s);" % (
-                did, json.dumps(payload, ensure_ascii=False, separators=(",", ":"))),
-            encoding="utf-8",
-        )
+        doc_js = "window.__thegreatplanDocLoaded&&window.__thegreatplanDocLoaded(%d,%s);" % (
+            did, json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+        doc_versions[str(did)] = content_ver(doc_js)
+        doc_path = data_out / "docs" / f"doc_{did}.js"
+        if not doc_path.exists() or doc_path.read_text(encoding="utf-8") != doc_js:
+            doc_path.write_text(doc_js, encoding="utf-8")
 
         region = d.get("region", "全国")
         status = DOC_STATUS[status_full]
@@ -509,6 +672,8 @@ def main() -> None:
             "sign_date": display_sign_date(d),
             "pass_date": next((ev.get("date", "").strip() for ev in (d.get("events") or []) if YMD_RE.match((ev.get("date") or "").strip())), ""),
             "effective_date": d.get("effective") or "待核实",
+            "plan_period": display_plan_period(d, CYCLE_PERIOD),
+            "doc_no_display": display_doc_no(d),
             "status": status,
             "region": region,
             "cycle": d.get("cycle", "15th"),
@@ -575,7 +740,7 @@ def main() -> None:
             content = 'window.__thegreatplanFtShardLoaded&&window.__thegreatplanFtShardLoaded("%s",%s);' % (
                 sid, json.dumps(chunk, ensure_ascii=False, separators=(",", ":")))
             (data_out / fname).write_text(content, encoding="utf-8")
-            ft_shards_meta.append({"id": sid, "domain": dept_id, "file": fname,
+            ft_shards_meta.append({"id": sid, "domain": dept_id, "file": fname, "v": content_ver(content),
                                    "rows": len(chunk),
                                    "kb": round(len(content.encode("utf-8")) / 1024, 1)})
 
@@ -631,6 +796,7 @@ def main() -> None:
             "doc_link_count": len(doc_links),
             "connected_doc_count": connected_count,
             "ft_shards": ft_shards_meta,
+            "doc_versions": doc_versions,
         },
         "taxonomy": {
             "frameworks": [{"id": x["id"], "label": x["label"], "short": x["short"]} for x in levels],
@@ -769,24 +935,35 @@ def main() -> None:
     sup_stats = {"items": 0, "docs": 0, "images": 0}
     if sup_src.exists():
         sup_raw = json.loads(sup_src.read_text(encoding="utf-8"))
-        sup_js = "window.THEGREATPLAN_SUPPLEMENTS=" + json.dumps(sup_raw, ensure_ascii=False, separators=(",", ":")) + ";"
-        (data_out / "supplements.js").write_text(sup_js, encoding="utf-8")
         sup_items = sup_raw.get("items", [])
+        previews: dict[str, str] = {}
         if sup_assets_src.exists():
             sup_assets_dst.mkdir(parents=True, exist_ok=True)
+            (sup_assets_dst / "preview").mkdir(parents=True, exist_ok=True)
             live_img_names = {Path(rel).name for it in sup_items for rel in (it.get("images") or [])}
             for old_f in sup_assets_dst.glob("*"):
                 if old_f.is_file() and old_f.name not in live_img_names:
                     old_f.unlink()
+            live_stems = {Path(n).stem for n in live_img_names}
+            for old_p in (sup_assets_dst / "preview").glob("*.webp"):
+                if old_p.stem not in live_stems:
+                    old_p.unlink()
             copied_imgs = 0
             for fn in sorted(live_img_names):
                 sf = sup_assets_src / fn
                 if sf.exists():
                     df = sup_assets_dst / fn
-                    if not df.exists() or df.stat().st_size != sf.stat().st_size or df.stat().st_mtime < sf.stat().st_mtime:
-                        shutil.copy2(sf, df)
+                    pf = sup_assets_dst / "preview" / f"{sf.stem}.webp"
+                    optimize_supplement_image(sf, df, pf)
+                    if pf.exists():
+                        previews[f"./assets/supplements/{fn}"] = f"./assets/supplements/preview/{pf.name}"
                     copied_imgs += 1
             sup_stats["images"] = copied_imgs
+            sup_stats["previews"] = len(previews)
+        sup_out = dict(sup_raw)
+        sup_out["previews"] = previews
+        sup_js = "window.THEGREATPLAN_SUPPLEMENTS=" + json.dumps(sup_out, ensure_ascii=False, separators=(",", ":")) + ";"
+        (data_out / "supplements.js").write_text(sup_js, encoding="utf-8")
         sup_stats["items"] = len(sup_items)
         sup_stats["docs"] = len({x.get("doc_id") for x in sup_items if x.get("doc_id")})
 
@@ -804,13 +981,18 @@ def main() -> None:
                 if not df.exists() or df.stat().st_size != sf.stat().st_size or df.stat().st_mtime < sf.stat().st_mtime:
                     shutil.copy2(sf, df)
 
+    shell_assets: list[str] = []
     if TEMPLATE.exists():
-        build_ver = datetime.now().strftime("%Y%m%d%H%M%S")
         html_txt = TEMPLATE.read_text(encoding="utf-8")
         for fn in ("index.js", "indicators.js", "macro.js", "supplements.js", "panorama.js"):
-            html_txt = html_txt.replace(f'src="./data/{fn}"', f'src="./data/{fn}?v={build_ver}"')
+            fp = data_out / fn
+            ver = content_ver(fp.read_text(encoding="utf-8")) if fp.exists() else "0"
+            url = f"./data/{fn}?v={ver}"
+            html_txt = html_txt.replace(f'"./data/{fn}"', f'"{url}"')
+            shell_assets.append(url)
         (SITE / "index.html").write_text(html_txt, encoding="utf-8")
-    build_pwa_assets()
+    shell_ver = content_ver("|".join(shell_assets) + (SITE / "index.html").read_text(encoding="utf-8"))
+    build_pwa_assets(shell_ver, ["./", "./index.html", *shell_assets, "./icon.svg", "./icon-192.png", "./icon-512.png"])
 
     stats = {
         "site_dir": "site/",
