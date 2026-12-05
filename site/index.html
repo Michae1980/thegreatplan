@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="五年规划通是中国历次五年计划（规划）文件离线优先知识库，覆盖全国及31省区市十五五、十四五、十三五规划全文、关联图谱、量化指标实绩闭环与宏观经济统计。" />
-  <meta name="theme-color" content="#991b1b" />
+  <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="五年规划通" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>五年规划通 · 中国历次五年计划（规划）文件知识库</title>
-  <link rel="stylesheet" href="./assets/app.css?v=40a7a1b245" />
+  <link rel="stylesheet" href="./assets/app.css?v=2591ca918b" />
 </head>
 <body>
   <svg id="uiIconSprite" style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -536,7 +536,7 @@
   <div class="local-toast" id="localToast" aria-live="polite"></div>
   <button type="button" class="scroll-top-fab" id="scrollTopFab" title="返回顶部" aria-label="返回顶部">↑</button>
 
-  <script src="./data/index.js?v=54ce66047a"></script>
+  <script src="./data/index.js?v=a10c19f1c6"></script>
   <script>
     const DATA = window.THEGREATPLAN_INDEX;
     // 非首屏数据模块按需加载（首屏仅加载 index.js，进入对应视图再载入）
@@ -3546,7 +3546,7 @@
           const topY = Math.min(vy, baseLineY);
           const bh = Math.max(2, Math.abs(baseLineY - vy));
           const isLast = i === lastValidIdx;
-          const fill = pt.isProgress ? "#059669" : (isLast ? "#b45309" : "#2563eb");
+          const fill = pt.isProgress ? "#059669" : (isLast ? "#0f766e" : "#0284c7");
           const strokeAttr = pt.isProgress ? ` stroke="#047857" stroke-width="1.5" stroke-dasharray="4 2"` : "";
           seriesSVG += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}" fill-opacity="${pt.isProgress ? "0.75" : "0.86"}"${strokeAttr}><title>${escapeHTML(pt.tipLabel || pt.label)}：${formatMacroNum(pt.val, ind.unit)} ${ind.unit}</title></rect>`;
           if (i % valStep === 0 || isLast) {
@@ -3582,7 +3582,7 @@
         }
         pts.forEach(p => {
           const isLast = p.idx === lastValidIdx;
-          const stroke = p.isProgress ? "#059669" : (isLast ? "#b45309" : "#2563eb");
+          const stroke = p.isProgress ? "#059669" : (isLast ? "#0f766e" : "#0284c7");
           seriesSVG += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${n > 14 ? 3.8 : 4.8}" fill="#ffffff" stroke="${stroke}" stroke-width="2.3"><title>${escapeHTML(p.tipLabel || p.label)}：${formatMacroNum(p.val, ind.unit)} ${ind.unit}</title></circle>`;
           if (p.idx % valStep === 0 || isLast) {
             seriesSVG += `<text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${p.isProgress ? "#047857" : (isLast ? "#92400e" : "#1e293b")}">${escapeHTML(formatMacroNum(p.val, ind.unit))}</text>`;
@@ -3652,7 +3652,7 @@
         kpisEl.innerHTML = `
           <div class="ind-kpi"><div class="ind-kpi-val">${inds.length} 项 · ${regions.length} 区</div><div class="ind-kpi-lbl">宽口径宏观指标（全国 + ${provCntM} 重点省市）</div></div>
           <div class="ind-kpi"><div class="ind-kpi-val">${allYears[0] || 2020}—2026Q3</div><div class="ind-kpi-lbl">已核验跨度（架构规划 ${escapeHTML(MACRO_DATA.planned_span || "2000—至今")}）</div></div>
-          <div class="ind-kpi"><div class="ind-kpi-val" style="color:#b45309;">${planLinkedCnt}</div><div class="ind-kpi-lbl">已绑定五年规划标准指标（可叠加目标线）</div></div>
+          <div class="ind-kpi"><div class="ind-kpi-val" style="color:var(--primary);">${planLinkedCnt}</div><div class="ind-kpi-lbl">已绑定五年规划标准指标（可叠加目标线）</div></div>
           <div class="ind-kpi"><div class="ind-kpi-val" style="color:#047857;">${qIndCnt} 季频 · ${lpIndCnt} 进展</div><div class="ind-kpi-lbl">当前区域季度序列与十五五开局（2026Q1–Q3）</div></div>`;
       }
 
@@ -3730,7 +3730,7 @@
               <div class="macro-stat-box"><div class="macro-stat-lbl">2025年（十五五基期）</div><div class="macro-stat-val">${escapeHTML(formatMacroNum(vBase, cur.unit))} <span style="font-size:11.5px;font-weight:400;color:var(--ink-muted);">${escapeHTML(cur.unit)}</span></div></div>
               <div class="macro-stat-box"><div class="macro-stat-lbl">${escapeHTML(lp ? lp.label + "（最新进度）" : "2026年进度")}</div><div class="macro-stat-val" style="color:#047857;">${latestValStr}</div></div>
               <div class="macro-stat-box"><div class="macro-stat-lbl">较2025基期变化</div><div class="macro-stat-val" style="font-size:15px;">${escapeHTML(delta15)}</div></div>
-              <div class="macro-stat-box"><div class="macro-stat-lbl">十五五规划目标对标</div><div class="macro-stat-val" style="font-size:13.5px;color:#b45309;">${escapeHTML(t15)}</div></div>`;
+              <div class="macro-stat-box"><div class="macro-stat-lbl">十五五规划目标对标</div><div class="macro-stat-val" style="font-size:13.5px;color:var(--primary);">${escapeHTML(t15)}</div></div>`;
           } else {
             const validYrs = years.filter(y => vmap[String(y)] !== null && vmap[String(y)] !== undefined);
             const firstY = validYrs[0], lastY = validYrs[validYrs.length - 1];
@@ -3743,7 +3743,7 @@
             const fourthLbl = (periodObj.id === "14th" && cur.target_label_14th) ? "十四五规划目标" : (lp ? "2026最新进度（十五五）" : "十五五规划目标");
             statCardsHTML = `
               <div class="macro-stat-box"><div class="macro-stat-lbl">${firstY ? `${firstY}年（区间起点）` : "区间起点"}</div><div class="macro-stat-val">${escapeHTML(formatMacroNum(vStart, cur.unit))} <span style="font-size:11.5px;font-weight:400;color:var(--ink-muted);">${escapeHTML(cur.unit)}</span></div></div>
-              <div class="macro-stat-box"><div class="macro-stat-lbl">${lastY ? `${lastY}年（区间最新全年）` : "区间最新"}</div><div class="macro-stat-val" style="color:#b45309;">${escapeHTML(formatMacroNum(vEnd, cur.unit))} <span style="font-size:11.5px;font-weight:400;color:var(--ink-muted);">${escapeHTML(cur.unit)}</span></div></div>
+              <div class="macro-stat-box"><div class="macro-stat-lbl">${lastY ? `${lastY}年（区间最新全年）` : "区间最新"}</div><div class="macro-stat-val" style="color:var(--primary);">${escapeHTML(formatMacroNum(vEnd, cur.unit))} <span style="font-size:11.5px;font-weight:400;color:var(--ink-muted);">${escapeHTML(cur.unit)}</span></div></div>
               <div class="macro-stat-box"><div class="macro-stat-lbl">${firstY && lastY ? `${firstY} → ${lastY} 区间变化` : "区间变化"}</div><div class="macro-stat-val" style="font-size:15px;">${escapeHTML(dSpan)}</div></div>
               <div class="macro-stat-box"><div class="macro-stat-lbl">${escapeHTML(fourthLbl)}</div><div class="macro-stat-val" style="font-size:13.5px;color:#047857;">${escapeHTML(targetHint)}</div></div>`;
           }
@@ -3823,7 +3823,7 @@
                 <div style="font-weight:700;color:${isNatRow ? "#92400e" : "var(--ink)"};">${isNatRow ? "🏛 " : ""}${escapeHTML(r.name)}</div>
                 <div class="ind-cell-sub">${isNatRow ? "全国基准" : "重点省市"} · ${escapeHTML(cmpInd.unit)}</div>
               </td>
-              ${cmpYears.map(y => `<td style="text-align:right;font-variant-numeric:tabular-nums;${y === 2025 ? "font-weight:700;color:#b45309;background:#fffdf7;" : ""}">${escapeHTML(formatMacroNum(vmap[String(y)], cmpInd.unit))}</td>`).join("")}
+              ${cmpYears.map(y => `<td style="text-align:right;font-variant-numeric:tabular-nums;${y === 2025 ? "font-weight:700;color:var(--primary);background:var(--primary-soft);" : ""}">${escapeHTML(formatMacroNum(vmap[String(y)], cmpInd.unit))}</td>`).join("")}
               ${showLP ? `<td style="text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#047857;background:#f0fdf4;" title="${escapeHTML(lp ? lp.note : "")}">${lp ? `${escapeHTML(formatMacroNum(lp.value, cmpInd.unit))}<div style="font-size:10px;font-weight:500;color:#059669;">${escapeHTML(lp.period)}</div>` : "—"}</td>` : ""}
               <td style="text-align:right;white-space:nowrap;font-weight:600;color:var(--ink-secondary);">${escapeHTML(deltaCell)}</td>
               <td style="white-space:nowrap;"><button type="button" class="mini-btn primary" onclick="macroState.region='${r.id}';selectMacroIndicator('${cmpInd.id}', true)">趋势图↗</button></td>
@@ -3852,10 +3852,10 @@
                 <div style="font-weight:600;color:var(--ink);">${escapeHTML(ind.name)}</div>
                 <div class="ind-cell-sub">${escapeHTML(catLabel[ind.category] || ind.category)} · ${escapeHTML(ind.unit)} ${hasQuarterlyData(ind, reg) ? `<span class="macro-q-badge">季</span>` : ""} ${ind.canonical_id ? `<span class="macro-plan-badge">规划</span>` : ""}</div>
               </td>
-              ${years.map(y => `<td style="text-align:right;font-variant-numeric:tabular-nums;${y === 2025 ? "font-weight:700;color:#b45309;background:#fffdf7;" : ""}">${escapeHTML(formatMacroNum(vmap[String(y)], ind.unit))}</td>`).join("")}
+              ${years.map(y => `<td style="text-align:right;font-variant-numeric:tabular-nums;${y === 2025 ? "font-weight:700;color:var(--primary);background:var(--primary-soft);" : ""}">${escapeHTML(formatMacroNum(vmap[String(y)], ind.unit))}</td>`).join("")}
               ${showLP ? `<td style="text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#047857;background:#f0fdf4;" title="${escapeHTML(lp ? lp.note : "")}">${lp ? `${escapeHTML(formatMacroNum(lp.value, ind.unit))}<div style="font-size:10px;font-weight:500;color:#059669;">${escapeHTML(lp.period)}</div>` : "—"}</td>` : ""}
               <td style="text-align:right;white-space:nowrap;font-weight:600;color:var(--ink-secondary);">${escapeHTML(deltaCell)}</td>
-              ${is15th ? `<td style="white-space:nowrap;font-size:11.5px;color:#b45309;font-weight:600;">${escapeHTML(targetCell)}</td>` : ""}
+              ${is15th ? `<td style="white-space:nowrap;font-size:11.5px;color:var(--primary);font-weight:600;">${escapeHTML(targetCell)}</td>` : ""}
               <td style="white-space:nowrap;"><button type="button" class="mini-btn primary" onclick="selectMacroIndicator('${ind.id}', true)">趋势图↗</button></td>
             </tr>`;
           }).join("");
@@ -3881,7 +3881,7 @@
             <td style="white-space:nowrap;">${escapeHTML(ind.unit)}</td>
             <td style="white-space:nowrap;">${ind.canonical_id ? `<span class="macro-plan-badge">规划绑定</span>` : `<span class="macro-gen-badge">通用统计</span>`}${hasQuarterlyData(ind, reg) ? ` <span class="macro-q-badge">含季度</span>` : ""}</td>
             <td style="text-align:right;">${escapeHTML(formatMacroNum(vmap[String(startY)], ind.unit))}</td>
-            <td style="text-align:right;font-weight:700;color:#b45309;">${escapeHTML(formatMacroNum(vmap[String(endY)], ind.unit))}</td>
+            <td style="text-align:right;font-weight:700;color:var(--primary);">${escapeHTML(formatMacroNum(vmap[String(endY)], ind.unit))}</td>
             ${showLP ? `<td style="text-align:right;font-weight:700;color:#047857;">${lp ? `${escapeHTML(formatMacroNum(lp.value, ind.unit))} <span style="font-size:10px;font-weight:500;">(${escapeHTML(lp.period)})</span>` : "—"}</td>` : ""}
             <td style="max-width:320px;color:var(--ink-secondary);line-height:1.45;">${escapeHTML((periodObj.id === "15th" && lp && lp.note) ? lp.note : (ind.plan_note || "—"))}</td>
             <td style="white-space:nowrap;"><button type="button" class="mini-btn primary" onclick="selectMacroIndicator('${ind.id}', true)">图表</button></td>

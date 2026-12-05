@@ -141,7 +141,7 @@ def _png_chunk(tag: bytes, data: bytes) -> bytes:
 
 
 def _generate_pwa_png(path: Path, size: int) -> None:
-    """零依赖生成琥珀金圆角渐变 PWA 图标（icon-192.png / icon-512.png）。"""
+    """零依赖生成青翠科技绿圆角渐变 PWA 图标（icon-192.png / icon-512.png）。"""
     import struct
     import zlib
 
@@ -163,17 +163,17 @@ def _generate_pwa_png(path: Path, size: int) -> None:
                 row.extend((0, 0, 0, 0))
                 continue
             t = 0.5 * (x / max(1, size - 1) + t_y)
-            r = int(180 + (217 - 180) * t)
-            g = int(83 + (119 - 83) * t)
-            b = int(9 + (6 - 9) * t)
+            r = int(15 + (2 - 15) * t)
+            g = int(118 + (132 - 118) * t)
+            b = int(110 + (199 - 110) * t)
             if left_x1 <= x <= left_x2 and left_y1 <= y <= left_y2:
                 r = int(r * 0.78 + 255 * 0.22)
                 g = int(g * 0.78 + 255 * 0.22)
                 b = int(b * 0.78 + 255 * 0.22)
             elif right_x1 <= x <= right_x2 and top_y1 <= y <= top_y2:
-                r, g, b = 255, 251, 235
+                r, g, b = 240, 253, 250
             elif right_x1 <= x <= right_x2 and bot_y1 <= y <= bot_y2:
-                r, g, b = 253, 230, 138
+                r, g, b = 153, 246, 228
             row.extend((r, g, b, 255))
         rows.append(bytes(row))
 
@@ -330,8 +330,9 @@ def build_pwa_assets(shell_ver: str, precache: list[str]) -> None:
     icon_svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#991b1b"/>
-      <stop offset="100%" stop-color="#b91c1c"/>
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="58%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0284c7"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="url(#g)"/>
@@ -344,8 +345,8 @@ def build_pwa_assets(shell_ver: str, precache: list[str]) -> None:
         "short_name": "五年规划通",
         "start_url": "./index.html",
         "display": "standalone",
-        "background_color": "#f8f7f4",
-        "theme_color": "#991b1b",
+        "background_color": "#f5f7f8",
+        "theme_color": "#0f766e",
         "icons": [
             {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml"},
             {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"},
