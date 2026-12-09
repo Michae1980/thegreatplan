@@ -612,7 +612,82 @@
       if (state.pageMode === "panorama") enterWorkspace({ clearQuery: false });
       else window.openPanoramaPage();
     };
+    window.applySectorsOpts = function (tab, opts) {
+      if (typeof window.secState === "undefined") return;
+      const st = window.secState;
+      const prevSector = st.sectorId;
+      if (tab && ["sector", "province", "crosscut", "audit"].includes(tab)) st.tab = tab;
+      if (!opts) return;
+      if (opts.sectorId && opts.sectorId !== prevSector && st.expandedCells && typeof st.expandedCells.clear === "function") {
+        st.expandedCells.clear();
+      }
+      if (opts.sectorId) st.sectorId = opts.sectorId;
+      if (opts.l2Filter) st.l2Filter = opts.l2Filter;
+      if (opts.sortView && ["share", "emphasis", "fiscal"].includes(opts.sortView)) st.sortView = opts.sortView;
+      if (opts.priorityFilter && ["all", "P1", "P2", "P3", "P4"].includes(opts.priorityFilter)) st.priorityFilter = opts.priorityFilter;
+      if (opts.capFilter && ["all", "T1", "T2", "T3", "T4"].includes(opts.capFilter)) st.capFilter = opts.capFilter;
+      if (opts.lnFilter && ["all", "has_ln", "L-N1", "L-N3", "L-N2"].includes(opts.lnFilter)) st.lnFilter = opts.lnFilter;
+      if (typeof opts.query === "string") st.query = opts.query;
+      if (Array.isArray(opts.expandRegions) && opts.expandRegions.length) {
+        st.pendingExpandRegions = opts.expandRegions.filter(Boolean);
+        st.pendingExpandRegion = st.pendingExpandRegions[0] || "";
+      } else if (opts.expandRegion) {
+        const parts = String(opts.expandRegion).split(",").map(s => s.trim()).filter(Boolean);
+        st.pendingExpandRegions = parts;
+        st.pendingExpandRegion = parts[0] || "";
+      }
+      if (opts.provA) st.provA = opts.provA;
+      if (opts.provB) st.provB = opts.provB;
+      if (opts.xcMode && ["columns", "project", "tech", "badge"].includes(opts.xcMode)) st.xcMode = opts.xcMode;
+      if (opts.xcSector) st.xcSector = opts.xcSector;
+      if (opts.xcRegion) st.xcRegion = opts.xcRegion;
+      if (opts.xcLevel) st.xcLevel = opts.xcLevel;
+      if (opts.xcKind) st.xcKind = opts.xcKind;
+      if (opts.xcEntrySource) st.xcEntrySource = opts.xcEntrySource;
+      if (typeof opts.xcQuery === "string") st.xcQuery = opts.xcQuery;
+    };
+    window.getSectorsSearchParams = function (targetParams) {
+      const p = targetParams || new URLSearchParams();
+      p.set("mode", "sectors");
+      if (typeof window.secState === "undefined") return p;
+      const st = window.secState;
+      if (st.tab && st.tab !== "sector") p.set("stab", st.tab);
+      if (st.sectorId) p.set("sec", st.sectorId);
+      if (st.l2Filter && st.l2Filter !== "all") p.set("sl2", st.l2Filter);
+      if (st.sortView && st.sortView !== "share") p.set("ssort", st.sortView);
+      if (st.priorityFilter && st.priorityFilter !== "all") p.set("sprio", st.priorityFilter);
+      if (st.capFilter && st.capFilter !== "all") p.set("scap", st.capFilter);
+      if (st.lnFilter && st.lnFilter !== "all") p.set("sln", st.lnFilter);
+      if (st.query && st.query.trim()) p.set("sq", st.query.trim());
+      if (st.expandedCells && st.expandedCells.size > 0) {
+        const sd = window.THEGREATPLAN_SECTORS;
+        const regs = [];
+        const seenReg = new Set();
+        if (sd && Array.isArray(sd.province_sector_matrix)) {
+          sd.province_sector_matrix.forEach(c => {
+            if (c.sector_id === st.sectorId && st.expandedCells.has(c.id) && !seenReg.has(c.region)) {
+              seenReg.add(c.region);
+              regs.push(c.region);
+            }
+          });
+        }
+        if (regs.length) p.set("sexpand", regs.join(","));
+      }
+      if (st.provA && st.provA !== "广东") p.set("sprova", st.provA);
+      if (st.provB && st.provB !== "山东") p.set("sprovb", st.provB);
+      if (st.tab === "crosscut") {
+        if (st.xcMode && st.xcMode !== "columns") p.set("sxmode", st.xcMode);
+        if (st.xcSector && st.xcSector !== "all") p.set("sxsec", st.xcSector);
+        if (st.xcRegion && st.xcRegion !== "all") p.set("sxreg", st.xcRegion);
+        if (st.xcLevel && st.xcLevel !== "all") p.set("sxlv", st.xcLevel);
+        if (st.xcKind && st.xcKind !== "all") p.set("sxkind", st.xcKind);
+        if (st.xcEntrySource && st.xcEntrySource !== "all") p.set("sxsrc", st.xcEntrySource);
+        if (st.xcQuery && st.xcQuery.trim()) p.set("sxq", st.xcQuery.trim());
+      }
+      return p;
+    };
     window.openSectorsPage = function (tab, opts) {
+      window.__pendingSectorsOpts = { tab: tab || "sector", opts: opts || {} };
       state.pageMode = "sectors";
       closeSearchSuggestions(); closeHomeSuggestions();
       applyPageMode();
@@ -622,17 +697,13 @@
         ensureLazyModule("indicators").catch(() => {}),
         ensureLazyModule("macro").catch(() => {})
       ]).then(() => {
-        if (typeof window.secState !== "undefined") {
-          if (tab && ["sector", "province", "crosscut", "audit"].includes(tab)) window.secState.tab = tab;
-          if (opts && opts.sectorId) window.secState.sectorId = opts.sectorId;
-          if (opts && opts.provA) window.secState.provA = opts.provA;
-          if (opts && opts.provB) window.secState.provB = opts.provB;
-          if (opts && opts.expandRegion) window.secState.pendingExpandRegion = opts.expandRegion;
-          if (opts && opts.xcMode && ["columns", "project", "tech", "badge"].includes(opts.xcMode)) window.secState.xcMode = opts.xcMode;
-          if (opts && opts.xcSector) window.secState.xcSector = opts.xcSector;
-          if (opts && opts.xcRegion) window.secState.xcRegion = opts.xcRegion;
-          if (opts && opts.xcLevel) window.secState.xcLevel = opts.xcLevel;
+        if (window.__pendingSectorsOpts) {
+          window.applySectorsOpts(window.__pendingSectorsOpts.tab, window.__pendingSectorsOpts.opts);
+          window.__pendingSectorsOpts = null;
+        } else {
+          window.applySectorsOpts(tab, opts);
         }
+        if (typeof window.syncStateToURL === "function") window.syncStateToURL();
         if (typeof window.renderSectorsView === "function") window.renderSectorsView();
       }).catch(() => {});
     };
@@ -660,6 +731,7 @@
 
     const HIERARCHICAL_REL_KINDS = new Set(["basis", "carries", "aligns"]);
     const docById = Object.fromEntries(DATA.documents.map(d => [d.id, d]));
+    window.docById = docById;
     const inDegreeMap = {};
     DATA.doc_links.forEach(e => {
       const citedId = HIERARCHICAL_REL_KINDS.has(e.rel_kind) ? e.from_doc_id : e.to_doc_id;
@@ -4239,19 +4311,7 @@
         p.set("mode", "panorama");
         if (typeof panoState !== "undefined" && panoState.mode !== "2d") p.set("pmode", panoState.mode);
       } else if (state.pageMode === "sectors") {
-        p.set("mode", "sectors");
-        if (typeof secState !== "undefined") {
-          if (secState.tab && secState.tab !== "sector") p.set("stab", secState.tab);
-          if (secState.sectorId) p.set("sec", secState.sectorId);
-          if (secState.provA && secState.provA !== "广东") p.set("sprova", secState.provA);
-          if (secState.provB && secState.provB !== "山东") p.set("sprovb", secState.provB);
-          if (secState.tab === "crosscut") {
-            if (secState.xcMode && secState.xcMode !== "columns") p.set("sxmode", secState.xcMode);
-            if (secState.xcSector && secState.xcSector !== "all") p.set("sxsec", secState.xcSector);
-            if (secState.xcRegion && secState.xcRegion !== "all") p.set("sxreg", secState.xcRegion);
-            if (secState.xcLevel && secState.xcLevel !== "all") p.set("sxlv", secState.xcLevel);
-          }
-        }
+        window.getSectorsSearchParams(p);
       } else if (state.pageMode === "workspace") {
         if (state.topicFilter !== "15th") p.set("topic", state.topicFilter);
         if (state.frameworkFilter !== "all") p.set("fw", state.frameworkFilter);
@@ -5252,13 +5312,22 @@
     } else if (p.get("mode") === "sectors" || p.get("view") === "sectors") {
       openSectorsPage(p.get("stab") || "sector", {
         sectorId: p.get("sec") || undefined,
+        l2Filter: p.get("sl2") || undefined,
+        sortView: p.get("ssort") || undefined,
+        priorityFilter: p.get("sprio") || undefined,
+        capFilter: p.get("scap") || undefined,
+        lnFilter: p.get("sln") || undefined,
+        query: p.get("sq") || undefined,
+        expandRegion: p.get("sexpand") || undefined,
         provA: p.get("sprova") || undefined,
         provB: p.get("sprovb") || undefined,
-        expandRegion: p.get("sexpand") || undefined,
         xcMode: p.get("sxmode") || undefined,
         xcSector: p.get("sxsec") || undefined,
         xcRegion: p.get("sxreg") || undefined,
-        xcLevel: p.get("sxlv") || undefined
+        xcLevel: p.get("sxlv") || undefined,
+        xcKind: p.get("sxkind") || undefined,
+        xcEntrySource: p.get("sxsrc") || undefined,
+        xcQuery: p.get("sxq") || undefined
       });
     } else if (["mode", "topic", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
       const initDocId = p.get("doc") ? Number(p.get("doc")) : undefined;

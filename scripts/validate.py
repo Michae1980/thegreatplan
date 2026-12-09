@@ -523,8 +523,18 @@ def main() -> None:
             errors.append("site/index.html does not load ./data/sectors.js")
     if not sec_ui_path.exists():
         errors.append("Missing site/data/sectors_ui.js")
-    elif "./data/sectors_ui.js" not in html_txt:
-        errors.append("site/index.html does not load ./data/sectors_ui.js")
+    else:
+        sec_ui_txt = sec_ui_path.read_text(encoding="utf-8")
+        if local_path_re.search(sec_ui_txt):
+            errors.append("Privacy leak in site/data/sectors_ui.js")
+        if "./data/sectors_ui.js" not in html_txt:
+            errors.append("site/index.html does not load ./data/sectors_ui.js")
+        for fn_sym in ("buildSectorsMarkdownReport", "buildSectorsMatrixCSV", "buildCrossCutFilteredCSV", "copySectorsShareLink", "buildSectorsShareURL"):
+            if fn_sym not in sec_ui_txt:
+                errors.append(f"site/data/sectors_ui.js missing M4 symbol: {fn_sym}")
+        for tpl_sym in ("window.docById", "getSectorsSearchParams"):
+            if tpl_sym not in html_txt:
+                errors.append(f"site/index.html missing M4 symbol: {tpl_sym}")
 
     app_css_path = SITE / "assets" / "app.css"
     app_css_kb = 0.0
