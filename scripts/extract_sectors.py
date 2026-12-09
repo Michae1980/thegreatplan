@@ -18,10 +18,19 @@ import json
 import math
 import re
 import statistics
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from extract_columns_projects import (  # noqa: E402
+    clean_project_name,
+    extract_major_projects,
+    extract_policy_columns,
+)
 PLANS_PATH = ROOT / "data" / "plans.json"
 TAXONOMY_PATH = ROOT / "data" / "sectors_taxonomy.json"
 INDICATORS_PATH = ROOT / "data" / "indicators.json"
@@ -1216,35 +1225,36 @@ def build_v2(selected_sector_ids: list[str] | None = None) -> dict:
                 "provincial_refs": prov_hits[:12],
             })
 
-    # 2) major_projects_index (汇集高纯度工程载体 + 国家纲要第7章现代水网/基建节点)
-    proj_map: dict[tuple[str, str], dict] = {}
-    for c in matrix_cells:
-        if c["priority_tier"] in ("P1", "P2"):
-            for car in c["slots_5"].get("carriers", []):
-                pk = (car, c["region"])
-                if pk not in proj_map:
-                    proj_map[pk] = {
-                        "project_name": car,
-                        "region": c["region"],
-                        "sector_id": c["sector_id"],
-                        "sector_name": c["sector_name"],
-                        "doc_id": c["doc_id"],
-                        "article_seq": c["article_seq"],
-                        "source_level": "provincial_outline",
-                    }
-    # 补充国家纲要第 7 章重大水利/能源/算力/交通节点
-    nat_outline = docs_by_id.get(2)
-    if nat_outline:
-        art7 = nat_outline["articles"][6]
-        for car in re.findall(r"(引江补汉|南水北调中线引江补汉|西部陆海新通道|平陆运河|雅鲁藏布江下游水电|沙戈荒[^，,。]{1,8}基地|东数西算[^，,。]{1,8}枢纽)", art7.get("text") or ""):
-            pk = (car, "全国")
-            if pk not in proj_map:
-                sid_p = "modern_energy" if ("水电" in car or "沙戈荒" in car) else ("ai_compute_security" if "算" in car else ("transport_logistics" if ("通道" in car or "运河" in car) else "green_circular_eco"))
-                proj_map[pk] = {
-                    "project_name": car, "region": "全国", "sector_id": sid_p,
-                    "sector_name": sec_by_id[sid_p]["name"], "doc_id": 2, "article_seq": 7, "source_level": "national_outline",
-                }
-    major_projects_index = sorted(proj_map.values(), key=lambda x: (0 if x["source_level"] == "national_outline" else 1, x["sector_id"], x["region"], x["project_name"]))[:240]
+    # 2) policy_columns_index + major_projects_index (v2.2 专栏与重大工程项目级下钻)
+    policy_columns_index = extract_policy_columns(
+        docs_15, taxonomy_list, compiled_pats, tax.get("special_plan_bindings", [])
+    )
+    major_projects_index = extract_major_projects(
+        docs_15,
+        policy_columns_index,
+        matrix_cells,
+        taxonomy_list,
+        compiled_pats,
+        tax.get("special_plan_bindings", []),
+    )
+
+    # 净化展示层 slots_5.carriers（不改变上游权重与分档逻辑）
+    for rec in records:
+        if rec.get("slots_5") and rec["slots_5"].get("carriers"):
+            cleaned_cars: list[str] = []
+            for car in rec["slots_5"]["carriers"]:
+                cn = clean_project_name(car)
+                if cn and cn not in cleaned_cars:
+                    cleaned_cars.append(cn)
+            rec["slots_5"]["carriers"] = cleaned_cars
+    for cell in matrix_cells:
+        if cell.get("slots_5") and cell["slots_5"].get("carriers"):
+            cleaned_cars_c: list[str] = []
+            for car in cell["slots_5"]["carriers"]:
+                cn = clean_project_name(car)
+                if cn and cn not in cleaned_cars_c:
+                    cleaned_cars_c.append(cn)
+            cell["slots_5"]["carriers"] = cleaned_cars_c
 
     # 3) national_badges_index
     badge_groups: dict[str, dict] = {}
@@ -1355,8 +1365,16 @@ def build_v2(selected_sector_ids: list[str] | None = None) -> dict:
         4,
     )
 
+    col_proj_verified = sum(1 for c in policy_columns_index if c.get("quote_verified")) + sum(
+        1 for p in major_projects_index if p.get("quote_verified")
+    )
+    col_proj_total = len(policy_columns_index) + len(major_projects_index)
+    col_proj_rate = round(col_proj_verified / max(1, col_proj_total), 4)
+    col_docs_cnt = len({c["doc_id"] for c in policy_columns_index})
+    proj_regs_cnt = len({p["region"] for p in major_projects_index})
+
     return {
-        "version": tax.get("version", "2.1.0"),
+        "version": tax.get("version", "2.2.0"),
         "cycle": tax["cycle"],
         "cycle_label": tax["cycle_label"],
         "period": tax["period"],
@@ -1373,6 +1391,7 @@ def build_v2(selected_sector_ids: list[str] | None = None) -> dict:
         "vertical_chains": chains,
         "cross_cutting_indexes": {
             "tech_tackling_index": tech_index,
+            "policy_columns_index": policy_columns_index,
             "major_projects_index": major_projects_index,
             "national_badges_index": national_badges_index,
         },
@@ -1391,6 +1410,11 @@ def build_v2(selected_sector_ids: list[str] | None = None) -> dict:
             "quote_verified_rate": q_rate,
             "unmapped_coverage_rate": cov_rate,
             "primary_provincial_duplicates": 0,
+            "policy_columns_total": len(policy_columns_index),
+            "policy_columns_docs": col_docs_cnt,
+            "major_projects_total": len(major_projects_index),
+            "major_projects_regions": proj_regs_cnt,
+            "column_project_quote_verified_rate": col_proj_rate,
         },
     }
 

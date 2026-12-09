@@ -25,7 +25,7 @@
     "audit_summary"
   ],
   "properties": {
-    "version": { "type": "string", "enum": ["2.0.0", "2.1.0"] },
+    "version": { "type": "string", "enum": ["2.0.0", "2.1.0", "2.2.0"] },
     "cycle": { "type": "string", "const": "15th" },
     "cycle_label": { "type": "string", "const": "十五五" },
     "period": { "type": "string", "minLength": 1 },
@@ -237,7 +237,65 @@
     "vertical_chains": { "type": "array", "minItems": 18, "maxItems": 18 },
     "cross_cutting_indexes": {
       "type": "object",
-      "required": ["tech_tackling_index", "major_projects_index", "national_badges_index"]
+      "required": ["tech_tackling_index", "policy_columns_index", "major_projects_index", "national_badges_index"],
+      "properties": {
+        "tech_tackling_index": { "type": "array" },
+        "policy_columns_index": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id", "col_no", "title", "col_kind", "region", "doc_id", "doc_title",
+              "source_level", "article_seq", "sector_id", "sector_name",
+              "secondary_sector_ids", "l2_tags", "sub_items", "quote", "quote_verified"
+            ],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "col_no": { "type": "string", "minLength": 1 },
+              "title": { "type": "string", "minLength": 1 },
+              "col_kind": { "type": "string", "enum": ["indicator", "engineering", "industry", "reform", "livelihood", "other"] },
+              "region": { "type": "string", "minLength": 1 },
+              "doc_id": { "type": "integer", "minimum": 1 },
+              "doc_title": { "type": "string", "minLength": 1 },
+              "source_level": { "type": "string", "minLength": 1 },
+              "article_seq": { "type": "integer", "minimum": 1 },
+              "sector_id": { "type": "string", "minLength": 1 },
+              "sector_name": { "type": "string", "minLength": 1 },
+              "secondary_sector_ids": { "type": "array", "items": { "type": "string" } },
+              "l2_tags": { "type": "array", "items": { "type": "string" } },
+              "sub_items": { "type": "array", "items": { "type": "string" } },
+              "quote": { "type": "string", "minLength": 1 },
+              "quote_verified": { "type": "boolean", "const": true }
+            }
+          }
+        },
+        "major_projects_index": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id", "project_name", "entry_source", "region", "sector_id", "sector_name",
+              "l2_tags", "doc_id", "doc_title", "article_seq", "source_level", "quote", "quote_verified"
+            ],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "project_name": { "type": "string", "minLength": 4 },
+              "entry_source": { "type": "string", "enum": ["column_item", "paragraph_project", "carrier_slot"] },
+              "region": { "type": "string", "minLength": 1 },
+              "sector_id": { "type": "string", "minLength": 1 },
+              "sector_name": { "type": "string", "minLength": 1 },
+              "l2_tags": { "type": "array", "items": { "type": "string" } },
+              "doc_id": { "type": "integer", "minimum": 1 },
+              "doc_title": { "type": "string", "minLength": 1 },
+              "article_seq": { "type": "integer", "minimum": 1 },
+              "source_level": { "type": "string", "minLength": 1 },
+              "quote": { "type": "string", "minLength": 1 },
+              "quote_verified": { "type": "boolean", "const": true }
+            }
+          }
+        },
+        "national_badges_index": { "type": "array" }
+      }
     },
     "unmapped_industry_residual": {
       "type": "object",

@@ -1143,4 +1143,77 @@ html, body {
 
 @media (max-width: 720px) {
   .sec-3d-box { grid-template-columns: 1fr; }
+  .sec-col-grid { grid-template-columns: 1fr; }
 }
+
+/* ─── v2.2 十五五专栏与重大工程项目级下钻样式 ─── */
+.sec-col-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+}
+.sec-col-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 11px 13px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--shadow-sm);
+}
+.sec-col-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+}
+.sec-col-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sec-col-no {
+  font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 6px;
+  background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);
+  font-variant-numeric: tabular-nums;
+}
+.sec-col-kind {
+  font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px;
+  background: var(--surface-subtle); color: var(--ink-secondary); border: 1px solid var(--border);
+}
+.sec-col-kind.kind-engineering { background: rgba(15, 118, 110, 0.1); color: #0f766e; border-color: rgba(15, 118, 110, 0.28); }
+.sec-col-kind.kind-industry { background: rgba(2, 132, 199, 0.1); color: #0369a1; border-color: rgba(2, 132, 199, 0.28); }
+.sec-col-kind.kind-indicator { background: rgba(217, 119, 6, 0.1); color: #b45309; border-color: rgba(217, 119, 6, 0.28); }
+.sec-col-subitems { display: flex; flex-wrap: wrap; gap: 4px; }
+.sec-col-subchip {
+  font-size: 11px; padding: 2px 7px; border-radius: 6px;
+  background: var(--surface-subtle); color: var(--ink-secondary); border: 1px solid var(--border);
+}
+.sec-col-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px; margin-top: auto; padding-top: 4px; border-top: 1px dashed var(--border);
+  font-size: 11.5px; color: var(--ink-muted);
+}
+
+.sec-drawer-proj-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 7px;
+  padding: 7px 9px; margin-top: 5px; display: flex; flex-direction: column; gap: 5px;
+}
+.sec-drawer-proj-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px; font-size: 11.5px; color: var(--ink); border-bottom: 1px dashed var(--border); padding-bottom: 4px;
+}
+.sec-drawer-col-list { display: flex; flex-direction: column; gap: 4px; }
+.sec-drawer-col-item {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px;
+  font-size: 11.5px; color: var(--ink-secondary);
+}
+.sec-drawer-proj-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.sec-proj-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 99px; font-size: 11px; cursor: pointer;
+  background: var(--surface-subtle); color: var(--ink); border: 1px solid var(--border);
+  transition: border-color 0.15s, background 0.15s;
+}
+.sec-proj-chip:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.sec-proj-chip small { color: var(--ink-muted); font-size: 10px; }
+
+.sec-cap-proj-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 11.5px;
+}
+.sec-more-row {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 12px 0 4px; font-size: 12px; color: var(--ink-muted);
+}
+
+[data-theme="dark"] .sec-col-kind.kind-engineering { background: rgba(45, 212, 191, 0.16); color: #5eead4; border-color: rgba(45, 212, 191, 0.35); }
+[data-theme="dark"] .sec-col-kind.kind-industry { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+[data-theme="dark"] .sec-col-kind.kind-indicator { background: rgba(251, 191, 36, 0.16); color: #fcd34d; border-color: rgba(251, 191, 36, 0.35); }

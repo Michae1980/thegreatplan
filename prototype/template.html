@@ -628,6 +628,10 @@
           if (opts && opts.provA) window.secState.provA = opts.provA;
           if (opts && opts.provB) window.secState.provB = opts.provB;
           if (opts && opts.expandRegion) window.secState.pendingExpandRegion = opts.expandRegion;
+          if (opts && opts.xcMode && ["columns", "project", "tech", "badge"].includes(opts.xcMode)) window.secState.xcMode = opts.xcMode;
+          if (opts && opts.xcSector) window.secState.xcSector = opts.xcSector;
+          if (opts && opts.xcRegion) window.secState.xcRegion = opts.xcRegion;
+          if (opts && opts.xcLevel) window.secState.xcLevel = opts.xcLevel;
         }
         if (typeof window.renderSectorsView === "function") window.renderSectorsView();
       }).catch(() => {});
@@ -4241,6 +4245,12 @@
           if (secState.sectorId) p.set("sec", secState.sectorId);
           if (secState.provA && secState.provA !== "广东") p.set("sprova", secState.provA);
           if (secState.provB && secState.provB !== "山东") p.set("sprovb", secState.provB);
+          if (secState.tab === "crosscut") {
+            if (secState.xcMode && secState.xcMode !== "columns") p.set("sxmode", secState.xcMode);
+            if (secState.xcSector && secState.xcSector !== "all") p.set("sxsec", secState.xcSector);
+            if (secState.xcRegion && secState.xcRegion !== "all") p.set("sxreg", secState.xcRegion);
+            if (secState.xcLevel && secState.xcLevel !== "all") p.set("sxlv", secState.xcLevel);
+          }
         }
       } else if (state.pageMode === "workspace") {
         if (state.topicFilter !== "15th") p.set("topic", state.topicFilter);
@@ -5244,7 +5254,11 @@
         sectorId: p.get("sec") || undefined,
         provA: p.get("sprova") || undefined,
         provB: p.get("sprovb") || undefined,
-        expandRegion: p.get("sexpand") || undefined
+        expandRegion: p.get("sexpand") || undefined,
+        xcMode: p.get("sxmode") || undefined,
+        xcSector: p.get("sxsec") || undefined,
+        xcRegion: p.get("sxreg") || undefined,
+        xcLevel: p.get("sxlv") || undefined
       });
     } else if (["mode", "topic", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
       const initDocId = p.get("doc") ? Number(p.get("doc")) : undefined;

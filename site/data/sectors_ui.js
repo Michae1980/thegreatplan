@@ -1,6 +1,7 @@
-/* 「五年规划通」十五五重点行业 v2.1 独立分析台引擎
+/* 「五年规划通」十五五重点行业 v2.2 独立分析台引擎
  * 支撑：6×3 = 18 对称 L1 主行业省内预算归一化、全国政策 LQ、2025 经济财政承载分档、
- *       三层国家侧重（L-N1/L-N2/L-N3）、十五五量化目标与 2025 宏观底盘三维联动。
+ *       三层国家侧重（L-N1/L-N2/L-N3）、十五五量化目标与 2025 宏观底盘三维联动、
+ *       以及十五五 800+ 专栏与重大工程项目级下钻。
  */
 (function () {
   "use strict";
@@ -18,10 +19,37 @@
     pendingExpandRegion: "",
     provA: "广东",
     provB: "山东",
-    xcMode: "tech",         // tech | project | badge
+    xcMode: "columns",      // columns | project | tech | badge
+    xcSector: "all",
+    xcRegion: "all",
+    xcLevel: "all",
+    xcKind: "all",
+    xcEntrySource: "all",
+    xcLimit: 60,
     xcQuery: ""
   };
   window.secState = secState;
+
+  const COL_KIND_META = {
+    engineering: { label: "重大工程", cls: "kind-engineering" },
+    industry: { label: "产业发展", cls: "kind-industry" },
+    indicator: { label: "量化指标", cls: "kind-indicator" },
+    reform: { label: "改革开放", cls: "" },
+    livelihood: { label: "民生治理", cls: "" },
+    other: { label: "专项部署", cls: "" }
+  };
+  const LEVEL_LABEL = {
+    national_outline: "国家纲要",
+    national_special: "国家专项",
+    provincial_outline: "省级纲要",
+    provincial_special: "省级专项",
+    provincial_advice: "省级建议"
+  };
+  const ENTRY_SOURCE_LABEL = {
+    column_item: "专栏项目",
+    paragraph_project: "正文工程",
+    carrier_slot: "重点载体"
+  };
 
   const PRIORITY_META = {
     P1: { label: "P1 核心支柱", cls: "sec-p1" },
@@ -261,6 +289,27 @@
 
   window.setSecXcMode = function (m) {
     secState.xcMode = m;
+    secState.xcLimit = 60;
+    if (typeof window.syncStateToURL === "function") window.syncStateToURL();
+    renderSectorsView();
+  };
+
+  window.openSecCrossCut = function (mode, opts) {
+    secState.tab = "crosscut";
+    secState.xcMode = mode || "columns";
+    secState.xcSector = (opts && opts.sectorId) || "all";
+    secState.xcRegion = (opts && opts.region) || "all";
+    secState.xcLevel = (opts && opts.level) || "all";
+    secState.xcKind = (opts && opts.kind) || "all";
+    secState.xcEntrySource = (opts && opts.entrySource) || "all";
+    secState.xcQuery = (opts && opts.query) || "";
+    secState.xcLimit = 60;
+    if (typeof window.syncStateToURL === "function") window.syncStateToURL();
+    renderSectorsView();
+  };
+
+  window.loadMoreSecXc = function () {
+    secState.xcLimit += 60;
     renderSectorsView();
   };
 
@@ -272,7 +321,38 @@
     const natRecById = Object.fromEntries((sd.national_records || []).map(r => [r.id, r]));
     const clusterByReg = {};
     (sd.aliases_and_clusters || []).forEach(cl => { clusterByReg[cl.region] = cl; });
-    return { pillarById, secById, chainBySec, capByReg, natRecById, clusterByReg };
+
+    const xidx = sd.cross_cutting_indexes || {};
+    const colsBySec = {};
+    const colsByReg = {};
+    const colsByRegSec = {};
+    const hasExplicitColsByReg = new Set();
+    (xidx.policy_columns_index || []).forEach(col => {
+      (colsBySec[col.sector_id] = colsBySec[col.sector_id] || []).push(col);
+      (col.secondary_sector_ids || []).forEach(sid2 => {
+        (colsBySec[sid2] = colsBySec[sid2] || []).push(col);
+      });
+      (colsByReg[col.region] = colsByReg[col.region] || []).push(col);
+      const rk = `${col.region}__${col.sector_id}`;
+      (colsByRegSec[rk] = colsByRegSec[rk] || []).push(col);
+      if (col.source_level === "provincial_outline") hasExplicitColsByReg.add(col.region);
+    });
+
+    const projsBySec = {};
+    const projsByReg = {};
+    const projsByRegSec = {};
+    (xidx.major_projects_index || []).forEach(pr => {
+      (projsBySec[pr.sector_id] = projsBySec[pr.sector_id] || []).push(pr);
+      (projsByReg[pr.region] = projsByReg[pr.region] || []).push(pr);
+      const rk = `${pr.region}__${pr.sector_id}`;
+      (projsByRegSec[rk] = projsByRegSec[rk] || []).push(pr);
+    });
+
+    return {
+      pillarById, secById, chainBySec, capByReg, natRecById, clusterByReg,
+      colsBySec, colsByReg, colsByRegSec, hasExplicitColsByReg,
+      projsBySec, projsByReg, projsByRegSec
+    };
   }
 
   function renderSectorPenetrationTab(sd, maps) {
@@ -304,8 +384,11 @@
       <button type="button" class="ind-reg-chip ${secState.l2Filter === l2.name ? "on" : ""}" onclick="setSecL2Filter('${esc(l2.name)}')">
         ${esc(l2.name)}
       </button>`).join("");
+    const secCols = maps.colsBySec[sec.id] || [];
+    const secProjs = maps.projsBySec[sec.id] || [];
+    const natSecCols = secCols.filter(c => c.source_level === "national_outline" || c.source_level === "national_special");
     const natAnchors = getSectorNatAnchors(sec);
-    const anchorHtml = (natAnchors.indAnchors.length || natAnchors.macAnchors.length) ? `<div class="sec-anchor-strip">
+    const anchorHtml = (natAnchors.indAnchors.length || natAnchors.macAnchors.length || natSecCols.length || secProjs.length) ? `<div class="sec-anchor-strip">
       ${natAnchors.indAnchors.length ? `<div class="sec-anchor-row">
         <span class="sec-sub-lbl">十五五国家定量锚点：</span>
         ${natAnchors.indAnchors.map(a => `<button type="button" class="sec-anchor-chip" onclick="openIndicatorsPage('matrix', { canonicalId: '${esc(a.canonicalId)}' })" title="点击定位标准指标对比矩阵"><span>${esc(a.name)}</span><b>${esc(a.target)}</b><small>${esc(a.levelLabel)} ↗</small></button>`).join("")}
@@ -313,6 +396,12 @@
       ${natAnchors.macAnchors.length ? `<div class="sec-anchor-row">
         <span class="sec-sub-lbl">2025 全国宏观起点：</span>
         ${natAnchors.macAnchors.map(m => `<button type="button" class="sec-anchor-chip macro" onclick="openMacroPage('trend', { region: 'CN', indicatorId: '${esc(m.id)}', period: '15th' })" title="点击查看全国宏观趋势"><span>${esc(m.name)}</span><b>${esc(m.valText)}</b><small>趋势 ↗</small></button>`).join("")}
+      </div>` : ""}
+      ${(natSecCols.length || secCols.length || secProjs.length) ? `<div class="sec-anchor-row">
+        <span class="sec-sub-lbl">国家纲要 / 专项专栏：</span>
+        ${natSecCols.slice(0, 5).map(col => `<button type="button" class="sec-sp-chip" onclick="jumpFromSector(${col.doc_id}, ${col.article_seq})" title="${esc(col.doc_title)}">${esc(LEVEL_LABEL[col.source_level] || "")}·专栏${esc(col.col_no)} ${esc(col.title)} →</button>`).join("")}
+        <button type="button" class="ind-src-link" onclick="openSecCrossCut('columns', { sectorId: '${esc(sec.id)}' })">查看本行业全部 ${secCols.length} 处专栏 →</button>
+        <button type="button" class="ind-src-link" onclick="openSecCrossCut('project', { sectorId: '${esc(sec.id)}' })">查看本行业 ${secProjs.length} 项工程 →</button>
       </div>` : ""}
     </div>` : "";
 
@@ -461,7 +550,11 @@
       const cl = maps.clusterByReg[c.region];
       const provInd = getProvIndItems(c.region, sec);
       const macroSnap = getProvMacroSnapshot(c.region, sec);
-      const canExpand = c.article_seq > 0 || provInd.items.length > 0 || Boolean(macroSnap);
+      const regSecKey = `${c.region}__${c.sector_id}`;
+      const regSecCols = maps.colsByRegSec[regSecKey] || [];
+      const regSecProjs = maps.projsByRegSec[regSecKey] || [];
+      const hasExpCols = maps.hasExplicitColsByReg.has(c.region);
+      const canExpand = c.article_seq > 0 || provInd.items.length > 0 || Boolean(macroSnap) || regSecCols.length > 0 || regSecProjs.length > 0;
 
       return `<article class="sec-prov-card ${c.priority_tier === "P1" ? "is-p1" : ""}">
         <div class="sec-card-head">
@@ -554,6 +647,22 @@
               </div>`}
             </div>
           </div>
+          <div class="sec-drawer-proj-box">
+            <div class="sec-drawer-proj-head">
+              <strong>本省该行业十五五专栏与重大工程</strong>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="sec-muted-chip">${hasExpCols ? `专栏 ${regSecCols.length} 处 · 工程 ${regSecProjs.length} 项` : `段落级重大工程 ${regSecProjs.length} 项（本省纲要未设独立专栏）`}</span>
+                <button type="button" class="ind-src-link" onclick="openSecCrossCut('project', { region: '${esc(c.region)}', sectorId: '${esc(c.sector_id)}' })">全部工程 →</button>
+              </div>
+            </div>
+            ${regSecCols.length ? `<div class="sec-drawer-col-list">${regSecCols.slice(0, 3).map(col => `
+              <div class="sec-drawer-col-item">
+                <span><b class="sec-col-no">专栏${esc(col.col_no)}</b> <strong>${esc(col.title)}</strong>${(col.sub_items || []).length ? ` <small class="sec-3d-note">（${esc(col.sub_items.slice(0, 3).join("、"))}）</small>` : ""}</span>
+                <button type="button" class="ind-src-link" onclick="jumpFromSector(${col.doc_id}, ${col.article_seq})">第${col.article_seq}条 →</button>
+              </div>`).join("")}</div>` : ""}
+            ${regSecProjs.length ? `<div class="sec-drawer-proj-chips">${regSecProjs.slice(0, 8).map(pr => `
+              <button type="button" class="sec-proj-chip" onclick="jumpFromSector(${pr.doc_id}, ${pr.article_seq})" title="${esc(pr.quote)}">${esc(pr.project_name)} <small>${esc(ENTRY_SOURCE_LABEL[pr.entry_source] || "")}→</small></button>`).join("")}</div>` : `<div class="sec-3d-note">本省此行业暂未抽出独立专栏或重大工程，可点右上查看本省全部工程清单。</div>`}
+          </div>
         </div>` : ""}
       </article>`;
     }).join("")}</div>` : `<div class="sec-empty">当前筛选条件下暂无匹配省份，可放宽 L2 细分方向或国家侧重过滤条件。</div>`;
@@ -603,6 +712,16 @@
       const p1s = cells.filter(c => c.priority_tier === "P1").sort((x, y) => y.budget_share - x.budget_share);
       const provInd = getProvIndItems(reg, null);
       const macroSnap = getProvMacroSnapshot(reg, null);
+      const regCols = maps.colsByReg[reg] || [];
+      const regProjs = maps.projsByReg[reg] || [];
+      const repColsProjs = []
+        .concat(regCols.filter(x => x.col_kind === "engineering" || x.col_kind === "industry").slice(0, 2).map(x => ({
+          label: `专栏${x.col_no}·${x.title}`, doc_id: x.doc_id, article_seq: x.article_seq, quote: x.quote
+        })))
+        .concat(regProjs.slice(0, 4).map(x => ({
+          label: x.project_name, doc_id: x.doc_id, article_seq: x.article_seq, quote: x.quote
+        })))
+        .slice(0, 4);
       return `<div class="sec-cap-card">
         <div class="sec-cap-card-head">
           <strong>${esc(reg)} · 2025 承载底座与“十五五”主航道</strong>
@@ -615,6 +734,13 @@
         </div>
         <div class="sec-cap-p1">P1 核心支柱（${p1s.length} 个）：${p1s.map(c => `<button type="button" class="sec-p-badge sec-p1" onclick="selectL1Sector('${esc(c.sector_id)}'); setSecTab('sector')">${esc(c.sector_code)} ${esc(c.sector_name)} ${fmtPct(c.budget_share)} (LQ ${c.policy_lq})</button>`).join(" ")}</div>
         ${cl ? `<div class="sec-cap-cluster">省域产业集群口径：<b>${esc(cl.cluster_label)}</b> — ${esc(cl.note)}</div>` : ""}
+        <div class="sec-cap-proj-row">
+          <div class="sec-cap-3d-tags">
+            <span class="sec-muted-chip">${regCols.length ? `专栏 ${regCols.length} 处` : "无独立专栏"} · 重大工程 ${regProjs.length} 项</span>
+            ${repColsProjs.map(rp => `<button type="button" class="sec-proj-chip" onclick="jumpFromSector(${rp.doc_id}, ${rp.article_seq})" title="${esc(rp.quote)}">${esc(rp.label)} →</button>`).join("")}
+          </div>
+          <button type="button" class="ind-src-link" onclick="openSecCrossCut('${regCols.length ? "columns" : "project"}', { region: '${esc(reg)}' })">筛选本省全部专栏/工程 →</button>
+        </div>
         <div class="sec-cap-3d">
           <div class="sec-cap-3d-tags">
             ${provInd.items.map(({ rec: ir }) => `<span class="sec-muted-chip">${esc(ir.metric_name || ir.raw_name)}：<b>${esc(ir.display_target)}</b></span>`).join("")}
@@ -683,18 +809,113 @@
 
   function renderCrossCutTab(sd) {
     const xidx = sd.cross_cutting_indexes || {};
+    const allCols = xidx.policy_columns_index || [];
+    const allProjs = xidx.major_projects_index || [];
     const q = secState.xcQuery.trim().toLowerCase();
+    const provRegs = (sd.provincial_capacity || []).map(c => c.region);
+    const regionOpts = ["全国"].concat(provRegs);
+    const sectorOpts = sd.taxonomy || [];
 
     const bar = `<div class="sec-toolbar">
       <div class="ind-tab-group">
+        <button type="button" class="ind-tab-btn ${secState.xcMode === "columns" ? "active" : ""}" onclick="setSecXcMode('columns')">官方专栏库（${allCols.length}）</button>
+        <button type="button" class="ind-tab-btn ${secState.xcMode === "project" ? "active" : ""}" onclick="setSecXcMode('project')">重大工程清单（${allProjs.length}）</button>
         <button type="button" class="ind-tab-btn ${secState.xcMode === "tech" ? "active" : ""}" onclick="setSecXcMode('tech')">关键技术攻关（${(xidx.tech_tackling_index || []).length}）</button>
-        <button type="button" class="ind-tab-btn ${secState.xcMode === "project" ? "active" : ""}" onclick="setSecXcMode('project')">重大工程与载体（${(xidx.major_projects_index || []).length}）</button>
         <button type="button" class="ind-tab-btn ${secState.xcMode === "badge" ? "active" : ""}" onclick="setSecXcMode('badge')">国家级牌照反查（${(xidx.national_badges_index || []).length}）</button>
       </div>
       <div class="ind-filters">
-        <input type="search" value="${esc(secState.xcQuery)}" placeholder="反查技术主题/工程载体/省份..." oninput="secState.xcQuery=this.value; renderSectorsView()" />
+        ${(secState.xcMode === "columns" || secState.xcMode === "project") ? `
+          <select aria-label="按行业筛选" onchange="secState.xcSector=this.value;secState.xcLimit=60;if(typeof syncStateToURL==='function')syncStateToURL();renderSectorsView()">
+            <option value="all" ${secState.xcSector === "all" ? "selected" : ""}>所属行业：全部</option>
+            ${sectorOpts.map(s => `<option value="${esc(s.id)}" ${secState.xcSector === s.id ? "selected" : ""}>${esc(s.code)} ${esc(s.short_name || s.name)}</option>`).join("")}
+            ${secState.xcMode === "columns" ? `
+              <option value="comprehensive" ${secState.xcSector === "comprehensive" ? "selected" : ""}>综合规划指标与全局部署</option>
+              <option value="non_industry" ${secState.xcSector === "non_industry" ? "selected" : ""}>非产业公共服务与治理专题</option>
+            ` : ""}
+          </select>
+          <select aria-label="按区域筛选" onchange="secState.xcRegion=this.value;secState.xcLimit=60;if(typeof syncStateToURL==='function')syncStateToURL();renderSectorsView()">
+            <option value="all" ${secState.xcRegion === "all" ? "selected" : ""}>区域：全部（全国+31省）</option>
+            ${regionOpts.map(r => `<option value="${esc(r)}" ${secState.xcRegion === r ? "selected" : ""}>${esc(r)}</option>`).join("")}
+          </select>
+          <select aria-label="按文件层级筛选" onchange="secState.xcLevel=this.value;secState.xcLimit=60;if(typeof syncStateToURL==='function')syncStateToURL();renderSectorsView()">
+            <option value="all" ${secState.xcLevel === "all" ? "selected" : ""}>文件层级：全部</option>
+            <option value="national_outline" ${secState.xcLevel === "national_outline" ? "selected" : ""}>国家纲要</option>
+            <option value="national_special" ${secState.xcLevel === "national_special" ? "selected" : ""}>国家专项</option>
+            <option value="provincial_outline" ${secState.xcLevel === "provincial_outline" ? "selected" : ""}>省级纲要</option>
+            <option value="provincial_special" ${secState.xcLevel === "provincial_special" ? "selected" : ""}>省级专项</option>
+            ${secState.xcMode === "columns" ? `<option value="provincial_advice" ${secState.xcLevel === "provincial_advice" ? "selected" : ""}>省级建议</option>` : ""}
+          </select>
+        ` : ""}
+        ${secState.xcMode === "columns" ? `
+          <select aria-label="按专栏类型筛选" onchange="secState.xcKind=this.value;secState.xcLimit=60;renderSectorsView()">
+            <option value="all" ${secState.xcKind === "all" ? "selected" : ""}>专栏类型：全部</option>
+            <option value="engineering" ${secState.xcKind === "engineering" ? "selected" : ""}>重大工程</option>
+            <option value="industry" ${secState.xcKind === "industry" ? "selected" : ""}>产业发展</option>
+            <option value="indicator" ${secState.xcKind === "indicator" ? "selected" : ""}>量化指标</option>
+            <option value="reform" ${secState.xcKind === "reform" ? "selected" : ""}>改革开放</option>
+            <option value="livelihood" ${secState.xcKind === "livelihood" ? "selected" : ""}>民生治理</option>
+            <option value="other" ${secState.xcKind === "other" ? "selected" : ""}>专项部署</option>
+          </select>
+        ` : ""}
+        ${secState.xcMode === "project" ? `
+          <select aria-label="按提取来源筛选" onchange="secState.xcEntrySource=this.value;secState.xcLimit=60;renderSectorsView()">
+            <option value="all" ${secState.xcEntrySource === "all" ? "selected" : ""}>提取来源：全部</option>
+            <option value="column_item" ${secState.xcEntrySource === "column_item" ? "selected" : ""}>专栏项目</option>
+            <option value="paragraph_project" ${secState.xcEntrySource === "paragraph_project" ? "selected" : ""}>正文工程</option>
+            <option value="carrier_slot" ${secState.xcEntrySource === "carrier_slot" ? "selected" : ""}>重点载体</option>
+          </select>
+        ` : ""}
+        <input type="search" value="${esc(secState.xcQuery)}" placeholder="反查专栏/工程名称/子项目/省份..." oninput="secState.xcQuery=this.value;secState.xcLimit=60;renderSectorsView()" />
       </div>
     </div>`;
+
+    if (secState.xcMode === "columns") {
+      let items = allCols.filter(col => {
+        if (secState.xcSector !== "all" && col.sector_id !== secState.xcSector && !(col.secondary_sector_ids || []).includes(secState.xcSector)) return false;
+        if (secState.xcRegion !== "all" && col.region !== secState.xcRegion) return false;
+        if (secState.xcLevel !== "all" && col.source_level !== secState.xcLevel) return false;
+        if (secState.xcKind !== "all" && col.col_kind !== secState.xcKind) return false;
+        if (q) {
+          const hay = [col.title, col.region, col.doc_title, col.sector_name, col.quote, (col.sub_items || []).join(" "), (col.l2_tags || []).join(" ")].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const shown = items.slice(0, secState.xcLimit);
+      const gridHtml = shown.length ? `<div class="sec-col-grid">${shown.map(col => {
+        const km = COL_KIND_META[col.col_kind] || COL_KIND_META.other;
+        const canJumpSec = col.sector_id !== "comprehensive" && col.sector_id !== "non_industry";
+        return `<article class="sec-col-card">
+          <div class="sec-col-head">
+            <div class="sec-col-title-row">
+              <span class="sec-col-no">专栏 ${esc(col.col_no)}</span>
+              <strong>${esc(col.title)}</strong>
+            </div>
+            <span class="sec-col-kind ${km.cls}">${esc(km.label)}</span>
+          </div>
+          <div class="sec-col-subitems">
+            <span class="sec-muted-chip">${esc(col.region)} · ${esc(LEVEL_LABEL[col.source_level] || col.source_level)}</span>
+            ${canJumpSec ? `<button type="button" class="sec-code-pill" onclick="selectL1Sector('${esc(col.sector_id)}'); setSecTab('sector')">${esc(col.sector_name)} →</button>` : `<span class="sec-muted-chip">${esc(col.sector_name)}</span>`}
+            ${(col.l2_tags || []).map(t => `<span class="sec-l2-pill">${esc(t)}</span>`).join("")}
+          </div>
+          ${(col.sub_items || []).length ? `<div class="sec-col-subitems">${col.sub_items.map(sub => `<span class="sec-col-subchip">${esc(sub)}</span>`).join("")}</div>` : ""}
+          <div class="sec-quote-box">
+            <div class="sec-quote-meta">
+              <span>《${esc(col.doc_title)}》第${col.article_seq}条</span>
+              <span class="sec-verified-tag">✓ 原文已核验</span>
+            </div>
+            <p class="sec-quote-txt">${esc(col.quote)}</p>
+          </div>
+          <div class="sec-col-foot">
+            <span>编号：${esc(col.id)}</span>
+            <button type="button" class="mini-btn primary" onclick="jumpFromSector(${col.doc_id}, ${col.article_seq})">直达原文第${col.article_seq}条 →</button>
+          </div>
+        </article>`;
+      }).join("")}</div>` : `<div class="sec-empty">当前筛选条件下暂无匹配专栏，可放宽行业、区域或文件层级条件。</div>`;
+
+      const moreHtml = items.length > shown.length ? `<div class="sec-more-row"><span>已展示 ${shown.length} / ${items.length} 处专栏</span><button type="button" class="ind-preset-btn" onclick="loadMoreSecXc()">加载更多（+60）</button></div>` : (items.length ? `<div class="sec-more-row">共匹配 ${items.length} 处官方专栏</div>` : "");
+      return bar + gridHtml + moreHtml;
+    }
 
     if (secState.xcMode === "tech") {
       const items = (xidx.tech_tackling_index || []).filter(it => !q || (it.tech_theme + it.sector_name + (it.provincial_refs || []).map(p => p.region).join(" ")).toLowerCase().includes(q));
@@ -710,17 +931,31 @@
     }
 
     if (secState.xcMode === "project") {
-      const items = (xidx.major_projects_index || []).filter(it => !q || (it.project_name + it.region + it.sector_name).toLowerCase().includes(q)).slice(0, 120);
-      return bar + `<div class="ind-table-wrap"><table class="ind-table">
-        <thead><tr><th>工程与载体名称</th><th>所属区域</th><th>层级</th><th>关联 L1 主行业</th><th>原文定位</th></tr></thead>
-        <tbody>${items.map(it => `<tr>
+      let items = allProjs.filter(it => {
+        if (secState.xcSector !== "all" && it.sector_id !== secState.xcSector) return false;
+        if (secState.xcRegion !== "all" && it.region !== secState.xcRegion) return false;
+        if (secState.xcLevel !== "all" && it.source_level !== secState.xcLevel) return false;
+        if (secState.xcEntrySource !== "all" && it.entry_source !== secState.xcEntrySource) return false;
+        if (q) {
+          const hay = [it.project_name, it.region, it.sector_name, it.doc_title, it.quote, (it.l2_tags || []).join(" ")].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const shown = items.slice(0, secState.xcLimit);
+      const tblHtml = shown.length ? `<div class="ind-table-wrap"><table class="ind-table">
+        <thead><tr><th style="width:20%">工程项目名称</th><th style="width:12%">区域与层级</th><th style="width:9%">提取来源</th><th style="width:20%">关联 L1 / L2</th><th>原文依据（100% 核验）</th><th style="width:9%">原文定位</th></tr></thead>
+        <tbody>${shown.map(it => `<tr>
           <td><strong>${esc(it.project_name)}</strong></td>
-          <td>${esc(it.region)}</td>
-          <td><span class="sec-muted-chip">${it.source_level === "national_outline" ? "国家纲要" : "省级纲要"}</span></td>
-          <td><button type="button" class="sec-tbl-link" onclick="selectL1Sector('${esc(it.sector_id)}'); setSecTab('sector')">${esc(it.sector_name)}</button></td>
+          <td>${esc(it.region)}<br/><span class="sec-muted-chip">${esc(LEVEL_LABEL[it.source_level] || it.source_level)}</span></td>
+          <td><span class="sec-muted-chip">${esc(ENTRY_SOURCE_LABEL[it.entry_source] || it.entry_source)}</span></td>
+          <td><button type="button" class="sec-tbl-link" onclick="selectL1Sector('${esc(it.sector_id)}'); setSecTab('sector')">${esc(it.sector_name)}</button>${(it.l2_tags || []).length ? `<div class="sec-l2-tags" style="margin-top:3px;">${it.l2_tags.map(t => `<span class="sec-l2-pill">${esc(t)}</span>`).join("")}</div>` : ""}</td>
+          <td><small>《${esc(it.doc_title)}》：${esc(it.quote)}</small></td>
           <td><button type="button" class="ind-src-link" onclick="jumpFromSector(${it.doc_id}, ${it.article_seq})">第${it.article_seq}条 →</button></td>
         </tr>`).join("")}</tbody>
-      </table></div>`;
+      </table></div>` : `<div class="sec-empty">当前筛选条件下暂无匹配重大工程，可放宽行业、区域或来源过滤条件。</div>`;
+      const moreHtml = items.length > shown.length ? `<div class="sec-more-row"><span>已展示 ${shown.length} / ${items.length} 项重大工程</span><button type="button" class="ind-preset-btn" onclick="loadMoreSecXc()">加载更多（+60）</button></div>` : (items.length ? `<div class="sec-more-row">共匹配 ${items.length} 项重大工程（覆盖 ${new Set(items.map(x => x.region)).size} 个区域）</div>` : "");
+      return bar + tblHtml + moreHtml;
     }
 
     const badges = (xidx.national_badges_index || []).filter(b => !q || (b.badge_name + (b.regions || []).join(" ")).toLowerCase().includes(q));
@@ -817,10 +1052,11 @@
 
     const headHtml = `<div class="ind-head">
       <div>
-        <h2><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 十五五重点行业全景分析区（v2.1）</h2>
-        <p class="ind-head-sub">6 大板块 × 18 对称 L1 主行业省内预算归一化 · 国家三层侧重（L-N1/N2/N3）· 十五五量化目标与 2025 宏观底盘三维联动 · 100% 原文可溯源</p>
+        <h2><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 十五五重点行业全景分析区（v2.2）</h2>
+        <p class="ind-head-sub">6 大板块 × 18 对称 L1 主行业省内预算归一化 · 国家三层侧重（L-N1/N2/N3）· 十五五量化目标与 2025 宏观底盘三维联动 · 专栏与重大工程项目级下钻 · 100% 原文可溯源</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="toggle-btn" onclick="openSecCrossCut('columns')"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 专栏与工程</button>
         <button type="button" class="toggle-btn" onclick="openIndicatorsPage('matrix')"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 量化指标</button>
         <button type="button" class="toggle-btn" onclick="openMacroPage('trend', { region: 'CN', period: '15th' })"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg> 宏观底盘</button>
         <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 返回工作台</button>
@@ -829,7 +1065,7 @@
     <div class="ind-kpis">
       <div class="ind-kpi"><div class="ind-kpi-val">${au.taxonomy_pillars || 6} 板块 × ${au.taxonomy_l1_sectors || 18} L1</div><div class="ind-kpi-lbl">对称主行业（${au.taxonomy_l2_directions || 68} 个 L2 细分标签）</div></div>
       <div class="ind-kpi"><div class="ind-kpi-val">${au.matrix_cells_total || 558} 评估单元</div><div class="ind-kpi-lbl">31 省 × 18 L1（各省 Σw = 100%，P1 收敛 4–5 个）</div></div>
-      <div class="ind-kpi"><div class="ind-kpi-val">${au.corpus_15th_docs || 118} 份 · ${au.special_plans_bound || 54}/${au.special_plans_total || 54} 专项</div><div class="ind-kpi-lbl">十五五央地规划全覆盖（省专仅作角标不计分）</div></div>
+      <div class="ind-kpi"><div class="ind-kpi-val">${au.policy_columns_total || 0} 专栏 · ${au.major_projects_total || 0} 工程</div><div class="ind-kpi-lbl">${au.corpus_15th_docs || 118} 份十五五 · ${au.special_plans_bound || 54}/${au.special_plans_total || 54} 专项全覆盖</div></div>
       <div class="ind-kpi"><div class="ind-kpi-val">${qRate} · 覆盖 ${covRate}</div><div class="ind-kpi-lbl">原文子串核验率 & 产业词表闭环覆盖率</div></div>
     </div>
     <div class="ind-tabs">

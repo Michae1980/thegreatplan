@@ -1073,7 +1073,7 @@ def main() -> None:
 
     # ---------- 10b) 编译十五五重点行业全景数据 sectors.js 与独立前端引擎 sectors_ui.js ----------
     sec_src = ROOT / "data" / "sectors.json"
-    sec_stats = {"l1": 0, "matrix_cells": 0, "kb": 0.0}
+    sec_stats = {"l1": 0, "matrix_cells": 0, "columns": 0, "projects": 0, "kb": 0.0}
     if sec_src.exists():
         sec_raw = json.loads(sec_src.read_text(encoding="utf-8"))
         slim_tax = [
@@ -1115,9 +1115,12 @@ def main() -> None:
         }
         sec_js = "window.THEGREATPLAN_SECTORS=" + json.dumps(sec_payload, ensure_ascii=False, separators=(",", ":")) + ";"
         (data_out / "sectors.js").write_text(sec_js, encoding="utf-8")
+        xidx = sec_payload.get("cross_cutting_indexes", {})
         sec_stats = {
             "l1": len(slim_tax),
             "matrix_cells": len(sec_payload["province_sector_matrix"]),
+            "columns": len(xidx.get("policy_columns_index", [])),
+            "projects": len(xidx.get("major_projects_index", [])),
             "kb": round(len(sec_js.encode("utf-8")) / 1024, 1),
         }
 
@@ -1186,6 +1189,8 @@ def main() -> None:
         "macro_regions": macro_stats["regions"],
         "sectors_l1": sec_stats["l1"],
         "sectors_matrix_cells": sec_stats["matrix_cells"],
+        "sectors_columns": sec_stats["columns"],
+        "sectors_projects": sec_stats["projects"],
         "sectors_js_kb": sec_stats["kb"],
     }
     print(json.dumps(stats, ensure_ascii=False, indent=2))

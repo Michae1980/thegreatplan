@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>五年规划通 · 中国历次五年计划（规划）文件知识库</title>
-  <link rel="stylesheet" href="./assets/app.css?v=352e832b2b" />
+  <link rel="stylesheet" href="./assets/app.css?v=18aaaea26c" />
 </head>
 <body>
   <svg id="uiIconSprite" style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -542,7 +542,7 @@
   <div class="local-toast" id="localToast" aria-live="polite"></div>
   <button type="button" class="scroll-top-fab" id="scrollTopFab" title="返回顶部" aria-label="返回顶部">↑</button>
 
-  <script src="./data/index.js?v=f3f9667b9c"></script>
+  <script src="./data/index.js?v=4e37b137ea"></script>
   <script>
     const DATA = window.THEGREATPLAN_INDEX;
     // 非首屏数据模块按需加载（首屏仅加载 index.js，进入对应视图再载入）
@@ -551,8 +551,8 @@
       macro: "./data/macro.js?v=31f99f581d",
       supplements: "./data/supplements.js?v=a8b2399c24",
       panorama: "./data/panorama.js?v=c6c8f7bab0",
-      sectors: "./data/sectors.js?v=97f18182f8",
-      sectors_ui: "./data/sectors_ui.js?v=3d8d4447da"
+      sectors: "./data/sectors.js?v=66b746efdd",
+      sectors_ui: "./data/sectors_ui.js?v=3ff1052dab"
     };
     const _lazyPromises = {};
     let IND_DATA = window.THEGREATPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [], provincial_closures: [] };
@@ -628,6 +628,10 @@
           if (opts && opts.provA) window.secState.provA = opts.provA;
           if (opts && opts.provB) window.secState.provB = opts.provB;
           if (opts && opts.expandRegion) window.secState.pendingExpandRegion = opts.expandRegion;
+          if (opts && opts.xcMode && ["columns", "project", "tech", "badge"].includes(opts.xcMode)) window.secState.xcMode = opts.xcMode;
+          if (opts && opts.xcSector) window.secState.xcSector = opts.xcSector;
+          if (opts && opts.xcRegion) window.secState.xcRegion = opts.xcRegion;
+          if (opts && opts.xcLevel) window.secState.xcLevel = opts.xcLevel;
         }
         if (typeof window.renderSectorsView === "function") window.renderSectorsView();
       }).catch(() => {});
@@ -4241,6 +4245,12 @@
           if (secState.sectorId) p.set("sec", secState.sectorId);
           if (secState.provA && secState.provA !== "广东") p.set("sprova", secState.provA);
           if (secState.provB && secState.provB !== "山东") p.set("sprovb", secState.provB);
+          if (secState.tab === "crosscut") {
+            if (secState.xcMode && secState.xcMode !== "columns") p.set("sxmode", secState.xcMode);
+            if (secState.xcSector && secState.xcSector !== "all") p.set("sxsec", secState.xcSector);
+            if (secState.xcRegion && secState.xcRegion !== "all") p.set("sxreg", secState.xcRegion);
+            if (secState.xcLevel && secState.xcLevel !== "all") p.set("sxlv", secState.xcLevel);
+          }
         }
       } else if (state.pageMode === "workspace") {
         if (state.topicFilter !== "15th") p.set("topic", state.topicFilter);
@@ -5244,7 +5254,11 @@
         sectorId: p.get("sec") || undefined,
         provA: p.get("sprova") || undefined,
         provB: p.get("sprovb") || undefined,
-        expandRegion: p.get("sexpand") || undefined
+        expandRegion: p.get("sexpand") || undefined,
+        xcMode: p.get("sxmode") || undefined,
+        xcSector: p.get("sxsec") || undefined,
+        xcRegion: p.get("sxreg") || undefined,
+        xcLevel: p.get("sxlv") || undefined
       });
     } else if (["mode", "topic", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
       const initDocId = p.get("doc") ? Number(p.get("doc")) : undefined;

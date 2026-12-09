@@ -52,8 +52,8 @@ def validate_file(in_path: Path) -> None:
     missing = req_top - set(data.keys())
     if missing:
         errors.append(f"Missing top-level keys: {sorted(missing)}")
-    if data.get("version") not in ("2.0.0", "2.1.0"):
-        errors.append(f"Expected version 2.0.0 or 2.1.0, got {data.get('version')}")
+    if data.get("version") not in ("2.0.0", "2.1.0", "2.2.0"):
+        errors.append(f"Expected version 2.0.0, 2.1.0 or 2.2.0, got {data.get('version')}")
 
     pillars = data.get("pillars", [])
     taxonomy = data.get("taxonomy", [])
@@ -182,6 +182,72 @@ def validate_file(in_path: Path) -> None:
     if appendix_leaks:
         errors.append(f"appendix_primary_leaks={appendix_leaks}")
 
+    # 5b) 专栏库门禁校验（v2.2）
+    xidx = data.get("cross_cutting_indexes", {})
+    cols_idx = xidx.get("policy_columns_index", [])
+    col_verified = 0
+    col_docs_set: set[int] = set()
+    seen_doc_col: set[tuple[int, str]] = set()
+    valid_col_sids = sector_ids | {"comprehensive", "non_industry"}
+    if len(cols_idx) < 750:
+        errors.append(f"policy_columns_index count={len(cols_idx)} < 750")
+    for col in cols_idx:
+        did = col.get("doc_id")
+        cno = col.get("col_no")
+        if (did, cno) in seen_doc_col:
+            errors.append(f"Duplicate policy_column (doc_id={did}, col_no={cno})")
+        seen_doc_col.add((did, cno))
+        if col.get("sector_id") not in valid_col_sids:
+            errors.append(f"Column {col.get('id')} invalid sector_id={col.get('sector_id')}")
+        doc = doc_by_id.get(did)
+        seq = col.get("article_seq", 0)
+        if not doc or seq < 1 or seq > len(doc.get("articles") or []):
+            errors.append(f"Column {col.get('id')} invalid ref doc={did} seq={seq}")
+            continue
+        col_docs_set.add(did)
+        raw_art = doc["articles"][seq - 1].get("text") or ""
+        if col.get("quote") and compact_ws(col["quote"]) in compact_ws(raw_art):
+            col_verified += 1
+        else:
+            errors.append(f"Column {col.get('id')} quote substring mismatch")
+    if len(col_docs_set) < 44:
+        errors.append(f"policy_columns_index covers only {len(col_docs_set)} docs (< 44)")
+
+    # 5c) 重大工程库门禁校验（v2.2）
+    projs_idx = xidx.get("major_projects_index", [])
+    proj_verified = 0
+    proj_regs_set: set[str] = set()
+    proj_nat_sp_cnt = 0
+    bad_prep_re = re.compile(r"^(?:以|把|将|对|为|向|从|在|和|与|及|的|了|着|并|或|等)(?!(?:竹代塑|旧换新|工代赈|水定城|城带乡|绿制绿))")
+    if len(projs_idx) < 500:
+        errors.append(f"major_projects_index count={len(projs_idx)} < 500")
+    for pr in projs_idx:
+        pname = pr.get("project_name", "")
+        if pname.count("“") != pname.count("”") or pname.count('"') % 2 != 0:
+            errors.append(f"Project {pr.get('id')} unmatched quotes: {pname}")
+        if bad_prep_re.match(pname):
+            errors.append(f"Project {pr.get('id')} dangling leading preposition: {pname}")
+        if pr.get("sector_id") not in sector_ids:
+            errors.append(f"Project {pr.get('id')} invalid sector_id={pr.get('sector_id')}")
+        did = pr.get("doc_id")
+        seq = pr.get("article_seq", 0)
+        doc = doc_by_id.get(did)
+        if not doc or seq < 1 or seq > len(doc.get("articles") or []):
+            errors.append(f"Project {pr.get('id')} invalid ref doc={did} seq={seq}")
+            continue
+        proj_regs_set.add(pr.get("region", ""))
+        if pr.get("source_level") == "national_special":
+            proj_nat_sp_cnt += 1
+        raw_art = doc["articles"][seq - 1].get("text") or ""
+        if pr.get("quote") and compact_ws(pr["quote"]) in compact_ws(raw_art):
+            proj_verified += 1
+        else:
+            errors.append(f"Project {pr.get('id')} quote substring mismatch")
+    if len(proj_regs_set) < 32:
+        errors.append(f"major_projects_index covers {len(proj_regs_set)} regions (expected 32: 全国 + 31省)")
+    if proj_nat_sp_cnt == 0:
+        errors.append("major_projects_index has 0 national_special entries")
+
     # 6) 兜底审计池覆盖率门禁与不计分属性
     res_pool = data.get("unmapped_industry_residual", {})
     if not res_pool.get("scoring_excluded"):
@@ -212,6 +278,13 @@ def validate_file(in_path: Path) -> None:
         "total_industry_clauses": res_pool.get("total_industry_clauses"),
         "linked_indicator_refs": linked_ind_refs,
         "linked_macro_refs": linked_macro_refs,
+        "policy_columns_total": len(cols_idx),
+        "policy_columns_docs": len(col_docs_set),
+        "policy_columns_quote_verified": f"{col_verified}/{len(cols_idx)}",
+        "major_projects_total": len(projs_idx),
+        "major_projects_regions": len(proj_regs_set),
+        "major_projects_national_specials": proj_nat_sp_cnt,
+        "major_projects_quote_verified": f"{proj_verified}/{len(projs_idx)}",
         "privacy_leaks": len(priv_hits),
         "errors": len(errors),
     }

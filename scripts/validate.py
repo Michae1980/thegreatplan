@@ -477,11 +477,13 @@ def main() -> None:
     elif "./data/panorama.js" not in html_txt:
         errors.append("site/index.html does not load ./data/panorama.js")
 
-    # 11b) 十五五重点行业 v2.0 数据与前端引擎校验
+    # 11b) 十五五重点行业 v2.2 数据与前端引擎校验
     sec_js_path = SITE / "data" / "sectors.js"
     sec_ui_path = SITE / "data" / "sectors_ui.js"
     sec_l1_cnt = 0
     sec_mat_cnt = 0
+    sec_col_cnt = 0
+    sec_proj_cnt = 0
     if not sec_js_path.exists():
         errors.append("Missing site/data/sectors.js")
     else:
@@ -502,6 +504,21 @@ def main() -> None:
             for mc in sec_data.get("province_sector_matrix", []):
                 if mc.get("doc_id") not in doc_ids:
                     errors.append(f"sectors.js matrix cell {mc.get('id')} references missing doc_id {mc.get('doc_id')}")
+            xidx = sec_data.get("cross_cutting_indexes", {})
+            cols_js = xidx.get("policy_columns_index", [])
+            projs_js = xidx.get("major_projects_index", [])
+            sec_col_cnt = len(cols_js)
+            sec_proj_cnt = len(projs_js)
+            if sec_col_cnt < 750:
+                errors.append(f"sectors.js expected >=750 policy_columns_index entries, got {sec_col_cnt}")
+            if sec_proj_cnt < 500:
+                errors.append(f"sectors.js expected >=500 major_projects_index entries, got {sec_proj_cnt}")
+            for col in cols_js:
+                if col.get("doc_id") not in doc_ids:
+                    errors.append(f"sectors.js column {col.get('id')} references missing doc_id {col.get('doc_id')}")
+            for pr in projs_js:
+                if pr.get("doc_id") not in doc_ids:
+                    errors.append(f"sectors.js project {pr.get('id')} references missing doc_id {pr.get('doc_id')}")
         if "./data/sectors.js" not in html_txt:
             errors.append("site/index.html does not load ./data/sectors.js")
     if not sec_ui_path.exists():
@@ -572,6 +589,8 @@ def main() -> None:
         "macro_indicators": macro_ind_cnt,
         "sectors_l1": sec_l1_cnt,
         "sectors_matrix_cells": sec_mat_cnt,
+        "sectors_columns": sec_col_cnt,
+        "sectors_projects": sec_proj_cnt,
         "supplement_items": sup_items_cnt,
         "supplement_docs": sup_docs_cnt,
         "supplement_images": sup_imgs_cnt,
