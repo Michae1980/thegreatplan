@@ -223,6 +223,12 @@
     return { regId, regName: regObj.name, items: picked };
   }
 
+  function getAppState() {
+    if (typeof window.state !== "undefined" && window.state) return window.state;
+    if (typeof state !== "undefined" && state) return state;
+    return null;
+  }
+
   function triggerSecUrlSync() {
     if (typeof window.syncStateToURL === "function") window.syncStateToURL();
   }
@@ -232,16 +238,41 @@
     if (typeof window.applySectorsOpts === "function") {
       window.applySectorsOpts(tab, opts);
     } else {
-      if (tab && ["sector", "province", "crosscut", "audit"].includes(tab)) secState.tab = tab;
+      if (tab && ["sector", "province", "crosscut", "audit", "evolution"].includes(tab)) secState.tab = tab;
       if (opts && opts.sectorId) secState.sectorId = opts.sectorId;
       if (opts && opts.provA) secState.provA = opts.provA;
       if (opts && opts.provB) secState.provB = opts.provB;
       if (opts && opts.expandRegion) secState.pendingExpandRegion = opts.expandRegion;
     }
-    if (typeof window.state !== "undefined") window.state.pageMode = "sectors";
+    const appState = getAppState();
+    if (appState) appState.pageMode = "sectors";
     if (typeof window.closeSearchSuggestions === "function") window.closeSearchSuggestions();
     if (typeof window.closeHomeSuggestions === "function") window.closeHomeSuggestions();
     if (typeof window.applyPageMode === "function") window.applyPageMode();
+
+    const shell = document.getElementById("sectorsShell");
+    if (window.THEGREATPLAN_SECTORS) {
+      triggerSecUrlSync();
+      renderSectorsView();
+      const missingAux = [];
+      if (typeof window.ensureLazyModule === "function") {
+        if (!window.THEGREATPLAN_INDICATORS) missingAux.push(window.ensureLazyModule("indicators").catch(() => {}));
+        if (!window.THEGREATPLAN_MACRO) missingAux.push(window.ensureLazyModule("macro").catch(() => {}));
+      }
+      if (missingAux.length) {
+        Promise.all(missingAux).then(() => {
+          const cur = getAppState();
+          if (cur && cur.pageMode !== "sectors") return;
+          renderSectorsView();
+        });
+      }
+      return;
+    }
+
+    if (shell) {
+      shell.innerHTML = `<div class="sec-empty">正在载入「十五五重点行业」全量结构化数据库...</div>`;
+    }
+    window.__sectorsLoading = true;
     if (typeof window.ensureLazyModule === "function") {
       Promise.all([
         window.ensureLazyModule("sectors"),
@@ -249,20 +280,30 @@
         window.ensureLazyModule("indicators").catch(() => {}),
         window.ensureLazyModule("macro").catch(() => {})
       ]).then(() => {
+        window.__sectorsLoading = false;
+        const cur = getAppState();
+        if (cur && cur.pageMode !== "sectors") return;
         triggerSecUrlSync();
         renderSectorsView();
-      }).catch(() => renderSectorsView());
+      }).catch(() => {
+        window.__sectorsLoading = false;
+        const cur = getAppState();
+        if (cur && cur.pageMode === "sectors") renderSectorsView();
+      });
     } else {
+      window.__sectorsLoading = false;
       triggerSecUrlSync();
       renderSectorsView();
     }
   };
 
   window.toggleSectorsPage = function () {
-    if (typeof window.state !== "undefined" && window.state.pageMode === "sectors") {
+    const appState = getAppState();
+    if (appState && appState.pageMode === "sectors") {
+      if (window.__sectorsLoading) return;
       if (typeof window.enterWorkspace === "function") window.enterWorkspace({ clearQuery: false });
     } else {
-      window.openSectorsPage(secState.tab);
+      window.openSectorsPage(secState.tab || "sector");
     }
   };
 

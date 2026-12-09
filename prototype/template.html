@@ -122,12 +122,12 @@
 
         <div class="device-controls">
           <nav class="main-nav" aria-label="主导航">
-            <button class="toggle-btn nav-btn" onclick="openHomePage()" title="返回概览主页"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span class="btn-label">主页</span></button>
-            <button class="toggle-btn nav-btn" id="workspaceNavBtn" onclick="enterWorkspace({clearQuery:false})" title="规划阅读工作台"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="btn-label">工作台</span></button>
-            <button class="toggle-btn nav-btn" id="panoramaNavBtn" onclick="togglePanoramaPage()" title="进入独立规划发布图景展示台（无限长卷 / 规划星图）"><svg class="ico" aria-hidden="true"><use href="#i-panorama"/></svg><span class="btn-label">发布图景</span></button>
-            <button class="toggle-btn nav-btn" id="sectorsNavBtn" onclick="toggleSectorsPage()" title="进入十五五重点行业全景分析区"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span class="btn-label">重点行业</span></button>
-            <button class="toggle-btn nav-btn" id="indicatorsNavBtn" onclick="toggleIndicatorsPage()" title="进入独立量化指标对标与分解分析区"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg><span class="btn-label">量化指标</span></button>
-            <button class="toggle-btn nav-btn" id="macroNavBtn" onclick="toggleMacroPage()" title="进入独立宏观经济年度统计与规划对标区"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg><span class="btn-label">宏观统计</span></button>
+            <button type="button" class="toggle-btn nav-btn" onclick="openHomePage()" title="返回概览主页"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span class="btn-label">主页</span></button>
+            <button type="button" class="toggle-btn nav-btn" id="workspaceNavBtn" onclick="enterWorkspace({clearQuery:false})" title="规划阅读工作台"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="btn-label">工作台</span></button>
+            <button type="button" class="toggle-btn nav-btn" id="panoramaNavBtn" onclick="togglePanoramaPage()" title="进入独立规划发布图景展示台（无限长卷 / 规划星图）"><svg class="ico" aria-hidden="true"><use href="#i-panorama"/></svg><span class="btn-label">发布图景</span></button>
+            <button type="button" class="toggle-btn nav-btn" id="sectorsNavBtn" onclick="toggleSectorsPage()" title="进入十五五重点行业全景分析区"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span class="btn-label">重点行业</span></button>
+            <button type="button" class="toggle-btn nav-btn" id="indicatorsNavBtn" onclick="toggleIndicatorsPage()" title="进入独立量化指标对标与分解分析区"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg><span class="btn-label">量化指标</span></button>
+            <button type="button" class="toggle-btn nav-btn" id="macroNavBtn" onclick="toggleMacroPage()" title="进入独立宏观经济年度统计与规划对标区"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg><span class="btn-label">宏观统计</span></button>
           </nav>
           <span class="nav-sep ws-only" aria-hidden="true"></span>
           <button class="toggle-btn mobile-or-tablet-only ws-only" id="filterToggleBtn">筛选</button>
@@ -698,12 +698,19 @@
       state.pageMode = "sectors";
       closeSearchSuggestions(); closeHomeSuggestions();
       applyPageMode();
+      const shell = document.getElementById("sectorsShell");
+      if (shell && !window.THEGREATPLAN_SECTORS) {
+        shell.innerHTML = `<div class="sec-empty">正在载入「十五五重点行业」全量结构化数据库...</div>`;
+      }
+      window.__sectorsLoading = true;
       Promise.all([
         ensureLazyModule("sectors"),
         ensureLazyModule("sectors_ui"),
         ensureLazyModule("indicators").catch(() => {}),
         ensureLazyModule("macro").catch(() => {})
       ]).then(() => {
+        window.__sectorsLoading = false;
+        if (state.pageMode !== "sectors") return;
         if (window.__pendingSectorsOpts) {
           window.applySectorsOpts(window.__pendingSectorsOpts.tab, window.__pendingSectorsOpts.opts);
           window.__pendingSectorsOpts = null;
@@ -712,11 +719,20 @@
         }
         if (typeof window.syncStateToURL === "function") window.syncStateToURL();
         if (typeof window.renderSectorsView === "function") window.renderSectorsView();
-      }).catch(() => {});
+      }).catch(() => {
+        window.__sectorsLoading = false;
+        if (state.pageMode === "sectors" && shell && !window.THEGREATPLAN_SECTORS) {
+          shell.innerHTML = `<div class="sec-empty">重点行业数据加载失败，请刷新或重试。</div>`;
+        }
+      });
     };
     window.toggleSectorsPage = function () {
-      if (state.pageMode === "sectors") enterWorkspace({ clearQuery: false });
-      else window.openSectorsPage("sector");
+      if (state.pageMode === "sectors") {
+        if (window.__sectorsLoading) return;
+        enterWorkspace({ clearQuery: false });
+      } else {
+        window.openSectorsPage("sector");
+      }
     };
     window.jumpFromSector = function (docId, seq) {
       const td = docById[Number(docId)];
@@ -998,6 +1014,7 @@
       customLeftPct: null,
       mobilePane: "browse"
     };
+    window.state = state;
 
     let currentView = { matchedDocs: [], coreIds: new Set(), visibleDocs: [], visibleEdges: [], positions: {}, lanes: [], stageW: 900, stageH: 420 };
 
@@ -3580,12 +3597,12 @@
         const completeList = cov.filter(c => c.status === "complete");
         const partialList = cov.filter(c => c.status === "partial");
         const pendingList = cov.filter(c => !["complete", "partial"].includes(c.status));
-        const stMap = { complete: "✓ 完整", partial: "◐ 正文核心", missing_table: "⏳ 官网未附表", omitted: "⚠ 公报删减", pending_ocr: "⏳ 扫描件待补" };
-        covEl.innerHTML = `<details><summary><span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"/></svg> 数据覆盖与口径说明（${escapeHTML(IND_DATA.cycle_label || "十五五")} · 完整表 ${completeList.length} 件 / 正文提取 ${partialList.length} 件 / 待补源 ${pendingList.length} 件）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">点击展开明细 ▾</span></summary>
+        const stMap = { complete: "✓ 完整", partial: "◐ 正文核心", missing_table: "⏳ 官网未附表", omitted: "⚠ 公报删减", pending_ocr: "⏳ 扫描件待补", qualitative_only: "○ 定性部署" };
+        covEl.innerHTML = `<details><summary><span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"/></svg> 数据覆盖与口径说明（${escapeHTML(IND_DATA.cycle_label || "十五五")} · 完整表 ${completeList.length} 件 / 正文提取 ${partialList.length} 件 / 定性或待补 ${pendingList.length} 件）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">点击展开明细 ▾</span></summary>
           <div class="ind-cov-groups">
             <div><strong>✓ 完整指标表（${completeList.length}）：</strong><div class="ind-cov-list">${completeList.map(c => `<span class="chip" title="${escapeHTML(c.note)}">${escapeHTML(c.doc_name)}</span>`).join("")}</div></div>
             <div><strong>◐ 正文提取核心指标（${partialList.length}）：</strong><div class="ind-cov-list">${partialList.map(c => `<span class="chip" title="${escapeHTML(c.note)}">${escapeHTML(c.doc_name)}</span>`).join("")}</div></div>
-            <div><strong>⏳ 待补源 / 删减 / 扫描件（${pendingList.length}）：</strong><div class="ind-cov-list">${pendingList.map(c => `<span class="chip" title="${escapeHTML(c.note)}">${escapeHTML(stMap[c.status] || c.status)} · ${escapeHTML(c.doc_name)}</span>`).join("")}</div></div>
+            <div><strong>○ 定性部署 / 删减 / 待补源（${pendingList.length}）：</strong><div class="ind-cov-list">${pendingList.map(c => `<span class="chip" title="${escapeHTML(c.note)}">${escapeHTML(stMap[c.status] || c.status)} · ${escapeHTML(c.doc_name)}</span>`).join("")}</div></div>
           </div></details>`;
       }
     }

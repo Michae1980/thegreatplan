@@ -1,5 +1,5 @@
 {
-  "version": "3.2",
+  "version": "3.3",
   "title": "中国宏观经济与社会发展统计库（年度 / 季度）",
   "updated_at": "2026-12-09",
   "test_case_note": "全国（CN）33项宽口径指标已覆盖 2000—2025 全周期（含 2000Q1—2026Q3 季度GDP与 2026Q1–Q3 最新进展）；粤苏鲁浙沪京 6 省市覆盖 2020—2025 及 2026Q1–Q3 核心进展；新增蒙川鄂豫闽皖陕渝 8 个重点非东部省区 2025 年十五五起点核心宏观底盘（共 14 重点省市）。",
@@ -613,6 +613,46 @@
       "name": "重庆市统计局《2025年重庆市国民经济和社会发展统计公报》",
       "date": "2026-03-25",
       "url": "https://tjj.cq.gov.cn/"
+    },
+    "四川_2026Q3": {
+      "name": "四川省统计局《2026年前三季度四川经济运行情况》",
+      "date": "2026-10-21",
+      "url": "https://tjj.sc.gov.cn/"
+    },
+    "河南_2026Q3": {
+      "name": "河南省统计局《2026年前三季度全省经济运行情况》",
+      "date": "2026-10-22",
+      "url": "https://tjj.henan.gov.cn/"
+    },
+    "湖北_2026Q3": {
+      "name": "湖北省统计局《2026年前三季度湖北经济运行情况》",
+      "date": "2026-10-22",
+      "url": "https://tjj.hubei.gov.cn/"
+    },
+    "福建_2026Q3": {
+      "name": "福建省统计局《2026年前三季度福建经济运行情况》",
+      "date": "2026-10-23",
+      "url": "https://tjj.fujian.gov.cn/"
+    },
+    "安徽_2026Q3": {
+      "name": "安徽省统计局《2026年前三季度安徽经济运行情况》",
+      "date": "2026-10-22",
+      "url": "https://tjj.ah.gov.cn/"
+    },
+    "陕西_2026Q3": {
+      "name": "陕西省统计局《2026年前三季度陕西经济运行情况》",
+      "date": "2026-10-23",
+      "url": "https://tjj.shaanxi.gov.cn/"
+    },
+    "重庆_2026Q3": {
+      "name": "重庆市统计局《2026年前三季度重庆经济运行情况》",
+      "date": "2026-10-22",
+      "url": "https://tjj.cq.gov.cn/"
+    },
+    "内蒙古_2026Q3": {
+      "name": "内蒙古自治区统计局《2026年前三季度全区经济运行情况》",
+      "date": "2026-10-23",
+      "url": "https://tj.nmg.gov.cn/"
     }
   },
   "categories": [
@@ -1038,6 +1078,62 @@
           "value": 40468.4,
           "is_cumulative": true,
           "note": "前三季度累计4.05万亿元，同比增5.2%"
+        },
+        "SC": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 52121.45,
+          "is_cumulative": true,
+          "note": "前三季度GDP累计52,121.45亿元，首破5万亿元关口，同比增4.9%"
+        },
+        "HA": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 51899.32,
+          "is_cumulative": true,
+          "note": "前三季度GDP累计51,899.32亿元，首破5万亿元关口，同比增5.0%"
+        },
+        "HB": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 47385.97,
+          "is_cumulative": true,
+          "note": "前三季度GDP累计47,385.97亿元，同比增4.7%"
+        },
+        "FJ": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 44283.65,
+          "is_cumulative": true,
+          "note": "前三季度GDP累计44,283.65亿元，同比增3.9%"
+        },
+        "AH": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 42371.0,
+          "is_cumulative": true,
+          "note": "前三季度GDP累计42,371亿元，跻身全国前十，同比增5.3%"
+        },
+        "SN": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 27119.27,
+          "is_cumulative": true,
+          "note": "前三季度GDP累计27,119.27亿元，同比增4.1%"
+        },
+        "CQ": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 25711.51,
+          "is_cumulative": true,
+          "note": "前三季度GDP累计25,711.51亿元，同比增4.3%"
+        },
+        "NM": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 19848.0,
+          "is_cumulative": true,
+          "note": "前三季度GDP累计19,848亿元，同比增4.8%"
         }
       }
     },
@@ -1437,6 +1533,62 @@
           "value": 5.2,
           "is_cumulative": false,
           "note": "前三季度实际增长5.2%，高于全国0.6个百分点"
+        },
+        "SC": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 4.9,
+          "is_cumulative": false,
+          "note": "前三季度实际增长4.9%，高于全国0.3个百分点"
+        },
+        "HA": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 5.0,
+          "is_cumulative": false,
+          "note": "前三季度实际增长5.0%，高于全国0.4个百分点"
+        },
+        "HB": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 4.7,
+          "is_cumulative": false,
+          "note": "前三季度实际增长4.7%，略高于全国平均水平"
+        },
+        "FJ": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 3.9,
+          "is_cumulative": false,
+          "note": "前三季度实际增长3.9%，三次产业协调推进"
+        },
+        "AH": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 5.3,
+          "is_cumulative": false,
+          "note": "前三季度实际增长5.3%，跻身全国GDP十强"
+        },
+        "SN": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 4.1,
+          "is_cumulative": false,
+          "note": "前三季度实际增长4.1%，较上半年加快0.3个百分点"
+        },
+        "CQ": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 4.3,
+          "is_cumulative": false,
+          "note": "前三季度实际增长4.3%，运行总体平稳"
+        },
+        "NM": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 4.8,
+          "is_cumulative": false,
+          "note": "前三季度实际增长4.8%，二产增加值增长5.6%"
         }
       }
     },
@@ -2236,6 +2388,55 @@
           "value": 7.8,
           "is_cumulative": false,
           "note": "前三季度规上工业增加值同比增长7.8%"
+        },
+        "SC": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 6.7,
+          "is_cumulative": false,
+          "note": "前三季度规模以上工业增加值同比增长6.7%"
+        },
+        "HB": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 8.5,
+          "is_cumulative": false,
+          "note": "前三季度规上工业增加值同比增长8.5%，高技术制造业增长45.5%"
+        },
+        "FJ": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 5.6,
+          "is_cumulative": false,
+          "note": "前三季度规模以上工业增加值同比增长5.6%，9月单月增6.0%"
+        },
+        "AH": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 12.2,
+          "is_cumulative": false,
+          "note": "前三季度规上工业增加值同比增长12.2%，装备与高技术制造业增25.1%/50.3%"
+        },
+        "SN": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 4.9,
+          "is_cumulative": false,
+          "note": "前三季度规上工业增加值同比增长4.9%，采矿业增长8.1%"
+        },
+        "CQ": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 3.5,
+          "is_cumulative": false,
+          "note": "前三季度规模以上工业增加值同比增长3.5%"
+        },
+        "NM": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 7.2,
+          "is_cumulative": false,
+          "note": "前三季度规上工业增加值同比增长7.2%，装备制造与煤化工增18.4%/15.5%"
         }
       }
     },
@@ -2495,6 +2696,34 @@
           "value": 28858.0,
           "is_cumulative": true,
           "note": "前三季度社零28,858亿元，同比增1.6%"
+        },
+        "SC": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 21500.0,
+          "is_cumulative": true,
+          "note": "前三季度社零约2.15万亿元（21,500亿元口径），同比增长1.6%"
+        },
+        "FJ": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 18843.21,
+          "is_cumulative": true,
+          "note": "前三季度社零18,843.21亿元，同比增长1.0%"
+        },
+        "AH": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 18125.9,
+          "is_cumulative": true,
+          "note": "前三季度社零18,125.9亿元，同比增长1.5%"
+        },
+        "CQ": {
+          "period": "2026Q1-Q3",
+          "label": "2026前三季度",
+          "value": 12872.0,
+          "is_cumulative": true,
+          "note": "前三季度社零12,872亿元，同比增长3.1%"
         }
       }
     },

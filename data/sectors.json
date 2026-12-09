@@ -1534,7 +1534,10 @@
         "hitech_mfg_share",
         "rd_intensity",
         "life_expectancy",
-        "tech_contract_volume"
+        "tech_contract_volume",
+        "bio_mfg_rd_intensity",
+        "bio_mfg_non_grain_share",
+        "primary_health_standard_rate"
       ],
       "macro_ids": [
         "rd_intensity",
@@ -2422,7 +2425,9 @@
         "intermodal_container_teu",
         "logistics_gdp_ratio",
         "urban_green_travel_share",
-        "nev_heavy_truck_share"
+        "nev_heavy_truck_share",
+        "transport_std_intl_conv_rate",
+        "rail_scitech_core_tech"
       ],
       "macro_ids": [
         "trade_total",
@@ -3746,7 +3751,7 @@
       "sources": [
         "宁夏2025年国民经济和社会发展统计公报（一般公共预算支出决算待核实，严禁估算填值）"
       ],
-      "note": "第三方信用评级报告口径约1773.06亿元，待宁夏财政厅决算公开正文核验"
+      "note": "2026-12-09 Batch 2 复核 czt.nx.gov.cn 与 nx.gov.cn：区直部门 2025 年部门决算已陆续公开，但全区口径 2025 年财政总决算及一般公共预算支出终版数字仍未形成单一权威政府公报；第三方信用评级仍存在 1751.38 亿元与 1773.06 亿元分歧，继续保持 null / 待核实，待官方决算正式公布后核填"
     },
     {
       "region": "青海",
@@ -5281,6 +5286,131 @@
         "modern_energy"
       ],
       "note": "绿电进京、虚拟电厂、新型储能与氢能专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 230,
+      "level": "provincial_special",
+      "region": "福建",
+      "title": "福建省“十五五”新兴产业和未来产业发展规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "frontier_future",
+        "modern_energy",
+        "ic_electronics",
+        "biomed_health",
+        "ai_compute_security"
+      ],
+      "note": "省级战新与未来产业专项，覆盖新能源/新材料/集成电路/生物医药/低空经济/未来产业等（不计入跨省评分）"
+    },
+    {
+      "doc_id": 231,
+      "level": "provincial_special",
+      "region": "福建",
+      "title": "“十五五”数字福建规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "ai_compute_security",
+        "ic_electronics"
+      ],
+      "note": "省级数字经济核心产业、人工智能体与算力底座专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 232,
+      "level": "provincial_special",
+      "region": "安徽",
+      "title": "安徽省开发区高质量发展“十五五”规划",
+      "binding_type": "cross_cutting_enabler",
+      "sector_ids": [
+        "high_end_equip",
+        "nev_robotics",
+        "frontier_future"
+      ],
+      "note": "省级园区载体与先进制造业/未来产业先导区专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 233,
+      "level": "provincial_special",
+      "region": "安徽",
+      "title": "安徽省商务高质量发展“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "commerce_life_services",
+        "transport_logistics"
+      ],
+      "note": "省级内需消费、外贸开放与跨境电商物流专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 234,
+      "level": "provincial_special",
+      "region": "辽宁",
+      "title": "辽宁省“十五五”服务业发展规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "commerce_life_services",
+        "finance_prof_services",
+        "transport_logistics"
+      ],
+      "note": "省级生产性与生活性服务业综合专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 235,
+      "level": "provincial_special",
+      "region": "广西",
+      "title": "广西海洋经济发展“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "marine_econ",
+        "transport_logistics"
+      ],
+      "note": "省级向海经济、北部湾港群与现代海洋产业体系专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 236,
+      "level": "provincial_special",
+      "region": "河北",
+      "title": "河北省文化和旅游发展“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "culture_tourism_silver"
+      ],
+      "note": "省级文化产业与旅游强省专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 237,
+      "level": "provincial_special",
+      "region": "青海",
+      "title": "青海省民营经济发展“十五五”规划",
+      "binding_type": "cross_cutting_enabler",
+      "sector_ids": [
+        "finance_prof_services",
+        "commerce_life_services"
+      ],
+      "note": "省级民营经济市场环境与要素支撑专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 238,
+      "level": "provincial_special",
+      "region": "吉林",
+      "title": "吉林省“人工智能+”发展“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "ai_compute_security",
+        "nev_robotics",
+        "modern_agri_forestry"
+      ],
+      "note": "省级AI+工业/农业/文旅民生垂直场景与算力模型专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 239,
+      "level": "provincial_special",
+      "region": "四川",
+      "title": "四川省城市更新“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "urban_construction_re",
+        "green_circular_eco"
+      ],
+      "note": "省级城市更新、韧性生命线与既有建筑改造专项（不计入跨省评分）"
     }
   ],
   "non_industry_topics": [
@@ -5739,7 +5869,7 @@
             "level": "national_special",
             "article_seq": 2,
             "article_no": "二、推进枢纽集群开放协同",
-            "matched_place": "深圳",
+            "matched_place": "广州",
             "quote": "推进广州、深圳以及香港国际航空枢纽建设，推动粤港澳在航空领域协同发展，推进“经珠港飞”、陆空联运、跨境邮快件业务发展。",
             "quote_verified": true
           },
@@ -6288,7 +6418,7 @@
             "level": "national_outline",
             "article_seq": 59,
             "article_no": "第五十九章",
-            "matched_place": "珠海",
+            "matched_place": "广州",
             "quote": "深化粤港澳合作，持续推动重点领域合作实现突破，促进港口、机场和轨道交通协同发展，建设广州至珠海（澳门）高铁，推进港深西部铁路前期工作。",
             "quote_verified": true
           },
@@ -6298,7 +6428,7 @@
             "level": "national_special",
             "article_seq": 2,
             "article_no": "二、推进枢纽集群开放协同",
-            "matched_place": "深圳",
+            "matched_place": "广州",
             "quote": "推进广州、深圳以及香港国际航空枢纽建设，推动粤港澳在航空领域协同发展，推进“经珠港飞”、陆空联运、跨境邮快件业务发展。",
             "quote_verified": true
           },
@@ -6393,7 +6523,7 @@
             "level": "national_special",
             "article_seq": 7,
             "article_no": "七、完善国内区域布局",
-            "matched_place": "横琴",
+            "matched_place": "前海",
             "quote": "以广州、深圳为引领，发挥横琴、前海等平台作用，扩大对港澳服务领域开放，支持香港构建高增值供应链服务中心，促进区域内要素高效自由便利流动。",
             "quote_verified": true
           }
@@ -6558,7 +6688,7 @@
             "level": "national_special",
             "article_seq": 7,
             "article_no": "七、完善国内区域布局",
-            "matched_place": "横琴",
+            "matched_place": "前海",
             "quote": "以广州、深圳为引领，发挥横琴、前海等平台作用，扩大对港澳服务领域开放，支持香港构建高增值供应链服务中心，促进区域内要素高效自由便利流动。",
             "quote_verified": true
           }
@@ -6633,7 +6763,7 @@
             "level": "national_special",
             "article_seq": 2,
             "article_no": "二、统筹优化旅游空间布局",
-            "matched_place": "深圳",
+            "matched_place": "广州",
             "quote": "持续完善北京、天津、石家庄、太原、呼和浩特、沈阳、长春、哈尔滨、上海、南京、杭州、合肥、福州、南昌、济南、郑州、武汉、长沙、广州、深圳、南宁、海口、重庆、成都、贵阳、昆明、拉萨、西安、兰州、西宁、银川、乌鲁木齐等旅游枢纽城市功能。",
             "quote_verified": true
           },
@@ -6643,7 +6773,7 @@
             "level": "national_special",
             "article_seq": 7,
             "article_no": "七、加强对外及对港澳台旅游交流合作",
-            "matched_place": "深圳",
+            "matched_place": "广州",
             "quote": "以北京、天津、上海、重庆，哈尔滨、南京、杭州、武汉、广州、成都、昆明、西安、乌鲁木齐，厦门、青岛、深圳，苏州、泉州、张家界、珠海、桂林、三亚等为支点，建立入境旅游主干网络。",
             "quote_verified": true
           }
@@ -7958,7 +8088,7 @@
             "level": "national_special",
             "article_seq": 7,
             "article_no": "七、加强对外及对港澳台旅游交流合作",
-            "matched_place": "南京",
+            "matched_place": "苏州",
             "quote": "以北京、天津、上海、重庆，哈尔滨、南京、杭州、武汉、广州、成都、昆明、西安、乌鲁木齐，厦门、青岛、深圳，苏州、泉州、张家界、珠海、桂林、三亚等为支点，建立入境旅游主干网络。",
             "quote_verified": true
           }
@@ -8446,7 +8576,7 @@
             "level": "national_special",
             "article_seq": 5,
             "article_no": "五、推进枢纽港站多元融合发展",
-            "matched_place": "济南",
+            "matched_place": "青岛",
             "quote": "推进沈阳、天津－石家庄、济南－青岛、连云港－徐州、金华（义乌）、合肥、郑州、武汉、长沙、广州、成都－重庆、昆明、西安、乌鲁木齐等中欧（亚）班列集结中心建设，加大中欧、中亚、东盟等方向班列双向开行组织，完善揽货、分拨服务网络。",
             "quote_verified": true
           }
@@ -8981,7 +9111,7 @@
             "level": "national_special",
             "article_seq": 5,
             "article_no": "五、推进枢纽港站多元融合发展",
-            "matched_place": "济南",
+            "matched_place": "青岛",
             "quote": "推进沈阳、天津－石家庄、济南－青岛、连云港－徐州、金华（义乌）、合肥、郑州、武汉、长沙、广州、成都－重庆、昆明、西安、乌鲁木齐等中欧（亚）班列集结中心建设，加大中欧、中亚、东盟等方向班列双向开行组织，完善揽货、分拨服务网络。",
             "quote_verified": true
           },
@@ -10751,11 +10881,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 3,
@@ -11468,13 +11598,13 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议+省专",
+        "badge": "纲要+建议+省专+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [
           98
         ],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 14,
@@ -12079,11 +12209,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 10,
@@ -14209,10 +14339,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          239
+        ],
         "indicator_count": 0,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -14276,11 +14408,13 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专+指标×1",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
-        "indicator_count": 0,
+        "prov_special_ids": [
+          239
+        ],
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 24,
@@ -16239,7 +16373,7 @@
             "level": "national_special",
             "article_seq": 3,
             "article_no": "三、推进交通基础设施绿色化转型",
-            "matched_place": "武汉",
+            "matched_place": "宜昌",
             "quote": "提升大连、青岛、宁波舟山、深圳、洋浦等沿海港口和重庆、宜昌、武汉、南京等沿江城市绿色燃料加注服务功能，构建沿江沿海绿色燃料加注网络。",
             "quote_verified": true
           },
@@ -16657,7 +16791,7 @@
             "level": "national_special",
             "article_seq": 3,
             "article_no": "三、推进交通基础设施绿色化转型",
-            "matched_place": "武汉",
+            "matched_place": "宜昌",
             "quote": "提升大连、青岛、宁波舟山、深圳、洋浦等沿海港口和重庆、宜昌、武汉、南京等沿江城市绿色燃料加注服务功能，构建沿江沿海绿色燃料加注网络。",
             "quote_verified": true
           },
@@ -16907,7 +17041,7 @@
             "level": "national_special",
             "article_seq": 3,
             "article_no": "三、推进交通基础设施绿色化转型",
-            "matched_place": "武汉",
+            "matched_place": "宜昌",
             "quote": "提升大连、青岛、宁波舟山、深圳、洋浦等沿海港口和重庆、宜昌、武汉、南京等沿江城市绿色燃料加注服务功能，构建沿江沿海绿色燃料加注网络。",
             "quote_verified": true
           }
@@ -17385,11 +17519,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 4,
@@ -17509,11 +17643,14 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专+指标×1",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
-        "indicator_count": 0,
+        "prov_special_ids": [
+          230,
+          231
+        ],
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 4,
@@ -17688,10 +17825,13 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          230,
+          231
+        ],
         "indicator_count": 0,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -17761,11 +17901,13 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专+指标×1",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
-        "indicator_count": 0,
+        "prov_special_ids": [
+          230
+        ],
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 54,
@@ -17822,11 +17964,13 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专+指标×2",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
-        "indicator_count": 0,
+        "prov_special_ids": [
+          230
+        ],
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -17897,10 +18041,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          230
+        ],
         "indicator_count": 0,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -18169,11 +18315,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 11,
@@ -18378,7 +18524,7 @@
             "level": "national_special",
             "article_seq": 7,
             "article_no": "七、加强对外及对港澳台旅游交流合作",
-            "matched_place": "厦门",
+            "matched_place": "泉州",
             "quote": "以北京、天津、上海、重庆，哈尔滨、南京、杭州、武汉、广州、成都、昆明、西安、乌鲁木齐，厦门、青岛、深圳，苏州、泉州、张家界、珠海、桂林、三亚等为支点，建立入境旅游主干网络。",
             "quote_verified": true
           },
@@ -19754,11 +19900,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×1",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 1,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -19821,10 +19967,12 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×1",
+        "badge": "纲要+建议+省专+指标×1",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          232
+        ],
         "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -20015,10 +20163,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          232
+        ],
         "indicator_count": 0,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -20302,10 +20452,12 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×2",
+        "badge": "纲要+建议+省专+指标×2",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          232
+        ],
         "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -20446,11 +20598,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×1",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 1,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 66,
@@ -20582,10 +20734,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×1",
+        "badge": "纲要+建议+省专+指标×1",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          233
+        ],
         "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -20769,10 +20923,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×1",
+        "badge": "纲要+建议+省专+指标×1",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          233
+        ],
         "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -22098,10 +22254,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          236
+        ],
         "indicator_count": 0,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -26808,10 +26966,12 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          234
+        ],
         "indicator_count": 0,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -26883,10 +27043,12 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×2",
+        "badge": "纲要+建议+省专+指标×2",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          234
+        ],
         "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -27026,10 +27188,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          234
+        ],
         "indicator_count": 0,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -29272,10 +29436,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×1",
+        "badge": "纲要+建议+省专+指标×1",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          235
+        ],
         "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -29420,10 +29586,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          235
+        ],
         "indicator_count": 0,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -31428,7 +31596,7 @@
             "level": "national_special",
             "article_seq": 3,
             "article_no": "三、构建坚强韧性的能源安全保障体系",
-            "matched_place": "大同",
+            "matched_place": "山西",
             "quote": "重点在山西大同、河保偏、离柳、霍东、西山、乡宁，蒙西新街台格庙、塔然高勒、纳林希里、准格尔中部、纳林河，蒙东霍林河、宝日希勒、伊敏，陕北榆神、榆横、神府、府谷等矿区，以及新疆准东、吐哈、伊犁等地区，高标准建设一批大型现代化煤矿，推动整装矿区资源一体化开发。",
             "quote_verified": true
           },
@@ -37410,10 +37578,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          238
+        ],
         "indicator_count": 0,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -37543,10 +37713,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×1",
+        "badge": "纲要+建议+省专+指标×1",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          238
+        ],
         "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -38347,10 +38519,12 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×1",
+        "badge": "纲要+建议+省专+指标×1",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          238
+        ],
         "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -42836,10 +43010,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×1",
+        "badge": "纲要+建议+省专+指标×1",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          237
+        ],
         "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -42966,10 +43142,12 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+省专",
         "outline": true,
         "advice": true,
-        "prov_special_ids": [],
+        "prov_special_ids": [
+          237
+        ],
         "indicator_count": 0,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
@@ -51646,6 +51824,35 @@
       "verified": true
     },
     {
+      "id": "sec_15_high_end_equip_232",
+      "sector_id": "high_end_equip",
+      "sector_code": "L1-02",
+      "doc_id": 232,
+      "region": "安徽",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 3,
+      "article_no": "三、筑牢实体经济根基，加快开发区数智化赋能",
+      "article_title": "筑牢实体经济根基，加快开发区数智化赋能",
+      "matched_seqs": [
+        3
+      ],
+      "hit_count": 1,
+      "substantive_count": 1,
+      "l2_tags": [],
+      "slots_5": {
+        "positioning": "围绕电子信息、高端装备、新材料、智能机器人等领域，持续推进强链补链延链，打造具有全国影响力的先进制造业集群。",
+        "value_chain": [],
+        "tech_and_policy": [],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "围绕电子信息、高端装备、新材料、智能机器人等领域，持续推进强链补链延链，打造具有全国影响力的先进制造业集群。",
+      "extra_quotes": [],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
       "id": "sec_15_high_end_equip_92",
       "sector_id": "high_end_equip",
       "sector_code": "L1-02",
@@ -57563,6 +57770,121 @@
       "verified": true
     },
     {
+      "id": "sec_15_ic_electronics_230",
+      "sector_id": "ic_electronics",
+      "sector_code": "L1-04",
+      "doc_id": 230,
+      "region": "福建",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 3,
+      "article_no": "三、发展重点",
+      "article_title": "发展重点",
+      "matched_seqs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "hit_count": 70,
+      "substantive_count": 35,
+      "l2_tags": [
+        "集成电路设计与制造封测",
+        "宽禁带/超宽禁带半导体",
+        "新型显示与智能硬件终端"
+      ],
+      "slots_5": {
+        "positioning": "围绕国家战略布局，立足我省产业特色优势，重点打造新能源、新材料、集成电路和光电三大新兴支柱产业，培育人工智能、智能装备、生物医药、海洋高新、节能环保、低空经济六大新兴引擎产业，前瞻布局新型电池、氢能、核技术应用、脑机接口、生物制造、卫星及应",
+        "value_chain": [
+          "EDA、半导体材料设备与晶圆制造",
+          "先进封测与高性能芯片设计",
+          "光电子器件、新型显示与智能终端"
+        ],
+        "tech_and_policy": [
+          "支持宽禁带半导体材料的高纯度、大尺寸研发",
+          "研发高性能AI系统级芯片（SoC）、自动驾驶芯片、工业控制芯片等产品",
+          "加快研发提升车规级高功率器件",
+          "研发800G/1.6T超高速率光电收发模块、共封装光学（CPO）产品",
+          "构建软硬协同的自主人工智能生态",
+          "推动环保监测处理设备与固废综合利用、污水治理等跨行业多领域协同发展"
+        ],
+        "carriers": [
+          "两岸集成电路产业合作试验区"
+        ],
+        "quantitative_anchors": []
+      },
+      "quote": "面向人工智能等产业重大需求，充分发挥我省半导体制造与核心器件源头创新优势，培育集成电路、化合物半导体、新型显示、光电元器件四大赛道。",
+      "extra_quotes": [
+        {
+          "article_seq": 4,
+          "quote": "支持共建创新平台，攻关智能芯片、核心算法等关键技术；"
+        },
+        {
+          "article_seq": 1,
+          "quote": "动力电池、旗舰SoC芯片等产品全球领跑，多项关键技术实现自主突破。"
+        },
+        {
+          "article_seq": 2,
+          "quote": "到2030年，力争全省工业战略性新兴产业产值占规模以上工业产值比重达35%左右，全社会研发经费投入年均增长10%，培育万亿级新能源产业集群，力争新材料产业集群突破九千亿，集成电路和光电产业集群突破三千亿，打造人工智能、生物医药、节能环保、低空经济等千亿级产业集群，争取培育氢能、生物制造等若干百亿级未来产业集群，建成国内领先、特色鲜明的新兴产业和未来产业体系。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_ic_electronics_231",
+      "sector_id": "ic_electronics",
+      "sector_code": "L1-04",
+      "doc_id": 231,
+      "region": "福建",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、强化数据要素与人工智能双轮驱动，锻造数字福建新引擎",
+      "article_title": "强化数据要素与人工智能双轮驱动，锻造数字福建新引擎",
+      "matched_seqs": [
+        2,
+        3,
+        5
+      ],
+      "hit_count": 9,
+      "substantive_count": 4,
+      "l2_tags": [
+        "集成电路设计与制造封测",
+        "光电子器件与智能传感器",
+        "新型显示与智能硬件终端"
+      ],
+      "slots_5": {
+        "positioning": "实施产业链强链工程，支持向“芯片+算法+场景”全链条延伸，推动新一代智能终端、智能体等应用普及率达90%以上。",
+        "value_chain": [
+          "光电子器件、新型显示与智能终端"
+        ],
+        "tech_and_policy": [
+          "实施产业链强链工程",
+          "深化闽台数智领域科技合作、产业协同和文化交流"
+        ],
+        "carriers": [
+          "海峡两岸集成电路产业合作试验区"
+        ],
+        "quantitative_anchors": [
+          "新一代智能终端、智能体等应用普及率达90%以上"
+        ]
+      },
+      "quote": "实施产业链强链工程，支持向“芯片+算法+场景”全链条延伸，推动新一代智能终端、智能体等应用普及率达90%以上。",
+      "extra_quotes": [
+        {
+          "article_seq": 5,
+          "quote": "深化闽台数智领域科技合作、产业协同和文化交流，高质量建设海峡两岸集成电路产业合作试验区，建设闽台寻根谒祖智慧应用平台、闽台语言大模型。"
+        },
+        {
+          "article_seq": 3,
+          "quote": "实施“人工智能+”科学研究提升工程，聚焦光芯片等建设提升一批数智技术创新平台。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
       "id": "sec_15_nev_robotics_1",
       "sector_id": "nev_robotics",
       "sector_code": "L1-05",
@@ -60719,6 +61041,100 @@
         {
           "article_seq": 2,
           "quote": "聚焦科学研究、工业制造、交通运输、金融服务、医疗卫生等重点领域及生物制造、具身智能等创新领域,建设一批行业标杆,积极布局世界模型等前沿方向数据集。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_nev_robotics_238",
+      "sector_id": "nev_robotics",
+      "sector_code": "L1-05",
+      "doc_id": 238,
+      "region": "吉林",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、“人工智能 +”产业发展",
+      "article_title": "“人工智能 +”产业发展",
+      "matched_seqs": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "hit_count": 19,
+      "substantive_count": 9,
+      "l2_tags": [
+        "智能网联新能源汽车整车与三电",
+        "高阶智驾与车路云一体化",
+        "工业/特种机器人与伺服部件",
+        "具身智能、大小脑模型与人形机器人"
+      ],
+      "slots_5": {
+        "positioning": "推广运用财务智能机器人 (",
+        "value_chain": [
+          "高阶智驾、车路云网联与充换电生态"
+        ],
+        "tech_and_policy": [
+          "支持研发具备多模态感知和场景自适应解决能力的具身智能机器人产品",
+          "实现人机协同."
+        ],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "推广运用财务智能机器人 (",
+      "extra_quotes": [
+        {
+          "article_seq": 3,
+          "quote": "发展智能网联汽车,支持迭代高阶自动驾驶技术,开发智能座舱产品,推进车载端侧大模型部署,支持本地化推理决策与智能服务."
+        },
+        {
+          "article_seq": 4,
+          "quote": "指导养老服务机构布局信息化管理、智能安防等技术系统,配备智能护理机器人、康复机器人等产品,提供安全智能的养老服务."
+        },
+        {
+          "article_seq": 5,
+          "quote": "推广运用智能机器人、无人机等开展快速应急处置,提升灾害现场侦察、研判和处置能力."
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_nev_robotics_232",
+      "sector_id": "nev_robotics",
+      "sector_code": "L1-05",
+      "doc_id": 232,
+      "region": "安徽",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 3,
+      "article_no": "三、筑牢实体经济根基，加快开发区数智化赋能",
+      "article_title": "筑牢实体经济根基，加快开发区数智化赋能",
+      "matched_seqs": [
+        3,
+        7
+      ],
+      "hit_count": 5,
+      "substantive_count": 3,
+      "l2_tags": [
+        "智能网联新能源汽车整车与三电"
+      ],
+      "slots_5": {
+        "positioning": "支持开发区围绕智能网联汽车、新能源及绿色低碳、智能语音及人工智能等领域，推动产业集聚成势，打造具有国际竞争力的先进制造业集群。",
+        "value_chain": [],
+        "tech_and_policy": [],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "支持开发区围绕智能网联汽车、新能源及绿色低碳、智能语音及人工智能等领域，推动产业集聚成势，打造具有国际竞争力的先进制造业集群。",
+      "extra_quotes": [
+        {
+          "article_seq": 7,
+          "quote": "围绕人工智能、智能网联汽车等产业建设一批融合基础设施。"
         }
       ],
       "quote_verified": true,
@@ -69224,6 +69640,69 @@
       "verified": true
     },
     {
+      "id": "sec_15_ai_compute_security_238",
+      "sector_id": "ai_compute_security",
+      "sector_code": "L1-07",
+      "doc_id": 238,
+      "region": "吉林",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、“人工智能 +”产业发展",
+      "article_title": "“人工智能 +”产业发展",
+      "matched_seqs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "hit_count": 175,
+      "substantive_count": 93,
+      "l2_tags": [
+        "大模型、智能体与“人工智能+”赋能",
+        "全国一体化算力网与算电协同",
+        "数据产业、可信空间与基础工业软件"
+      ],
+      "slots_5": {
+        "positioning": "促进制造业“智改数转网联”,推动大模型技术深度嵌入生产制造核心环节,推动研发设计、中试验证、生产制造、营销服务、运营管理等全流程改造,提升辅助设计、仿真模型构建、排产调度、设备预测性维护等能力.",
+        "value_chain": [
+          "基础大模型、AI智能体与行业应用赋能",
+          "基础软件、工业软件与高质量数据集"
+        ],
+        "tech_and_policy": [
+          "推动研发设计、中试验证、生产制造、营销服务、运营管理等全流程改造",
+          "鼓励大型企业研发应用工业智能体",
+          "提供规模化应用场景",
+          "推动工业互联网平台与人工智能模型协同部署",
+          "推动人工智能在轨道交通装备研发、列车智能运维、装备运行状态智",
+          "加快智能编程工具研发使用"
+        ],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "推动人工智能自动生成车身造型、内饰布局等方案, 实时仿真动态优",
+      "extra_quotes": [
+        {
+          "article_seq": 4,
+          "quote": "发挥人工智能就业创造作用,加强人工智能技术技能培训,培育人工智能设计师、人工智能训练师、提示词工程师、机器人产品经理等新就业岗位."
+        },
+        {
+          "article_seq": 5,
+          "quote": "基于“久安”等大模型,结合吉林应急管理实战需求, 建设"
+        },
+        {
+          "article_seq": 6,
+          "quote": "加强与国内头部人工智能企业合作,推进政务等领域先进通用大模型本地化部署和服务."
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
       "id": "sec_15_ai_compute_security_95",
       "sector_id": "ai_compute_security",
       "sector_code": "L1-07",
@@ -69442,6 +69921,138 @@
         {
           "article_seq": 3,
           "quote": "协同推进数据要素与场景资源市场化配置。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_ai_compute_security_230",
+      "sector_id": "ai_compute_security",
+      "sector_code": "L1-07",
+      "doc_id": 230,
+      "region": "福建",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 3,
+      "article_no": "三、发展重点",
+      "article_title": "发展重点",
+      "matched_seqs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "hit_count": 47,
+      "substantive_count": 28,
+      "l2_tags": [
+        "大模型、智能体与“人工智能+”赋能",
+        "全国一体化算力网与算电协同",
+        "数据产业、可信空间与基础工业软件",
+        "5G-A/6G 通信与网安数据安全产业"
+      ],
+      "slots_5": {
+        "positioning": "围绕国家战略布局，立足我省产业特色优势，重点打造新能源、新材料、集成电路和光电三大新兴支柱产业，培育人工智能、智能装备、生物医药、海洋高新、节能环保、低空经济六大新兴引擎产业，前瞻布局新型电池、氢能、核技术应用、脑机接口、生物制造、卫星及应",
+        "value_chain": [
+          "算力枢纽、算电协同与通信网络底座",
+          "基础软件、工业软件与高质量数据集",
+          "基础大模型、AI智能体与行业应用赋能"
+        ],
+        "tech_and_policy": [
+          "加快研发提升车规级高功率器件",
+          "研发800G/1.6T超高速率光电收发模块、共封装光学（CPO）产品",
+          "研发垂直模型和自主智能体",
+          "培育工业、医疗、供应链等行业智能体",
+          "构建软硬协同的自主人工智能生态",
+          "依托智算中心搭建云边端协同算力网络"
+        ],
+        "carriers": [
+          "漳州公共智算中心",
+          "做大人工智能中试基地"
+        ],
+        "quantitative_anchors": []
+      },
+      "quote": "抢抓生成式人工智能爆发机遇，聚焦优势领域关键核心技术，推动AI原生应用，培育智能硬件与终端、新型软件、垂类大模型、AI芯片、先进计算五大赛道。",
+      "extra_quotes": [
+        {
+          "article_seq": 4,
+          "quote": "实施“数据要素×”行动，在政务、医疗、海洋等重点领域建设满足人工智能就绪（AI-Ready）的高质量数据集，推动省级数据标注基地建设，构建数据资源开发服务体系。"
+        },
+        {
+          "article_seq": 1,
+          "quote": "对比先进省份，我省新兴产业仍有明显短板，产值规模较小，对产业升级带动能力偏弱，以人工智能为代表的新赛道发展不充分，产业生态和区域协同有待提升，全社会创新投入长期偏低，产业创新源头支撑能力不足，企业科技成色不突出。"
+        },
+        {
+          "article_seq": 2,
+          "quote": "到2030年，力争全省工业战略性新兴产业产值占规模以上工业产值比重达35%左右，全社会研发经费投入年均增长10%，培育万亿级新能源产业集群，力争新材料产业集群突破九千亿，集成电路和光电产业集群突破三千亿，打造人工智能、生物医药、节能环保、低空经济等千亿级产业集群，争取培育氢能、生物制造等若干百亿级未来产业集群，建成国内领先、特色鲜明的新兴产业和未来产业体系。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_ai_compute_security_231",
+      "sector_id": "ai_compute_security",
+      "sector_code": "L1-07",
+      "doc_id": 231,
+      "region": "福建",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、强化数据要素与人工智能双轮驱动，锻造数字福建新引擎",
+      "article_title": "强化数据要素与人工智能双轮驱动，锻造数字福建新引擎",
+      "matched_seqs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hit_count": 111,
+      "substantive_count": 48,
+      "l2_tags": [
+        "大模型、智能体与“人工智能+”赋能",
+        "全国一体化算力网与算电协同",
+        "数据产业、可信空间与基础工业软件",
+        "5G-A/6G 通信与网安数据安全产业"
+      ],
+      "slots_5": {
+        "positioning": "探索适应人工智能特性的差异化用数模式，推进国家人工智能应用中试基地建设。",
+        "value_chain": [
+          "算力枢纽、算电协同与通信网络底座",
+          "基础软件、工业软件与高质量数据集",
+          "基础大模型、AI智能体与行业应用赋能",
+          "网络安全、数据安全与AI治理保障"
+        ],
+        "tech_and_policy": [
+          "推进国家人工智能应用中试基地建设",
+          "推动省级人工智能产业园和集聚区协同错位发展",
+          "实施产业链强链工程",
+          "培育300个以上可复制推广的典型应用场景",
+          "加力推动人工智能软硬件产品研发创新成果转化落地",
+          "支持智能化研发工具推广应用"
+        ],
+        "carriers": [
+          "国家人工智能应用中试基地",
+          "各地创建国家人工智能应用中试基地"
+        ],
+        "quantitative_anchors": [
+          "新一代智能终端、智能体等应用普及率达90%以上"
+        ]
+      },
+      "quote": "加快全省数据产业有序集聚、错位发展，开展国家级数据产业集聚区试点建设，鼓励各地探索多元数据产业培育发展路径。",
+      "extra_quotes": [
+        {
+          "article_seq": 3,
+          "quote": "大力发展智慧农业，深入推进“农业云131”工程建设，持续建设智慧农业基地和农业物联网基地，推动人工智能、低空与农业深度融合，培育“数字新农人”。"
+        },
+        {
+          "article_seq": 4,
+          "quote": "深化网络安全综合治理，健全关键信息基础设施安全防护、网络安全审查等制度。"
+        },
+        {
+          "article_seq": 5,
+          "quote": "健全数据要素基础制度，加快探索数据产权、流通、交易、使用等相关制度。"
         }
       ],
       "quote_verified": true,
@@ -73245,6 +73856,61 @@
       "verified": true
     },
     {
+      "id": "sec_15_biomed_health_230",
+      "sector_id": "biomed_health",
+      "sector_code": "L1-08",
+      "doc_id": 230,
+      "region": "福建",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 3,
+      "article_no": "三、发展重点",
+      "article_title": "发展重点",
+      "matched_seqs": [
+        2,
+        3,
+        4
+      ],
+      "hit_count": 26,
+      "substantive_count": 17,
+      "l2_tags": [
+        "创新药、细胞基因与核酸药物",
+        "高端医学影像与植入诊疗器械",
+        "生物制造与合成生物学"
+      ],
+      "slots_5": {
+        "positioning": "围绕国家战略布局，立足我省产业特色优势，重点打造新能源、新材料、集成电路和光电三大新兴支柱产业，培育人工智能、智能装备、生物医药、海洋高新、节能环保、低空经济六大新兴引擎产业，前瞻布局新型电池、氢能、核技术应用、脑机接口、生物制造、卫星及应",
+        "value_chain": [
+          "生物制造底盘技术与酶制剂设计",
+          "创新药与细胞基因药物临床研发",
+          "高端医疗器械研制与智慧健康应用"
+        ],
+        "tech_and_policy": [
+          "加快多联多价疫苗、新型靶向生物药研发",
+          "推进mRNA核酸药物、个性化肿瘤抗原等下一代技术研发转化",
+          "研发海洋一类创新药",
+          "加快前沿技术突破与商业化进程",
+          "强化合成生物平台与产业龙头协同",
+          "并布局生物能源与高性能生物材料研发"
+        ],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "围绕“健康福建”战略目标，以福州、厦门为核心联动全省，培育生物创新药、化学创新药、高端医疗器械、现代中药四大赛道。",
+      "extra_quotes": [
+        {
+          "article_seq": 2,
+          "quote": "到2030年，力争全省工业战略性新兴产业产值占规模以上工业产值比重达35%左右，全社会研发经费投入年均增长10%，培育万亿级新能源产业集群，力争新材料产业集群突破九千亿，集成电路和光电产业集群突破三千亿，打造人工智能、生物医药、节能环保、低空经济等千亿级产业集群，争取培育氢能、生物制造等若干百亿级未来产业集群，建成国内领先、特色鲜明的新兴产业和未来产业体系。"
+        },
+        {
+          "article_seq": 4,
+          "quote": "布局提升战略科技力量，积极创建国家级科技创新平台基地，争取国家重大科技基础设施破零，在新能源、新材料、集成电路和光电、生物医药、海洋高新等优势领域争创全国重点实验室或国家实验室基地；"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
       "id": "sec_15_frontier_future_1",
       "sector_id": "frontier_future",
       "sector_code": "L1-09",
@@ -76337,6 +77003,106 @@
       },
       "quote": "(二)加速培育未来产业围绕未来信息、未来健康、未来制造、未来能源、未来材料、未来空间六大领域,构建“动能接续、潜能激发、前瞻引领”的未来产业成长方阵,实现产业动态化布局、阵列式发展。",
       "extra_quotes": [],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_frontier_future_232",
+      "sector_id": "frontier_future",
+      "sector_code": "L1-09",
+      "doc_id": 232,
+      "region": "安徽",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 3,
+      "article_no": "三、筑牢实体经济根基，加快开发区数智化赋能",
+      "article_title": "筑牢实体经济根基，加快开发区数智化赋能",
+      "matched_seqs": [
+        3
+      ],
+      "hit_count": 11,
+      "substantive_count": 5,
+      "l2_tags": [
+        "量子计算、量子通信与精密测量",
+        "高温超导与颠覆性前沿超材料"
+      ],
+      "slots_5": {
+        "positioning": "培育壮大量子科技、生物制造、前沿材料、新一代半导体等未来产业，支持有条件的开发区前瞻布局前沿技术概念和中试验证平台、未来产业场景实验室和试验区，梯次布局省级未来产业孵化基地、科技园和先导区。",
+        "value_chain": [
+          "原始颠覆性技术与大科学装置攻关",
+          "概念验证中心、中试与未来产业先导区"
+        ],
+        "tech_and_policy": [
+          "支持有条件的开发区前瞻布局前沿技术概念和中试验证平台、未来产业场景实验室和试验区"
+        ],
+        "carriers": [
+          "开发区建设10个左右省级未来产业科技园"
+        ],
+        "quantitative_anchors": [
+          "依托开发区建设10个左右省级未来产业科技园、30"
+        ]
+      },
+      "quote": "到2030年，依托开发区建设10个左右省级未来产业科技园、30个省级未来产业先导区。",
+      "extra_quotes": [],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_frontier_future_230",
+      "sector_id": "frontier_future",
+      "sector_code": "L1-09",
+      "doc_id": 230,
+      "region": "福建",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 3,
+      "article_no": "三、发展重点",
+      "article_title": "发展重点",
+      "matched_seqs": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "hit_count": 31,
+      "substantive_count": 21,
+      "l2_tags": [
+        "量子计算、量子通信与精密测量",
+        "脑机接口与类脑通用智能",
+        "可控核聚变能工程化实验",
+        "高温超导与颠覆性前沿超材料"
+      ],
+      "slots_5": {
+        "positioning": "围绕国家战略布局，立足我省产业特色优势，重点打造新能源、新材料、集成电路和光电三大新兴支柱产业，培育人工智能、智能装备、生物医药、海洋高新、节能环保、低空经济六大新兴引擎产业，前瞻布局新型电池、氢能、核技术应用、脑机接口、生物制造、卫星及应",
+        "value_chain": [
+          "原始颠覆性技术与大科学装置攻关"
+        ],
+        "tech_and_policy": [
+          "支持高温超导带材/线材制备等研发创新",
+          "加快前沿技术突破与商业化进程",
+          "近期突破高通量、柔性脑电信号采集传感器与轻量化穿戴设备",
+          "以关键技术研发为突破",
+          "组织多方力量开展联合攻关",
+          "推动创新链、产业链、资金链、人才链深度融合"
+        ],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "围绕国家战略布局，立足我省产业特色优势，重点打造新能源、新材料、集成电路和光电三大新兴支柱产业，培育人工智能、智能装备、生物医药、海洋高新、节能环保、低空经济六大新兴引擎产业，前瞻布局新型电池、氢能、核技术应用、脑机接口、生物制造、卫星及应用、第六代移动通信、具身智能、量子科技九大未来产业，整体构建层次鲜明、重点突出的“369”新兴产业和未来产业体系。",
+      "extra_quotes": [
+        {
+          "article_seq": 4,
+          "quote": "围绕推动福建省“369”新兴产业和未来产业高质量发展，部署实施三大标志性工程、五大重点行动，推动创新链、产业链、资金链、人才链深度融合，加快培育新质生产力、构筑面向未来的产业竞争新优势。"
+        },
+        {
+          "article_seq": 2,
+          "quote": "到2030年，力争全省工业战略性新兴产业产值占规模以上工业产值比重达35%左右，全社会研发经费投入年均增长10%，培育万亿级新能源产业集群，力争新材料产业集群突破九千亿，集成电路和光电产业集群突破三千亿，打造人工智能、生物医药、节能环保、低空经济等千亿级产业集群，争取培育氢能、生物制造等若干百亿级未来产业集群，建成国内领先、特色鲜明的新兴产业和未来产业体系。"
+        },
+        {
+          "article_seq": 5,
+          "quote": "强化跨部门统筹协调，加强产业重大项目谋划布局，加快全省新兴产业和未来产业发展。"
+        }
+      ],
       "quote_verified": true,
       "verified": true
     },
@@ -81094,6 +81860,64 @@
       "verified": true
     },
     {
+      "id": "sec_15_modern_energy_230",
+      "sector_id": "modern_energy",
+      "sector_code": "L1-10",
+      "doc_id": 230,
+      "region": "福建",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 3,
+      "article_no": "三、发展重点",
+      "article_title": "发展重点",
+      "matched_seqs": [
+        2,
+        3,
+        4
+      ],
+      "hit_count": 39,
+      "substantive_count": 23,
+      "l2_tags": [
+        "风光水核大型清洁能源基地",
+        "新型电力系统、特高压与虚拟电厂",
+        "新型储能、抽水蓄能与固态电池",
+        "绿色氢能与绿氨醇/可持续航油"
+      ],
+      "slots_5": {
+        "positioning": "围绕国家战略布局，立足我省产业特色优势，重点打造新能源、新材料、集成电路和光电三大新兴支柱产业，培育人工智能、智能装备、生物医药、海洋高新、节能环保、低空经济六大新兴引擎产业，前瞻布局新型电池、氢能、核技术应用、脑机接口、生物制造、卫星及应",
+        "value_chain": [
+          "清洁化石兜底与风光水核电源基地",
+          "新型电池与高端新能源装备制造",
+          "特高压通道、多元储能与氢氨醇管网"
+        ],
+        "tech_and_policy": [
+          "构建“源网荷储”高度协同的产业创新生态",
+          "构建覆盖关键材料、专用电芯、系统集成到回收利用的全产业链",
+          "着力突破大型主轴承、高压变压器等部件核心技术",
+          "支持研发深远海大容量漂浮式风电机组及柔性直流输电装备",
+          "加快层状氧化物、普鲁士白、硬碳等钠离子电池正负极基础材料中试量产",
+          "研发大型智能化抗风浪网箱、半潜式养殖平台、多功能养殖工船等智能养殖装备及配套系统"
+        ],
+        "carriers": [
+          "福州海上风电装备产业园"
+        ],
+        "quantitative_anchors": []
+      },
+      "quote": "以福州海上风电装备产业园为核心，完善海上风电装备配套产业体系，发展海上风电设备、运维服务、深远海发电三大领域，不断壮大海上风电产业集群。",
+      "extra_quotes": [
+        {
+          "article_seq": 2,
+          "quote": "到2030年，力争全省工业战略性新兴产业产值占规模以上工业产值比重达35%左右，全社会研发经费投入年均增长10%，培育万亿级新能源产业集群，力争新材料产业集群突破九千亿，集成电路和光电产业集群突破三千亿，打造人工智能、生物医药、节能环保、低空经济等千亿级产业集群，争取培育氢能、生物制造等若干百亿级未来产业集群，建成国内领先、特色鲜明的新兴产业和未来产业体系。"
+        },
+        {
+          "article_seq": 4,
+          "quote": "建设高层次产业合作平台，深化与“海丝”国家在数字经济、清洁能源、海洋高新等领域合作对接，持续推进金砖国家新工业革命伙伴关系创新基地发展与中印尼经贸创新发展示范园建设。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
       "id": "sec_15_green_circular_eco_1",
       "sector_id": "green_circular_eco",
       "sector_code": "L1-11",
@@ -85440,6 +86264,46 @@
       "verified": true
     },
     {
+      "id": "sec_15_green_circular_eco_239",
+      "sector_id": "green_circular_eco",
+      "sector_code": "L1-11",
+      "doc_id": 239,
+      "region": "四川",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 5,
+      "article_no": "五、推动城市建设绿色低碳转型",
+      "article_title": "推动城市建设绿色低碳转型",
+      "matched_seqs": [
+        2,
+        5,
+        9
+      ],
+      "hit_count": 9,
+      "substantive_count": 7,
+      "l2_tags": [
+        "重点行业节能降碳与零碳园区"
+      ],
+      "slots_5": {
+        "positioning": "支持搭建城乡建设领域绿色低碳创新平台，加快发展建筑能源管理智慧系统，促进建筑节能与绿色建筑相关技术的集成创新与成果转化。",
+        "value_chain": [
+          "重点用能领域降碳改造与零碳园区"
+        ],
+        "tech_and_policy": [],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "推动城市建设绿色低碳转型",
+      "extra_quotes": [
+        {
+          "article_seq": 2,
+          "quote": "支持乐山市探索“宜居韧性、文脉赓续、城旅融合、绿色低碳”的城市更新路径。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
       "id": "sec_15_urban_construction_re_1",
       "sector_id": "urban_construction_re",
       "sector_code": "L1-12",
@@ -88897,6 +89761,77 @@
         {
           "article_seq": 6,
           "quote": "发展智能建造，培育现代化建筑产业链，加快推动建筑业转型升级。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_urban_construction_re_239",
+      "sector_id": "urban_construction_re",
+      "sector_code": "L1-12",
+      "doc_id": 239,
+      "region": "四川",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、构建城市更新区域协同格局",
+      "article_title": "构建城市更新区域协同格局",
+      "matched_seqs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hit_count": 114,
+      "substantive_count": 66,
+      "l2_tags": [
+        "智能建造、装配式与绿色建筑建材",
+        "城市更新、地下管网与城市生命线",
+        "“好房子”建设与房地产发展新模式"
+      ],
+      "slots_5": {
+        "positioning": "突出“安逸家园”这一鲜明四川特质，高质量推进城市更新，围绕人民群众美好生活需要，统筹推进建城营城兴城，持续提升城市品质品位，建设人民满意城市。",
+        "value_chain": [
+          "城市更新改造与地下生命线工程",
+          "绿色建材、BIM与智能建造施工",
+          "安全舒适“好房子”与住房保障供应"
+        ],
+        "tech_and_policy": [
+          "加强应用场景和标准体系建设",
+          "培育壮大现代化建筑产业链",
+          "巩固绿色建材产业链",
+          "推动低空经济、车路协同、智能驾驶等新兴产业与城市更新场景融合",
+          "布局智能路侧设备等车路协同关键设施",
+          "强化自主可控 BIM 软件研发与应用"
+        ],
+        "carriers": [
+          "城市更新产业园"
+        ],
+        "quantitative_anchors": [
+          "开展100个左右城市更新重点片区建设",
+          "省级城市更新重点片区50个",
+          "绿色建材企业营业收入达到1000亿元以上"
+        ]
+      },
+      "quote": "文商旅体产业转型提质工程、成都市创新创业产业综合更新工程、德阳市城南金鑫德钢片区城市更新项目、眉山市中心城区品质焕新工程、资阳市“雁城焕新”城市更新项目、绵阳市科学城片区更新改造和“三江六岸”人居环境改善项目、宜宾市中心城区重点片区城市更新系统工程、泸州市“酒要会”及周边城市有机更新工程、南充市高品质生活宜居地城市更新改造项目、达州市安居焕新综合改造项目、乐山市古韵嘉州城市更新项目。",
+      "extra_quotes": [
+        {
+          "article_seq": 3,
+          "quote": "绿色建材企业营业收入达到1000亿元以上，绿色"
+        },
+        {
+          "article_seq": 8,
+          "quote": "深化“城市合伙人”等模式，鼓励国有、民营企业积极参与，培育一批全产业链领军企业、专业化运营机构，支持成立城市更新产业联盟，探索建设城市更新产业园区，实现城市更新由工程思维向运营思维、市场思维、产出思维转变。"
+        },
+        {
+          "article_seq": 1,
+          "quote": "| 序号 | 指标 | 2025年 | 2030年 | 属性 |"
         }
       ],
       "quote_verified": true,
@@ -93458,6 +94393,180 @@
       "verified": true
     },
     {
+      "id": "sec_15_transport_logistics_233",
+      "sector_id": "transport_logistics",
+      "sector_code": "L1-13",
+      "doc_id": 233,
+      "region": "安徽",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 5,
+      "article_no": "五、引导产业链供应链合理有序跨境布局，提升对外投资合作质量水平",
+      "article_title": "引导产业链供应链合理有序跨境布局，提升对外投资合作质量水平",
+      "matched_seqs": [
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "hit_count": 7,
+      "substantive_count": 5,
+      "l2_tags": [
+        "多式联运、智慧冷链与降本增效",
+        "国际航运中心、枢纽港与陆海开放通道"
+      ],
+      "slots_5": {
+        "positioning": "（一）拓展对外投资发展空间",
+        "value_chain": [
+          "高端航运服务、供应链与绿色运输"
+        ],
+        "tech_and_policy": [
+          "招引国内外知名商业企业建设地区总部、供应链管理中心等",
+          "推动外贸企业产业链供应链绿色低碳转型"
+        ],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "（一）拓展对外投资发展空间",
+      "extra_quotes": [
+        {
+          "article_seq": 2,
+          "quote": "壮大商业主体规模，招引国内外知名商业企业建设地区总部、供应链管理中心等，支持商业企业创新业态模式、做大体量。"
+        },
+        {
+          "article_seq": 3,
+          "quote": "发展绿色贸易和外贸新业态新模式，推动跨境电商加海外仓模式扩容升级、规范有序发展，拓展海外仓组装加工等功能，推动外贸企业产业链供应链绿色低碳转型，拓展绿色低碳产品和技术进出口。"
+        },
+        {
+          "article_seq": 8,
+          "quote": "提升合肥都市圈和沿江城市开放能级，加快合肥国际航空货运集散中心、芜湖航空货运枢纽港建设，加密欧美、东南亚等国际航线，拓展日韩、越南、俄罗斯近洋集装箱班轮，加快合肥中欧班列集结中心、芜湖节点城市建设，支持各地开设支线班列。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_transport_logistics_235",
+      "sector_id": "transport_logistics",
+      "sector_code": "L1-13",
+      "doc_id": 235,
+      "region": "广西",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、高效协同，打造向海图强战略布局",
+      "article_title": "高效协同，打造向海图强战略布局",
+      "matched_seqs": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "hit_count": 23,
+      "substantive_count": 19,
+      "l2_tags": [
+        "国家综合立体交通网与枢纽能级",
+        "多式联运、智慧冷链与降本增效",
+        "国际航运中心、枢纽港与陆海开放通道"
+      ],
+      "slots_5": {
+        "positioning": "坚定不移向海图强，进一步推动北部湾一体化发展，按照“一轴牵引、两翼联动，陆海统筹、全域向海”总体布局和“叶脉式”向海产业布局，统筹协调陆海资源，着力打造北部湾海湾经济核心区，加快建设平陆运河经济带，积极打造一批集聚涉海产业的重点园区，引领全",
+        "value_chain": [
+          "高铁水运空港硬联通基础设施",
+          "多式联运、中欧班列与陆海新通道运营",
+          "高端航运服务、供应链与绿色运输"
+        ],
+        "tech_and_policy": [
+          "强化设施联通和产业协同",
+          "研发小型散货船、公务船等面向东盟国家特色产品",
+          "打造具有国际竞争力的跨境海洋产业链供应链关键节点",
+          "促进沿海与内陆产业链供应链深度融合发展",
+          "合力建强面向东盟的跨境跨区域产业链供应链"
+        ],
+        "carriers": [],
+        "quantitative_anchors": [
+          "沿线、西江航运干线和左右江河谷沿线的33个县（市、区）作为先导区域"
+        ]
+      },
+      "quote": "以沿海、平陆运河沿线、西江航运干线和左右江河谷沿线的33个县（市、区）作为先导区域，强化设施联通和产业协同，推动人口、产业及生产要素向先导区域集聚，形成全域向海发展主轴，并延伸向其他区域联动发展，全面对接东盟和共建“一带一路”国家，着力打造中心集聚、辐射拓展的“叶脉式”向海产业布局。",
+      "extra_quotes": [
+        {
+          "article_seq": 3,
+          "quote": "升级打造北部湾国际门户港，加快建设北部湾港大型化、专业化泊位及配套深水航道工程，持续完善集疏运体系，积极打造铁水联运、江河海联运等多式联运体系，完善多式联运服务功能，稳步提升港口货物和集装箱通过能力。"
+        },
+        {
+          "article_seq": 6,
+          "quote": "发挥广西—东盟海洋产业发展联盟作用，依托广西钦防产业协作园区和沿边临港产业园区，打造具有国际竞争力的跨境海洋产业链供应链关键节点。"
+        },
+        {
+          "article_seq": 1,
+          "quote": "到2030年，海洋经济综合实力显著增强，海洋科技创新能力不断提升，陆海交通枢纽基本建成，海洋开放合作深度拓展，海洋生态优势持续领先。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_transport_logistics_234",
+      "sector_id": "transport_logistics",
+      "sector_code": "L1-13",
+      "doc_id": 234,
+      "region": "辽宁",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、推动生产性服务业高端化发展",
+      "article_title": "推动生产性服务业高端化发展",
+      "matched_seqs": [
+        2,
+        3,
+        4
+      ],
+      "hit_count": 17,
+      "substantive_count": 11,
+      "l2_tags": [
+        "国家综合立体交通网与枢纽能级",
+        "多式联运、智慧冷链与降本增效",
+        "国际航运中心、枢纽港与陆海开放通道",
+        "交通电动化与绿色运输服务"
+      ],
+      "slots_5": {
+        "positioning": "统筹推进“通道+枢纽+网络”布局，加快构建东北海陆大通道，推进国家中欧班列（沈阳）集结中心与国际公路运输（TIR）集结中心协同联动，做强大连东北亚国际航运中心、国际物流中心，建强国家物流枢纽和骨干冷链物流基地，依托现代流通战略支点城市建设大",
+        "value_chain": [
+          "高铁水运空港硬联通基础设施",
+          "多式联运、中欧班列与陆海新通道运营",
+          "高端航运服务、供应链与绿色运输"
+        ],
+        "tech_and_policy": [
+          "推进国家中欧班列（沈阳）集结中心与国际公路运输（TIR）集结中心协同联动",
+          "加快港口、铁路、公路、机场等多式联运物流基础设施、标准建设和信息共享",
+          "加快培育综合物流集成商、港口供应链服务商",
+          "推广供应链票据等新型金融服务工具",
+          "鼓励银行机构提供技术研发贷、技术改造贷等信贷产品",
+          "建立供应链金融风险共担机制"
+        ],
+        "carriers": [
+          "大连东北亚国际航运中心",
+          "建强国家物流枢纽"
+        ],
+        "quantitative_anchors": []
+      },
+      "quote": "统筹推进“通道+枢纽+网络”布局，加快构建东北海陆大通道，推进国家中欧班列（沈阳）集结中心与国际公路运输（TIR）集结中心协同联动，做强大连东北亚国际航运中心、国际物流中心，建强国家物流枢纽和骨干冷链物流基地，依托现代流通战略支点城市建设大宗商品配置枢纽，完善“北粮南运”、“能源保供”运输体系。",
+      "extra_quotes": [
+        {
+          "article_seq": 3,
+          "quote": "优化大宗商品市场布局，引导传统批发商向供应链服务商转型，发展集采仓配一体化服务，改造升级农产品批发市场。"
+        },
+        {
+          "article_seq": 4,
+          "quote": "推动服务业内部跨界融合，培育数字创意、智慧康养、法律科技、供应链金融等新业态，充分释放融合型消费潜力。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
       "id": "sec_15_finance_prof_services_1",
       "sector_id": "finance_prof_services",
       "sector_code": "L1-14",
@@ -97999,6 +99108,133 @@
       "verified": true
     },
     {
+      "id": "sec_15_finance_prof_services_234",
+      "sector_id": "finance_prof_services",
+      "sector_code": "L1-14",
+      "doc_id": 234,
+      "region": "辽宁",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、推动生产性服务业高端化发展",
+      "article_title": "推动生产性服务业高端化发展",
+      "matched_seqs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "hit_count": 41,
+      "substantive_count": 24,
+      "l2_tags": [
+        "金融“五篇大文章”与耐心资本创投",
+        "科技研发、概念中试与知识产权检测",
+        "工业创意设计、会展、法律人力与咨询",
+        "数字服贸、离岸贸易与高标准开放"
+      ],
+      "slots_5": {
+        "positioning": "依托22个产业集群建设一批共性技术平台、中试验证平台和集成高效质量基础设施。",
+        "value_chain": [
+          "科技金融、耐心资本与国际金融要素",
+          "工业设计、中试验证与知识产权检测",
+          "高端商务会展法务与数字服务贸易出海"
+        ],
+        "tech_and_policy": [
+          "依托22个产业集群建设一批共性技术平台、中试验证平台和集成高效质量基础设施",
+          "加大中试验证及孵化载体建设力度",
+          "建设中试验证载体100家",
+          "完善新兴领域知识产权保护制度",
+          "健全知识产权公共服务体系",
+          "构建信贷、股权、债券等融资协同发展的现代金融服务体系"
+        ],
+        "carriers": [
+          "广告产业集聚区"
+        ],
+        "quantitative_anchors": [
+          "依托22个产业集群建设一批共性技术平台",
+          "建设中试验证载体100家",
+          "科技型企业孵化器100家",
+          "建成人力资源服务产业园15个"
+        ]
+      },
+      "quote": "大力发展科技金融、绿色金融、普惠金融、养老金融、数字金融，构建信贷、股权、债券等融资协同发展的现代金融服务体系。",
+      "extra_quotes": [
+        {
+          "article_seq": 4,
+          "quote": "推动现代服务业与先进制造业深度融合，积极培育服务型制造，大力发展总集成总承包服务，推行产品全生命周期管理，拓展运维再制造增值服务，发展个性化定制、共享制造、协同集采，引导制造业企业向“产品+服务”解决方案提供商转型，推进“两业融合”试点建设。"
+        },
+        {
+          "article_seq": 3,
+          "quote": "聚焦文化强省建设，深耕红山文化、工业遗产、红色教育等人文资源，实施文化数字化战略，创新发展创意设计、动漫制作等新赛道，扩大电影电视、文学艺术领域优秀作品供给，打造“辽派”精品微短剧，塑造鲁艺文艺、“辽作馆”等特色品牌，培育辽宁喜剧文化IP。"
+        },
+        {
+          "article_seq": 1,
+          "quote": "坚持以习近平新时代中国特色社会主义思想为指导，全面贯彻党的二十大和二十届历次全会精神，深入学习贯彻习近平总书记对辽宁振兴发展的重要讲话和重要指示精神，完整准确全面贯彻新发展理念，坚持有效市场和有为政府相结合，坚持扩能和提质并举、发展和监管统筹，突出需求牵引、改革攻坚、科技赋能、开放合作，推进生产性服务业向专业化和价值链高端延伸，促进生活性服务业高品质多样化便"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_finance_prof_services_237",
+      "sector_id": "finance_prof_services",
+      "sector_code": "L1-14",
+      "doc_id": 237,
+      "region": "青海",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 4,
+      "article_no": "四、健全法治保障，维护企业合法权益",
+      "article_title": "健全法治保障，维护企业合法权益",
+      "matched_seqs": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "hit_count": 25,
+      "substantive_count": 15,
+      "l2_tags": [
+        "科技研发、概念中试与知识产权检测",
+        "工业创意设计、会展、法律人力与咨询"
+      ],
+      "slots_5": {
+        "positioning": "(十)加强知识产权保护推进知识产权强省建设，完善知识产权行政执法、司法保护、仲裁调解、行业自律、信用监管等协同衔接机制。",
+        "value_chain": [
+          "工业设计、中试验证与知识产权检测",
+          "高端商务会展法务与数字服务贸易出海"
+        ],
+        "tech_and_policy": [
+          "(十)加强知识产权保护推进知识产权强省建设",
+          "完善知识产权行政执法、司法保护、仲裁调解、行业自律、信用监管等协同衔接机制",
+          "开展知识产权公共服务惠企对接活动",
+          "探索设立“一站式”知识产权综合服务窗口",
+          "落实知识产权侵权惩罚性赔偿制度",
+          "构建知识产权案件“快审+精审”梯次审判模式"
+        ],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "(十)加强知识产权保护推进知识产权强省建设，完善知识产权行政执法、司法保护、仲裁调解、行业自律、信用监管等协同衔接机制。",
+      "extra_quotes": [
+        {
+          "article_seq": 2,
+          "quote": "鼓励民营企业进入工业设计、共性技术服务、检验检测、质量认证等附加值更高的科技服务业。"
+        },
+        {
+          "article_seq": 3,
+          "quote": "支持民营企业参与高质量共建“一带一路”，办好“青货出海”经贸交流活动，开辟“双冷产品”属地查检“绿色通道”，扩大海关经认证的经营者(AEO)企业的培育和认证，推动互认成果惠及更多中小民营企业。"
+        },
+        {
+          "article_seq": 7,
+          "quote": "鼓励大型龙头企业与优质中小企业开展技术合作，共建研发创新及公共服务平台，提升上下游协同创新能力，建立多维度多渠道的合作机制和成果转化机制。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
       "id": "sec_15_marine_econ_1",
       "sector_id": "marine_econ",
       "sector_code": "L1-15",
@@ -99460,6 +100696,70 @@
       },
       "quote": "高质量发展船舶与海洋工程装备产业，加力突破高端船舶设计能力，提升动力、机电、控制等关键设备研制水平，进一步突破燃气轮机、深海探测、海上作业保障等先进装备。",
       "extra_quotes": [],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_marine_econ_235",
+      "sector_id": "marine_econ",
+      "sector_code": "L1-15",
+      "doc_id": 235,
+      "region": "广西",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 3,
+      "article_no": "三、产业更新，构建区域特色现代海洋产业体系",
+      "article_title": "产业更新，构建区域特色现代海洋产业体系",
+      "matched_seqs": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "hit_count": 64,
+      "substantive_count": 37,
+      "l2_tags": [
+        "深海科技、油气探测与海洋生物医药",
+        "海上风电、波浪能与海工装备联动",
+        "智慧海洋牧场与现代渔港经济区"
+      ],
+      "slots_5": {
+        "positioning": "立足北部湾港大进大出优势，推动制造业十大现代化支柱产业向海集聚，以园区、企业、项目为抓手，以精品化、链条化、集群化为目标，推进钦北防海洋产业一体化发展，不断巩固提升海洋传统优势产业，培育壮大海洋新兴产业，谋划海洋未来产业新赛道，提高海洋服务",
+        "value_chain": [
+          "深海探索技术与海洋前沿产业",
+          "海上风电开发与蓝色能源补给",
+          "现代海洋牧场、渔港与滨海蓝碳"
+        ],
+        "tech_and_policy": [
+          "高标准建设海上牧场和沿海渔港经济区",
+          "大力发展海上风电及延伸产业链",
+          "推动重点研发制造塔筒、叶片、发电机、轮毂等关键零部件",
+          "突破海洋活性成分提取、结构优化与功效评价关键技术",
+          "引进一批具有自主知识产权的海洋药物和生物制品领军企业",
+          "建立和完善我区海洋产业发展标准体系"
+        ],
+        "carriers": [
+          "一体推进海上风电基地"
+        ],
+        "quantitative_anchors": []
+      },
+      "quote": "立足北部湾港大进大出优势，推动制造业十大现代化支柱产业向海集聚，以园区、企业、项目为抓手，以精品化、链条化、集群化为目标，推进钦北防海洋产业一体化发展，不断巩固提升海洋传统优势产业，培育壮大海洋新兴产业，谋划海洋未来产业新赛道，提高海洋服务业发展水平，激发平陆运河沿线产业引领作用，构建具有区域特色的现代海洋产业体系。",
+      "extra_quotes": [
+        {
+          "article_seq": 6,
+          "quote": "深入推进实施北部湾城市群战略，创新探索“飞地”、“飞海”政策，推动区内沿海城市与内陆城市结对发展，促进沿海与内陆产业链供应链深度融合发展。"
+        },
+        {
+          "article_seq": 7,
+          "quote": "建立健全自治区、市、县三级海洋经济统计核算与监测评估机制，建立重点企业联系制度，强化重点行业发展监测评估，及时跟踪分析海洋产业发展情况，综合反映海洋经济发展水平和成效，研究出台特色鲜明的海洋产业发展政策措施。"
+        },
+        {
+          "article_seq": 4,
+          "quote": "持续实施海洋经济科技“尖锋”行动，推动海洋高技术船舶、海洋工程装备制造、海洋新材料、海洋药物和生物制品、海洋渔业、海洋大数据与智慧应用等方向科技成果转化。"
+        }
+      ],
       "quote_verified": true,
       "verified": true
     },
@@ -103260,6 +104560,155 @@
         {
           "article_seq": 4,
           "quote": "数字产品服务充分利用消费品以旧换新政策，加大政府消费券发放力度，持续深入开展“双十一”、“双十二”等促销活动，推动智能手机、平板、智能手表手环等数字产品销售额持续增长，力争产业规模达到300亿元。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_commerce_life_services_233",
+      "sector_id": "commerce_life_services",
+      "sector_code": "L1-16",
+      "doc_id": 233,
+      "region": "安徽",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、大力提振消费，做强经济增长主引擎",
+      "article_title": "大力提振消费，做强经济增长主引擎",
+      "matched_seqs": [
+        2,
+        3,
+        4
+      ],
+      "hit_count": 25,
+      "substantive_count": 14,
+      "l2_tags": [
+        "现代商贸批零、国际消费中心与商圈",
+        "跨境电商、即时零售、首发与平台经济",
+        "住宿餐饮、家政托育与一刻钟便民生活"
+      ],
+      "slots_5": {
+        "positioning": "发展高品质改善型服务消费，提升教育和培训消费品质，增加文化、旅游、体育等消费优质供给，打造一批特色服务消费集聚区，促进生活性服务业便利化、高品质、多样化发展。",
+        "value_chain": [
+          "现代商贸流通网络与跨境电商平台",
+          "首发经济、智慧商圈与免税消费中心",
+          "家政托育、住宿餐饮与社区生活便利服务"
+        ],
+        "tech_and_policy": [
+          "招引国内外知名商业企业建设地区总部、供应链管理中心等",
+          "推动外贸企业产业链供应链绿色低碳转型"
+        ],
+        "carriers": [
+          "跨境电商赋能产业带"
+        ],
+        "quantitative_anchors": []
+      },
+      "quote": "实施城市商圈载体能级提升工程，构建“高品质商圈—特色化商圈（街区）—一刻钟便民生活圈”城市商圈体系，打造一批经营额百亿级、五十亿级商圈。",
+      "extra_quotes": [
+        {
+          "article_seq": 3,
+          "quote": "做大数字订购贸易，加快发展跨境电商赋能产业带，培育一批跨境电商标杆项目和数字化产业集群。"
+        },
+        {
+          "article_seq": 4,
+          "quote": "提升服务业利用外资水平，引导外资更多投向科技服务、现代物流等生产性服务业和养老托育、文旅体等生活性服务业。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_commerce_life_services_234",
+      "sector_id": "commerce_life_services",
+      "sector_code": "L1-16",
+      "doc_id": 234,
+      "region": "辽宁",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 3,
+      "article_no": "三、促进生活性服务业高品质升级",
+      "article_title": "促进生活性服务业高品质升级",
+      "matched_seqs": [
+        1,
+        3,
+        4
+      ],
+      "hit_count": 23,
+      "substantive_count": 16,
+      "l2_tags": [
+        "现代商贸批零、国际消费中心与商圈",
+        "跨境电商、即时零售、首发与平台经济",
+        "住宿餐饮、家政托育与一刻钟便民生活"
+      ],
+      "slots_5": {
+        "positioning": "培育新零售模式，发展社区微冷仓、前置仓等即时配送，拓展体验消费、社区电商、直播电商，推动商贸场景智能低碳转型，打造农村电商品牌。",
+        "value_chain": [
+          "现代商贸流通网络与跨境电商平台",
+          "家政托育、住宿餐饮与社区生活便利服务"
+        ],
+        "tech_and_policy": [
+          "引导传统批发商向供应链服务商转型",
+          "推进家政服务标准化、职业化、产业化发展",
+          "主动对接国际高标准经贸规则",
+          "提升服务业数智化、标准化、融合化、国际化水平"
+        ],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "推动批发零售业转型。",
+      "extra_quotes": [
+        {
+          "article_seq": 4,
+          "quote": "稳步扩大服务业制度型开放，加快沈阳、大连服务业扩大开放综合试点建设，落实跨境服务贸易负面清单，主动对接国际高标准经贸规则，深化跨境贸易便利化改革，推进“跨境电商+产业带”建设，拓展公共海外仓布局，支持文化、中医药等特色服务出口。"
+        },
+        {
+          "article_seq": 1,
+          "quote": "坚持以习近平新时代中国特色社会主义思想为指导，全面贯彻党的二十大和二十届历次全会精神，深入学习贯彻习近平总书记对辽宁振兴发展的重要讲话和重要指示精神，完整准确全面贯彻新发展理念，坚持有效市场和有为政府相结合，坚持扩能和提质并举、发展和监管统筹，突出需求牵引、改革攻坚、科技赋能、开放合作，推进生产性服务业向专业化和价值链高端延伸，促进生活性服务业高品质多样化便"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
+      "id": "sec_15_commerce_life_services_237",
+      "sector_id": "commerce_life_services",
+      "sector_code": "L1-16",
+      "doc_id": 237,
+      "region": "青海",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、聚焦产业升级，着力推动提质增效",
+      "article_title": "聚焦产业升级，着力推动提质增效",
+      "matched_seqs": [
+        2,
+        3
+      ],
+      "hit_count": 4,
+      "substantive_count": 4,
+      "l2_tags": [
+        "跨境电商、即时零售、首发与平台经济",
+        "住宿餐饮、家政托育与一刻钟便民生活"
+      ],
+      "slots_5": {
+        "positioning": "支持民营企业发展农畜产品精深加工，依托订单农业、电商平台和社区团购等模式，重塑产品流通方式。",
+        "value_chain": [
+          "现代商贸流通网络与跨境电商平台"
+        ],
+        "tech_and_policy": [
+          "支持民营企业发展品牌化、连锁化、标准化生活服务供给"
+        ],
+        "carriers": [
+          "海东两市跨境电商综合试验区"
+        ],
+        "quantitative_anchors": []
+      },
+      "quote": "支持民营企业发展农畜产品精深加工，依托订单农业、电商平台和社区团购等模式，重塑产品流通方式。",
+      "extra_quotes": [
+        {
+          "article_seq": 3,
+          "quote": "推动民营企业参与西宁、海东两市跨境电商综合试验区公共服务项目建设。"
         }
       ],
       "quote_verified": true,
@@ -107797,6 +109246,61 @@
       "verified": true
     },
     {
+      "id": "sec_15_culture_tourism_silver_236",
+      "sector_id": "culture_tourism_silver",
+      "sector_code": "L1-17",
+      "doc_id": 236,
+      "region": "河北",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、在国家战略实施中展现文旅担当",
+      "article_title": "在国家战略实施中展现文旅担当",
+      "matched_seqs": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "hit_count": 100,
+      "substantive_count": 52,
+      "l2_tags": [
+        "数字文化、影视演艺、微短剧与电竞",
+        "全域文旅融合、入境游与交旅新场景",
+        "冰雪经济、户外运动与赛事经济"
+      ],
+      "slots_5": {
+        "positioning": "统筹白洋淀生态保护与旅游高质量发展，实施白洋淀5A级景区提质升级行动，推动景村融合发展，打造乡村旅游特色片区。",
+        "value_chain": [
+          "数字文创IP、视听影视与非遗活化",
+          "优质景区演艺与冰雪/体育赛事场景",
+          "银发经济用品、智慧适老与康养旅居"
+        ],
+        "tech_and_policy": [],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "推动发展科幻、会展、漫剧等文化产业，打造文旅OPC创新社区。",
+      "extra_quotes": [
+        {
+          "article_seq": 6,
+          "quote": "建立健全全媒体文旅宣传营销体系，整合文旅新媒体传播资源，运用数智技术创新文化展示、传播、体验方式，集中打造主题直播、短视频精品，打通文旅资源挖掘—数字内容生产—新媒体传播链条。"
+        },
+        {
+          "article_seq": 4,
+          "quote": "加强非物质文化遗产保护传承，做好全国非遗普查，优化非遗代表性项目名录体系。"
+        },
+        {
+          "article_seq": 7,
+          "quote": "优化调整文旅安全监管职责，建立省市县三级相贯通的工作体系，筑牢文旅行业发展安全底线。"
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
+    },
+    {
       "id": "sec_15_modern_agri_forestry_1",
       "sector_id": "modern_agri_forestry",
       "sector_code": "L1-18",
@@ -111910,6 +113414,59 @@
       ],
       "quote_verified": true,
       "verified": true
+    },
+    {
+      "id": "sec_15_modern_agri_forestry_238",
+      "sector_id": "modern_agri_forestry",
+      "sector_code": "L1-18",
+      "doc_id": 238,
+      "region": "吉林",
+      "level": "provincial_special",
+      "is_primary_provincial_caliber": false,
+      "article_seq": 2,
+      "article_no": "二、“人工智能 +”产业发展",
+      "article_title": "“人工智能 +”产业发展",
+      "matched_seqs": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "hit_count": 11,
+      "substantive_count": 4,
+      "l2_tags": [
+        "高标准农田、粮食产能与设施农业",
+        "种业振兴、生物育种与智慧农机"
+      ],
+      "slots_5": {
+        "positioning": "加快智能农机研发制造推广应用一体化试点建设,对高端智能农机实施“优机优补”.",
+        "value_chain": [
+          "生物育种研发与高标准农田设施"
+        ],
+        "tech_and_policy": [
+          "加快智能农机研发制造推广应用一体化试点建设",
+          "向中小企业开放供应链、创新平台等资源."
+        ],
+        "carriers": [],
+        "quantitative_anchors": []
+      },
+      "quote": "集成应用“四情”监测、精准水肥药施用、智能农机装备、卫星",
+      "extra_quotes": [
+        {
+          "article_seq": 5,
+          "quote": "强化黑土地保护智能监测,实现黑土地地力变化、水土流失等情况的动态评估和精准治理."
+        },
+        {
+          "article_seq": 7,
+          "quote": "鼓励龙头企业聚焦智能网联汽车、智慧农业、冰雪旅游、智能制造等领域拓展人工智能业务, 向中小企业开放供应链、创新平台等资源."
+        },
+        {
+          "article_seq": 6,
+          "quote": "落实数据产权登记、流通交易等制度,探索数据收益分配、安全治理等运行机制,聚焦科学研究、工业制造、现代农业、医疗健康、文化旅游、交通运输、应急管理、公共安全、城市治理等重点领域,以及低空经济、具身智能、智能驾驶、生物制造等创新领域, 积极推动企业、科研机构等参与数据资源开发利用, 着力激发各行业各领域“供数”动力和“用数”活力."
+        }
+      ],
+      "quote_verified": true,
+      "verified": true
     }
   ],
   "vertical_chains": [
@@ -112009,6 +113566,12 @@
           "region": "江苏",
           "title": "江苏省“十五五”海洋经济发展规划",
           "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 232,
+          "region": "安徽",
+          "title": "安徽省开发区高质量发展“十五五”规划",
+          "binding_type": "cross_cutting_enabler"
         }
       ],
       "priority_summary": {
@@ -112122,6 +113685,18 @@
           "region": "北京",
           "title": "北京市“十五五”时期现代化产业体系发展规划",
           "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 230,
+          "region": "福建",
+          "title": "福建省“十五五”新兴产业和未来产业发展规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 231,
+          "region": "福建",
+          "title": "“十五五”数字福建规划",
+          "binding_type": "core_sector"
         }
       ],
       "priority_summary": {
@@ -112202,6 +113777,18 @@
           "doc_id": 102,
           "region": "北京",
           "title": "“十五五”时期数智北京发展规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 232,
+          "region": "安徽",
+          "title": "安徽省开发区高质量发展“十五五”规划",
+          "binding_type": "cross_cutting_enabler"
+        },
+        {
+          "doc_id": 238,
+          "region": "吉林",
+          "title": "吉林省“人工智能+”发展“十五五”规划",
           "binding_type": "core_sector"
         }
       ],
@@ -112412,6 +113999,24 @@
           "region": "北京",
           "title": "“十五五”时期数智北京发展规划",
           "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 230,
+          "region": "福建",
+          "title": "福建省“十五五”新兴产业和未来产业发展规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 231,
+          "region": "福建",
+          "title": "“十五五”数字福建规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 238,
+          "region": "吉林",
+          "title": "吉林省“人工智能+”发展“十五五”规划",
+          "binding_type": "core_sector"
         }
       ],
       "priority_summary": {
@@ -112499,6 +114104,12 @@
           "region": "北京",
           "title": "北京市“十五五”时期现代化产业体系发展规划",
           "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 230,
+          "region": "福建",
+          "title": "福建省“十五五”新兴产业和未来产业发展规划",
+          "binding_type": "core_sector"
         }
       ],
       "priority_summary": {
@@ -112530,7 +114141,10 @@
         "hitech_mfg_share",
         "rd_intensity",
         "life_expectancy",
-        "tech_contract_volume"
+        "tech_contract_volume",
+        "bio_mfg_rd_intensity",
+        "bio_mfg_non_grain_share",
+        "primary_health_standard_rate"
       ],
       "linked_macro_ids": [
         "rd_intensity",
@@ -112556,6 +114170,18 @@
           "region": "北京",
           "title": "北京市“十五五”时期现代化产业体系发展规划",
           "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 230,
+          "region": "福建",
+          "title": "福建省“十五五”新兴产业和未来产业发展规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 232,
+          "region": "安徽",
+          "title": "安徽省开发区高质量发展“十五五”规划",
+          "binding_type": "cross_cutting_enabler"
         }
       ],
       "priority_summary": {
@@ -112664,6 +114290,12 @@
           "doc_id": 103,
           "region": "北京",
           "title": "北京市“十五五”时期新型能源体系规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 230,
+          "region": "福建",
+          "title": "福建省“十五五”新兴产业和未来产业发展规划",
           "binding_type": "core_sector"
         }
       ],
@@ -112800,6 +114432,12 @@
           "region": "上海",
           "title": "美丽上海建设“十五五”规划",
           "binding_type": "cross_cutting_enabler"
+        },
+        {
+          "doc_id": 239,
+          "region": "四川",
+          "title": "四川省城市更新“十五五”规划",
+          "binding_type": "core_sector"
         }
       ],
       "priority_summary": {
@@ -112867,7 +114505,14 @@
           "binding_type": "core_sector"
         }
       ],
-      "provincial_special_bindings": [],
+      "provincial_special_bindings": [
+        {
+          "doc_id": 239,
+          "region": "四川",
+          "title": "四川省城市更新“十五五”规划",
+          "binding_type": "core_sector"
+        }
+      ],
       "priority_summary": {
         "counts": {
           "P1": 5,
@@ -112942,7 +114587,26 @@
           "binding_type": "core_sector"
         }
       ],
-      "provincial_special_bindings": [],
+      "provincial_special_bindings": [
+        {
+          "doc_id": 233,
+          "region": "安徽",
+          "title": "安徽省商务高质量发展“十五五”规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 234,
+          "region": "辽宁",
+          "title": "辽宁省“十五五”服务业发展规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 235,
+          "region": "广西",
+          "title": "广西海洋经济发展“十五五”规划",
+          "binding_type": "core_sector"
+        }
+      ],
       "priority_summary": {
         "counts": {
           "P1": 9,
@@ -113003,7 +114667,9 @@
         "intermodal_container_teu",
         "logistics_gdp_ratio",
         "urban_green_travel_share",
-        "nev_heavy_truck_share"
+        "nev_heavy_truck_share",
+        "transport_std_intl_conv_rate",
+        "rail_scitech_core_tech"
       ],
       "linked_macro_ids": [
         "trade_total",
@@ -113039,7 +114705,20 @@
           "binding_type": "core_sector"
         }
       ],
-      "provincial_special_bindings": [],
+      "provincial_special_bindings": [
+        {
+          "doc_id": 234,
+          "region": "辽宁",
+          "title": "辽宁省“十五五”服务业发展规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 237,
+          "region": "青海",
+          "title": "青海省民营经济发展“十五五”规划",
+          "binding_type": "cross_cutting_enabler"
+        }
+      ],
       "priority_summary": {
         "counts": {
           "P1": 7,
@@ -113103,6 +114782,12 @@
           "doc_id": 92,
           "region": "江苏",
           "title": "江苏省“十五五”海洋经济发展规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 235,
+          "region": "广西",
+          "title": "广西海洋经济发展“十五五”规划",
           "binding_type": "core_sector"
         }
       ],
@@ -113179,7 +114864,26 @@
           "binding_type": "core_sector"
         }
       ],
-      "provincial_special_bindings": [],
+      "provincial_special_bindings": [
+        {
+          "doc_id": 233,
+          "region": "安徽",
+          "title": "安徽省商务高质量发展“十五五”规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 234,
+          "region": "辽宁",
+          "title": "辽宁省“十五五”服务业发展规划",
+          "binding_type": "core_sector"
+        },
+        {
+          "doc_id": 237,
+          "region": "青海",
+          "title": "青海省民营经济发展“十五五”规划",
+          "binding_type": "cross_cutting_enabler"
+        }
+      ],
       "priority_summary": {
         "counts": {
           "P1": 3,
@@ -113268,7 +114972,14 @@
           "binding_type": "related_sector"
         }
       ],
-      "provincial_special_bindings": [],
+      "provincial_special_bindings": [
+        {
+          "doc_id": 236,
+          "region": "河北",
+          "title": "河北省文化和旅游发展“十五五”规划",
+          "binding_type": "core_sector"
+        }
+      ],
       "priority_summary": {
         "counts": {
           "P1": 10,
@@ -113364,7 +115075,14 @@
           "binding_type": "related_sector"
         }
       ],
-      "provincial_special_bindings": [],
+      "provincial_special_bindings": [
+        {
+          "doc_id": 238,
+          "region": "吉林",
+          "title": "吉林省“人工智能+”发展“十五五”规划",
+          "binding_type": "core_sector"
+        }
+      ],
       "priority_summary": {
         "counts": {
           "P1": 11,
@@ -136116,6 +137834,495 @@
       {
         "id": "col_0788",
         "col_no": "1",
+        "title": "“十五五”时期“人工智能 +”发展主要预期性指标指",
+        "col_kind": "industry",
+        "region": "吉林",
+        "doc_id": 238,
+        "doc_title": "吉林十五五人工智能+规划",
+        "source_level": "provincial_special",
+        "article_seq": 1,
+        "sector_id": "ai_compute_security",
+        "sector_name": "人工智能、算力网络与数智安全",
+        "secondary_sector_ids": [
+          "nev_robotics",
+          "modern_agri_forestry"
+        ],
+        "l2_tags": [
+          "大模型、智能体与“人工智能+”赋能",
+          "全国一体化算力网与算电协同"
+        ],
+        "sub_items": [],
+        "quote": "专栏1\n“十五五”时期“人工智能 +”发展主要预期性指标指\n在用算力规模 (PFLOPS,FP16)\n互联网信息服务算法备案 (个)\n标垂直领域大模型 (个)典型应用场景 (个)人工智能产业规模 (亿元)2025年2030年2407 60000 1000",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0789",
+        "col_no": "2",
+        "title": "制造业重点产业智能升级行动",
+        "col_kind": "industry",
+        "region": "吉林",
+        "doc_id": 238,
+        "doc_title": "吉林十五五人工智能+规划",
+        "source_level": "provincial_special",
+        "article_seq": 2,
+        "sector_id": "ai_compute_security",
+        "sector_name": "人工智能、算力网络与数智安全",
+        "secondary_sector_ids": [
+          "modern_agri_forestry",
+          "nev_robotics"
+        ],
+        "l2_tags": [
+          "大模型、智能体与“人工智能+”赋能"
+        ],
+        "sub_items": [],
+        "quote": "专栏2制造业重点产业智能升级行动\n1. 汽车及零部件.推动人工智能自动生成车身造型、内饰布局等方案, 实时仿真动态优\n化结构强度、风阻系数等参数,加快人工智能在整车及零部件智能排产、供应链协同、质量智能检测等环节应用,提升柔性化生产水平.\n2. 轨道交通装备.",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0790",
+        "col_no": "3",
+        "title": "智慧农业跃升行动",
+        "col_kind": "industry",
+        "region": "吉林",
+        "doc_id": 238,
+        "doc_title": "吉林十五五人工智能+规划",
+        "source_level": "provincial_special",
+        "article_seq": 2,
+        "sector_id": "modern_agri_forestry",
+        "sector_name": "现代农林牧渔与县域特色产业",
+        "secondary_sector_ids": [
+          "ai_compute_security",
+          "nev_robotics"
+        ],
+        "l2_tags": [
+          "高标准农田、粮食产能与设施农业",
+          "种业振兴、生物育种与智慧农机",
+          "现代林草、林下经济与生态畜牧业"
+        ],
+        "sub_items": [],
+        "quote": "专栏3智慧农业跃升行动\n1. 主要粮食作物种植.集成应用“四情”监测、精准水肥药施用、智能农机装备、卫星\n遥感、无人驾驶航空器和智能决策系统等技术,提升耕种管收精准作业水平.\n2. 设施农业.集成应用作物生长监测、环境精准调控、水肥综合管理、作业机器人等技\n术装备,推进育苗催芽播种等全流程智能管控.\n3. 畜牧养殖.",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0791",
+        "col_no": "4",
+        "title": "生产性服务业重点领域数智赋能行动",
+        "col_kind": "industry",
+        "region": "吉林",
+        "doc_id": 238,
+        "doc_title": "吉林十五五人工智能+规划",
+        "source_level": "provincial_special",
+        "article_seq": 2,
+        "sector_id": "ai_compute_security",
+        "sector_name": "人工智能、算力网络与数智安全",
+        "secondary_sector_ids": [
+          "nev_robotics",
+          "modern_agri_forestry"
+        ],
+        "l2_tags": [
+          "大模型、智能体与“人工智能+”赋能"
+        ],
+        "sub_items": [
+          "商务.会计.推广运用财务智能机器人 ("
+        ],
+        "quote": "专栏4生产性服务业重点领域数智赋能行动\n1. 金融.信贷融资.提升贷前审核、贷中监测、贷后管理智能化水平, 增强重点领域民\n营企业和中小微企业融资可得性和便利性. 支付. 强化生物特征识别技术安全应用与风险防控,提升支付服务安全性和便捷性.保险.探索运用人工智能构建客户画像,实现精准推荐与个性化服务.证券.",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0792",
+        "col_no": "5",
+        "title": "新能源智慧提升行动",
+        "col_kind": "industry",
+        "region": "吉林",
+        "doc_id": 238,
+        "doc_title": "吉林十五五人工智能+规划",
+        "source_level": "provincial_special",
+        "article_seq": 2,
+        "sector_id": "nev_robotics",
+        "sector_name": "智能网联新能源汽车与机器人",
+        "secondary_sector_ids": [
+          "ai_compute_security",
+          "modern_agri_forestry"
+        ],
+        "l2_tags": [],
+        "sub_items": [],
+        "quote": "专栏5新能源智慧提升行动\n1. 风光场站智慧运维.利用卫星遥感、声纹检测、无人机、机器人、智能穿戴设备、智\n能控制系统等技术装备,实时监测周边环境及设备运行状态,提升设备巡检效率,实现无人、少人值守和全自动智能作业,提高场站的运营效率.\n2. 新能源智能规划设计.",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0793",
+        "col_no": "6",
+        "title": "智慧冰雪经济培育行动",
+        "col_kind": "other",
+        "region": "吉林",
+        "doc_id": 238,
+        "doc_title": "吉林十五五人工智能+规划",
+        "source_level": "provincial_special",
+        "article_seq": 3,
+        "sector_id": "ai_compute_security",
+        "sector_name": "人工智能、算力网络与数智安全",
+        "secondary_sector_ids": [
+          "culture_tourism_silver",
+          "nev_robotics"
+        ],
+        "l2_tags": [
+          "大模型、智能体与“人工智能+”赋能"
+        ],
+        "sub_items": [],
+        "quote": "专栏6智慧冰雪经济培育行动\n1. 冰雪运动.开发集成智能教练、动作捕捉与实时纠错功能的智能滑雪教学系统, 降低\n冰雪运动参与门槛,扩大消费群体.推动冰雪赛事智能化运营,应用智能裁判辅助、智能转播、数据实时分析等技术,提升赛事观赏性与运营水平.\n2. 冰雪装备.",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0794",
+        "col_no": "7",
+        "title": "普惠民生服务提质行动",
+        "col_kind": "livelihood",
+        "region": "吉林",
+        "doc_id": 238,
+        "doc_title": "吉林十五五人工智能+规划",
+        "source_level": "provincial_special",
+        "article_seq": 4,
+        "sector_id": "ai_compute_security",
+        "sector_name": "人工智能、算力网络与数智安全",
+        "secondary_sector_ids": [
+          "nev_robotics",
+          "modern_agri_forestry"
+        ],
+        "l2_tags": [
+          "大模型、智能体与“人工智能+”赋能",
+          "数据产业、可信空间与基础工业软件"
+        ],
+        "sub_items": [
+          "吉林省智慧教育公共服务平台",
+          "全省媒体资源共享和交易平台",
+          "人工智能数据服务与文化传媒创新平台",
+          "社区智慧管理平台"
+        ],
+        "quote": "专栏7普惠民生服务提质行动\n1. 智慧教育普惠赋能.升级吉林省智慧教育公共服务平台,打造集智能备课、学情分析、\n个性化学习于一体的智能化教学支撑体系.完善吉林省教育特色数字资源库,推动教学视频、数字教材、试题库、案例库、应用库、大模型、智能体开发应用,高质量建设“网上金课”.\n2. 基层智慧医疗建设.",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0795",
+        "col_no": "8",
+        "title": "智慧治理能力提升行动",
+        "col_kind": "reform",
+        "region": "吉林",
+        "doc_id": 238,
+        "doc_title": "吉林十五五人工智能+规划",
+        "source_level": "provincial_special",
+        "article_seq": 5,
+        "sector_id": "ai_compute_security",
+        "sector_name": "人工智能、算力网络与数智安全",
+        "secondary_sector_ids": [
+          "nev_robotics",
+          "modern_agri_forestry"
+        ],
+        "l2_tags": [
+          "大模型、智能体与“人工智能+”赋能"
+        ],
+        "sub_items": [
+          "智慧政务服务中心"
+        ],
+        "quote": "专栏8智慧治理能力提升行动\n1. 智慧政务服务中心建设.支持有条件的地区推进政务服务中心智能化改造, 部署智能\n引导终端、自助服务一体机、智能审批终端等设备,实现部分高频事项的辅助智能预审和政务服务咨询的智能导引.推动线上线下服务深度融合,探索构建“大厅窗口 + 自助终端 + 移动端+ 数字人”多元协同的政务服务新形态.\n2.",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0796",
+        "col_no": "10",
+        "title": "数据要素市场培育行动",
+        "col_kind": "other",
+        "region": "吉林",
+        "doc_id": 238,
+        "doc_title": "吉林十五五人工智能+规划",
+        "source_level": "provincial_special",
+        "article_seq": 6,
+        "sector_id": "ai_compute_security",
+        "sector_name": "人工智能、算力网络与数智安全",
+        "secondary_sector_ids": [
+          "nev_robotics",
+          "modern_agri_forestry"
+        ],
+        "l2_tags": [
+          "大模型、智能体与“人工智能+”赋能",
+          "数据产业、可信空间与基础工业软件"
+        ],
+        "sub_items": [],
+        "quote": "专栏10数据要素市场培育行动\n落实数据产权登记、流通交易等制度,探索数据收益分配、安全治理等运行机制,聚焦科学研究、工业制造、现代农业、医疗健康、文化旅游、交通运输、应急管理、公共安全、城市治理等重点领域,以及低空经济、具身智能、智能驾驶、生物制造等创新领域, 积极推动企业、科研机构等参与数据资源开发利用,",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0797",
+        "col_no": "1",
+        "title": "“十五五”时期四川省城市更新主要指标",
+        "col_kind": "indicator",
+        "region": "四川",
+        "doc_id": 239,
+        "doc_title": "四川十五五城市更新规划",
+        "source_level": "provincial_special",
+        "article_seq": 1,
+        "sector_id": "comprehensive",
+        "sector_name": "综合规划指标与全局部署",
+        "secondary_sector_ids": [],
+        "l2_tags": [],
+        "sub_items": [],
+        "quote": "专栏1 “十五五”时期四川省城市更新主要指标\n| 序号 | 指标 | 2025年 | 2030年 | 属性 |\n| --- | --- | --- | --- | --- |\n| 1 | 常住人口城镇化率（%） | 61.",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0798",
+        "col_no": "2",
+        "title": "构建城市更新区域协同格局",
+        "col_kind": "other",
+        "region": "四川",
+        "doc_id": 239,
+        "doc_title": "四川十五五城市更新规划",
+        "source_level": "provincial_special",
+        "article_seq": 2,
+        "sector_id": "urban_construction_re",
+        "sector_name": "现代建造、城市更新与房地产高质量发展",
+        "secondary_sector_ids": [],
+        "l2_tags": [
+          "城市更新、地下管网与城市生命线"
+        ],
+        "sub_items": [
+          "城市更新百片千亿焕新工程",
+          "成都都市圈、省域经济副中心及区域中心城市牵引性更新工程",
+          "中小城市和县城承载能力提升工程",
+          "城市牵引性更新工程",
+          "文商旅体产业转型提质工程",
+          "成都市创新创业产业综合更新工程",
+          "眉山市中心城区品质焕新工程",
+          "宜宾市中心城区重点片区城市更新系统工程"
+        ],
+        "quote": "专栏2\n构建城市更新区域协同格局\n1. 城市更新百片千亿焕新工程。开展100个左右城市更新重点片区建设，建成\n省级城市更新重点片区50个。\n2. 成都都市圈、省域经济副中心及区域中心城市牵引性更新工程。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0799",
+        "col_no": "3",
+        "title": "激发城市活力与创新动能",
+        "col_kind": "other",
+        "region": "四川",
+        "doc_id": 239,
+        "doc_title": "四川十五五城市更新规划",
+        "source_level": "provincial_special",
+        "article_seq": 3,
+        "sector_id": "urban_construction_re",
+        "sector_name": "现代建造、城市更新与房地产高质量发展",
+        "secondary_sector_ids": [
+          "green_circular_eco"
+        ],
+        "l2_tags": [
+          "智能建造、装配式与绿色建筑建材",
+          "“好房子”建设与房地产发展新模式"
+        ],
+        "sub_items": [
+          "智能建造创新发展工程",
+          "老旧街区厂区转型提质工程",
+          "夜间文旅消费特色品牌建设工程",
+          "保障性安居工程"
+        ],
+        "quote": "专栏3\n激发城市活力与创新动能\n1. 智能建造创新发展工程。绿色建材企业营业收入达到1000亿元以上，绿色\n建材认证证书保持在1000张以上。强化自主可控 BIM 软件研发与应用，推广建筑机器人、无人机巡检等新型建造场景应用，促进全产业链高效协同。\n2. 老旧街区厂区转型提质工程。更新改造220个老旧街区厂区。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0800",
+        "col_no": "4",
+        "title": "全面提升城市宜居水平",
+        "col_kind": "other",
+        "region": "四川",
+        "doc_id": 239,
+        "doc_title": "四川十五五城市更新规划",
+        "source_level": "provincial_special",
+        "article_seq": 4,
+        "sector_id": "urban_construction_re",
+        "sector_name": "现代建造、城市更新与房地产高质量发展",
+        "secondary_sector_ids": [
+          "green_circular_eco"
+        ],
+        "l2_tags": [
+          "城市更新、地下管网与城市生命线",
+          "“好房子”建设与房地产发展新模式"
+        ],
+        "sub_items": [
+          "“好房子”建设工程",
+          "老年人居家适老化改造工程",
+          "城镇老旧小区整治改造工程",
+          "完整社区建设工程",
+          "城中村改造工程",
+          "城市功能完善建设工程"
+        ],
+        "quote": "专栏4\n全面提升城市宜居水平\n1. “好房子”建设工程。建设改造一批安全舒适绿色智慧的“好房子”。开展数\n字家庭智慧家居建设试点小区50个。\n2. 老年人居家适老化改造工程。增设家庭养老服务床位1.4万张。\n3. 城镇老旧小区整治改造工程。实施改造老旧小区8000个。推进既有住宅加\n装电梯1.5万部，老旧住宅更新电梯1.2万部。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0801",
+        "col_no": "5",
+        "title": "推动城市建设绿色低碳转型",
+        "col_kind": "other",
+        "region": "四川",
+        "doc_id": 239,
+        "doc_title": "四川十五五城市更新规划",
+        "source_level": "provincial_special",
+        "article_seq": 5,
+        "sector_id": "green_circular_eco",
+        "sector_name": "绿色低碳、循环经济与生态环保",
+        "secondary_sector_ids": [
+          "urban_construction_re"
+        ],
+        "l2_tags": [],
+        "sub_items": [
+          "城市生态系统修复工程",
+          "城市公园绿地品质提升工程",
+          "既有建筑节能低碳改造利用工程"
+        ],
+        "quote": "专栏5\n推动城市建设绿色低碳转型\n1. 城市生态系统修复工程。有序实施城市古树名木健康监测与保护复壮，建成\n一批城市湿地公园，推进幸福河湖建设。\n2. 城市公园绿地品质提升工程。实施城市公园及绿道建设、老旧公园提质改造\n项目超800个，改造提升城市公园绿地1800公顷，建设改造城市绿道超1500公里。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0802",
+        "col_no": "6",
+        "title": "提升城市安全韧性水平",
+        "col_kind": "other",
+        "region": "四川",
+        "doc_id": 239,
+        "doc_title": "四川十五五城市更新规划",
+        "source_level": "provincial_special",
+        "article_seq": 6,
+        "sector_id": "green_circular_eco",
+        "sector_name": "绿色低碳、循环经济与生态环保",
+        "secondary_sector_ids": [
+          "urban_construction_re"
+        ],
+        "l2_tags": [],
+        "sub_items": [
+          "安全韧性城市“里子”提升工程",
+          "市政公用设施提质赋智工程",
+          "高寒高海拔地区及大小凉山管道燃气普及工程",
+          "新型城市基础设施建设工程",
+          "长江黄河上游城市环境设施效能提升工程",
+          "城市消防基础设施补短板工程",
+          "城市地震安全韧性提升工程"
+        ],
+        "quote": "专栏6\n提升城市安全韧性水平\n1. 安全韧性城市“里子”提升工程。建设改造5.9万公里以上城市燃气、供排水\n等管道及附属设施（包含支管及庭院管道) 。\n2. 市政公用设施提质赋智工程。新改建供水厂50座、再生水厂8座。新增供\n热面积19万平方米、供氧面积2万平方米。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0803",
+        "col_no": "7",
+        "title": "加强历史文化保护传承利用",
+        "col_kind": "livelihood",
+        "region": "四川",
+        "doc_id": 239,
+        "doc_title": "四川十五五城市更新规划",
+        "source_level": "provincial_special",
+        "article_seq": 7,
+        "sector_id": "green_circular_eco",
+        "sector_name": "绿色低碳、循环经济与生态环保",
+        "secondary_sector_ids": [
+          "urban_construction_re"
+        ],
+        "l2_tags": [],
+        "sub_items": [
+          "高质量开展城市考古",
+          "推进历史文化街区、历史建筑申报认定和文物保护单位遴选申报",
+          "实施历史文化名城、街区保护提升工程",
+          "街区保护提升工程"
+        ],
+        "quote": "专栏7\n加强历史文化保护传承利用\n1. 高质量开展城市考古。重点做好国家级、省级历史文化名城的城市考古工\n作，推动重要考古成果保护展示与转化利用。\n2. 推进历史文化街区、历史建筑申报认定和文物保护单位遴选申报。划定、公\n布一批历史文化街区、历史建筑，新申报、公布一批文物保护单位。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0804",
+        "col_no": "1",
+        "title": "“十五五”时期开发区发展主要目标",
+        "col_kind": "other",
+        "region": "安徽",
+        "doc_id": 232,
+        "doc_title": "安徽十五五开发区规划",
+        "source_level": "provincial_special",
+        "article_seq": 1,
+        "sector_id": "high_end_equip",
+        "sector_name": "高端装备、工业基础件与安全应急装备",
+        "secondary_sector_ids": [
+          "nev_robotics",
+          "frontier_future"
+        ],
+        "l2_tags": [],
+        "sub_items": [
+          "| 25 | [9] |",
+          "[ ]为5年累计变化数"
+        ],
+        "quote": "专栏1 “十五五”时期开发区发展主要目标\n| 序号 | 指标 | 2025年 | 2030年 | 年均（累计） |\n| --- | --- | --- | --- | --- |\n| 1 | 主导产业集聚度（%） | 36.9 | 42左右 | |\n| 2 | 营业收入（万亿元） | 8.35 | 11.",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0805",
+        "col_no": "2",
+        "title": "产业载体培育行动",
+        "col_kind": "industry",
+        "region": "安徽",
+        "doc_id": 232,
+        "doc_title": "安徽十五五开发区规划",
+        "source_level": "provincial_special",
+        "article_seq": 3,
+        "sector_id": "frontier_future",
+        "sector_name": "前沿未来科技产业",
+        "secondary_sector_ids": [
+          "ai_compute_security",
+          "nev_robotics"
+        ],
+        "l2_tags": [
+          "量子计算、量子通信与精密测量",
+          "高温超导与颠覆性前沿超材料"
+        ],
+        "sub_items": [
+          "先进制造业集群培育行动",
+          "未来产业先导区建设行动",
+          "中试平台",
+          "数字产业园区创建行动",
+          "开发区实体经济和数字经济融合工程",
+          "智能制造数字化平台",
+          "服务型制造集聚区提质行动"
+        ],
+        "quote": "专栏2 产业载体培育行动\n先进制造业集群培育行动。支持开发区围绕智能网联汽车、新能源及绿色低碳、智能语音及人工智能等领域，推动产业集聚成势，打造具有国际竞争力的先进制造业集群。围绕电子信息、高端装备、新材料、智能机器人等领域，持续推进强链补链延链，打造具有全国影响力的先进制造业集群。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0806",
+        "col_no": "3",
+        "title": "创新资源融合发展行动",
+        "col_kind": "other",
+        "region": "安徽",
+        "doc_id": 232,
+        "doc_title": "安徽十五五开发区规划",
+        "source_level": "provincial_special",
+        "article_seq": 4,
+        "sector_id": "finance_prof_services",
+        "sector_name": "现代金融与商务科技专业服务",
+        "secondary_sector_ids": [
+          "high_end_equip",
+          "nev_robotics"
+        ],
+        "l2_tags": [
+          "金融“五篇大文章”与耐心资本创投",
+          "科技研发、概念中试与知识产权检测"
+        ],
+        "sub_items": [
+          "融合行动",
+          "开发区建设国家区域高校技术转移转化分中心",
+          "创业赋能中心",
+          "企业建设生产实训基地和人才培养基地",
+          "场景创新促进中心",
+          "投融资管理一体化服务平台",
+          "医疗机构等共建概念验证中心"
+        ],
+        "quote": "专栏3 创新资源融合发展行动\n“产学研”融合行动。支持有条件的开发区建设国家区域高校技术转移转化分中心、创业赋能中心，服务高校院所创新资源和优质项目。引导企业建设生产实训基地和人才培养基地。推动开发区企业、新型研发机构、运营公司联合省内外高校院所建设产业学院、企业学院等产教融合联合体。“产研用”融合行动。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0807",
+        "col_no": "1",
         "title": "“十五五”民政事业发展主要指标表",
         "col_kind": "indicator",
         "region": "山东",
@@ -136132,7 +138339,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0789",
+        "id": "col_0808",
         "col_no": "1",
         "title": "“十五五”时期数字广东建设主要指标",
         "col_kind": "indicator",
@@ -136150,7 +138357,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0790",
+        "id": "col_0809",
         "col_no": "2",
         "title": "数据市场培育",
         "col_kind": "other",
@@ -136177,7 +138384,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0791",
+        "id": "col_0810",
         "col_no": "3",
         "title": "数智技术创新能力提升",
         "col_kind": "other",
@@ -136203,7 +138410,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0792",
+        "id": "col_0811",
         "col_no": "4",
         "title": "数智经济培育",
         "col_kind": "other",
@@ -136226,7 +138433,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0793",
+        "id": "col_0812",
         "col_no": "5",
         "title": "数智政府建设",
         "col_kind": "other",
@@ -136254,7 +138461,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0794",
+        "id": "col_0813",
         "col_no": "6",
         "title": "城市全域数字化转型",
         "col_kind": "industry",
@@ -136276,7 +138483,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0795",
+        "id": "col_0814",
         "col_no": "7",
         "title": "数智文化服务能力提升",
         "col_kind": "livelihood",
@@ -136302,7 +138509,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0796",
+        "id": "col_0815",
         "col_no": "8",
         "title": "数智生态应用建设",
         "col_kind": "other",
@@ -136327,7 +138534,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0797",
+        "id": "col_0816",
         "col_no": "9",
         "title": "数据流通基础设施建设",
         "col_kind": "engineering",
@@ -136349,7 +138556,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0798",
+        "id": "col_0817",
         "col_no": "10",
         "title": "数智安全体系建设",
         "col_kind": "other",
@@ -136372,7 +138579,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0799",
+        "id": "col_0818",
         "col_no": "11",
         "title": "数智领域国际合作平台建设",
         "col_kind": "other",
@@ -136404,7 +138611,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0800",
+        "id": "col_0819",
         "col_no": "2",
         "title": "人工智能与就业协同发展行动",
         "col_kind": "industry",
@@ -136432,7 +138639,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0801",
+        "id": "col_0820",
         "col_no": "3",
         "title": "青年返乡入乡就业创业行动",
         "col_kind": "livelihood",
@@ -136455,7 +138662,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0802",
+        "id": "col_0821",
         "col_no": "4",
         "title": "大规模职业技能提升培训行动",
         "col_kind": "other",
@@ -136481,7 +138688,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0803",
+        "id": "col_0822",
         "col_no": "5",
         "title": "高校毕业生就业创业专项行动",
         "col_kind": "livelihood",
@@ -136504,7 +138711,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0804",
+        "id": "col_0823",
         "col_no": "6",
         "title": "港澳青创载体建设高质量推进计划",
         "col_kind": "other",
@@ -136527,7 +138734,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0805",
+        "id": "col_0824",
         "col_no": "7",
         "title": "劳务品牌提质升级行动",
         "col_kind": "other",
@@ -136550,7 +138757,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0806",
+        "id": "col_0825",
         "col_no": "8",
         "title": "创业带动就业提升行动",
         "col_kind": "livelihood",
@@ -136573,7 +138780,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0807",
+        "id": "col_0826",
         "col_no": "9",
         "title": "“小而美”公共服务促就业行动",
         "col_kind": "livelihood",
@@ -136596,7 +138803,7 @@
         "quote_verified": true
       },
       {
-        "id": "col_0808",
+        "id": "col_0827",
         "col_no": "10",
         "title": "基层公共就业服务矩阵建设计划",
         "col_kind": "livelihood",
@@ -136618,6 +138825,155 @@
           "结合基层就业服务平台"
         ],
         "quote": "专栏10 基层公共就业服务矩阵建设计划\n1.科学布局就业驿站。聚焦高校毕业生、农民工、退役军人等重点群体以及登记失业人员特别是就业困难人员或用工主体较为集中的区域，依托基层党群服务中心、基层公共服务平台和银行、邮政服务网点等载体，因需建设就业驿站。 2.加强零工市场规范建设。综合考量本地产业集聚、零工分布等情况，合理规划布局建设零工市场。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0828",
+        "col_no": "2",
+        "title": "新能源产业主要赛道和发展重点",
+        "col_kind": "industry",
+        "region": "福建",
+        "doc_id": 230,
+        "doc_title": "福建十五五新兴和未来产业规划",
+        "source_level": "provincial_special",
+        "article_seq": 3,
+        "sector_id": "modern_energy",
+        "sector_name": "现代能源、新型电力与储能氢能",
+        "secondary_sector_ids": [
+          "ic_electronics",
+          "basic_materials"
+        ],
+        "l2_tags": [
+          "风光水核大型清洁能源基地",
+          "新型储能、抽水蓄能与固态电池"
+        ],
+        "sub_items": [
+          "新材料",
+          "福州海上风电装备产业园",
+          "宁德等核电基地",
+          "新堆型工程"
+        ],
+        "quote": "专栏2：新能源产业主要赛道和发展重点\n（1）新型储能。以宁德、福州、厦门、泉州为核心，联动龙岩、南平、三明等，重点发展关键材料与大电芯、关键部件与系统集成、电池回收与梯次利用三大领域。加强高压密磷酸铁锂、高容量硅基负极、宽温域新型电解液及复合铜铝箔等关键材料研发，开发587Ah及以上超大容量储能专用电芯，加快大容量钠离子电芯商业化应用。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0829",
+        "col_no": "3",
+        "title": "新材料产业主要赛道和发展重点",
+        "col_kind": "industry",
+        "region": "福建",
+        "doc_id": 230,
+        "doc_title": "福建十五五新兴和未来产业规划",
+        "source_level": "provincial_special",
+        "article_seq": 3,
+        "sector_id": "ic_electronics",
+        "sector_name": "电子信息、集成电路与新型显示",
+        "secondary_sector_ids": [
+          "basic_materials",
+          "modern_energy"
+        ],
+        "l2_tags": [
+          "集成电路设计与制造封测",
+          "宽禁带/超宽禁带半导体",
+          "新型显示与智能硬件终端"
+        ],
+        "sub_items": [
+          "集成电路和光电",
+          "特种工程",
+          "液晶聚合物等耐高温工程"
+        ],
+        "quote": "专栏3：新材料产业主要赛道和发展重点\n（1）能源与电子材料。以福州、厦门、宁德为核心，联动泉州、三明、南平、龙岩等，培育新能源基础材料、半导体与显示材料、稀有金属材料三大领域。加强电池前驱体与高端粉体合成工艺创新，推动半固态与全固态电池关键材料规模化制备，加快层状氧化物、普鲁士白、硬碳等钠离子电池正负极基础材料中试量产。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0830",
+        "col_no": "4",
+        "title": "集成电路和光电产业主要赛道和发展重点",
+        "col_kind": "industry",
+        "region": "福建",
+        "doc_id": 230,
+        "doc_title": "福建十五五新兴和未来产业规划",
+        "source_level": "provincial_special",
+        "article_seq": 3,
+        "sector_id": "ic_electronics",
+        "sector_name": "电子信息、集成电路与新型显示",
+        "secondary_sector_ids": [
+          "ai_compute_security"
+        ],
+        "l2_tags": [
+          "集成电路设计与制造封测",
+          "宽禁带/超宽禁带半导体",
+          "新型显示与智能硬件终端"
+        ],
+        "sub_items": [
+          "加快培育六大新兴引擎产业",
+          "智能装备",
+          "生物医药",
+          "海洋高新",
+          "节能环保",
+          "低空经济",
+          "前瞻布局九大未来产业"
+        ],
+        "quote": "专栏4：集成电路和光电产业主要赛道和发展重点\n（1）集成电路。以厦门、泉州、福州、莆田为重点，培育芯片设计、特色工艺芯片制造、封装测试、零部件装备配套能力。研发高性能AI系统级芯片（SoC）、自动驾驶芯片、工业控制芯片等产品，积极融入国家AI芯片布局。稳步扩大12英寸晶圆、功率半导体、模拟芯片等产品制造产能，推动实现规模化、特色化发展。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0831",
+        "col_no": "5",
+        "title": "五大重点赛道发展重点",
+        "col_kind": "other",
+        "region": "福建",
+        "doc_id": 230,
+        "doc_title": "福建十五五新兴和未来产业规划",
+        "source_level": "provincial_special",
+        "article_seq": 3,
+        "sector_id": "frontier_future",
+        "sector_name": "前沿未来科技产业",
+        "secondary_sector_ids": [
+          "modern_energy",
+          "biomed_health"
+        ],
+        "l2_tags": [
+          "量子计算、量子通信与精密测量",
+          "脑机接口与类脑通用智能",
+          "可控核聚变能工程化实验",
+          "高温超导与颠覆性前沿超材料"
+        ],
+        "sub_items": [
+          "积极培育四大潜力赛道",
+          "东南沿海绿色氢基燃料生产基地",
+          "BNCT示范应用及产业化基地",
+          "脑健康平台",
+          "合成生物平台"
+        ],
+        "quote": "专栏5：五大重点赛道发展重点\n（1）新型电池。按照“巩固一代、突破一代、前瞻一代”路径实施梯次迭代。近期推动半固态/固态锂电池、磷酸锰铁锂电池的规模化生产与市场导入；中期实现全钒、铬铁、锌溴液流电池以及金属空气电池等长时储能技术产业化；远期布局钙钛矿叠层太阳能电池、锂硫/钠硫电池等颠覆性体系，构建自主可控的未来电池产业矩阵。（2）氢能。",
+        "quote_verified": true
+      },
+      {
+        "id": "col_0832",
+        "col_no": "6",
+        "title": "四大潜力赛道发展重点",
+        "col_kind": "other",
+        "region": "福建",
+        "doc_id": 230,
+        "doc_title": "福建十五五新兴和未来产业规划",
+        "source_level": "provincial_special",
+        "article_seq": 3,
+        "sector_id": "ai_compute_security",
+        "sector_name": "人工智能、算力网络与数智安全",
+        "secondary_sector_ids": [
+          "frontier_future",
+          "ic_electronics"
+        ],
+        "l2_tags": [
+          "全国一体化算力网与算电协同",
+          "5G-A/6G 通信与网安数据安全产业"
+        ],
+        "sub_items": [
+          "三明运营中心",
+          "服务海峡两岸的空间大数据中心"
+        ],
+        "quote": "专栏6：四大潜力赛道发展重点\n（1）卫星及应用。推动通信、导航、遥感一体化融合发展，近期持续推进“海丝”“天卫”等现有星座组网部署，完善泉州、三明运营中心建设，发展低成本相控阵天线、低轨卫星便携式宽带终端等地面设备；",
         "quote_verified": true
       }
     ],
@@ -160061,7 +162417,7 @@
         "upgraded_l1_count": 6,
         "added_l1_count": 2,
         "added_l2_total": 12,
-        "outline_columns_total": 27,
+        "outline_columns_total": 33,
         "outline_projects_total": 29,
         "indicators_total": 3,
         "newly_quantified_indicators": 1
@@ -160553,7 +162909,7 @@
             "重点行业节能降碳与零碳园区",
             "节水环保装备与生态产品价值实现"
           ],
-          "outline_columns_count": 2,
+          "outline_columns_count": 5,
           "outline_projects_count": 0,
           "advice_ref": {
             "doc_id": 221,
@@ -160598,7 +162954,7 @@
             "城市更新、地下管网与城市生命线",
             "“好房子”建设与房地产发展新模式"
           ],
-          "outline_columns_count": 1,
+          "outline_columns_count": 4,
           "outline_projects_count": 0,
           "advice_ref": {
             "doc_id": 221,
@@ -162675,7 +165031,7 @@
         "upgraded_l1_count": 8,
         "added_l1_count": 0,
         "added_l2_total": 23,
-        "outline_columns_total": 33,
+        "outline_columns_total": 38,
         "outline_projects_total": 27,
         "indicators_total": 2,
         "newly_quantified_indicators": 1
@@ -162842,7 +165198,7 @@
             "新型显示与智能硬件终端"
           ],
           "shared_l2_tags": [],
-          "outline_columns_count": 1,
+          "outline_columns_count": 3,
           "outline_projects_count": 0,
           "advice_ref": {
             "doc_id": 213,
@@ -162973,7 +165329,7 @@
             "全国一体化算力网与算电协同",
             "数据产业、可信空间与基础工业软件"
           ],
-          "outline_columns_count": 7,
+          "outline_columns_count": 8,
           "outline_projects_count": 4,
           "advice_ref": {
             "doc_id": 213,
@@ -163065,7 +165421,7 @@
           "shared_l2_tags": [
             "高温超导与颠覆性前沿超材料"
           ],
-          "outline_columns_count": 0,
+          "outline_columns_count": 1,
           "outline_projects_count": 1,
           "advice_ref": {
             "doc_id": 213,
@@ -163116,7 +165472,7 @@
             "新型储能、抽水蓄能与固态电池",
             "绿色氢能与绿氨醇/可持续航油"
           ],
-          "outline_columns_count": 2,
+          "outline_columns_count": 3,
           "outline_projects_count": 3,
           "advice_ref": {
             "doc_id": 213,
@@ -164706,7 +167062,7 @@
         "upgraded_l1_count": 0,
         "added_l1_count": 1,
         "added_l2_total": 5,
-        "outline_columns_total": 20,
+        "outline_columns_total": 23,
         "outline_projects_total": 24,
         "indicators_total": 23,
         "newly_quantified_indicators": 12
@@ -164789,7 +167145,7 @@
             "工业母机与高端科学仪器",
             "安全应急与国防配套装备"
           ],
-          "outline_columns_count": 0,
+          "outline_columns_count": 1,
           "outline_projects_count": 1,
           "advice_ref": {
             "doc_id": 212,
@@ -165108,7 +167464,7 @@
             "可控核聚变能工程化实验",
             "高温超导与颠覆性前沿超材料"
           ],
-          "outline_columns_count": 2,
+          "outline_columns_count": 3,
           "outline_projects_count": 7,
           "advice_ref": {
             "doc_id": 212,
@@ -165345,7 +167701,7 @@
             "工业创意设计、会展、法律人力与咨询",
             "数字服贸、离岸贸易与高标准开放"
           ],
-          "outline_columns_count": 4,
+          "outline_columns_count": 5,
           "outline_projects_count": 1,
           "advice_ref": {
             "doc_id": 212,
@@ -178395,7 +180751,7 @@
         "upgraded_l1_count": 5,
         "added_l1_count": 0,
         "added_l2_total": 10,
-        "outline_columns_total": 29,
+        "outline_columns_total": 38,
         "outline_projects_total": 27,
         "indicators_total": 9,
         "newly_quantified_indicators": 5
@@ -178602,7 +180958,7 @@
             "智能网联新能源汽车整车与三电",
             "具身智能、大小脑模型与人形机器人"
           ],
-          "outline_columns_count": 1,
+          "outline_columns_count": 2,
           "outline_projects_count": 4,
           "advice_ref": {
             "doc_id": 210,
@@ -178692,7 +181048,7 @@
             "全国一体化算力网与算电协同",
             "数据产业、可信空间与基础工业软件"
           ],
-          "outline_columns_count": 2,
+          "outline_columns_count": 9,
           "outline_projects_count": 1,
           "advice_ref": {
             "doc_id": 210,
@@ -179184,7 +181540,7 @@
             "现代林草、林下经济与生态畜牧业",
             "农产品精深加工与县域富民产业"
           ],
-          "outline_columns_count": 2,
+          "outline_columns_count": 3,
           "outline_projects_count": 0,
           "advice_ref": {
             "doc_id": 210,
@@ -184778,21 +187134,21 @@
     ]
   },
   "audit_summary": {
-    "corpus_15th_docs": 118,
+    "corpus_15th_docs": 128,
     "taxonomy_pillars": 6,
     "taxonomy_l1_sectors": 18,
     "taxonomy_l2_directions": 68,
     "provincial_capacity_count": 31,
     "matrix_cells_total": 558,
-    "special_plans_total": 54,
-    "special_plans_bound": 54,
-    "records_total": 1162,
+    "special_plans_total": 64,
+    "special_plans_bound": 64,
+    "records_total": 1187,
     "ln1_quotes_total": 311,
     "quote_verified_rate": 1.0,
     "unmapped_coverage_rate": 0.9529,
     "primary_provincial_duplicates": 0,
-    "policy_columns_total": 808,
-    "policy_columns_docs": 47,
+    "policy_columns_total": 832,
+    "policy_columns_docs": 51,
     "major_projects_total": 895,
     "major_projects_regions": 32,
     "column_project_quote_verified_rate": 1.0,

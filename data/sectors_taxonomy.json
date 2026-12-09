@@ -1534,7 +1534,10 @@
         "hitech_mfg_share",
         "rd_intensity",
         "life_expectancy",
-        "tech_contract_volume"
+        "tech_contract_volume",
+        "bio_mfg_rd_intensity",
+        "bio_mfg_non_grain_share",
+        "primary_health_standard_rate"
       ],
       "macro_ids": [
         "rd_intensity",
@@ -2422,7 +2425,9 @@
         "intermodal_container_teu",
         "logistics_gdp_ratio",
         "urban_green_travel_share",
-        "nev_heavy_truck_share"
+        "nev_heavy_truck_share",
+        "transport_std_intl_conv_rate",
+        "rail_scitech_core_tech"
       ],
       "macro_ids": [
         "trade_total",
@@ -3746,7 +3751,7 @@
       "sources": [
         "宁夏2025年国民经济和社会发展统计公报（一般公共预算支出决算待核实，严禁估算填值）"
       ],
-      "note": "第三方信用评级报告口径约1773.06亿元，待宁夏财政厅决算公开正文核验"
+      "note": "2026-12-09 Batch 2 复核 czt.nx.gov.cn 与 nx.gov.cn：区直部门 2025 年部门决算已陆续公开，但全区口径 2025 年财政总决算及一般公共预算支出终版数字仍未形成单一权威政府公报；第三方信用评级仍存在 1751.38 亿元与 1773.06 亿元分歧，继续保持 null / 待核实，待官方决算正式公布后核填"
     },
     {
       "region": "青海",
@@ -5281,6 +5286,131 @@
         "modern_energy"
       ],
       "note": "绿电进京、虚拟电厂、新型储能与氢能专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 230,
+      "level": "provincial_special",
+      "region": "福建",
+      "title": "福建省“十五五”新兴产业和未来产业发展规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "frontier_future",
+        "modern_energy",
+        "ic_electronics",
+        "biomed_health",
+        "ai_compute_security"
+      ],
+      "note": "省级战新与未来产业专项，覆盖新能源/新材料/集成电路/生物医药/低空经济/未来产业等（不计入跨省评分）"
+    },
+    {
+      "doc_id": 231,
+      "level": "provincial_special",
+      "region": "福建",
+      "title": "“十五五”数字福建规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "ai_compute_security",
+        "ic_electronics"
+      ],
+      "note": "省级数字经济核心产业、人工智能体与算力底座专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 232,
+      "level": "provincial_special",
+      "region": "安徽",
+      "title": "安徽省开发区高质量发展“十五五”规划",
+      "binding_type": "cross_cutting_enabler",
+      "sector_ids": [
+        "high_end_equip",
+        "nev_robotics",
+        "frontier_future"
+      ],
+      "note": "省级园区载体与先进制造业/未来产业先导区专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 233,
+      "level": "provincial_special",
+      "region": "安徽",
+      "title": "安徽省商务高质量发展“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "commerce_life_services",
+        "transport_logistics"
+      ],
+      "note": "省级内需消费、外贸开放与跨境电商物流专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 234,
+      "level": "provincial_special",
+      "region": "辽宁",
+      "title": "辽宁省“十五五”服务业发展规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "commerce_life_services",
+        "finance_prof_services",
+        "transport_logistics"
+      ],
+      "note": "省级生产性与生活性服务业综合专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 235,
+      "level": "provincial_special",
+      "region": "广西",
+      "title": "广西海洋经济发展“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "marine_econ",
+        "transport_logistics"
+      ],
+      "note": "省级向海经济、北部湾港群与现代海洋产业体系专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 236,
+      "level": "provincial_special",
+      "region": "河北",
+      "title": "河北省文化和旅游发展“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "culture_tourism_silver"
+      ],
+      "note": "省级文化产业与旅游强省专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 237,
+      "level": "provincial_special",
+      "region": "青海",
+      "title": "青海省民营经济发展“十五五”规划",
+      "binding_type": "cross_cutting_enabler",
+      "sector_ids": [
+        "finance_prof_services",
+        "commerce_life_services"
+      ],
+      "note": "省级民营经济市场环境与要素支撑专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 238,
+      "level": "provincial_special",
+      "region": "吉林",
+      "title": "吉林省“人工智能+”发展“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "ai_compute_security",
+        "nev_robotics",
+        "modern_agri_forestry"
+      ],
+      "note": "省级AI+工业/农业/文旅民生垂直场景与算力模型专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 239,
+      "level": "provincial_special",
+      "region": "四川",
+      "title": "四川省城市更新“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "urban_construction_re",
+        "green_circular_eco"
+      ],
+      "note": "省级城市更新、韧性生命线与既有建筑改造专项（不计入跨省评分）"
     }
   ],
   "non_industry_topics": [
