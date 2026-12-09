@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLANS_PATH = ROOT / "data" / "plans.json"
 SCHEMA_V2_PATH = ROOT / "schema" / "sectors.v2.schema.json"
 INDICATORS_PATH = ROOT / "data" / "indicators.json"
+MACRO_PATH = ROOT / "data" / "macro.json"
 
 
 def compact_ws(s: str) -> str:
@@ -34,9 +35,11 @@ def validate_file(in_path: Path) -> None:
     data = json.loads(in_path.read_text(encoding="utf-8"))
     plans = json.loads(PLANS_PATH.read_text(encoding="utf-8"))
     ind = json.loads(INDICATORS_PATH.read_text(encoding="utf-8"))
+    macro = json.loads(MACRO_PATH.read_text(encoding="utf-8"))
 
     doc_by_id = {d["id"]: d for d in plans["docs"]}
     valid_ind_ids = {m["id"] for m in ind.get("canonical_metrics", [])}
+    valid_macro_ids = {m["id"] for m in macro.get("indicators", [])}
 
     # 1) 顶层必填键与版本号
     req_top = {
@@ -49,8 +52,8 @@ def validate_file(in_path: Path) -> None:
     missing = req_top - set(data.keys())
     if missing:
         errors.append(f"Missing top-level keys: {sorted(missing)}")
-    if data.get("version") != "2.0.0":
-        errors.append(f"Expected version 2.0.0, got {data.get('version')}")
+    if data.get("version") not in ("2.0.0", "2.1.0"):
+        errors.append(f"Expected version 2.0.0 or 2.1.0, got {data.get('version')}")
 
     pillars = data.get("pillars", [])
     taxonomy = data.get("taxonomy", [])
@@ -65,10 +68,21 @@ def validate_file(in_path: Path) -> None:
             errors.append(f"Pillar {p['id']} has {pillar_counts[p['id']]} sectors (expected 3)")
 
     sector_ids = {s["id"] for s in taxonomy}
+    linked_ind_refs = 0
+    linked_macro_refs = 0
     for s in taxonomy:
-        bad_inds = [iid for iid in s.get("indicator_ids", []) if iid not in valid_ind_ids]
+        ind_ids = s.get("indicator_ids", [])
+        bad_inds = [iid for iid in ind_ids if iid not in valid_ind_ids]
         if bad_inds:
             errors.append(f"Sector {s['id']} has unknown indicator_ids: {bad_inds}")
+        linked_ind_refs += len(ind_ids)
+        mac_ids = s.get("macro_ids", [])
+        if not mac_ids:
+            errors.append(f"Sector {s['id']} missing macro_ids mapping")
+        bad_macs = [mid for mid in mac_ids if mid not in valid_macro_ids]
+        if bad_macs:
+            errors.append(f"Sector {s['id']} has unknown macro_ids: {bad_macs}")
+        linked_macro_refs += len(mac_ids)
 
     # 2) 31 省承载力与宁夏“待核实”约束
     caps = data.get("provincial_capacity", [])
@@ -196,6 +210,8 @@ def validate_file(in_path: Path) -> None:
         "unmapped_coverage_rate": cov_rate,
         "unmapped_clauses": res_pool.get("unmapped_clauses"),
         "total_industry_clauses": res_pool.get("total_industry_clauses"),
+        "linked_indicator_refs": linked_ind_refs,
+        "linked_macro_refs": linked_macro_refs,
         "privacy_leaks": len(priv_hits),
         "errors": len(errors),
     }

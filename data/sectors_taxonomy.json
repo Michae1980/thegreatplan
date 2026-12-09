@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "cycle": "15th",
   "cycle_label": "十五五",
   "period": "2026—2030",
@@ -259,7 +259,13 @@
       },
       "indicator_ids": [
         "ind_energy_per_va_drop",
-        "mfg_gdp_share"
+        "mfg_gdp_share",
+        "co2_per_gdp_drop"
+      ],
+      "macro_ids": [
+        "ind_va_growth",
+        "ppi_yoy",
+        "gdp_total"
       ]
     },
     {
@@ -436,7 +442,13 @@
       "indicator_ids": [
         "hitech_mfg_share",
         "rd_growth",
-        "mfg_gdp_share"
+        "mfg_gdp_share",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "ind_va_growth",
+        "rd_intensity",
+        "fai_growth"
       ]
     },
     {
@@ -581,7 +593,13 @@
       },
       "indicator_ids": [
         "mfg_gdp_share",
-        "resident_consumption_rate"
+        "resident_consumption_rate",
+        "agri_proc_ratio"
+      ],
+      "macro_ids": [
+        "retail_sales",
+        "disp_income",
+        "cpi_yoy"
       ]
     },
     {
@@ -756,7 +774,13 @@
       "indicator_ids": [
         "digital_core_gdp",
         "hitech_mfg_share",
-        "rd_intensity"
+        "rd_intensity",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "rd_intensity",
+        "software_rev",
+        "ind_va_growth"
       ]
     },
     {
@@ -921,7 +945,13 @@
       "indicator_ids": [
         "nev_fleet_share",
         "charging_piles",
-        "strategic_emerging_share"
+        "strategic_emerging_share",
+        "nev_heavy_truck_share"
+      ],
+      "macro_ids": [
+        "nev_output",
+        "ind_va_growth",
+        "rd_intensity"
       ]
     },
     {
@@ -1098,7 +1128,13 @@
       },
       "indicator_ids": [
         "strategic_emerging_share",
-        "hitech_ind_share"
+        "hitech_ind_share",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "rd_intensity",
+        "ind_va_growth",
+        "fai_growth"
       ]
     },
     {
@@ -1328,7 +1364,13 @@
         "digital_core_gdp",
         "data_industry_scale",
         "ict_industry_rev",
-        "ict_infra_invest"
+        "ict_infra_invest",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "rd_intensity",
+        "software_rev",
+        "high_value_patent"
       ]
     },
     {
@@ -1491,7 +1533,13 @@
       "indicator_ids": [
         "hitech_mfg_share",
         "rd_intensity",
-        "life_expectancy"
+        "life_expectancy",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "rd_intensity",
+        "high_value_patent",
+        "aging_60_share"
       ]
     },
     {
@@ -1638,6 +1686,12 @@
       "indicator_ids": [
         "rd_growth",
         "rd_intensity",
+        "high_value_patent",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "rd_intensity",
+        "rd_growth",
         "high_value_patent"
       ]
     },
@@ -1871,7 +1925,13 @@
         "total_power_capacity",
         "renewable_power_capacity",
         "wind_solar_capacity",
-        "new_storage_capacity"
+        "new_storage_capacity",
+        "electrification_rate"
+      ],
+      "macro_ids": [
+        "energy_prod",
+        "clean_energy_share",
+        "ind_va_growth"
       ]
     },
     {
@@ -2035,7 +2095,13 @@
         "ind_energy_per_va_drop",
         "resource_productivity_gain",
         "circular_econ_output",
-        "water_per_gdp_drop"
+        "water_per_gdp_drop",
+        "water_soil_conservation_rate"
+      ],
+      "macro_ids": [
+        "pm25_avg",
+        "good_water_share",
+        "clean_energy_share"
       ]
     },
     {
@@ -2181,7 +2247,13 @@
       },
       "indicator_ids": [
         "urbanization_rate",
-        "land_per_gdp_drop"
+        "land_per_gdp_drop",
+        "urban_green_travel_share"
+      ],
+      "macro_ids": [
+        "urbanization_rate",
+        "re_invest_growth",
+        "fai_growth"
       ]
     },
     {
@@ -2346,7 +2418,16 @@
       },
       "indicator_ids": [
         "total_trade_volume",
-        "prod_service_growth"
+        "prod_service_growth",
+        "intermodal_container_teu",
+        "logistics_gdp_ratio",
+        "urban_green_travel_share",
+        "nev_heavy_truck_share"
+      ],
+      "macro_ids": [
+        "trade_total",
+        "fai_growth",
+        "tertiary_share"
       ]
     },
     {
@@ -2538,7 +2619,13 @@
       "indicator_ids": [
         "prod_service_growth",
         "high_value_patent",
-        "trade_national_share"
+        "trade_national_share",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "tertiary_share",
+        "fiscal_rev",
+        "tsf_inc"
       ]
     },
     {
@@ -2683,7 +2770,14 @@
         ]
       },
       "indicator_ids": [
-        "offshore_wind_capacity"
+        "offshore_wind_capacity",
+        "intermodal_container_teu",
+        "total_trade_volume"
+      ],
+      "macro_ids": [
+        "trade_total",
+        "ind_va_growth",
+        "good_water_share"
       ]
     },
     {
@@ -2838,7 +2932,13 @@
       },
       "indicator_ids": [
         "resident_consumption_rate",
-        "total_trade_volume"
+        "total_trade_volume",
+        "logistics_gdp_ratio"
+      ],
+      "macro_ids": [
+        "retail_sales",
+        "disp_income",
+        "tertiary_share"
       ]
     },
     {
@@ -3031,6 +3131,11 @@
         "inbound_tourism_rev",
         "nursing_bed_share",
         "sports_area_per_capita"
+      ],
+      "macro_ids": [
+        "retail_sales",
+        "aging_60_share",
+        "tertiary_share"
       ]
     },
     {
@@ -3217,7 +3322,15 @@
       "indicator_ids": [
         "grain_capacity",
         "forest_coverage",
-        "forest_stock"
+        "forest_stock",
+        "agri_proc_ratio",
+        "water_soil_conservation_rate",
+        "beautiful_village_county_rate"
+      ],
+      "macro_ids": [
+        "grain_output",
+        "disp_income",
+        "urbanization_rate"
       ]
     }
   ],
@@ -3632,7 +3745,8 @@
       "macro_region": "西北",
       "sources": [
         "宁夏2025年国民经济和社会发展统计公报（一般公共预算支出决算待核实，严禁估算填值）"
-      ]
+      ],
+      "note": "第三方信用评级报告口径约1773.06亿元，待宁夏财政厅决算公开正文核验"
     },
     {
       "region": "青海",

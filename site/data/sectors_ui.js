@@ -1,6 +1,6 @@
-/* 「五年规划通」十五五重点行业 v2.0 独立分析台引擎
+/* 「五年规划通」十五五重点行业 v2.1 独立分析台引擎
  * 支撑：6×3 = 18 对称 L1 主行业省内预算归一化、全国政策 LQ、2025 经济财政承载分档、
- *       三层国家侧重（L-N1/L-N2/L-N3）、三视角切换、双省对比、横切反查与双不计分兜底审计。
+ *       三层国家侧重（L-N1/L-N2/L-N3）、十五五量化目标与 2025 宏观底盘三维联动。
  */
 (function () {
   "use strict";
@@ -15,6 +15,7 @@
     lnFilter: "all",        // all | has_ln | L-N1 | L-N3 | L-N2
     query: "",
     expandedCells: new Set(),
+    pendingExpandRegion: "",
     provA: "广东",
     provB: "山东",
     xcMode: "tech",         // tech | project | badge
@@ -63,6 +64,133 @@
     return Number(v).toLocaleString("zh-CN", { maximumFractionDigits: 2 }) + (suffix || "");
   }
 
+  function getIndData() {
+    return window.THEGREATPLAN_INDICATORS || null;
+  }
+
+  function getMacroData() {
+    return window.THEGREATPLAN_MACRO || null;
+  }
+
+  function formatMVal(v, unit) {
+    if (v === null || v === undefined || v === "") return "—";
+    const n = Number(v);
+    if (Number.isNaN(n)) return String(v);
+    const numStr = Math.abs(n) >= 10000
+      ? n.toLocaleString("zh-CN", { maximumFractionDigits: 1 })
+      : (Number.isInteger(n) ? String(n) : n.toFixed(unit === "%" && Math.abs(n) < 10 ? 2 : 1).replace(/\.0$/, ""));
+    return numStr + (unit || "");
+  }
+
+  function formatYoyDiff(v24, v25, unit) {
+    if (v24 === null || v24 === undefined || v25 === null || v25 === undefined) return "";
+    const diff = +(Number(v25) - Number(v24)).toFixed(2);
+    const sign = diff > 0 ? "+" : "";
+    const u = unit === "%" ? "pct" : (unit || "");
+    return `较2024 ${sign}${diff}${u}`;
+  }
+
+  const CORE_IND_ORDER = [
+    "gdp_growth", "rd_growth", "rd_intensity", "digital_core_gdp",
+    "urbanization_rate", "energy_capacity", "renewable_power_capacity", "grain_capacity"
+  ];
+
+  function getSectorNatAnchors(sec) {
+    const ind = getIndData();
+    const mac = getMacroData();
+    const indAnchors = [];
+    if (ind && Array.isArray(ind.records)) {
+      const seenC = new Set();
+      (sec.indicator_ids || []).forEach(cid => {
+        if (!cid || seenC.has(cid)) return;
+        seenC.add(cid);
+        const rec = ind.records.find(r => r.canonical_id === cid && r.doc_level === "national_outline")
+          || ind.records.find(r => r.canonical_id === cid && r.doc_level === "national_special");
+        if (rec) {
+          indAnchors.push({
+            canonicalId: cid,
+            name: rec.metric_name || rec.raw_name,
+            target: rec.display_target,
+            levelLabel: rec.doc_level === "national_outline" ? "国家纲要" : "国家专项"
+          });
+        }
+      });
+    }
+    const macAnchors = [];
+    if (mac && Array.isArray(mac.indicators)) {
+      const seenM = new Set();
+      (sec.macro_ids || []).forEach(mid => {
+        if (!mid || seenM.has(mid)) return;
+        seenM.add(mid);
+        const m = mac.indicators.find(x => x.id === mid);
+        const v25 = m && m.values && m.values.CN && m.values.CN["2025"];
+        if (m && v25 !== null && v25 !== undefined) {
+          macAnchors.push({
+            id: m.id,
+            name: m.name,
+            valText: formatMVal(v25, m.unit)
+          });
+        }
+      });
+    }
+    return { indAnchors: indAnchors.slice(0, 6), macAnchors: macAnchors.slice(0, 6) };
+  }
+
+  function getProvIndItems(region, sec) {
+    const ind = getIndData();
+    if (!ind || !Array.isArray(ind.records)) return { items: [], docId: null };
+    const provRecs = ind.records.filter(r => r.region === region && r.doc_level === "provincial_outline");
+    const docId = provRecs[0] ? provRecs[0].doc_id : null;
+    const picked = [];
+    const seenRec = new Set();
+    const secIds = new Set((sec && sec.indicator_ids) || []);
+    if (secIds.size) {
+      provRecs.forEach(r => {
+        if (secIds.has(r.canonical_id) && !seenRec.has(r.id) && picked.length < 4) {
+          seenRec.add(r.id);
+          picked.push({ rec: r, isCoreFallback: false });
+        }
+      });
+    }
+    CORE_IND_ORDER.forEach(cid => {
+      if (picked.length >= 4) return;
+      const r = provRecs.find(x => x.canonical_id === cid && !seenRec.has(x.id));
+      if (r) {
+        seenRec.add(r.id);
+        picked.push({ rec: r, isCoreFallback: secIds.size > 0 });
+      }
+    });
+    return { items: picked, docId };
+  }
+
+  function getProvMacroSnapshot(region, sec) {
+    const mac = getMacroData();
+    if (!mac || !Array.isArray(mac.regions) || !Array.isArray(mac.indicators)) return null;
+    const regObj = mac.regions.find(r => r.name === region && r.id !== "CN");
+    if (!regObj) return null;
+    const regId = regObj.id;
+    const picked = [];
+    const seen = new Set();
+    const prioIds = []
+      .concat((sec && sec.macro_ids) || [])
+      .concat(["gdp_total", "gdp_growth", "rd_intensity", "fiscal_rev"]);
+    prioIds.forEach(mid => {
+      if (picked.length >= 4 || seen.has(mid)) return;
+      const m = mac.indicators.find(x => x.id === mid);
+      const vals = m && m.values && m.values[regId];
+      if (m && vals && vals["2025"] !== null && vals["2025"] !== undefined) {
+        seen.add(mid);
+        picked.push({
+          id: m.id,
+          name: m.name,
+          val25Text: formatMVal(vals["2025"], m.unit),
+          diffText: formatYoyDiff(vals["2024"], vals["2025"], m.unit)
+        });
+      }
+    });
+    return { regId, regName: regObj.name, items: picked };
+  }
+
   window.openSectorsPage = function (tab, opts) {
     if (tab && ["sector", "province", "crosscut", "audit"].includes(tab)) {
       secState.tab = tab;
@@ -70,6 +198,7 @@
     if (opts && opts.sectorId) secState.sectorId = opts.sectorId;
     if (opts && opts.provA) secState.provA = opts.provA;
     if (opts && opts.provB) secState.provB = opts.provB;
+    if (opts && opts.expandRegion) secState.pendingExpandRegion = opts.expandRegion;
     if (typeof window.state !== "undefined") window.state.pageMode = "sectors";
     if (typeof window.closeSearchSuggestions === "function") window.closeSearchSuggestions();
     if (typeof window.closeHomeSuggestions === "function") window.closeHomeSuggestions();
@@ -77,7 +206,9 @@
     if (typeof window.ensureLazyModule === "function") {
       Promise.all([
         window.ensureLazyModule("sectors"),
-        window.ensureLazyModule("sectors_ui")
+        window.ensureLazyModule("sectors_ui"),
+        window.ensureLazyModule("indicators").catch(() => {}),
+        window.ensureLazyModule("macro").catch(() => {})
       ]).then(() => renderSectorsView()).catch(() => renderSectorsView());
     } else {
       renderSectorsView();
@@ -173,6 +304,17 @@
       <button type="button" class="ind-reg-chip ${secState.l2Filter === l2.name ? "on" : ""}" onclick="setSecL2Filter('${esc(l2.name)}')">
         ${esc(l2.name)}
       </button>`).join("");
+    const natAnchors = getSectorNatAnchors(sec);
+    const anchorHtml = (natAnchors.indAnchors.length || natAnchors.macAnchors.length) ? `<div class="sec-anchor-strip">
+      ${natAnchors.indAnchors.length ? `<div class="sec-anchor-row">
+        <span class="sec-sub-lbl">十五五国家定量锚点：</span>
+        ${natAnchors.indAnchors.map(a => `<button type="button" class="sec-anchor-chip" onclick="openIndicatorsPage('matrix', { canonicalId: '${esc(a.canonicalId)}' })" title="点击定位标准指标对比矩阵"><span>${esc(a.name)}</span><b>${esc(a.target)}</b><small>${esc(a.levelLabel)} ↗</small></button>`).join("")}
+      </div>` : ""}
+      ${natAnchors.macAnchors.length ? `<div class="sec-anchor-row">
+        <span class="sec-sub-lbl">2025 全国宏观起点：</span>
+        ${natAnchors.macAnchors.map(m => `<button type="button" class="sec-anchor-chip macro" onclick="openMacroPage('trend', { region: 'CN', indicatorId: '${esc(m.id)}', period: '15th' })" title="点击查看全国宏观趋势"><span>${esc(m.name)}</span><b>${esc(m.valText)}</b><small>趋势 ↗</small></button>`).join("")}
+      </div>` : ""}
+    </div>` : "";
 
     const ps = (chain.priority_summary && chain.priority_summary.counts) || {};
     const bannerHtml = `<div class="sec-nat-banner">
@@ -217,6 +359,7 @@
         <button type="button" class="ind-reg-chip ${secState.l2Filter === "all" ? "on" : ""}" onclick="setSecL2Filter('all')">全部方向</button>
         ${l2Chips}
       </div>
+      ${anchorHtml}
     </div>`;
 
     // 3) 三视角排序 + 透明筛选栏
@@ -302,6 +445,11 @@
     });
 
     // 5) 透明四分项卡片列表
+    if (secState.pendingExpandRegion) {
+      const targetCell = cells.find(c => c.region === secState.pendingExpandRegion);
+      if (targetCell) secState.expandedCells.add(targetCell.id);
+      secState.pendingExpandRegion = "";
+    }
     const cardsHtml = cells.length ? `<div class="sec-card-grid">${cells.map(c => {
       const cap = maps.capByReg[c.region] || {};
       const pm = PRIORITY_META[c.priority_tier] || PRIORITY_META.P4;
@@ -311,6 +459,9 @@
       const expanded = secState.expandedCells.has(c.id);
       const sl = c.slots_5 || {};
       const cl = maps.clusterByReg[c.region];
+      const provInd = getProvIndItems(c.region, sec);
+      const macroSnap = getProvMacroSnapshot(c.region, sec);
+      const canExpand = c.article_seq > 0 || provInd.items.length > 0 || Boolean(macroSnap);
 
       return `<article class="sec-prov-card ${c.priority_tier === "P1" ? "is-p1" : ""}">
         <div class="sec-card-head">
@@ -362,8 +513,8 @@
             ${cl ? `<span class="sec-muted-chip" title="${esc(cl.note)}">集群：${esc(cl.cluster_label)}</span>` : ""}
           </div>
           <div class="sec-card-actions">
-            ${c.article_seq > 0 ? `<button type="button" class="mini-btn" onclick="toggleSecCellExpand('${esc(c.id)}')">${expanded ? "收起5槽位" : "展开5槽位"}</button>
-            <button type="button" class="mini-btn primary" onclick="jumpFromSector(${c.doc_id}, ${c.article_seq})">直达原文 →</button>` : ""}
+            ${canExpand ? `<button type="button" class="mini-btn" onclick="toggleSecCellExpand('${esc(c.id)}')">${expanded ? "收起详情" : "展开详情（5槽位+指标底盘）"}</button>` : ""}
+            ${c.article_seq > 0 ? `<button type="button" class="mini-btn primary" onclick="jumpFromSector(${c.doc_id}, ${c.article_seq})">直达原文 →</button>` : ""}
           </div>
         </div>
 
@@ -374,6 +525,35 @@
           ${(sl.carriers || []).length ? `<div><strong>重大载体与基地：</strong>${esc(sl.carriers.join("、"))}</div>` : ""}
           ${(sl.quantitative_anchors || []).length ? `<div><strong>量化指标锚点：</strong>${esc(sl.quantitative_anchors.join("；"))}</div>` : ""}
           ${(ne.l_n1_refs || []).length > 1 ? `<div><strong>更多 L-N1 国家直点依据：</strong>${ne.l_n1_refs.slice(1).map(r => `《${esc(r.title)}》第${r.article_seq}条“${esc(r.quote)}”`).join(" ｜ ")}</div>` : ""}
+          <div class="sec-3d-box">
+            <div class="sec-3d-col">
+              <div class="sec-3d-head">
+                <strong>本省十五五量化目标</strong>
+                ${(provInd.docId || c.doc_id) ? `<button type="button" class="ind-src-link" onclick="openIndicatorsPage('ledger', { docId: ${provInd.docId || c.doc_id} })">本省指标台账 ↗</button>` : ""}
+              </div>
+              ${provInd.items.length ? `<div class="sec-3d-list">${provInd.items.map(({ rec: ir, isCoreFallback }) => `
+                <div class="sec-3d-item">
+                  <span>${esc(ir.metric_name || ir.raw_name)}${isCoreFallback ? ' <small class="sec-3d-note">省域核心目标</small>' : ""}</span>
+                  <span class="sec-3d-val">${ir.base_2025 && ir.base_2025 !== "—" ? esc(ir.base_2025) + " → " : ""}<b>${esc(ir.display_target)}</b> <small class="cmp-pill cmp-${esc(ir.cmp_status)}">${esc(ir.cmp_label)}</small></span>
+                </div>`).join("")}</div>` : `<div class="sec-3d-note">该省此行业暂未提取专项量化指标，可点击右上进入指标台账。</div>`}
+            </div>
+            <div class="sec-3d-col">
+              <div class="sec-3d-head">
+                <strong>2025 起点宏观底盘</strong>
+                ${macroSnap && macroSnap.items.length ? `<button type="button" class="ind-src-link" onclick="openMacroPage('trend', { region: '${esc(macroSnap.regId)}', indicatorId: '${esc(macroSnap.items[0].id)}', period: '15th' })">查看宏观趋势 ↗</button>` : ""}
+              </div>
+              ${macroSnap && macroSnap.items.length ? `<div class="sec-3d-list">${macroSnap.items.map(mi => `
+                <div class="sec-3d-item">
+                  <span>${esc(mi.name)}</span>
+                  <span class="sec-3d-val"><b>${esc(mi.val25Text)}</b>${mi.diffText ? ` <small class="sec-3d-note">${esc(mi.diffText)}</small>` : ""}</span>
+                </div>`).join("")}</div>` : `<div class="sec-3d-list">
+                <div class="sec-3d-item"><span>2025 地区生产总值</span><span class="sec-3d-val"><b>${fmtNum(cap.gdp_2025_yi, " 亿元")}</b></span></div>
+                <div class="sec-3d-item"><span>2025 一般公共预算收入</span><span class="sec-3d-val"><b>${fmtNum(cap.fiscal_rev_2025_yi, " 亿元")}</b></span></div>
+                <div class="sec-3d-item"><span>2025 一般公共预算支出</span><span class="sec-3d-val"><b>${fmtNum(cap.fiscal_exp_2025_yi, " 亿元")}</b></span></div>
+                <div class="sec-3d-note">该省分项宏观年度序列待后续扩充</div>
+              </div>`}
+            </div>
+          </div>
         </div>` : ""}
       </article>`;
     }).join("")}</div>` : `<div class="sec-empty">当前筛选条件下暂无匹配省份，可放宽 L2 细分方向或国家侧重过滤条件。</div>`;
@@ -421,6 +601,8 @@
       const cap = maps.capByReg[reg] || {};
       const cl = maps.clusterByReg[reg];
       const p1s = cells.filter(c => c.priority_tier === "P1").sort((x, y) => y.budget_share - x.budget_share);
+      const provInd = getProvIndItems(reg, null);
+      const macroSnap = getProvMacroSnapshot(reg, null);
       return `<div class="sec-cap-card">
         <div class="sec-cap-card-head">
           <strong>${esc(reg)} · 2025 承载底座与“十五五”主航道</strong>
@@ -433,6 +615,16 @@
         </div>
         <div class="sec-cap-p1">P1 核心支柱（${p1s.length} 个）：${p1s.map(c => `<button type="button" class="sec-p-badge sec-p1" onclick="selectL1Sector('${esc(c.sector_id)}'); setSecTab('sector')">${esc(c.sector_code)} ${esc(c.sector_name)} ${fmtPct(c.budget_share)} (LQ ${c.policy_lq})</button>`).join(" ")}</div>
         ${cl ? `<div class="sec-cap-cluster">省域产业集群口径：<b>${esc(cl.cluster_label)}</b> — ${esc(cl.note)}</div>` : ""}
+        <div class="sec-cap-3d">
+          <div class="sec-cap-3d-tags">
+            ${provInd.items.map(({ rec: ir }) => `<span class="sec-muted-chip">${esc(ir.metric_name || ir.raw_name)}：<b>${esc(ir.display_target)}</b></span>`).join("")}
+            <span class="sec-muted-chip">${macroSnap ? "✓ 已接入 2025 分项宏观底盘" : "基础承载口径（分项待扩充）"}</span>
+          </div>
+          <div class="sec-cap-3d-actions">
+            <button type="button" class="mini-btn" onclick="openIndicatorsPage('ledger', { region: '${esc(reg)}' })">本省指标台账 ↗</button>
+            ${macroSnap ? `<button type="button" class="mini-btn primary" onclick="openMacroPage('trend', { region: '${esc(macroSnap.regId)}', period: '15th' })">本省宏观底盘 ↗</button>` : ""}
+          </div>
+        </div>
       </div>`;
     }
 
@@ -615,7 +807,7 @@
     if (!shell) return;
     const sd = getSecData();
     if (!sd) {
-      shell.innerHTML = `<div class="sec-empty">正在载入「十五五重点行业 v2.0」全量结构化数据库...</div>`;
+      shell.innerHTML = `<div class="sec-empty">正在载入「十五五重点行业 v2.1」全量结构化数据库...</div>`;
       return;
     }
     const maps = buildMaps(sd);
@@ -625,11 +817,12 @@
 
     const headHtml = `<div class="ind-head">
       <div>
-        <h2><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 十五五重点行业全景分析区（v2.0）</h2>
-        <p class="ind-head-sub">6 大板块 × 18 对称 L1 主行业省内预算归一化 · 国家三层侧重（L-N1/N2/N3）· 2025 官方 GDP/财政独立承载力 · 100% 原文可溯源</p>
+        <h2><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 十五五重点行业全景分析区（v2.1）</h2>
+        <p class="ind-head-sub">6 大板块 × 18 对称 L1 主行业省内预算归一化 · 国家三层侧重（L-N1/N2/N3）· 十五五量化目标与 2025 宏观底盘三维联动 · 100% 原文可溯源</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="toggle-btn" onclick="openIndicatorsPage('matrix')"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 量化指标</button>
+        <button type="button" class="toggle-btn" onclick="openMacroPage('trend', { region: 'CN', period: '15th' })"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg> 宏观底盘</button>
         <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 返回工作台</button>
       </div>
     </div>

@@ -25,7 +25,7 @@
     "audit_summary"
   ],
   "properties": {
-    "version": { "type": "string", "const": "2.0.0" },
+    "version": { "type": "string", "enum": ["2.0.0", "2.1.0"] },
     "cycle": { "type": "string", "const": "15th" },
     "cycle_label": { "type": "string", "const": "十五五" },
     "period": { "type": "string", "minLength": 1 },
@@ -121,7 +121,8 @@
             "type": "object",
             "additionalProperties": { "type": "array", "items": { "type": "string", "minLength": 1 } }
           },
-          "indicator_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          "indicator_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "macro_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } }
         }
       }
     },

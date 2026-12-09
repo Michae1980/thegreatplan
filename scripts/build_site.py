@@ -1089,6 +1089,7 @@ def main() -> None:
                 "national_outline_refs": s.get("national_outline_refs", []),
                 "l2_directions": [{"id": d["id"], "name": d["name"]} for d in s.get("l2_directions", [])],
                 "indicator_ids": s.get("indicator_ids", []),
+                "macro_ids": s.get("macro_ids", []),
             }
             for s in sec_raw.get("taxonomy", [])
         ]

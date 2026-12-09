@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "cycle": "15th",
   "cycle_label": "十五五",
   "period": "2026—2030",
@@ -259,7 +259,13 @@
       },
       "indicator_ids": [
         "ind_energy_per_va_drop",
-        "mfg_gdp_share"
+        "mfg_gdp_share",
+        "co2_per_gdp_drop"
+      ],
+      "macro_ids": [
+        "ind_va_growth",
+        "ppi_yoy",
+        "gdp_total"
       ]
     },
     {
@@ -436,7 +442,13 @@
       "indicator_ids": [
         "hitech_mfg_share",
         "rd_growth",
-        "mfg_gdp_share"
+        "mfg_gdp_share",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "ind_va_growth",
+        "rd_intensity",
+        "fai_growth"
       ]
     },
     {
@@ -581,7 +593,13 @@
       },
       "indicator_ids": [
         "mfg_gdp_share",
-        "resident_consumption_rate"
+        "resident_consumption_rate",
+        "agri_proc_ratio"
+      ],
+      "macro_ids": [
+        "retail_sales",
+        "disp_income",
+        "cpi_yoy"
       ]
     },
     {
@@ -756,7 +774,13 @@
       "indicator_ids": [
         "digital_core_gdp",
         "hitech_mfg_share",
-        "rd_intensity"
+        "rd_intensity",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "rd_intensity",
+        "software_rev",
+        "ind_va_growth"
       ]
     },
     {
@@ -921,7 +945,13 @@
       "indicator_ids": [
         "nev_fleet_share",
         "charging_piles",
-        "strategic_emerging_share"
+        "strategic_emerging_share",
+        "nev_heavy_truck_share"
+      ],
+      "macro_ids": [
+        "nev_output",
+        "ind_va_growth",
+        "rd_intensity"
       ]
     },
     {
@@ -1098,7 +1128,13 @@
       },
       "indicator_ids": [
         "strategic_emerging_share",
-        "hitech_ind_share"
+        "hitech_ind_share",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "rd_intensity",
+        "ind_va_growth",
+        "fai_growth"
       ]
     },
     {
@@ -1328,7 +1364,13 @@
         "digital_core_gdp",
         "data_industry_scale",
         "ict_industry_rev",
-        "ict_infra_invest"
+        "ict_infra_invest",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "rd_intensity",
+        "software_rev",
+        "high_value_patent"
       ]
     },
     {
@@ -1491,7 +1533,13 @@
       "indicator_ids": [
         "hitech_mfg_share",
         "rd_intensity",
-        "life_expectancy"
+        "life_expectancy",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "rd_intensity",
+        "high_value_patent",
+        "aging_60_share"
       ]
     },
     {
@@ -1638,6 +1686,12 @@
       "indicator_ids": [
         "rd_growth",
         "rd_intensity",
+        "high_value_patent",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "rd_intensity",
+        "rd_growth",
         "high_value_patent"
       ]
     },
@@ -1871,7 +1925,13 @@
         "total_power_capacity",
         "renewable_power_capacity",
         "wind_solar_capacity",
-        "new_storage_capacity"
+        "new_storage_capacity",
+        "electrification_rate"
+      ],
+      "macro_ids": [
+        "energy_prod",
+        "clean_energy_share",
+        "ind_va_growth"
       ]
     },
     {
@@ -2035,7 +2095,13 @@
         "ind_energy_per_va_drop",
         "resource_productivity_gain",
         "circular_econ_output",
-        "water_per_gdp_drop"
+        "water_per_gdp_drop",
+        "water_soil_conservation_rate"
+      ],
+      "macro_ids": [
+        "pm25_avg",
+        "good_water_share",
+        "clean_energy_share"
       ]
     },
     {
@@ -2181,7 +2247,13 @@
       },
       "indicator_ids": [
         "urbanization_rate",
-        "land_per_gdp_drop"
+        "land_per_gdp_drop",
+        "urban_green_travel_share"
+      ],
+      "macro_ids": [
+        "urbanization_rate",
+        "re_invest_growth",
+        "fai_growth"
       ]
     },
     {
@@ -2346,7 +2418,16 @@
       },
       "indicator_ids": [
         "total_trade_volume",
-        "prod_service_growth"
+        "prod_service_growth",
+        "intermodal_container_teu",
+        "logistics_gdp_ratio",
+        "urban_green_travel_share",
+        "nev_heavy_truck_share"
+      ],
+      "macro_ids": [
+        "trade_total",
+        "fai_growth",
+        "tertiary_share"
       ]
     },
     {
@@ -2538,7 +2619,13 @@
       "indicator_ids": [
         "prod_service_growth",
         "high_value_patent",
-        "trade_national_share"
+        "trade_national_share",
+        "tech_contract_volume"
+      ],
+      "macro_ids": [
+        "tertiary_share",
+        "fiscal_rev",
+        "tsf_inc"
       ]
     },
     {
@@ -2683,7 +2770,14 @@
         ]
       },
       "indicator_ids": [
-        "offshore_wind_capacity"
+        "offshore_wind_capacity",
+        "intermodal_container_teu",
+        "total_trade_volume"
+      ],
+      "macro_ids": [
+        "trade_total",
+        "ind_va_growth",
+        "good_water_share"
       ]
     },
     {
@@ -2838,7 +2932,13 @@
       },
       "indicator_ids": [
         "resident_consumption_rate",
-        "total_trade_volume"
+        "total_trade_volume",
+        "logistics_gdp_ratio"
+      ],
+      "macro_ids": [
+        "retail_sales",
+        "disp_income",
+        "tertiary_share"
       ]
     },
     {
@@ -3031,6 +3131,11 @@
         "inbound_tourism_rev",
         "nursing_bed_share",
         "sports_area_per_capita"
+      ],
+      "macro_ids": [
+        "retail_sales",
+        "aging_60_share",
+        "tertiary_share"
       ]
     },
     {
@@ -3217,7 +3322,15 @@
       "indicator_ids": [
         "grain_capacity",
         "forest_coverage",
-        "forest_stock"
+        "forest_stock",
+        "agri_proc_ratio",
+        "water_soil_conservation_rate",
+        "beautiful_village_county_rate"
+      ],
+      "macro_ids": [
+        "grain_output",
+        "disp_income",
+        "urbanization_rate"
       ]
     }
   ],
@@ -3632,7 +3745,8 @@
       "macro_region": "西北",
       "sources": [
         "宁夏2025年国民经济和社会发展统计公报（一般公共预算支出决算待核实，严禁估算填值）"
-      ]
+      ],
+      "note": "第三方信用评级报告口径约1773.06亿元，待宁夏财政厅决算公开正文核验"
     },
     {
       "region": "青海",
@@ -6675,11 +6789,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议+指标×1",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 1,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 6,
@@ -7996,11 +8110,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 6,
@@ -9352,11 +9466,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 16,
@@ -9579,7 +9693,7 @@
             "level": "national_special",
             "article_seq": 3,
             "article_no": "三、推进交通基础设施绿色化转型",
-            "matched_place": "宁波",
+            "matched_place": "舟山",
             "quote": "提升大连、青岛、宁波舟山、深圳、洋浦等沿海港口和重庆、宜昌、武汉、南京等沿江城市绿色燃料加注服务功能，构建沿江沿海绿色燃料加注网络。",
             "quote_verified": true
           }
@@ -9657,7 +9771,7 @@
             "level": "national_special",
             "article_seq": 2,
             "article_no": "二、推进枢纽集群开放协同",
-            "matched_place": "宁波",
+            "matched_place": "舟山",
             "quote": "强化宁波舟山国际枢纽海港全球航线布局与中转能力，加快金华（义乌）“第六港区”建设。",
             "quote_verified": true
           }
@@ -9964,7 +10078,7 @@
             "level": "national_special",
             "article_seq": 3,
             "article_no": "三、推进交通基础设施绿色化转型",
-            "matched_place": "宁波",
+            "matched_place": "舟山",
             "quote": "提升大连、青岛、宁波舟山、深圳、洋浦等沿海港口和重庆、宜昌、武汉、南京等沿江城市绿色燃料加注服务功能，构建沿江沿海绿色燃料加注网络。",
             "quote_verified": true
           }
@@ -10162,7 +10276,7 @@
             "level": "national_outline",
             "article_seq": 7,
             "article_no": "第七章",
-            "matched_place": "温州",
+            "matched_place": "杭州",
             "quote": "国家综合立体交通网建设“八纵八横”高速铁路主通道贯通高标准沿江通道，建成京昆、兰（西）广、厦渝通道及京沪辅助通道，建成呼南通道宜昌至常德高铁，建设沿海通道温州至福州高铁、京港（台）通道阜阳至黄冈高铁、包（银）海通道包头经鄂尔多斯至榆林高铁和湛江至海口跨海轮渡及相关线路、青银通道太原至绥德高铁、沪昆通道上海至杭州高铁。",
             "quote_verified": true
           },
@@ -10172,7 +10286,7 @@
             "level": "national_special",
             "article_seq": 2,
             "article_no": "二、推进枢纽集群开放协同",
-            "matched_place": "宁波",
+            "matched_place": "舟山",
             "quote": "强化宁波舟山国际枢纽海港全球航线布局与中转能力，加快金华（义乌）“第六港区”建设。",
             "quote_verified": true
           },
@@ -10182,7 +10296,7 @@
             "level": "national_special",
             "article_seq": 3,
             "article_no": "三、推进交通基础设施绿色化转型",
-            "matched_place": "宁波",
+            "matched_place": "舟山",
             "quote": "提升大连、青岛、宁波舟山、深圳、洋浦等沿海港口和重庆、宜昌、武汉、南京等沿江城市绿色燃料加注服务功能，构建沿江沿海绿色燃料加注网络。",
             "quote_verified": true
           }
@@ -12044,11 +12158,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要",
+        "badge": "纲要+指标×1",
         "outline": true,
         "advice": false,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 25,
@@ -16148,7 +16262,7 @@
             "level": "national_special",
             "article_seq": 3,
             "article_no": "三、推进交通基础设施绿色化转型",
-            "matched_place": "武汉",
+            "matched_place": "宜昌",
             "quote": "提升大连、青岛、宁波舟山、深圳、洋浦等沿海港口和重庆、宜昌、武汉、南京等沿江城市绿色燃料加注服务功能，构建沿江沿海绿色燃料加注网络。",
             "quote_verified": true
           },
@@ -16566,7 +16680,7 @@
             "level": "national_special",
             "article_seq": 3,
             "article_no": "三、推进交通基础设施绿色化转型",
-            "matched_place": "武汉",
+            "matched_place": "宜昌",
             "quote": "提升大连、青岛、宁波舟山、深圳、洋浦等沿海港口和重庆、宜昌、武汉、南京等沿江城市绿色燃料加注服务功能，构建沿江沿海绿色燃料加注网络。",
             "quote_verified": true
           },
@@ -16818,7 +16932,7 @@
             "level": "national_special",
             "article_seq": 3,
             "article_no": "三、推进交通基础设施绿色化转型",
-            "matched_place": "武汉",
+            "matched_place": "宜昌",
             "quote": "提升大连、青岛、宁波舟山、深圳、洋浦等沿海港口和重庆、宜昌、武汉、南京等沿江城市绿色燃料加注服务功能，构建沿江沿海绿色燃料加注网络。",
             "quote_verified": true
           }
@@ -18449,11 +18563,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 8,
@@ -19671,11 +19785,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -20640,11 +20754,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要",
+        "badge": "纲要+指标×1",
         "outline": true,
         "advice": false,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 0,
@@ -23488,11 +23602,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -23604,11 +23718,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -23665,11 +23779,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -23860,11 +23974,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 46,
@@ -23920,11 +24034,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -23991,11 +24105,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×3",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 3,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 17,
@@ -24545,11 +24659,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 7,
@@ -25856,11 +25970,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -25933,11 +26047,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×3",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 3,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -25999,11 +26113,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -26057,11 +26171,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -26130,11 +26244,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -26206,11 +26320,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -26271,11 +26385,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -26349,11 +26463,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 16,
@@ -26416,11 +26530,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×3",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 3,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -26505,11 +26619,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 14,
@@ -26583,11 +26697,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 18,
@@ -26647,11 +26761,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 13,
@@ -26812,11 +26926,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 3,
@@ -27034,11 +27148,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 16,
@@ -27103,11 +27217,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×4",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 4,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 12,
@@ -27231,11 +27345,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 3,
@@ -27283,11 +27397,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -27341,11 +27455,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要",
+        "badge": "纲要+指标×1",
         "outline": true,
         "advice": false,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 18,
@@ -27460,11 +27574,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 3,
@@ -27516,11 +27630,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 18,
@@ -27582,11 +27696,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 45,
@@ -27638,11 +27752,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 3,
@@ -27740,11 +27854,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 39,
@@ -28020,11 +28134,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 15,
@@ -28291,11 +28405,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 34,
@@ -28355,11 +28469,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 6,
@@ -28416,11 +28530,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 6,
@@ -28473,11 +28587,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 6,
@@ -28532,11 +28646,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -28749,11 +28863,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -28819,11 +28933,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 48,
@@ -28978,11 +29092,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 33,
@@ -29117,11 +29231,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 52,
@@ -29210,11 +29324,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 10,
@@ -29415,11 +29529,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 13,
@@ -29554,11 +29668,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×3",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 3,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 14,
@@ -29688,11 +29802,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 16,
@@ -30089,11 +30203,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 26,
@@ -30197,11 +30311,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 16,
@@ -30474,11 +30588,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 28,
@@ -30745,11 +30859,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 18,
@@ -31369,7 +31483,7 @@
             "level": "national_special",
             "article_seq": 3,
             "article_no": "三、构建坚强韧性的能源安全保障体系",
-            "matched_place": "大同",
+            "matched_place": "山西",
             "quote": "重点在山西大同、河保偏、离柳、霍东、西山、乡宁，蒙西新街台格庙、塔然高勒、纳林希里、准格尔中部、纳林河，蒙东霍林河、宝日希勒、伊敏，陕北榆神、榆横、神府、府谷等矿区，以及新疆准东、吐哈、伊犁等地区，高标准建设一批大型现代化煤矿，推动整装矿区资源一体化开发。",
             "quote_verified": true
           },
@@ -31396,11 +31510,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -31472,11 +31586,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 15,
@@ -31933,11 +32047,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 10,
@@ -33969,11 +34083,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要",
+        "badge": "纲要+指标×1",
         "outline": true,
         "advice": false,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 56,
@@ -34057,11 +34171,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要",
+        "badge": "纲要+指标×1",
         "outline": true,
         "advice": false,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 24,
@@ -34255,11 +34369,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要",
+        "badge": "纲要+指标×1",
         "outline": true,
         "advice": false,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 12,
@@ -34546,11 +34660,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 4,
@@ -34667,11 +34781,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×3",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 3,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 4,
@@ -34733,11 +34847,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 4,
@@ -34815,11 +34929,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 4,
@@ -34888,11 +35002,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 4,
@@ -34962,11 +35076,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×3",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 3,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 4,
@@ -35034,11 +35148,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 4,
@@ -35108,11 +35222,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 11,
@@ -35253,11 +35367,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 11,
@@ -35340,11 +35454,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 11,
@@ -35425,11 +35539,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 4,
@@ -35713,11 +35827,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 12,
@@ -37112,11 +37226,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -37184,11 +37298,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -37245,11 +37359,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -37300,11 +37414,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -37492,11 +37606,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -37626,11 +37740,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 2,
@@ -37727,11 +37841,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 6,
@@ -38301,11 +38415,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -38433,11 +38547,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 10,
@@ -38496,11 +38610,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 4,
@@ -38789,11 +38903,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 44,
@@ -38850,11 +38964,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 5,
@@ -38961,11 +39075,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 11,
@@ -39093,11 +39207,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 36,
@@ -39208,11 +39322,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 6,
@@ -39415,11 +39529,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 40,
@@ -39487,11 +39601,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 26,
@@ -39615,11 +39729,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 22,
@@ -39727,11 +39841,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 9,
@@ -39931,11 +40045,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 32,
@@ -39998,11 +40112,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 9,
@@ -40065,11 +40179,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 9,
@@ -40154,11 +40268,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 29,
@@ -40283,11 +40397,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 28,
@@ -40378,11 +40492,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 29,
@@ -40452,11 +40566,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 9,
@@ -40530,11 +40644,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 22,
@@ -40595,11 +40709,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 9,
@@ -40685,11 +40799,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 38,
@@ -40749,11 +40863,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 9,
@@ -42069,11 +42183,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 15,
@@ -42175,11 +42289,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要",
+        "badge": "纲要+指标×1",
         "outline": true,
         "advice": false,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 16,
@@ -42285,11 +42399,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 16,
@@ -42340,11 +42454,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 14,
@@ -42409,11 +42523,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 16,
@@ -42459,11 +42573,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×2",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 2,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 16,
@@ -42558,11 +42672,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 11,
@@ -42686,11 +42800,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 6,
@@ -42796,11 +42910,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 17,
@@ -43497,11 +43611,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 17,
@@ -43553,11 +43667,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 13,
@@ -43652,11 +43766,11 @@
         ]
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 11,
@@ -43802,11 +43916,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 12,
@@ -43943,11 +44057,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 14,
@@ -44138,11 +44252,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 11,
@@ -44202,11 +44316,11 @@
         "l_n3_designations": []
       },
       "evidence_richness": {
-        "badge": "纲要+建议",
+        "badge": "纲要+建议+指标×1",
         "outline": true,
         "advice": true,
         "prov_special_ids": [],
-        "indicator_count": 0,
+        "indicator_count": 1,
         "note": "省级专项仅作证据丰度角标，已彻底脱离评分权重"
       },
       "article_seq": 11,
@@ -112065,7 +112179,13 @@
       },
       "linked_indicator_ids": [
         "ind_energy_per_va_drop",
-        "mfg_gdp_share"
+        "mfg_gdp_share",
+        "co2_per_gdp_drop"
+      ],
+      "linked_macro_ids": [
+        "ind_va_growth",
+        "ppi_yoy",
+        "gdp_total"
       ]
     },
     {
@@ -112130,7 +112250,13 @@
       "linked_indicator_ids": [
         "hitech_mfg_share",
         "rd_growth",
-        "mfg_gdp_share"
+        "mfg_gdp_share",
+        "tech_contract_volume"
+      ],
+      "linked_macro_ids": [
+        "ind_va_growth",
+        "rd_intensity",
+        "fai_growth"
       ]
     },
     {
@@ -112171,7 +112297,13 @@
       },
       "linked_indicator_ids": [
         "mfg_gdp_share",
-        "resident_consumption_rate"
+        "resident_consumption_rate",
+        "agri_proc_ratio"
+      ],
+      "linked_macro_ids": [
+        "retail_sales",
+        "disp_income",
+        "cpi_yoy"
       ]
     },
     {
@@ -112235,7 +112367,13 @@
       "linked_indicator_ids": [
         "digital_core_gdp",
         "hitech_mfg_share",
-        "rd_intensity"
+        "rd_intensity",
+        "tech_contract_volume"
+      ],
+      "linked_macro_ids": [
+        "rd_intensity",
+        "software_rev",
+        "ind_va_growth"
       ]
     },
     {
@@ -112320,7 +112458,13 @@
       "linked_indicator_ids": [
         "nev_fleet_share",
         "charging_piles",
-        "strategic_emerging_share"
+        "strategic_emerging_share",
+        "nev_heavy_truck_share"
+      ],
+      "linked_macro_ids": [
+        "nev_output",
+        "ind_va_growth",
+        "rd_intensity"
       ]
     },
     {
@@ -112404,7 +112548,13 @@
       },
       "linked_indicator_ids": [
         "strategic_emerging_share",
-        "hitech_ind_share"
+        "hitech_ind_share",
+        "tech_contract_volume"
+      ],
+      "linked_macro_ids": [
+        "rd_intensity",
+        "ind_va_growth",
+        "fai_growth"
       ]
     },
     {
@@ -112519,7 +112669,13 @@
         "digital_core_gdp",
         "data_industry_scale",
         "ict_industry_rev",
-        "ict_infra_invest"
+        "ict_infra_invest",
+        "tech_contract_volume"
+      ],
+      "linked_macro_ids": [
+        "rd_intensity",
+        "software_rev",
+        "high_value_patent"
       ]
     },
     {
@@ -112586,7 +112742,13 @@
       "linked_indicator_ids": [
         "hitech_mfg_share",
         "rd_intensity",
-        "life_expectancy"
+        "life_expectancy",
+        "tech_contract_volume"
+      ],
+      "linked_macro_ids": [
+        "rd_intensity",
+        "high_value_patent",
+        "aging_60_share"
       ]
     },
     {
@@ -112631,6 +112793,12 @@
       "linked_indicator_ids": [
         "rd_growth",
         "rd_intensity",
+        "high_value_patent",
+        "tech_contract_volume"
+      ],
+      "linked_macro_ids": [
+        "rd_intensity",
+        "rd_growth",
         "high_value_patent"
       ]
     },
@@ -112782,7 +112950,13 @@
         "total_power_capacity",
         "renewable_power_capacity",
         "wind_solar_capacity",
-        "new_storage_capacity"
+        "new_storage_capacity",
+        "electrification_rate"
+      ],
+      "linked_macro_ids": [
+        "energy_prod",
+        "clean_energy_share",
+        "ind_va_growth"
       ]
     },
     {
@@ -112879,7 +113053,13 @@
         "ind_energy_per_va_drop",
         "resource_productivity_gain",
         "circular_econ_output",
-        "water_per_gdp_drop"
+        "water_per_gdp_drop",
+        "water_soil_conservation_rate"
+      ],
+      "linked_macro_ids": [
+        "pm25_avg",
+        "good_water_share",
+        "clean_energy_share"
       ]
     },
     {
@@ -112928,7 +113108,13 @@
       },
       "linked_indicator_ids": [
         "urbanization_rate",
-        "land_per_gdp_drop"
+        "land_per_gdp_drop",
+        "urban_green_travel_share"
+      ],
+      "linked_macro_ids": [
+        "urbanization_rate",
+        "re_invest_growth",
+        "fai_growth"
       ]
     },
     {
@@ -113026,7 +113212,16 @@
       },
       "linked_indicator_ids": [
         "total_trade_volume",
-        "prod_service_growth"
+        "prod_service_growth",
+        "intermodal_container_teu",
+        "logistics_gdp_ratio",
+        "urban_green_travel_share",
+        "nev_heavy_truck_share"
+      ],
+      "linked_macro_ids": [
+        "trade_total",
+        "fai_growth",
+        "tertiary_share"
       ]
     },
     {
@@ -113089,7 +113284,13 @@
       "linked_indicator_ids": [
         "prod_service_growth",
         "high_value_patent",
-        "trade_national_share"
+        "trade_national_share",
+        "tech_contract_volume"
+      ],
+      "linked_macro_ids": [
+        "tertiary_share",
+        "fiscal_rev",
+        "tsf_inc"
       ]
     },
     {
@@ -113163,7 +113364,14 @@
         ]
       },
       "linked_indicator_ids": [
-        "offshore_wind_capacity"
+        "offshore_wind_capacity",
+        "intermodal_container_teu",
+        "total_trade_volume"
+      ],
+      "linked_macro_ids": [
+        "trade_total",
+        "ind_va_growth",
+        "good_water_share"
       ]
     },
     {
@@ -113211,7 +113419,13 @@
       },
       "linked_indicator_ids": [
         "resident_consumption_rate",
-        "total_trade_volume"
+        "total_trade_volume",
+        "logistics_gdp_ratio"
+      ],
+      "linked_macro_ids": [
+        "retail_sales",
+        "disp_income",
+        "tertiary_share"
       ]
     },
     {
@@ -113328,6 +113542,11 @@
         "inbound_tourism_rev",
         "nursing_bed_share",
         "sports_area_per_capita"
+      ],
+      "linked_macro_ids": [
+        "retail_sales",
+        "aging_60_share",
+        "tertiary_share"
       ]
     },
     {
@@ -113391,7 +113610,15 @@
       "linked_indicator_ids": [
         "grain_capacity",
         "forest_coverage",
-        "forest_stock"
+        "forest_stock",
+        "agri_proc_ratio",
+        "water_soil_conservation_rate",
+        "beautiful_village_county_rate"
+      ],
+      "linked_macro_ids": [
+        "grain_output",
+        "disp_income",
+        "urbanization_rate"
       ]
     }
   ],

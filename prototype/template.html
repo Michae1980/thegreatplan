@@ -616,12 +616,20 @@
       state.pageMode = "sectors";
       closeSearchSuggestions(); closeHomeSuggestions();
       applyPageMode();
-      Promise.all([ensureLazyModule("sectors"), ensureLazyModule("sectors_ui")]).then(() => {
-        if (typeof window.openSectorsPage === "function") {
-          if (tab && window.secState) window.secState.tab = tab;
-          if (opts && opts.sectorId && window.secState) window.secState.sectorId = opts.sectorId;
-          if (typeof window.renderSectorsView === "function") window.renderSectorsView();
+      Promise.all([
+        ensureLazyModule("sectors"),
+        ensureLazyModule("sectors_ui"),
+        ensureLazyModule("indicators").catch(() => {}),
+        ensureLazyModule("macro").catch(() => {})
+      ]).then(() => {
+        if (typeof window.secState !== "undefined") {
+          if (tab && ["sector", "province", "crosscut", "audit"].includes(tab)) window.secState.tab = tab;
+          if (opts && opts.sectorId) window.secState.sectorId = opts.sectorId;
+          if (opts && opts.provA) window.secState.provA = opts.provA;
+          if (opts && opts.provB) window.secState.provB = opts.provB;
+          if (opts && opts.expandRegion) window.secState.pendingExpandRegion = opts.expandRegion;
         }
+        if (typeof window.renderSectorsView === "function") window.renderSectorsView();
       }).catch(() => {});
     };
     window.toggleSectorsPage = function () {
@@ -2979,7 +2987,7 @@
 
     const indState = {
       tab: "matrix", docFilter: "all", levelFilter: "all", cmpFilter: "all", catFilter: "all", natureFilter: "all",
-      diffOnly: false, showLocalOnly: false, compact: true, query: "",
+      diffOnly: false, showLocalOnly: false, compact: true, query: "", focusCanonId: "",
       selectedDocIds: null, preset: "complete",
       decompScope: "all", expandedDecompIds: new Set(["nat_06", "nat_04", "nat_20", "nat_15"]),
       ledgerSort: "default", ledgerLimit: 50,
@@ -2989,24 +2997,79 @@
     const IND_REGION_PRESETS = [
       { id: "complete", label: "完整指标表", match: (d, covMap) => d.framework === "provincial_outline" && covMap[d.id] === "complete" },
       { id: "yrd", label: "长三角（苏浙皖）", match: d => ["江苏", "浙江", "安徽"].includes(d.region) && d.framework === "provincial_outline" },
-      { id: "jjj", label: "京津冀鲁", match: d => ["北京", "河北", "山东"].includes(d.region) && d.framework === "provincial_outline" },
-      { id: "midwest", label: "中西部（湘渝陕）", match: d => ["湖南", "重庆", "陕西"].includes(d.region) && d.framework === "provincial_outline" },
+      { id: "jjj", label: "京津冀鲁", match: d => ["北京", "天津", "河北", "山东"].includes(d.region) && d.framework === "provincial_outline" },
+      { id: "midwest", label: "中西部重点省（湘渝陕川鄂豫皖）", match: d => ["湖南", "重庆", "陕西", "四川", "湖北", "河南", "安徽"].includes(d.region) && d.framework === "provincial_outline" },
+      { id: "west_energy", label: "能源与边疆重点省（蒙晋甘青宁新藏桂云）", match: d => ["内蒙古", "山西", "甘肃", "青海", "宁夏", "新疆", "西藏", "广西", "云南"].includes(d.region) && d.framework === "provincial_outline" },
       { id: "all", label: "全部已入库省市", match: d => d.framework === "provincial_outline" || d.framework === "provincial_special" }
     ];
 
-    function openIndicatorsPage(tab) {
+    function applyIndOpts(opts) {
+      if (!opts) return;
+      const recs = (IND_DATA && IND_DATA.records) || [];
+      const canons = (IND_DATA && IND_DATA.canonical_metrics) || [];
+      if (opts.docId) {
+        indState.docFilter = String(opts.docId);
+        indState.levelFilter = "all";
+        indState.catFilter = "all";
+        indState.cmpFilter = "all";
+        indState.natureFilter = "all";
+        indState.query = "";
+        indState.ledgerLimit = 100;
+      } else if (opts.region) {
+        const hit = recs.find(r => r.region === opts.region && r.doc_level === "provincial_outline") || recs.find(r => r.region === opts.region);
+        if (hit) {
+          indState.docFilter = String(hit.doc_id);
+          indState.levelFilter = "all";
+          indState.catFilter = "all";
+          indState.cmpFilter = "all";
+          indState.natureFilter = "all";
+          indState.query = "";
+          indState.ledgerLimit = 100;
+        }
+      }
+      if (opts.canonicalId) {
+        indState.focusCanonId = opts.canonicalId;
+        indState.catFilter = "all";
+        indState.natureFilter = "all";
+        indState.diffOnly = false;
+        const cObj = canons.find(c => c.id === opts.canonicalId);
+        if (cObj && !cObj.is_national) indState.showLocalOnly = true;
+      }
+      if (opts.query !== undefined) indState.query = String(opts.query);
+    }
+    function scrollFocusedIndicatorRow() {
+      if (indState.tab === "matrix" && indState.focusCanonId) {
+        setTimeout(() => {
+          const tr = document.querySelector('#indBody tr[data-canon="' + indState.focusCanonId + '"]');
+          if (tr) tr.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 60);
+      }
+    }
+    function openIndicatorsPage(tab, opts) {
       if (tab) indState.tab = tab;
+      if (!opts || !opts.canonicalId) indState.focusCanonId = "";
       state.pageMode = "indicators";
       closeSearchSuggestions(); closeHomeSuggestions();
       applyPageMode();
       if (!window.THEGREATPLAN_INDICATORS) {
         const body = document.getElementById("indBody");
         if (body) body.innerHTML = '<div class="empty-box" style="padding:48px 16px;">正在载入量化指标库…</div>';
-        ensureLazyModule("indicators").then(() => { if (state.pageMode === "indicators") renderIndicatorsView(); }).catch(() => {});
+        ensureLazyModule("indicators").then(() => {
+          if (state.pageMode === "indicators") {
+            applyIndOpts(opts);
+            renderIndicatorsView();
+            scrollFocusedIndicatorRow();
+            syncStateToURL();
+          }
+        }).catch(() => {});
         return;
       }
+      applyIndOpts(opts);
       renderIndicatorsView();
+      scrollFocusedIndicatorRow();
+      syncStateToURL();
     }
+    window.openIndicatorsPage = openIndicatorsPage;
     function toggleIndicatorsPage() {
       if (state.pageMode === "indicators") enterWorkspace({ clearQuery: false });
       else openIndicatorsPage();
@@ -3164,7 +3227,7 @@
               ${(!indState.compact && r.base_2025 && r.base_2025 !== "—") ? `<div class="ind-cell-sub">基期 ${escapeHTML(r.base_2025)}</div>` : ""}
             </td>`;
           }).join("");
-          return `<tr>
+          return `<tr data-canon="${escapeHTML(c.id)}" class="${indState.focusCanonId === c.id ? "ind-row-focus" : ""}">
             <td class="col-sticky-1"><div style="font-weight:600;color:var(--ink);line-height:1.35;">${escapeHTML(c.name)}</div><div class="ind-cell-sub">${escapeHTML(c.category)} · ${escapeHTML(c.unit)} <span class="nat-pill ${c.default_nature === "约束性" ? "nat-bind" : "nat-exp"}">${escapeHTML(c.default_nature)}</span></div></td>
             ${cells}
           </tr>`;
@@ -3518,7 +3581,22 @@
       return `${sign}${formatMacroNum(diff, unit)}${shortPct ? "" : " " + unit}`;
     }
 
-    function openMacroPage(tab) {
+    function applyMacroOpts(opts) {
+      if (!opts) return;
+      if (opts.period) macroState.period = opts.period;
+      if (opts.region) {
+        const regs = (MACRO_DATA && MACRO_DATA.regions) || [];
+        const matched = regs.find(r => r.id === opts.region || r.name === opts.region);
+        if (matched) macroState.region = matched.id;
+      }
+      if (opts.indicatorId) {
+        macroState.selectedId = opts.indicatorId;
+        macroState.cat = "all";
+        macroState.planFilter = "all";
+        macroState.query = "";
+      }
+    }
+    function openMacroPage(tab, opts) {
       if (tab) macroState.tab = tab;
       state.pageMode = "macro";
       closeSearchSuggestions(); closeHomeSuggestions();
@@ -3526,11 +3604,20 @@
       if (!window.THEGREATPLAN_MACRO) {
         const body = document.getElementById("macroBody");
         if (body) body.innerHTML = '<div class="empty-box" style="padding:48px 16px;">正在载入宏观统计库…</div>';
-        ensureLazyModule("macro").then(() => { if (state.pageMode === "macro") renderMacroView(); }).catch(() => {});
+        ensureLazyModule("macro").then(() => {
+          if (state.pageMode === "macro") {
+            applyMacroOpts(opts);
+            renderMacroView();
+            syncStateToURL();
+          }
+        }).catch(() => {});
         return;
       }
+      applyMacroOpts(opts);
       renderMacroView();
+      syncStateToURL();
     }
+    window.openMacroPage = openMacroPage;
     function toggleMacroPage() {
       if (state.pageMode === "macro") enterWorkspace({ clearQuery: false });
       else openMacroPage();
@@ -3912,7 +3999,7 @@
             <select style="border:1px solid var(--border-strong);border-radius:8px;padding:4px 8px;font-size:12px;background:var(--surface);" onchange="macroState.compareIndId=this.value;renderMacroView()">
               ${multiRegInds.map(x => `<option value="${escapeHTML(x.id)}" ${macroState.compareIndId === x.id ? "selected" : ""}>${escapeHTML(x.name)}（${escapeHTML(x.unit)}）</option>`).join("")}
             </select>
-          </div>` : `<span style="font-size:11.5px;color:var(--ink-muted);">点击「多省市横向对比」可同屏查看全国与 6 大重点省市十四五/十五五数据</span>`}
+          </div>` : `<span style="font-size:11.5px;color:var(--ink-muted);">点击「多省市横向对比」可同屏查看全国与 ${regions.length - 1} 大重点省市十四五/十五五数据</span>`}
         </div>` : "";
 
         if (!years.length && !showLP) {
@@ -3960,7 +4047,7 @@
               deltaCell = formatDeltaText(vmap[String(years[0])], vmap[String(years[years.length - 1])], ind.unit, true);
             }
             const targetCell = (is15th && reg === "CN") ? (ind.target_label_15th || "—") : "—";
-            return `<tr>
+            return `<tr data-canon="${escapeHTML(c.id)}" class="${indState.focusCanonId === c.id ? "ind-row-focus" : ""}">
               <td class="col-sticky-1">
                 <div style="font-weight:600;color:var(--ink);">${escapeHTML(ind.name)}</div>
                 <div class="ind-cell-sub">${escapeHTML(catLabel[ind.category] || ind.category)} · ${escapeHTML(ind.unit)} ${hasQuarterlyData(ind, reg) ? `<span class="macro-q-badge">季</span>` : ""} ${ind.canonical_id ? `<span class="macro-plan-badge">规划</span>` : ""}</div>
@@ -3988,7 +4075,7 @@
         const rowsHTML = filtered.map(ind => {
           const vmap = (ind.values && ind.values[reg]) || {};
           const lp = ind.latest_progress && ind.latest_progress[reg];
-          return `<tr>
+          return `<tr data-canon="${escapeHTML(c.id)}" class="${indState.focusCanonId === c.id ? "ind-row-focus" : ""}">
             <td><div style="font-weight:600;">${escapeHTML(ind.name)}</div><div class="ind-cell-sub">${escapeHTML(ind.note || "")}</div></td>
             <td style="white-space:nowrap;">${escapeHTML(catLabel[ind.category] || ind.category)}</td>
             <td style="white-space:nowrap;">${escapeHTML(ind.unit)}</td>
@@ -4006,10 +4093,11 @@
       const srcEl = document.getElementById("macroSourcesBox");
       if (srcEl) {
         const srcEntries = Object.entries(MACRO_DATA.sources || {});
-        const provRe = /^(广东|江苏|山东|浙江|上海|北京)/;
+        const provNames = regions.filter(r => r.id !== "CN").map(r => r.name);
+        const isProvSrc = k => provNames.some(n => k.startsWith(n));
         const gAnnual = srcEntries.filter(([k]) => /^\d{4}$/.test(k));
-        const gProv = srcEntries.filter(([k]) => provRe.test(k));
-        const gNatOther = srcEntries.filter(([k]) => !/^\d{4}$/.test(k) && !provRe.test(k));
+        const gProv = srcEntries.filter(([k]) => isProvSrc(k));
+        const gNatOther = srcEntries.filter(([k]) => !/^\d{4}$/.test(k) && !isProvSrc(k));
         const renderSrcGroup = (title, items) => {
           if (!items.length) return "";
           return `<div>
@@ -4026,11 +4114,11 @@
             </div>
           </div>`;
         };
-        srcEl.innerHTML = `<details><summary><span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"/></svg> 官方统计来源（共 ${srcEntries.length} 份：国家统计局/部委公报与快报 + 6 大重点省市统计公报）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">展开/收起 ▾</span></summary>
+        srcEl.innerHTML = `<details><summary><span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"/></svg> 官方统计来源（共 ${srcEntries.length} 份：国家统计局/部委公报与快报 + ${regions.length - 1} 个重点省市统计公报）</span><span style="font-size:11px;color:var(--primary);font-weight:500;">展开/收起 ▾</span></summary>
           <div class="macro-src-groups">
             ${renderSrcGroup("🏛 国家统计局年度统计公报", gAnnual)}
             ${renderSrcGroup("📊 国家季度快报与部委专项公报", gNatOther)}
-            ${renderSrcGroup("🗺 6 大重点省市统计公报与运行快报", gProv)}
+            ${renderSrcGroup(`🗺 ${regions.length - 1} 个重点省市统计公报与运行快报`, gProv)}
           </div>
           <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:11.5px;color:var(--ink-muted);line-height:1.55;">${escapeHTML(MACRO_DATA.test_case_note || "")}</div>
         </details>`;
@@ -4139,6 +4227,7 @@
       } else if (state.pageMode === "macro") {
         p.set("mode", "macro");
         if (macroState.tab !== "trend") p.set("mtab", macroState.tab);
+        if (macroState.region && macroState.region !== "CN") p.set("mreg", macroState.region);
         if (macroState.period && macroState.period !== "all") p.set("mper", macroState.period);
         if (macroState.freq && macroState.freq !== "annual") p.set("mfreq", macroState.freq);
         if (macroState.selectedId) p.set("mind", macroState.selectedId);
@@ -4150,6 +4239,8 @@
         if (typeof secState !== "undefined") {
           if (secState.tab && secState.tab !== "sector") p.set("stab", secState.tab);
           if (secState.sectorId) p.set("sec", secState.sectorId);
+          if (secState.provA && secState.provA !== "广东") p.set("sprova", secState.provA);
+          if (secState.provB && secState.provB !== "山东") p.set("sprovb", secState.provB);
         }
       } else if (state.pageMode === "workspace") {
         if (state.topicFilter !== "15th") p.set("topic", state.topicFilter);
@@ -5140,14 +5231,21 @@
     if (p.get("mode") === "indicators") {
       openIndicatorsPage(p.get("itab") || "matrix");
     } else if (p.get("mode") === "macro") {
-      if (p.get("mind")) macroState.selectedId = p.get("mind");
-      if (p.get("mper")) macroState.period = p.get("mper");
       if (p.get("mfreq") === "quarterly" || p.get("mfreq") === "annual") macroState.freq = p.get("mfreq");
-      openMacroPage(p.get("mtab") || "trend");
+      openMacroPage(p.get("mtab") || "trend", {
+        region: p.get("mreg") || undefined,
+        indicatorId: p.get("mind") || undefined,
+        period: p.get("mper") || undefined
+      });
     } else if (p.get("mode") === "panorama") {
       openPanoramaPage(p.get("pmode") || "2d");
     } else if (p.get("mode") === "sectors" || p.get("view") === "sectors") {
-      openSectorsPage(p.get("stab") || "sector", { sectorId: p.get("sec") || undefined });
+      openSectorsPage(p.get("stab") || "sector", {
+        sectorId: p.get("sec") || undefined,
+        provA: p.get("sprova") || undefined,
+        provB: p.get("sprovb") || undefined,
+        expandRegion: p.get("sexpand") || undefined
+      });
     } else if (["mode", "topic", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
       const initDocId = p.get("doc") ? Number(p.get("doc")) : undefined;
       const initTopic = p.get("topic") || (initDocId && docById[initDocId] ? docById[initDocId].topic_id : "15th");

@@ -29,6 +29,9 @@ jobs:
       - name: Validate site data, shards & privacy compliance
         run: python3 scripts/validate.py
 
+      - name: Validate 15th-FYP v2.0 sectors data & quote grounding
+        run: python3 scripts/validate_sectors.py --in data/sectors.json
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 

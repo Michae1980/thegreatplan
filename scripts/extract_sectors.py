@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLANS_PATH = ROOT / "data" / "plans.json"
 TAXONOMY_PATH = ROOT / "data" / "sectors_taxonomy.json"
 INDICATORS_PATH = ROOT / "data" / "indicators.json"
+MACRO_PATH = ROOT / "data" / "macro.json"
 
 SUBHEAD_RE = re.compile(
     r"^(第[一二三四五六七八九十百]+节[^\n]{0,60}|"
@@ -750,6 +751,8 @@ def build_v2(selected_sector_ids: list[str] | None = None) -> dict:
     tax = json.loads(TAXONOMY_PATH.read_text(encoding="utf-8"))
     ind_data = json.loads(INDICATORS_PATH.read_text(encoding="utf-8"))
     valid_ind_ids = {m["id"] for m in ind_data.get("canonical_metrics", [])}
+    macro_data = json.loads(MACRO_PATH.read_text(encoding="utf-8"))
+    valid_macro_ids = {m["id"] for m in macro_data.get("indicators", [])}
 
     docs_15 = [d for d in plans["docs"] if d.get("cycle") == "15th"]
     docs_by_id = {d["id"]: d for d in docs_15}
@@ -1152,6 +1155,7 @@ def build_v2(selected_sector_ids: list[str] | None = None) -> dict:
                 "ln1_regions": sorted(c["region"] for c in s_cells if c["national_emphasis"]["l_n1_refs"]),
             },
             "linked_indicator_ids": [iid for iid in sec.get("indicator_ids", []) if iid in valid_ind_ids],
+            "linked_macro_ids": [mid for mid in sec.get("macro_ids", []) if mid in valid_macro_ids],
         })
 
     # ---------- Step D: 三大横切反查索引 ----------
@@ -1352,7 +1356,7 @@ def build_v2(selected_sector_ids: list[str] | None = None) -> dict:
     )
 
     return {
-        "version": "2.0.0",
+        "version": tax.get("version", "2.1.0"),
         "cycle": tax["cycle"],
         "cycle_label": tax["cycle_label"],
         "period": tax["period"],
