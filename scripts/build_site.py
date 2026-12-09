@@ -113,6 +113,69 @@ def clean_text_noise(s: str) -> str:
     return re.sub(r"[\U00100000-\U0010FFFD\x00-\x08\x0b\x0c\x0e-\x1f]", "", s or "")
 
 
+UNWRAP_HEAD_CUR_RE = re.compile(
+    r"^(?:第[一二三四五六七八九十百]+[篇章节条]|专栏\s*[0-9０-９一二三四五六七八九十]+|表\s*[0-9０-９]+|图\s*[0-9０-９]+)"
+)
+UNWRAP_SUB_CUR_RE = re.compile(
+    r"^(?:（[一二三四五六七八九十]+）|\([一二三四五六七八九十]+\)|[一二三四五六七八九十]+[、.．]|"
+    r"[0-9０-９]{1,2}(?:\.[0-9０-９]{1,2})*[.、．]\s*\S)"
+)
+UNWRAP_HEAD_NXT_RE = re.compile(
+    r"^(?:第[一二三四五六七八九十百]+[篇章节条]|专栏\s*[0-9０-９一二三四五六七八九十]+|表\s*[0-9０-９]+|图\s*[0-9０-９]+|"
+    r"（[一二三四五六七八九十]+）|\([一二三四五六七八九十]+\)|[一二三四五六七八九十]+[、.．]|"
+    r"[0-9０-９]{1,2}(?:\.[0-9０-９]{1,2})*[.、．]|—{2,}|注[:：]|[①②③④⑤⑥⑦⑧⑨⑩]|\|)"
+)
+UNWRAP_TABLE_END_RE = re.compile(r"(?:序号|约束性|预期性|规划目标|年均增长|指标名称|完成情况)$")
+UNWRAP_TABLE_CELLS = {"指标", "单位", "属性", "约束性", "预期性", "规划目标", "年均/累计"}
+UNWRAP_SENT_END_RE = re.compile(r"(?:[。！？：；:;.!?]|(?:[。！？；][）”」』】》]))$")
+UNWRAP_PUNCT_IN_RE = re.compile(r"[，,。；;：:、]")
+UNWRAP_SOFT_CONT_RE = re.compile(r"[，,、—－\-]$")
+
+
+def _can_unwrap_pair(cur: str, nxt: str) -> bool:
+    if not cur or not nxt:
+        return False
+    if cur.startswith("|") or nxt.startswith("|"):
+        return False
+    if UNWRAP_HEAD_CUR_RE.match(cur):
+        return False
+    if UNWRAP_SUB_CUR_RE.match(cur) and len(cur) <= 45 and "。" not in cur:
+        return False
+    if UNWRAP_TABLE_END_RE.search(cur):
+        return False
+    if not UNWRAP_PUNCT_IN_RE.search(cur) and len(cur) < 32:
+        return False
+    if UNWRAP_HEAD_NXT_RE.match(nxt) or nxt in UNWRAP_TABLE_CELLS:
+        return False
+    if UNWRAP_SENT_END_RE.search(cur):
+        return False
+    if UNWRAP_SOFT_CONT_RE.search(cur):
+        return True
+    if UNWRAP_PUNCT_IN_RE.search(cur) and len(cur) >= 14:
+        return True
+    return len(cur) >= 32
+
+
+def unwrap_pdf_linebreaks(text: str) -> str:
+    """合并 PDF 提取遗留的句中硬断行，同时严格保护标题、专栏、表格与完整段落。"""
+    if not text or "\n" not in text:
+        return text
+    out: list[str] = []
+    for raw_ln in text.split("\n"):
+        ln = raw_ln.strip()
+        if not ln:
+            if out and out[-1] != "":
+                out.append("")
+            continue
+        if out and out[-1] != "" and _can_unwrap_pair(out[-1], ln):
+            prev = out[-1]
+            sep = " " if (prev[-1].isascii() and prev[-1].isalnum() and ln[0].isascii() and ln[0].isalnum()) else ""
+            out[-1] = prev + sep + ln
+        else:
+            out.append(ln)
+    return "\n".join(out)
+
+
 def make_summary(preamble: list, arts: list[dict]) -> str:
     cand = ""
     for p in (preamble or []):
@@ -638,8 +701,9 @@ def main() -> None:
                     tail_note = ("\n" + note_m.group(1).strip()) if note_m else ""
                     head_title = "专栏1 “十五五”时期经济社会发展主要指标" if did in (2, 5) else "表2 “十五五”经济社会发展主要指标"
                     txt = txt[:m_idx].rstrip() + f"\n\n{head_title}\n{md_tbl}{tail_note}"
-            # 清理山东等 PDF 残留的孤立页码横线
+            # 清理山东等 PDF 残留的孤立页码横线与句中硬断行
             txt = re.sub(r"(?m)^[—–-]\s*$", "", txt).strip()
+            txt = unwrap_pdf_linebreaks(txt)
             txt = re.sub(r"\n{3,}", "\n\n", txt)
             doc_articles_out.append({
                 "id": did * 100000 + a["seq"],
@@ -1007,6 +1071,59 @@ def main() -> None:
         sup_stats["items"] = len(sup_items)
         sup_stats["docs"] = len({x.get("doc_id") for x in sup_items if x.get("doc_id")})
 
+    # ---------- 10b) 编译十五五重点行业全景数据 sectors.js 与独立前端引擎 sectors_ui.js ----------
+    sec_src = ROOT / "data" / "sectors.json"
+    sec_stats = {"l1": 0, "matrix_cells": 0, "kb": 0.0}
+    if sec_src.exists():
+        sec_raw = json.loads(sec_src.read_text(encoding="utf-8"))
+        slim_tax = [
+            {
+                "id": s["id"],
+                "code": s["code"],
+                "name": s["name"],
+                "short_name": s.get("short_name", s["name"]),
+                "pillar_id": s["pillar_id"],
+                "order": s["order"],
+                "regionally_bounded": bool(s.get("regionally_bounded")),
+                "gbt4754_sections": s.get("gbt4754_sections", []),
+                "national_outline_refs": s.get("national_outline_refs", []),
+                "l2_directions": [{"id": d["id"], "name": d["name"]} for d in s.get("l2_directions", [])],
+                "indicator_ids": s.get("indicator_ids", []),
+            }
+            for s in sec_raw.get("taxonomy", [])
+        ]
+        nat_recs = [
+            r for r in sec_raw.get("sector_records", [])
+            if r.get("level") in ("central_advice", "national_outline", "national_special")
+        ]
+        sec_payload = {
+            "version": sec_raw.get("version", "2.0.0"),
+            "updated_at": sec_raw.get("updated_at", ""),
+            "pillars": sec_raw.get("pillars", []),
+            "taxonomy": slim_tax,
+            "provincial_capacity": sec_raw.get("provincial_capacity", []),
+            "aliases_and_clusters": sec_raw.get("aliases_and_clusters", []),
+            "special_plan_bindings": sec_raw.get("special_plan_bindings", []),
+            "non_industry_topics": sec_raw.get("non_industry_topics", []),
+            "province_sector_matrix": sec_raw.get("province_sector_matrix", []),
+            "vertical_chains": sec_raw.get("vertical_chains", []),
+            "national_records": nat_recs,
+            "cross_cutting_indexes": sec_raw.get("cross_cutting_indexes", {}),
+            "unmapped_industry_residual": sec_raw.get("unmapped_industry_residual", {}),
+            "audit_summary": sec_raw.get("audit_summary", {}),
+        }
+        sec_js = "window.THEGREATPLAN_SECTORS=" + json.dumps(sec_payload, ensure_ascii=False, separators=(",", ":")) + ";"
+        (data_out / "sectors.js").write_text(sec_js, encoding="utf-8")
+        sec_stats = {
+            "l1": len(slim_tax),
+            "matrix_cells": len(sec_payload["province_sector_matrix"]),
+            "kb": round(len(sec_js.encode("utf-8")) / 1024, 1),
+        }
+
+    sec_ui_src = ROOT / "prototype" / "sectors.js"
+    if sec_ui_src.exists():
+        shutil.copy2(sec_ui_src, data_out / "sectors_ui.js")
+
     pano_src = ROOT / "prototype" / "panorama.js"
     if pano_src.exists():
         shutil.copy2(pano_src, data_out / "panorama.js")
@@ -1035,7 +1152,7 @@ def main() -> None:
             css_url = f"./assets/app.css?v={css_ver}"
             html_txt = html_txt.replace('"./assets/app.css"', f'"{css_url}"')
             shell_assets.append(css_url)
-        for fn in ("index.js", "indicators.js", "macro.js", "supplements.js", "panorama.js"):
+        for fn in ("index.js", "indicators.js", "macro.js", "supplements.js", "panorama.js", "sectors.js", "sectors_ui.js"):
             fp = data_out / fn
             ver = content_ver(fp.read_text(encoding="utf-8")) if fp.exists() else "0"
             url = f"./data/{fn}?v={ver}"
@@ -1066,6 +1183,9 @@ def main() -> None:
         "supplement_images": sup_stats["images"],
         "macro_indicators": macro_stats["indicators"],
         "macro_regions": macro_stats["regions"],
+        "sectors_l1": sec_stats["l1"],
+        "sectors_matrix_cells": sec_stats["matrix_cells"],
+        "sectors_js_kb": sec_stats["kb"],
     }
     print(json.dumps(stats, ensure_ascii=False, indent=2))
 

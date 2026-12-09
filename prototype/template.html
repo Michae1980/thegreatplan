@@ -83,6 +83,7 @@
         <div class="home-enter-row">
           <button type="button" class="home-enter-btn primary" onclick="enterWorkspace({clearQuery:true})">进入完整工作台 →</button>
           <button type="button" class="home-enter-btn" onclick="openPanoramaPage('2d')"><svg class="ico" aria-hidden="true"><use href="#i-panorama"/></svg> 发布图景</button>
+          <button type="button" class="home-enter-btn" onclick="openSectorsPage('sector')"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 重点行业</button>
           <button type="button" class="home-enter-btn" onclick="openIndicatorsPage('matrix')"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 量化指标分析</button>
           <button type="button" class="home-enter-btn" onclick="openMacroPage('trend')"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg> 宏观经济统计</button>
           <button type="button" class="home-enter-btn" onclick="enterWorkspace({viewMode:'graph',clearQuery:true})"><svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg> 关联图谱视图</button>
@@ -124,6 +125,7 @@
             <button class="toggle-btn nav-btn" onclick="openHomePage()" title="返回概览主页"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span class="btn-label">主页</span></button>
             <button class="toggle-btn nav-btn" id="workspaceNavBtn" onclick="enterWorkspace({clearQuery:false})" title="规划阅读工作台"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="btn-label">工作台</span></button>
             <button class="toggle-btn nav-btn" id="panoramaNavBtn" onclick="togglePanoramaPage()" title="进入独立规划发布图景展示台（无限长卷 / 规划星图）"><svg class="ico" aria-hidden="true"><use href="#i-panorama"/></svg><span class="btn-label">发布图景</span></button>
+            <button class="toggle-btn nav-btn" id="sectorsNavBtn" onclick="toggleSectorsPage()" title="进入十五五重点行业全景分析区"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span class="btn-label">重点行业</span></button>
             <button class="toggle-btn nav-btn" id="indicatorsNavBtn" onclick="toggleIndicatorsPage()" title="进入独立量化指标对标与分解分析区"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg><span class="btn-label">量化指标</span></button>
             <button class="toggle-btn nav-btn" id="macroNavBtn" onclick="toggleMacroPage()" title="进入独立宏观经济年度统计与规划对标区"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg><span class="btn-label">宏观统计</span></button>
           </nav>
@@ -323,6 +325,10 @@
         <div id="macroBody"></div>
         <div class="ind-cov-box" id="macroSourcesBox"></div>
       </div>
+    </section>
+
+    <section class="sectors-view" id="sectorsView" aria-label="十五五重点行业全景分析区">
+      <div class="ind-shell" id="sectorsShell"></div>
     </section>
 
     <section class="panorama-view" id="panoramaView" aria-label="规划发布图景展示台">
@@ -544,7 +550,9 @@
       indicators: "./data/indicators.js",
       macro: "./data/macro.js",
       supplements: "./data/supplements.js",
-      panorama: "./data/panorama.js"
+      panorama: "./data/panorama.js",
+      sectors: "./data/sectors.js",
+      sectors_ui: "./data/sectors_ui.js"
     };
     const _lazyPromises = {};
     let IND_DATA = window.THEGREATPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [], provincial_closures: [] };
@@ -566,6 +574,8 @@
       if (name === "macro" && window.THEGREATPLAN_MACRO) return Promise.resolve();
       if (name === "supplements" && window.THEGREATPLAN_SUPPLEMENTS) { hydrateSupData(); return Promise.resolve(); }
       if (name === "panorama" && window.__panoramaLoaded) return Promise.resolve();
+      if (name === "sectors" && window.THEGREATPLAN_SECTORS) return Promise.resolve();
+      if (name === "sectors_ui" && typeof window.renderSectorsView === "function") return Promise.resolve();
       const url = LAZY_MODULE_URLS[name];
       if (!url) return Promise.resolve();
       _lazyPromises[name] = new Promise((resolve, reject) => {
@@ -601,6 +611,29 @@
     window.togglePanoramaPage = function () {
       if (state.pageMode === "panorama") enterWorkspace({ clearQuery: false });
       else window.openPanoramaPage();
+    };
+    window.openSectorsPage = function (tab, opts) {
+      state.pageMode = "sectors";
+      closeSearchSuggestions(); closeHomeSuggestions();
+      applyPageMode();
+      Promise.all([ensureLazyModule("sectors"), ensureLazyModule("sectors_ui")]).then(() => {
+        if (typeof window.openSectorsPage === "function") {
+          if (tab && window.secState) window.secState.tab = tab;
+          if (opts && opts.sectorId && window.secState) window.secState.sectorId = opts.sectorId;
+          if (typeof window.renderSectorsView === "function") window.renderSectorsView();
+        }
+      }).catch(() => {});
+    };
+    window.toggleSectorsPage = function () {
+      if (state.pageMode === "sectors") enterWorkspace({ clearQuery: false });
+      else window.openSectorsPage("sector");
+    };
+    window.jumpFromSector = function (docId, seq) {
+      const td = docById[Number(docId)];
+      const opts = { docId: Number(docId), clearQuery: false };
+      if (td && state.topicFilter !== "all" && state.topicFilter !== td.topic_id) opts.topic = td.topic_id;
+      enterWorkspace(opts);
+      setTimeout(() => jumpToDocArticle(Number(docId), Number(seq || 1)), 80);
     };
     const NODE_W = 296, NODE_H = 122, COL_GAP = 348, ROW_GAP = 144;
 
@@ -856,7 +889,9 @@
       onlyLinkedArticles: false,
       termHighlight: true,
       inlineTocOpen: true,
-      artSize: (() => { try { const v = Number(localStorage.getItem("thegreatplan_art_size")); return (v >= 13 && v <= 19) ? v : 14.5; } catch (e) { return 14.5; } })(),
+      artSize: (() => { try { const v = Number(localStorage.getItem("thegreatplan_art_size")); return (v >= 13 && v <= 21) ? v : 15.5; } catch (e) { return 15.5; } })(),
+      readerWidth: (() => { try { const w = localStorage.getItem("thegreatplan_reader_width"); return ["comfort", "wide", "full"].includes(w) ? w : "wide"; } catch (e) { return "wide"; } })(),
+      artFont: (() => { try { const f = localStorage.getItem("thegreatplan_art_font"); return f === "serif" ? "serif" : "sans"; } catch (e) { return "sans"; } })(),
       expandedArtLinks: new Set(),
       articleRenderLimit: 24,
       listRenderLimit: 48,
@@ -1273,10 +1308,21 @@
       return null;
     }
     function getUmbrellaGroupForDoc(docId) { return FRAMEWORK_GROUPS.find(g => g.umbrellaDoc.id === Number(docId)) || null; }
+    function setReaderExpanded(on) {
+      state.readerExpanded = !!on;
+      const app = document.getElementById("appRoot");
+      if (app) app.classList.toggle("reader-expanded", state.readerExpanded);
+      const btn = document.getElementById("readerExpandBtn");
+      if (btn) {
+        btn.classList.toggle("active", state.readerExpanded);
+        btn.textContent = state.readerExpanded ? "⤡ 还原分栏" : "⤢ 专注阅读";
+      }
+      syncWideView();
+    }
     function filterUmbrellaChildren(groupKey) {
       const g = FRAMEWORK_GROUPS.find(x => x.key === groupKey);
       if (!g) return;
-      state.viewMode = "list"; state.readerExpanded = false; state.frameworkFilter = g.frameworkFilter;
+      state.viewMode = "list"; setReaderExpanded(false); state.frameworkFilter = g.frameworkFilter;
       state.domainFilter = "all"; state.topicFilter = "all"; state.statusFilter = "all"; state.searchQuery = "";
       document.getElementById("searchInput").value = ""; document.getElementById("searchClearBtn").style.display = "none";
       syncCascadingDropdowns(); applySplitRatio(); updateView(false);
@@ -1816,8 +1862,48 @@
         });
       }).join("");
     }
+    const UNWRAP_HEAD_CUR_RE = /^(?:第[一二三四五六七八九十百]+[篇章节条]|专栏\s*[0-9０-９一二三四五六七八九十]+|表\s*[0-9０-９]+|图\s*[0-9０-９]+)/;
+    const UNWRAP_SUB_CUR_RE = /^(?:（[一二三四五六七八九十]+）|\([一二三四五六七八九十]+\)|[一二三四五六七八九十]+[、.．]|[0-9０-９]{1,2}(?:\.[0-9０-９]{1,2})*[.、．]\s*\S)/;
+    const UNWRAP_HEAD_NXT_RE = /^(?:第[一二三四五六七八九十百]+[篇章节条]|专栏\s*[0-9０-９一二三四五六七八九十]+|表\s*[0-9０-９]+|图\s*[0-9０-９]+|（[一二三四五六七八九十]+）|\([一二三四五六七八九十]+\)|[一二三四五六七八九十]+[、.．]|[0-9０-９]{1,2}(?:\.[0-9０-９]{1,2})*[.、．]|—{2,}|注[:：]|[①②③④⑤⑥⑦⑧⑨⑩]|\|)/;
+    const UNWRAP_TABLE_END_RE = /(?:序号|约束性|预期性|规划目标|年均增长|指标名称|完成情况)$/;
+    const UNWRAP_TABLE_CELLS = new Set(["指标", "单位", "属性", "约束性", "预期性", "规划目标", "年均/累计"]);
+    const UNWRAP_SENT_END_RE = /(?:[。！？：；:;.!?]|(?:[。！？；][）”」』】》]))$/;
+    const UNWRAP_PUNCT_IN_RE = /[，,。；;：:、]/;
+    const UNWRAP_SOFT_CONT_RE = /[，,、—－\-]$/;
+    function canUnwrapPair(cur, nxt) {
+      if (!cur || !nxt || cur.startsWith("|") || nxt.startsWith("|")) return false;
+      if (UNWRAP_HEAD_CUR_RE.test(cur)) return false;
+      if (UNWRAP_SUB_CUR_RE.test(cur) && cur.length <= 45 && !cur.includes("。")) return false;
+      if (UNWRAP_TABLE_END_RE.test(cur)) return false;
+      if (!UNWRAP_PUNCT_IN_RE.test(cur) && cur.length < 32) return false;
+      if (UNWRAP_HEAD_NXT_RE.test(nxt) || UNWRAP_TABLE_CELLS.has(nxt)) return false;
+      if (UNWRAP_SENT_END_RE.test(cur)) return false;
+      if (UNWRAP_SOFT_CONT_RE.test(cur)) return true;
+      if (UNWRAP_PUNCT_IN_RE.test(cur) && cur.length >= 14) return true;
+      return cur.length >= 32;
+    }
+    function unwrapHardBreaks(rawText) {
+      const s = String(rawText || "");
+      if (!s.includes("\n")) return s;
+      const out = [];
+      for (const rawLn of s.split("\n")) {
+        const ln = rawLn.trim();
+        if (!ln) {
+          if (out.length && out[out.length - 1] !== "") out.push("");
+          continue;
+        }
+        if (out.length && out[out.length - 1] !== "" && canUnwrapPair(out[out.length - 1], ln)) {
+          const prev = out[out.length - 1];
+          const sep = /[A-Za-z0-9]$/.test(prev) && /^[A-Za-z0-9]/.test(ln) ? " " : "";
+          out[out.length - 1] = prev + sep + ln;
+        } else {
+          out.push(ln);
+        }
+      }
+      return out.join("\n");
+    }
     function extractArticleSubheads(rawText) {
-      const lines = String(rawText || "").split("\n");
+      const lines = unwrapHardBreaks(rawText).split("\n");
       const out = [];
       let i = 0, subIdx = 0;
       while (i < lines.length) {
@@ -1860,7 +1946,7 @@
       return out;
     }
     function renderArticleBody(rawText, q, doc, artIdx = null) {
-      const lines = String(rawText || "").split("\n");
+      const lines = unwrapHardBreaks(rawText).split("\n");
       const blocks = [];
       const parseRow = ln => ln.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
       const fmt = s => applyLawTermHighlights(highlightText(s, q), doc);
@@ -1917,22 +2003,47 @@
       return blocks.join("");
     }
     function toggleTermHighlight() { state.termHighlight = !state.termHighlight; renderDrawer(); }
+    const READER_WIDTH_ORDER = ["wide", "full", "comfort"];
+    const READER_WIDTH_LABELS = { comfort: "适中", wide: "宽幅", full: "铺满" };
     function toggleInlineToc() {
       state.inlineTocOpen = !state.inlineTocOpen;
       const tocEl = document.getElementById("inlineToc");
+      const shellEl = document.querySelector("#drawerBody .reader-shell");
       const btnEl = document.getElementById("inlineTocToggleBtn");
       if (tocEl) tocEl.classList.toggle("collapsed", !state.inlineTocOpen);
+      if (shellEl) shellEl.classList.toggle("toc-collapsed", !state.inlineTocOpen);
       if (btnEl) {
         btnEl.classList.toggle("primary", state.inlineTocOpen);
         btnEl.innerHTML = state.inlineTocOpen ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：开' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：关';
       }
     }
-    function applyArtSize() { document.documentElement.style.setProperty("--art-size", `${state.artSize}px`); }
+    function applyReaderPrefs() {
+      document.documentElement.style.setProperty("--art-size", `${state.artSize}px`);
+      document.documentElement.style.setProperty("--art-font", state.artFont === "serif" ? "var(--font-serif)" : "var(--font-sans)");
+      const app = document.getElementById("appRoot");
+      if (app) app.setAttribute("data-reader-width", state.readerWidth || "wide");
+    }
+    function applyArtSize() { applyReaderPrefs(); }
     function setArtSize(delta) {
-      state.artSize = Math.max(13, Math.min(19, +(state.artSize + delta).toFixed(1)));
+      state.artSize = Math.max(13, Math.min(21, +(state.artSize + delta).toFixed(1)));
       try { localStorage.setItem("thegreatplan_art_size", String(state.artSize)); } catch (e) {}
-      applyArtSize();
+      applyReaderPrefs();
       renderDrawer();
+    }
+    function cycleReaderWidth() {
+      const idx = READER_WIDTH_ORDER.indexOf(state.readerWidth);
+      state.readerWidth = READER_WIDTH_ORDER[(idx + 1) % READER_WIDTH_ORDER.length];
+      try { localStorage.setItem("thegreatplan_reader_width", state.readerWidth); } catch (e) {}
+      applyReaderPrefs();
+      const btn = document.getElementById("readerWidthBtn");
+      if (btn) btn.textContent = `版宽：${READER_WIDTH_LABELS[state.readerWidth]}`;
+    }
+    function toggleArtFont() {
+      state.artFont = state.artFont === "serif" ? "sans" : "serif";
+      try { localStorage.setItem("thegreatplan_art_font", state.artFont); } catch (e) {}
+      applyReaderPrefs();
+      const btn = document.getElementById("artFontBtn");
+      if (btn) btn.textContent = `字体：${state.artFont === "serif" ? "宋体" : "黑体"}`;
     }
 
     function renderDrawer() {
@@ -1971,7 +2082,7 @@
           : (fwGroup ? `<div class="overview-row"><span class="overview-label">纲要统领</span><span style="font-size:11.5px;color:var(--ink-secondary)">统一衔接的国家规划体系，统领 <strong>${fwGroup.childDocs.length}</strong> 件地方与专项文件</span><button type="button" class="mini-btn" onclick="filterUmbrellaChildren('${fwGroup.key}')">查看体系文件</button></div>` : "");
         const overviewStrip = (allRel.length || supPill || fwRow) ? `<div class="overview-strip">${(allRel.length || supPill) ? `<div class="overview-row"><span class="overview-label">全貌速览</span>${tierPills}${supPill}</div>` : ""}${fwRow}</div>` : "";
 
-        body.innerHTML = `
+        body.innerHTML = `<div class="reader-shell ${state.inlineTocOpen ? "" : "toc-collapsed"}">
           ${pathBanner}
           ${d.version_note ? `<div class="doc-version-note vn-${d.version_level || "info"}" style="margin-bottom:12px;padding:10px 14px;font-size:12.5px;"><span>${d.version_level === "upcoming" ? "🕒" : "ℹ"}</span><div><strong>版本与时效：</strong>${escapeHTML(d.version_note)}</div></div>` : ""}
           <div class="hero-card">
@@ -2003,9 +2114,11 @@
           ${overviewStrip}
           <div class="section-label">
             <span>正文章条（共 ${d.article_count} 章）</span>
-            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:400;">
+            <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:400;">
               <span id="articleMatchCount"></span>
-              <span class="font-size-group" title="调节正文字号（当前 ${state.artSize}px）"><button type="button" class="mini-btn" onclick="setArtSize(-1)" ${state.artSize <= 13 ? "disabled" : ""}>A−</button><button type="button" class="mini-btn" onclick="setArtSize(1)" ${state.artSize >= 19 ? "disabled" : ""}>A＋</button></span>
+              <span class="font-size-group" title="调节正文字号（当前 ${state.artSize}px）"><button type="button" class="mini-btn" onclick="setArtSize(-1)" ${state.artSize <= 13 ? "disabled" : ""}>A−</button><button type="button" class="mini-btn" onclick="setArtSize(1)" ${state.artSize >= 21 ? "disabled" : ""}>A＋</button></span>
+              <button type="button" class="mini-btn" id="readerWidthBtn" onclick="cycleReaderWidth()" title="切换专注阅读版宽（适中 / 宽幅 / 铺满）">版宽：${READER_WIDTH_LABELS[state.readerWidth] || "宽幅"}</button>
+              <button type="button" class="mini-btn" id="artFontBtn" onclick="toggleArtFont()" title="切换正文字体（无衬线黑体 / 衬线宋体）">字体：${state.artFont === "serif" ? "宋体" : "黑体"}</button>
               <button type="button" class="mini-btn ${state.inlineTocOpen ? "primary" : ""}" id="inlineTocToggleBtn" onclick="toggleInlineToc()" title="显示或隐藏正文左侧动态目录">${state.inlineTocOpen ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：开' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：关'}</button>
               <button type="button" class="mini-btn ${state.termHighlight ? "primary" : ""}" onclick="toggleTermHighlight()">${state.termHighlight ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-sparkle"/></svg> 术语标亮：开' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-sparkle"/></svg> 术语标亮：关'}</button>
               <button type="button" class="mini-btn" id="onlyLinkedArtsBtn" style="display:none" onclick="toggleOnlyLinkedArticles()"></button>
@@ -2020,7 +2133,7 @@
             <aside class="inline-toc ${state.inlineTocOpen ? "" : "collapsed"}" id="inlineToc" aria-label="本文动态目录"></aside>
             <div class="articles-main" id="articlesContainer"><div class="empty-state" style="min-height:120px;">正在加载正文章条...</div></div>
           </div>
-        `;
+        </div>`;
         document.getElementById("inDocSearchInput").oninput = e => { state.inDocQuery = e.target.value; state.articleRenderLimit = 24; const p = docArticlesCache[d.id] || {}; renderArticlesList(d, p.articles || [], p.preamble || []); };
         loadDocPayload(d.id, payload => {
           if (state.selectedDocId === d.id && state.activeTab === "detail") {
@@ -2064,11 +2177,11 @@
           </section>`;
         }).join("");
         const emptyBlock = `<div class="empty-state">本文件暂无补充说明与图解资料。</div>`;
-        body.innerHTML = `
+        body.innerHTML = `<div class="reader-shell toc-collapsed">
           ${pathBanner}
           ${filterBarHTML}
           <div>${docSups.length ? blocksHTML : emptyBlock}</div>
-        `;
+        </div>`;
       } else {
         const coreCnt = allRel.filter(x => (x.edge.score || 60) >= 80).length;
         const citeCnt = allRel.filter(x => (x.edge.score || 60) >= 65).length;
@@ -2111,7 +2224,7 @@
             }).join("");
         }).join("");
 
-        body.innerHTML = `
+        body.innerHTML = `<div class="reader-shell toc-collapsed">
           ${pathBanner}
           <div class="hero-card"><div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:4px;">文件衔接全貌</div><h2 class="hero-title">${escapeHTML(d.title)}</h2><div style="font-size:12px;color:var(--ink-secondary);">共 <strong>${allRel.length}</strong> 件关联（依据/承接 ${coreCnt} · 体系衔接 ${citeCnt - coreCnt} · 领域与提及 ${refCnt}）</div></div>
           <div class="strength-filter-bar">
@@ -2121,7 +2234,7 @@
             <button class="strength-btn ${state.strengthFilter === "weak" ? "active" : ""}" onclick="setStrengthFilter('weak')">领域/提及 (${refCnt})</button>
           </div>
           ${groupsHTML || `<div class="empty-state">当前筛选层级下暂无关联文件。</div>`}
-        `;
+        </div>`;
       }
     }
 
@@ -3930,6 +4043,7 @@
       root.classList.toggle("page-indicators", state.pageMode === "indicators");
       root.classList.toggle("page-macro", state.pageMode === "macro");
       root.classList.toggle("page-panorama", state.pageMode === "panorama");
+      root.classList.toggle("page-sectors", state.pageMode === "sectors");
       root.classList.toggle("page-workspace", state.pageMode === "workspace");
       const wsBtn = document.getElementById("workspaceNavBtn");
       if (wsBtn) wsBtn.classList.toggle("active", state.pageMode === "workspace");
@@ -3939,6 +4053,8 @@
       if (macBtn) macBtn.classList.toggle("active", state.pageMode === "macro");
       const panoBtn = document.getElementById("panoramaNavBtn");
       if (panoBtn) panoBtn.classList.toggle("active", state.pageMode === "panorama");
+      const secBtn = document.getElementById("sectorsNavBtn");
+      if (secBtn) secBtn.classList.toggle("active", state.pageMode === "sectors");
       syncStateToURL();
     }
     function toggleMoreMenu(ev) {
@@ -4029,6 +4145,12 @@
       } else if (state.pageMode === "panorama") {
         p.set("mode", "panorama");
         if (typeof panoState !== "undefined" && panoState.mode !== "2d") p.set("pmode", panoState.mode);
+      } else if (state.pageMode === "sectors") {
+        p.set("mode", "sectors");
+        if (typeof secState !== "undefined") {
+          if (secState.tab && secState.tab !== "sector") p.set("stab", secState.tab);
+          if (secState.sectorId) p.set("sec", secState.sectorId);
+        }
       } else if (state.pageMode === "workspace") {
         if (state.topicFilter !== "15th") p.set("topic", state.topicFilter);
         if (state.frameworkFilter !== "all") p.set("fw", state.frameworkFilter);
@@ -4073,9 +4195,9 @@
       document.getElementById("sortSelect").onchange = e => { state.sortMode = e.target.value; updateView(false); };
       document.getElementById("resetBtn").onclick = () => { state.frameworkFilter = "all"; state.domainFilter = "all"; state.topicFilter = "15th"; state.statusFilter = "all"; state.sortMode = "taxonomy"; state.searchQuery = ""; sInp.value = ""; sClr.style.display = "none"; syncCascadingDropdowns(); updateView(false); };
 
-      document.getElementById("listModeBtn").onclick = () => { state.viewMode = "list"; state.readerExpanded = false; applySplitRatio(); updateView(false); };
-      document.getElementById("tableModeBtn").onclick = () => { state.viewMode = "table"; state.readerExpanded = false; applySplitRatio(); updateView(false); };
-      document.getElementById("graphModeBtn").onclick = () => { state.viewMode = "graph"; state.readerExpanded = false; applySplitRatio(); updateView(state.focusOnly); };
+      document.getElementById("listModeBtn").onclick = () => { state.viewMode = "list"; setReaderExpanded(false); applySplitRatio(); updateView(false); };
+      document.getElementById("tableModeBtn").onclick = () => { state.viewMode = "table"; setReaderExpanded(false); applySplitRatio(); updateView(false); };
+      document.getElementById("graphModeBtn").onclick = () => { state.viewMode = "graph"; setReaderExpanded(false); applySplitRatio(); updateView(state.focusOnly); };
       document.getElementById("focusOnlyBtn").onclick = () => { state.focusOnly = !state.focusOnly; updateView(state.focusOnly); };
       document.getElementById("zoomOutBtn").onclick = () => { state.zoom = Math.max(0.35, +(state.zoom - 0.1).toFixed(2)); applyZoom(); };
       document.getElementById("zoomInBtn").onclick = () => { state.zoom = Math.min(1.25, +(state.zoom + 0.1).toFixed(2)); applyZoom(); };
@@ -4090,10 +4212,14 @@
 
       document.querySelectorAll(".drawer-tab").forEach(b => b.onclick = () => { state.activeTab = b.dataset.tab; renderDrawer(); });
       document.getElementById("drawerToggleBtn").onclick = () => setDrawerOpen(!state.drawerOpen);
-      document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.getElementById("appRoot").classList.contains("wide-view") && state.drawerOpen && !document.querySelector(".lightbox-backdrop.open, [class*='modal'].open")) setDrawerOpen(false); });
+      document.addEventListener("keydown", ev => {
+        if (ev.key !== "Escape" || document.querySelector(".lightbox-backdrop.open, [class*='modal'].open")) return;
+        if (document.getElementById("appRoot").classList.contains("wide-view") && state.drawerOpen) setDrawerOpen(false);
+        else if (state.readerExpanded) setReaderExpanded(false);
+      });
       let wideResizeTmr = 0;
       window.addEventListener("resize", () => { clearTimeout(wideResizeTmr); wideResizeTmr = setTimeout(syncWideView, 150); });
-      document.getElementById("readerExpandBtn").onclick = () => { state.readerExpanded = !state.readerExpanded; document.getElementById("appRoot").classList.toggle("reader-expanded", state.readerExpanded); document.getElementById("readerExpandBtn").textContent = state.readerExpanded ? "⤡ 还原分栏" : "⤢ 专注阅读"; syncWideView(); };
+      document.getElementById("readerExpandBtn").onclick = () => setReaderExpanded(!state.readerExpanded);
       document.getElementById("filterToggleBtn").onclick = () => { state.filtersOpen = !state.filtersOpen; document.getElementById("appRoot").classList.toggle("filters-open", state.filtersOpen); };
       document.querySelectorAll(".mobile-nav-btn").forEach(b => b.onclick = () => setMobilePane(b.dataset.pane));
 
@@ -5020,6 +5146,8 @@
       openMacroPage(p.get("mtab") || "trend");
     } else if (p.get("mode") === "panorama") {
       openPanoramaPage(p.get("pmode") || "2d");
+    } else if (p.get("mode") === "sectors" || p.get("view") === "sectors") {
+      openSectorsPage(p.get("stab") || "sector", { sectorId: p.get("sec") || undefined });
     } else if (["mode", "topic", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
       const initDocId = p.get("doc") ? Number(p.get("doc")) : undefined;
       const initTopic = p.get("topic") || (initDocId && docById[initDocId] ? docById[initDocId].topic_id : "15th");

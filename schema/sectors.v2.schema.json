@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thegreatplan/schema/sectors.v2.schema.json",
+  "title": "TheGreatPlan 15th-FYP Key Sectors Schema (v2.0)",
+  "description": "Schema contract for 15th-FYP v2.0 6x3=18 symmetric L1 sector taxonomy, 31-province budget normalization, policy LQ, 3-layer national emphasis (L-N1/N2/N3), 2025 economic/fiscal carrying capacity, cross-cutting reverse-lookup indexes, and dual non-scoring fallback pools.",
+  "type": "object",
+  "required": [
+    "version",
+    "cycle",
+    "cycle_label",
+    "period",
+    "updated_at",
+    "pillars",
+    "taxonomy",
+    "provincial_capacity",
+    "national_emphasis_anchors",
+    "aliases_and_clusters",
+    "special_plan_bindings",
+    "non_industry_topics",
+    "province_sector_matrix",
+    "sector_records",
+    "vertical_chains",
+    "cross_cutting_indexes",
+    "unmapped_industry_residual",
+    "audit_summary"
+  ],
+  "properties": {
+    "version": { "type": "string", "const": "2.0.0" },
+    "cycle": { "type": "string", "const": "15th" },
+    "cycle_label": { "type": "string", "const": "十五五" },
+    "period": { "type": "string", "minLength": 1 },
+    "updated_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "pillars": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "code", "name", "order", "national_outline_chapters", "summary"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "code": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "order": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "national_outline_chapters": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "summary": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "taxonomy": {
+      "type": "array",
+      "minItems": 18,
+      "maxItems": 18,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "short_name",
+          "pillar_id",
+          "order",
+          "regionally_bounded",
+          "gbt4754_sections",
+          "national_outline_refs",
+          "keywords",
+          "strong_keywords",
+          "l2_directions",
+          "indicator_ids"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "code": { "type": "string", "pattern": "^L1-[0-9]{2}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "short_name": { "type": "string", "minLength": 1 },
+          "pillar_id": { "type": "string", "minLength": 1 },
+          "order": { "type": "integer", "minimum": 1, "maximum": 18 },
+          "regionally_bounded": { "type": "boolean" },
+          "gbt4754_sections": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "national_outline_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["doc_id", "article_seq"],
+              "properties": {
+                "doc_id": { "type": "integer", "minimum": 1 },
+                "article_seq": { "type": "integer", "minimum": 1 },
+                "column": { "type": "string" }
+              }
+            }
+          },
+          "keywords": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "strong_keywords": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "exclude_keywords": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "carrier_keywords": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "carrier_exclude_keywords": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "quant_exclude_keywords": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "l2_directions": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "keywords"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "name": { "type": "string", "minLength": 1 },
+                "keywords": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+              }
+            }
+          },
+          "value_chain_rules": {
+            "type": "object",
+            "additionalProperties": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          },
+          "indicator_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "provincial_capacity": {
+      "type": "array",
+      "minItems": 31,
+      "maxItems": 31,
+      "items": {
+        "type": "object",
+        "required": [
+          "region",
+          "year",
+          "gdp_2025_yi",
+          "fiscal_rev_2025_yi",
+          "fiscal_exp_2025_yi",
+          "fiscal_exp_status",
+          "capacity_tier",
+          "capacity_index",
+          "macro_region",
+          "sources"
+        ],
+        "properties": {
+          "region": { "type": "string", "minLength": 1 },
+          "year": { "type": "integer", "const": 2025 },
+          "gdp_2025_yi": { "type": "number", "exclusiveMinimum": 0 },
+          "fiscal_rev_2025_yi": { "type": "number", "exclusiveMinimum": 0 },
+          "fiscal_exp_2025_yi": { "type": ["number", "null"] },
+          "fiscal_exp_status": { "type": "string", "enum": ["已核验", "待核实"] },
+          "capacity_tier": { "type": "string", "enum": ["T1", "T2", "T3", "T4"] },
+          "capacity_index": { "type": "number", "minimum": 0, "maximum": 1 },
+          "macro_region": { "type": "string", "minLength": 1 },
+          "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "national_emphasis_anchors": {
+      "type": "object",
+      "required": ["place_to_region", "l_n2_strategies", "l_n3_designations"]
+    },
+    "aliases_and_clusters": { "type": "array" },
+    "special_plan_bindings": { "type": "array", "minItems": 54, "maxItems": 54 },
+    "non_industry_topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "gbt4754_sections", "special_doc_ids", "summary"]
+      }
+    },
+    "province_sector_matrix": {
+      "type": "array",
+      "minItems": 558,
+      "maxItems": 558,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "region",
+          "doc_id",
+          "sector_id",
+          "sector_code",
+          "pillar_id",
+          "budget_share",
+          "priority_tier",
+          "priority_rank",
+          "policy_lq",
+          "lq_badge",
+          "capacity_tier",
+          "capacity_index",
+          "fiscal_weighted_score",
+          "national_emphasis",
+          "evidence_richness",
+          "article_seq",
+          "article_no",
+          "article_title",
+          "l2_tags",
+          "slots_5",
+          "quote",
+          "quote_verified"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "region": { "type": "string", "minLength": 1 },
+          "doc_id": { "type": "integer", "minimum": 1 },
+          "sector_id": { "type": "string", "minLength": 1 },
+          "sector_code": { "type": "string", "pattern": "^L1-[0-9]{2}$" },
+          "pillar_id": { "type": "string", "minLength": 1 },
+          "budget_share": { "type": "number", "minimum": 0, "maximum": 1 },
+          "priority_tier": { "type": "string", "enum": ["P1", "P2", "P3", "P4"] },
+          "priority_rank": { "type": "integer", "minimum": 1, "maximum": 18 },
+          "policy_lq": { "type": "number", "minimum": 0 },
+          "lq_badge": { "type": "string", "enum": ["极高聚焦", "高聚焦主阵地", "常态配置", "较低关注", "未显著部署"] },
+          "capacity_tier": { "type": "string", "enum": ["T1", "T2", "T3", "T4"] },
+          "capacity_index": { "type": "number", "minimum": 0, "maximum": 1 },
+          "fiscal_weighted_score": { "type": "number", "minimum": 0 },
+          "national_emphasis": {
+            "type": "object",
+            "required": ["highest_layer", "has_emphasis", "l_n1_refs", "l_n2_strategies", "l_n3_designations"]
+          },
+          "evidence_richness": {
+            "type": "object",
+            "required": ["badge", "outline", "advice", "prov_special_ids", "indicator_count"]
+          },
+          "l2_tags": { "type": "array", "items": { "type": "string" } },
+          "slots_5": { "type": "object" },
+          "quote": { "type": "string" },
+          "quote_verified": { "type": "boolean" }
+        }
+      }
+    },
+    "sector_records": { "type": "array" },
+    "vertical_chains": { "type": "array", "minItems": 18, "maxItems": 18 },
+    "cross_cutting_indexes": {
+      "type": "object",
+      "required": ["tech_tackling_index", "major_projects_index", "national_badges_index"]
+    },
+    "unmapped_industry_residual": {
+      "type": "object",
+      "required": ["scoring_excluded", "total_industry_clauses", "covered_clauses", "unmapped_clauses", "coverage_rate", "top_unmapped_terms"]
+    },
+    "audit_summary": {
+      "type": "object",
+      "required": [
+        "corpus_15th_docs",
+        "taxonomy_pillars",
+        "taxonomy_l1_sectors",
+        "taxonomy_l2_directions",
+        "provincial_capacity_count",
+        "matrix_cells_total",
+        "special_plans_total",
+        "special_plans_bound",
+        "quote_verified_rate",
+        "unmapped_coverage_rate",
+        "primary_provincial_duplicates"
+      ]
+    }
+  }
+}

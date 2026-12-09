@@ -29,7 +29,7 @@ REQUIRED_MACRO_IND_KEYS = {
 
 def validate_source_schemas(errors: list[str]) -> dict[str, int]:
     """零依赖校验 schema/*.v1.schema.json 与 data/{plans,indicators,macro}.json 契约一致性。"""
-    for sname in ("plans.v1.schema.json", "indicators.v1.schema.json", "macro.v1.schema.json"):
+    for sname in ("plans.v1.schema.json", "indicators.v1.schema.json", "macro.v1.schema.json", "sectors.v2.schema.json"):
         sp = SCHEMA_DIR / sname
         if not sp.exists():
             errors.append(f"Missing schema file: schema/{sname}")
@@ -477,6 +477,38 @@ def main() -> None:
     elif "./data/panorama.js" not in html_txt:
         errors.append("site/index.html does not load ./data/panorama.js")
 
+    # 11b) 十五五重点行业 v2.0 数据与前端引擎校验
+    sec_js_path = SITE / "data" / "sectors.js"
+    sec_ui_path = SITE / "data" / "sectors_ui.js"
+    sec_l1_cnt = 0
+    sec_mat_cnt = 0
+    if not sec_js_path.exists():
+        errors.append("Missing site/data/sectors.js")
+    else:
+        sec_raw_js = sec_js_path.read_text(encoding="utf-8")
+        if local_path_re.search(sec_raw_js):
+            errors.append("Privacy leak in site/data/sectors.js")
+        msec = re.search(r"window\.THEGREATPLAN_SECTORS\s*=\s*(\{.*\})\s*;?\s*$", sec_raw_js, re.S)
+        if not msec:
+            errors.append("Failed to parse window.THEGREATPLAN_SECTORS")
+        else:
+            sec_data = json.loads(msec.group(1))
+            sec_l1_cnt = len(sec_data.get("taxonomy", []))
+            sec_mat_cnt = len(sec_data.get("province_sector_matrix", []))
+            if sec_l1_cnt != 18:
+                errors.append(f"sectors.js expected 18 L1 sectors, got {sec_l1_cnt}")
+            if sec_mat_cnt != 558:
+                errors.append(f"sectors.js expected 558 matrix cells, got {sec_mat_cnt}")
+            for mc in sec_data.get("province_sector_matrix", []):
+                if mc.get("doc_id") not in doc_ids:
+                    errors.append(f"sectors.js matrix cell {mc.get('id')} references missing doc_id {mc.get('doc_id')}")
+        if "./data/sectors.js" not in html_txt:
+            errors.append("site/index.html does not load ./data/sectors.js")
+    if not sec_ui_path.exists():
+        errors.append("Missing site/data/sectors_ui.js")
+    elif "./data/sectors_ui.js" not in html_txt:
+        errors.append("site/index.html does not load ./data/sectors_ui.js")
+
     app_css_path = SITE / "assets" / "app.css"
     app_css_kb = 0.0
     if not app_css_path.exists():
@@ -538,6 +570,8 @@ def main() -> None:
         "provincial_closure_provs": prov_closure_provs,
         "provincial_closure_items": prov_closure_items,
         "macro_indicators": macro_ind_cnt,
+        "sectors_l1": sec_l1_cnt,
+        "sectors_matrix_cells": sec_mat_cnt,
         "supplement_items": sup_items_cnt,
         "supplement_docs": sup_docs_cnt,
         "supplement_images": sup_imgs_cnt,
