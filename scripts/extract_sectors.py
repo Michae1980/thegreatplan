@@ -31,6 +31,7 @@ from extract_columns_projects import (  # noqa: E402
     extract_major_projects,
     extract_policy_columns,
 )
+from extract_advice_outline_diff import extract_advice_outline_evolution  # noqa: E402
 PLANS_PATH = ROOT / "data" / "plans.json"
 TAXONOMY_PATH = ROOT / "data" / "sectors_taxonomy.json"
 INDICATORS_PATH = ROOT / "data" / "indicators.json"
@@ -369,8 +370,68 @@ def trim_quote(raw_text: str, max_len: int = 210) -> str:
     for sep in ("。", ".", "；", ";", "，", ",", "、"):
         idx = cut.rfind(sep)
         if idx >= 45:
-            return cut[: idx + 1]
+            return cut
+
+
+def merge_slots_5(top_evals: list[dict]) -> dict:
+    """Merge 5-slot fields across top evaluated articles with deterministic deduplication."""
+    best = top_evals[0]
+    merged_slots = {
+        "positioning": best["slots_5"]["positioning"],
+        "value_chain": [],
+        "tech_and_policy": [],
+        "carriers": [],
+        "quantitative_anchors": [],
+    }
+    for k in ("value_chain", "tech_and_policy", "carriers", "quantitative_anchors"):
+        seen_k: set[str] = set()
+        limit = 8 if k == "carriers" else 6
+        for ev in top_evals:
+            for item in ev["slots_5"][k]:
+                if item not in seen_k:
+                    seen_k.add(item)
+                    merged_slots[k].append(item)
+                    if len(merged_slots[k]) >= limit:
+                        break
+            if len(merged_slots[k]) >= limit:
+                break
+    if not merged_slots["positioning"]:
+        for ev in top_evals:
+            if ev["slots_5"]["positioning"]:
+                merged_slots["positioning"] = ev["slots_5"]["positioning"]
+                break
+    return merged_slots[: idx + 1]
     return cut
+
+
+def merge_slots_5(top_evals: list[dict]) -> dict:
+    """Merge 5-slot fields across top evaluated articles with deterministic deduplication."""
+    best = top_evals[0]
+    merged_slots = {
+        "positioning": best["slots_5"]["positioning"],
+        "value_chain": [],
+        "tech_and_policy": [],
+        "carriers": [],
+        "quantitative_anchors": [],
+    }
+    for k in ("value_chain", "tech_and_policy", "carriers", "quantitative_anchors"):
+        seen_k: set[str] = set()
+        limit = 8 if k == "carriers" else 6
+        for ev in top_evals:
+            for item in ev["slots_5"][k]:
+                if item not in seen_k:
+                    seen_k.add(item)
+                    merged_slots[k].append(item)
+                    if len(merged_slots[k]) >= limit:
+                        break
+            if len(merged_slots[k]) >= limit:
+                break
+    if not merged_slots["positioning"]:
+        for ev in top_evals:
+            if ev["slots_5"]["positioning"]:
+                merged_slots["positioning"] = ev["slots_5"]["positioning"]
+                break
+    return merged_slots
 
 
 def extract_slots_5(
@@ -835,30 +896,7 @@ def build_v2(selected_sector_ids: list[str] | None = None) -> dict:
             pool.sort(key=lambda x: (-x["score"], x["seq"]))
             best = pool[0]
             top_evals = pool[:3]
-            merged_slots = {
-                "positioning": best["slots_5"]["positioning"],
-                "value_chain": [],
-                "tech_and_policy": [],
-                "carriers": [],
-                "quantitative_anchors": [],
-            }
-            for k in ("value_chain", "tech_and_policy", "carriers", "quantitative_anchors"):
-                seen_k: set[str] = set()
-                limit = 8 if k == "carriers" else 6
-                for ev in top_evals:
-                    for item in ev["slots_5"][k]:
-                        if item not in seen_k:
-                            seen_k.add(item)
-                            merged_slots[k].append(item)
-                            if len(merged_slots[k]) >= limit:
-                                break
-                    if len(merged_slots[k]) >= limit:
-                        break
-            if not merged_slots["positioning"]:
-                for ev in top_evals:
-                    if ev["slots_5"]["positioning"]:
-                        merged_slots["positioning"] = ev["slots_5"]["positioning"]
-                        break
+            merged_slots = merge_slots_5(top_evals)
 
             text_bundle = "\n".join(ev["best_sent"] for ev in pool if ev["best_sent"]) + "\n" + best["no"] + " " + best["title"]
             for ev in top_evals:
@@ -1373,8 +1411,45 @@ def build_v2(selected_sector_ids: list[str] | None = None) -> dict:
     col_docs_cnt = len({c["doc_id"] for c in policy_columns_index})
     proj_regs_cnt = len({p["region"] for p in major_projects_index})
 
+    # ---------- Step F: M3A 全国 + 31 省「十五五建议 → 纲要」增量细化对照 ----------
+    evo_helpers = {
+        "evaluate_article_for_sector": evaluate_article_for_sector,
+        "match_l2_tags": match_l2_tags,
+        "compute_raw_attention": compute_raw_attention,
+        "merge_slots_5": merge_slots_5,
+        "trim_quote": trim_quote,
+        "compact_ws": compact_ws,
+        "split_sentences_with_spans": split_sentences_with_spans,
+        "to_halfwidth": to_halfwidth,
+    }
+    advice_outline_evolution = extract_advice_outline_evolution(
+        docs_15=docs_15,
+        taxonomy_list=taxonomy_list,
+        matrix_cells=matrix_cells,
+        policy_columns_index=policy_columns_index,
+        major_projects_index=major_projects_index,
+        indicator_data=ind_data,
+        compiled_pats=compiled_pats,
+        cluster_sectors_by_reg=cluster_sectors_by_reg,
+        regions_31=regions_31,
+        helpers=evo_helpers,
+    )
+    evo_quotes_total = 0
+    evo_quotes_verified = 0
+    for ev_reg in advice_outline_evolution:
+        for sd_item in ev_reg["sector_diffs"]:
+            for rf_k in ("advice_ref", "outline_ref"):
+                rf = sd_item.get(rf_k)
+                if rf:
+                    evo_quotes_total += 1
+                    if rf.get("quote_verified"):
+                        evo_quotes_verified += 1
+    evo_quotes_rate = round(evo_quotes_verified / max(1, evo_quotes_total), 4)
+    evo_added_l2_total = sum(ev_reg["summary"]["added_l2_total"] for ev_reg in advice_outline_evolution)
+    evo_newly_quant_total = sum(ev_reg["summary"]["newly_quantified_indicators"] for ev_reg in advice_outline_evolution)
+
     return {
-        "version": tax.get("version", "2.2.0"),
+        "version": tax.get("version", "2.4.0"),
         "cycle": tax["cycle"],
         "cycle_label": tax["cycle_label"],
         "period": tax["period"],
@@ -1395,6 +1470,7 @@ def build_v2(selected_sector_ids: list[str] | None = None) -> dict:
             "major_projects_index": major_projects_index,
             "national_badges_index": national_badges_index,
         },
+        "advice_outline_evolution": advice_outline_evolution,
         "unmapped_industry_residual": unmapped_residual,
         "audit_summary": {
             "corpus_15th_docs": len(docs_15),
@@ -1415,6 +1491,10 @@ def build_v2(selected_sector_ids: list[str] | None = None) -> dict:
             "major_projects_total": len(major_projects_index),
             "major_projects_regions": proj_regs_cnt,
             "column_project_quote_verified_rate": col_proj_rate,
+            "evolution_regions_total": len(advice_outline_evolution),
+            "evolution_quotes_verified_rate": evo_quotes_rate,
+            "evolution_added_l2_total": evo_added_l2_total,
+            "evolution_newly_quantified_total": evo_newly_quant_total,
         },
     }
 

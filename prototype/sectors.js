@@ -1,13 +1,13 @@
-/* 「五年规划通」十五五重点行业 v2.3 独立分析台引擎
+/* 「五年规划通」十五五重点行业 v2.4 独立分析台引擎
  * 支撑：6×3 = 18 对称 L1 主行业省内预算归一化、全国政策 LQ、2025 经济财政承载分档、
- *       三层国家侧重（L-N1/L-N2/L-N3）、十五五量化目标与 2025 宏观底盘三维联动、
- *       十五五 800+ 专栏与重大工程项目级下钻、以及研报导出（MD/CSV）与全状态直链分享。
+ *       三层国家侧重（L-N1/L-N2/N3）、十五五量化目标与 2025 宏观底盘三维联动、
+ *       800+ 专栏与重大工程下钻、全国+31省「建议→纲要」演进对照，以及 MD/CSV 导出与直链分享。
  */
 (function () {
   "use strict";
 
   const secState = {
-    tab: "sector",          // sector | province | crosscut | audit
+    tab: "sector",          // sector | province | crosscut | evolution | audit
     sectorId: "ai_compute_security",
     l2Filter: "all",
     sortView: "share",      // share | emphasis | fiscal
@@ -27,7 +27,10 @@
     xcKind: "all",
     xcEntrySource: "all",
     xcLimit: 60,
-    xcQuery: ""
+    xcQuery: "",
+    evoRegion: "全国",
+    evoKind: "all",         // all | upgraded_or_added | outline_added | upgraded | sustained | advice_only
+    evoQuery: ""
   };
   window.secState = secState;
 
@@ -333,6 +336,15 @@
     secState.xcEntrySource = (opts && opts.entrySource) || "all";
     secState.xcQuery = (opts && opts.query) || "";
     secState.xcLimit = 60;
+    triggerSecUrlSync();
+    renderSectorsView();
+  };
+
+  window.openSecEvolution = function (region, opts) {
+    secState.tab = "evolution";
+    if (region) secState.evoRegion = region;
+    if (opts && opts.kind) secState.evoKind = opts.kind;
+    if (opts && typeof opts.query === "string") secState.evoQuery = opts.query;
     triggerSecUrlSync();
     renderSectorsView();
   };
@@ -827,6 +839,7 @@
             <span class="sec-muted-chip">${macroSnap ? "✓ 已接入 2025 分项宏观底盘" : "基础承载口径（分项待扩充）"}</span>
           </div>
           <div class="sec-cap-3d-actions">
+            <button type="button" class="mini-btn" onclick="openSecEvolution('${esc(reg)}')">建议→纲要演进 →</button>
             <button type="button" class="mini-btn" onclick="openIndicatorsPage('ledger', { region: '${esc(reg)}' })">本省指标台账 ↗</button>
             ${macroSnap ? `<button type="button" class="mini-btn primary" onclick="openMacroPage('trend', { region: '${esc(macroSnap.regId)}', period: '15th' })">本省宏观底盘 ↗</button>` : ""}
           </div>
@@ -1573,6 +1586,49 @@
           out.push(`- **${b.badge_name}**（${b.layer}）：覆盖 ${(b.regions || []).join("、")} ｜ ${safeTxt(b.source_note)}`);
         });
       }
+    } else if (secState.tab === "evolution") {
+      const ev = getEvoRegionData(sd, secState.evoRegion);
+      if (ev) {
+        cite(ev.advice_doc_id, ev.advice_doc_title);
+        cite(ev.outline_doc_id, ev.outline_doc_title);
+        const sm = ev.summary || {};
+        out.push(`# 「五年规划通」${ev.region}十五五「建议 → 纲要」演进对照简报`);
+        out.push("");
+        out.push(`> 生成日期：${ts} ｜ 数据口径：建议→纲要演进对照 v2.4 ｜ 复现直链：${shareUrl}`);
+        out.push("");
+        if (ev.advice_completeness === "communique_summary" && ev.completeness_note) {
+          out.push(`> **口径提示**：${ev.completeness_note}`);
+          out.push("");
+        }
+        out.push("## 一、建议与纲要文本口径对比");
+        out.push(`- 建议侧（doc_id=${ev.advice_doc_id}）：《${ev.advice_doc_title}》（${ev.advice_articles_count} 条 / ${ev.advice_chars} 字，日期 ${safeTxt(ev.advice_date)}）`);
+        out.push(`- 纲要侧（doc_id=${ev.outline_doc_id}）：《${ev.outline_doc_title}》（${ev.outline_articles_count} 条 / ${ev.outline_chars} 字，日期 ${safeTxt(ev.outline_date)}，篇幅扩容 ${ev.expansion_ratio}×）`);
+        out.push(`- 演进概览：纲要新增展开 ${sm.added_l1_count || 0} 行业 · 显著提级 ${sm.upgraded_l1_count || 0} 行业 · 新增 L2 标签 ${sm.added_l2_total || 0} 个 · 专栏 ${sm.outline_columns_total || 0} 处 / 工程 ${sm.outline_projects_total || 0} 项`);
+        const inds = ev.indicator_refinements || [];
+        if (inds.length) {
+          out.push("");
+          out.push(`## 二、定量目标约束增量（共 ${inds.length} 项 · 新增定量 ${sm.newly_quantified_indicators || 0} 项）`);
+          out.push("| 指标名称 | 2025 基期 | 2030 目标 | 约束性质 | 演进判别 | 纲要条文定位 |");
+          out.push("| --- | --- | --- | --- | --- | --- |");
+          inds.forEach(ir => {
+            cite(ir.doc_id, ev.outline_doc_title);
+            const qlbl = ir.quant_status === "newly_quantified" ? "纲要新增定量" : "建议延续";
+            out.push(`| ${safeTxt(ir.metric_name || ir.raw_name)} | ${safeTxt(ir.base_2025)} | ${fmtEvoTargetVal(ir)} | ${safeTxt(ir.nature)} | ${qlbl} | doc_id=${ir.doc_id} 第${ir.article_seq}条 |`);
+          });
+        }
+        const diffs = getFilteredEvoDiffs(ev);
+        out.push("");
+        out.push(`## 三、18 L1 主行业演进双侧引文对比（当前匹配 ${diffs.length} 项）`);
+        diffs.forEach((d, idx) => {
+          const ar = d.advice_ref;
+          const orf = d.outline_ref;
+          const sign = d.delta_share_pp > 0 ? "+" : "";
+          out.push(`${idx + 1}. **${d.sector_code} ${d.sector_name}**｜${d.evolution_label}｜占比 ${fmtPct(d.advice_share)} → ${fmtPct(d.outline_share)}（${sign}${Number(d.delta_share_pp).toFixed(1)}pp）`);
+          if ((d.added_l2_tags || []).length) out.push(`   - 纲要新增 L2：${d.added_l2_tags.join("、")}`);
+          out.push(`   - 建议侧依据：${ar ? `doc_id=${ar.doc_id} 第${ar.article_seq}条「${safeTxt(ar.quote)}」` : "建议稿未专门展开"}`);
+          out.push(`   - 纲要侧依据：${orf ? `doc_id=${orf.doc_id} 第${orf.article_seq}条「${safeTxt(orf.quote)}」` : "纲要未作专门部署"}`);
+        });
+      }
     } else {
       const res = sd.unmapped_industry_residual || {};
       const topics = sd.non_industry_topics || [];
@@ -1618,6 +1674,7 @@
     if (secState.tab === "sector") suffix = `sector_${secState.sectorId || "all"}`;
     else if (secState.tab === "province") suffix = `province_${secState.provA || "all"}`;
     else if (secState.tab === "crosscut") suffix = `crosscut_${secState.xcMode || "columns"}`;
+    else if (secState.tab === "evolution") suffix = `evolution_${secState.evoRegion || "全国"}`;
     return downloadTextFile(`thegreatplan_15th_${suffix}.md`, md, "text/markdown;charset=utf-8");
   };
 
@@ -1627,12 +1684,253 @@
     return copyToClipboard(md).then(() => flashBtnOk(btnEl, "已复制简报")).catch(() => {});
   };
 
+  const EVO_ORDER_WEIGHT = { outline_added: 5, upgraded: 4, sustained: 3, advice_only: 2, minor: 1 };
+
+  function fmtEvoTargetVal(ir) {
+    const t = ir && ir.target_2030 ? String(ir.target_2030).trim() : "";
+    if (!t || t === "—") return "定性/基期";
+    const u = ir && ir.unit ? String(ir.unit).trim() : "";
+    const hasUnit = /[\u4e00-\u9fff%]/.test(t) || (u && t.includes(u));
+    return hasUnit || !u ? t : (t + u);
+  }
+
+  function fmtEvoRefHead(ref) {
+    if (!ref) return "";
+    const no = String(ref.article_no || "").trim();
+    const title = String(ref.article_title || "").trim();
+    if (!title) return no;
+    if (!no || no === title || no.includes(title)) return no || title;
+    return `${no} ${title}`;
+  }
+
+  function getEvoRegionData(sd, region) {
+    const list = sd.advice_outline_evolution || [];
+    return list.find(x => x.region === (region || secState.evoRegion || "全国")) || list[0] || null;
+  }
+
+  function getFilteredEvoDiffs(ev) {
+    if (!ev || !Array.isArray(ev.sector_diffs)) return [];
+    const kind = secState.evoKind || "all";
+    const q = (secState.evoQuery || "").trim().toLowerCase();
+    let rows = ev.sector_diffs.slice();
+    if (kind === "upgraded_or_added") {
+      rows = rows.filter(d => d.evolution_tag === "outline_added" || d.evolution_tag === "upgraded");
+    } else if (kind !== "all") {
+      rows = rows.filter(d => d.evolution_tag === kind);
+    }
+    if (q) {
+      rows = rows.filter(d => {
+        const hay = [
+          d.sector_code, d.sector_name, d.evolution_label,
+          (d.added_l2_tags || []).join(" "),
+          (d.advice_l2_tags || []).join(" "),
+          (d.advice_ref && d.advice_ref.quote) || "",
+          (d.outline_ref && d.outline_ref.quote) || ""
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+    }
+    return rows.sort((a, b) =>
+      ((EVO_ORDER_WEIGHT[b.evolution_tag] || 0) - (EVO_ORDER_WEIGHT[a.evolution_tag] || 0))
+      || (b.delta_share_pp - a.delta_share_pp)
+      || (b.outline_share - a.outline_share)
+    );
+  }
+
+  window.buildEvolutionCSV = function (allRegions) {
+    const sd = getSecData();
+    if (!sd || !Array.isArray(sd.advice_outline_evolution)) return "";
+    const header = [
+      "region", "advice_completeness", "advice_doc_id", "outline_doc_id",
+      "sector_code", "sector_id", "sector_name", "evolution_tag", "evolution_label",
+      "advice_share_pct", "outline_share_pct", "delta_share_pp",
+      "added_l2_tags", "outline_columns_count", "outline_projects_count",
+      "advice_article_seq", "advice_quote", "outline_article_seq", "outline_quote"
+    ];
+    const targets = allRegions
+      ? sd.advice_outline_evolution
+      : [getEvoRegionData(sd, secState.evoRegion)].filter(Boolean);
+    const lines = [header.map(csvCell).join(",")];
+    targets.forEach(ev => {
+      (ev.sector_diffs || []).forEach(d => {
+        const ar = d.advice_ref || null;
+        const orf = d.outline_ref || null;
+        lines.push([
+          ev.region || "",
+          ev.advice_completeness || "full_text",
+          ev.advice_doc_id == null ? "" : ev.advice_doc_id,
+          ev.outline_doc_id == null ? "" : ev.outline_doc_id,
+          d.sector_code || "",
+          d.sector_id || "",
+          d.sector_name || "",
+          d.evolution_tag || "",
+          d.evolution_label || "",
+          (Number(d.advice_share || 0) * 100).toFixed(2),
+          (Number(d.outline_share || 0) * 100).toFixed(2),
+          Number(d.delta_share_pp || 0).toFixed(2),
+          (d.added_l2_tags || []).join("；"),
+          d.outline_columns_count == null ? 0 : d.outline_columns_count,
+          d.outline_projects_count == null ? 0 : d.outline_projects_count,
+          ar ? ar.article_seq : "",
+          ar ? (ar.quote || "") : "",
+          orf ? orf.article_seq : "",
+          orf ? (orf.quote || "") : ""
+        ].map(csvCell).join(","));
+      });
+    });
+    return "\uFEFF" + lines.join("\r\n");
+  };
+
+  window.exportEvolutionCSV = function (allRegions) {
+    const csv = window.buildEvolutionCSV(allRegions);
+    if (!csv) return false;
+    const fname = allRegions
+      ? "thegreatplan_15th_advice_outline_evolution_32regions.csv"
+      : `thegreatplan_15th_advice_outline_evolution_${secState.evoRegion || "全国"}.csv`;
+    return downloadTextFile(fname, csv, "text/csv;charset=utf-8");
+  };
+
+  function renderEvolutionTab(sd) {
+    const evoAll = sd.advice_outline_evolution || [];
+    if (!evoAll.length) {
+      return `<div class="sec-empty">当前数据集未包含建议→纲要演进对照索引，请重新构建 sectors.json。</div>`;
+    }
+    const ev = getEvoRegionData(sd, secState.evoRegion);
+    secState.evoRegion = ev.region;
+    const quickRegs = ["全国", "广东", "浙江", "四川", "北京", "上海", "新疆"];
+    const diffs = getFilteredEvoDiffs(ev);
+    const sm = ev.summary || {};
+    const inds = ev.indicator_refinements || [];
+
+    const bar = `<div class="sec-toolbar">
+      <div class="ind-filters">
+        <label>对照区域：
+          <select aria-label="选择建议与纲要对照区域" onchange="secState.evoRegion=this.value; triggerSecUrlSync(); renderSectorsView()">
+            ${evoAll.map(x => `<option value="${esc(x.region)}" ${x.region === ev.region ? "selected" : ""}>${esc(x.region)}${x.advice_completeness === "communique_summary" ? "（公报要点）" : ""}</option>`).join("")}
+          </select>
+        </label>
+        <select aria-label="按演进类型筛选" onchange="secState.evoKind=this.value; triggerSecUrlSync(); renderSectorsView()">
+          <option value="all" ${secState.evoKind === "all" ? "selected" : ""}>全部 18 L1 演进</option>
+          <option value="upgraded_or_added" ${secState.evoKind === "upgraded_or_added" ? "selected" : ""}>提级与纲要新增</option>
+          <option value="outline_added" ${secState.evoKind === "outline_added" ? "selected" : ""}>仅纲要新增展开</option>
+          <option value="upgraded" ${secState.evoKind === "upgraded" ? "selected" : ""}>仅纲要显著提级</option>
+          <option value="sustained" ${secState.evoKind === "sustained" ? "selected" : ""}>仅双向延续深化</option>
+          <option value="advice_only" ${secState.evoKind === "advice_only" ? "selected" : ""}>仅建议侧重</option>
+        </select>
+        <input type="search" data-sec-search="evoQuery" value="${esc(secState.evoQuery)}" placeholder="搜索行业/新增L2/原文关键词..." oninput="onSecSearchInput('evoQuery', this)" />
+      </div>
+      <div class="sec-sort-group">
+        ${quickRegs.map(r => `<button type="button" class="ind-preset-btn ${ev.region === r ? "active" : ""}" onclick="openSecEvolution('${esc(r)}')">${esc(r)}</button>`).join("")}
+        <button type="button" class="sec-act-btn primary" onclick="exportEvolutionCSV(false)" title="导出当前区域 18 L1 演进明细 CSV"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> 导出本区 CSV</button>
+        <button type="button" class="sec-act-btn" onclick="exportEvolutionCSV(true)" title="导出全国+31省共 576 条演进全量 CSV"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> 导出32区 CSV</button>
+      </div>
+    </div>`;
+
+    const caveatHtml = ev.advice_completeness === "communique_summary"
+      ? `<div class="sec-evo-caveat" role="note"><strong>口径提示：</strong>${esc(ev.completeness_note)}</div>`
+      : "";
+
+    const pairBanner = `<div class="sec-nat-banner">
+      <div class="sec-nat-title-row">
+        <span class="sec-code-pill">${esc(ev.region)}</span>
+        <h3>${esc(ev.region)}「十五五建议 → 正式纲要」演进双文对照</h3>
+        <span class="sec-muted-chip">篇幅扩容 ${ev.expansion_ratio}×（${Number(ev.advice_chars || 0).toLocaleString("zh-CN")} → ${Number(ev.outline_chars || 0).toLocaleString("zh-CN")} 字）</span>
+      </div>
+      <div class="sec-evo-docpair">
+        <div class="sec-evo-docbox">
+          <div class="sec-evo-dochead">
+            <strong>建议侧：${esc(ev.advice_doc_title)}</strong>
+            <button type="button" class="ind-src-link" onclick="jumpFromSector(${ev.advice_doc_id}, 1)">直达建议原文 →</button>
+          </div>
+          <div class="sec-muted-line">doc_id=${ev.advice_doc_id} ｜ ${ev.advice_articles_count} 条 ｜ ${Number(ev.advice_chars || 0).toLocaleString("zh-CN")} 字 ｜ 日期 ${esc(ev.advice_date || "—")}</div>
+        </div>
+        <div class="sec-evo-docbox">
+          <div class="sec-evo-dochead">
+            <strong>纲要侧：${esc(ev.outline_doc_title)}</strong>
+            <button type="button" class="ind-src-link" onclick="jumpFromSector(${ev.outline_doc_id}, 1)">直达纲要原文 →</button>
+          </div>
+          <div class="sec-muted-line">doc_id=${ev.outline_doc_id} ｜ ${ev.outline_articles_count} 条 ｜ ${Number(ev.outline_chars || 0).toLocaleString("zh-CN")} 字 ｜ 日期 ${esc(ev.outline_date || "—")}</div>
+        </div>
+      </div>
+      <div class="sec-nat-stats" style="margin-top:8px;">
+        <span class="sec-evo-tag evo-outline_added">纲要新增展开 × ${sm.added_l1_count || 0}</span>
+        <span class="sec-evo-tag evo-upgraded">纲要显著提级 × ${sm.upgraded_l1_count || 0}</span>
+        <span class="sec-muted-chip">纲要新增 L2 标签 ${sm.added_l2_total || 0} 个</span>
+        <span class="sec-muted-chip">落地专栏 ${sm.outline_columns_total || 0} 处 · 工程 ${sm.outline_projects_total || 0} 项</span>
+        <span class="sec-muted-chip">入库指标 ${sm.indicators_total || 0} 项（新增定量 ${sm.newly_quantified_indicators || 0} 项）</span>
+      </div>
+    </div>`;
+
+    const indsHtml = inds.length ? `<div class="sec-nat-banner">
+      <div class="sec-nat-title-row">
+        <h3>定量目标约束增量（纲要新增定量锁定 vs 建议延续指标）</h3>
+        <span class="sec-muted-chip">共 ${inds.length} 项入库指标 · 新增定量锁定 ${sm.newly_quantified_indicators || 0} 项</span>
+      </div>
+      <div class="sec-evo-inds">${inds.map(ir => {
+        const isNew = ir.quant_status === "newly_quantified";
+        const valShow = fmtEvoTargetVal(ir);
+        return `<button type="button" class="sec-evo-ind-chip ${isNew ? "is-new" : ""}" onclick="jumpFromSector(${ir.doc_id}, ${ir.article_seq})" title="点击直达纲要第${ir.article_seq}条原文">
+          <span class="sec-evo-qbadge">${isNew ? "纲要新增定量" : "建议延续"}</span>
+          <span>${esc(ir.metric_name || ir.raw_name)}</span>
+          <b>${esc(ir.base_2025 && ir.base_2025 !== "—" ? ir.base_2025 + " → " : "")}${esc(valShow)}</b>
+          <small>${esc(ir.nature)} · 第${ir.article_seq}条 ↗</small>
+        </button>`;
+      }).join("")}</div>
+    </div>` : "";
+
+    const cardsHtml = diffs.length ? `<div class="sec-evo-grid">${diffs.map(d => {
+      const ar = d.advice_ref;
+      const orf = d.outline_ref;
+      const sign = d.delta_share_pp > 0 ? "+" : "";
+      const hasAddedL2 = (d.added_l2_tags || []).length > 0;
+      return `<article class="sec-evo-card evo-card-${esc(d.evolution_tag)}">
+        <div class="sec-card-head">
+          <div class="sec-card-reg-wrap">
+            <button type="button" class="sec-tbl-link" onclick="selectL1Sector('${esc(d.sector_id)}'); setSecTab('sector')">
+              <span class="sec-code-pill">${esc(d.sector_code)}</span> <strong>${esc(d.sector_name)}</strong>
+            </button>
+            ${d.outline_priority_tier && d.outline_priority_tier !== "N/A" ? `<span class="sec-p-badge sec-${esc(d.outline_priority_tier.toLowerCase())}">${esc(d.outline_priority_tier)}</span>` : ""}
+          </div>
+          <div class="sec-card-actions">
+            <span class="sec-evo-tag evo-${esc(d.evolution_tag)}">${esc(d.evolution_label)}</span>
+            <span class="sec-muted-chip">占比 ${fmtPct(d.advice_share)} → ${fmtPct(d.outline_share)}（${sign}${Number(d.delta_share_pp).toFixed(1)}pp）</span>
+          </div>
+        </div>
+
+        <div class="sec-col-subitems">
+          ${hasAddedL2 ? `<span class="sec-sub-lbl">纲要新增 L2：</span>${d.added_l2_tags.map(t => `<span class="sec-l2-pill">+ ${esc(t)}</span>`).join("")}` : ""}
+          ${(d.shared_l2_tags || []).map(t => `<span class="sec-muted-chip">${esc(t)}</span>`).join("")}
+          ${(d.outline_columns_count || d.outline_projects_count) ? `<button type="button" class="ind-src-link" onclick="openSecCrossCut('${d.outline_columns_count ? "columns" : "project"}', { region: '${esc(ev.region)}', sectorId: '${esc(d.sector_id)}' })">纲要专栏 ${d.outline_columns_count} · 工程 ${d.outline_projects_count} →</button>` : ""}
+        </div>
+
+        <div class="sec-evo-quotes">
+          <div class="sec-quote-box">
+            <div class="sec-quote-meta">
+              <span><strong>建议侧</strong>${ar ? ` · ${esc(fmtEvoRefHead(ar))}` : ""}</span>
+              ${ar ? `<button type="button" class="ind-src-link" onclick="jumpFromSector(${ar.doc_id}, ${ar.article_seq})">原文第${ar.article_seq}条 →</button>` : `<span class="sec-muted-chip">未专门展开</span>`}
+            </div>
+            <p class="sec-quote-txt">${ar ? esc(ar.quote) : "党委建议稿中未对该 L1 主行业作专门部署。"}</p>
+          </div>
+          <div class="sec-quote-box">
+            <div class="sec-quote-meta">
+              <span><strong>纲要侧</strong>${orf ? ` · ${esc(fmtEvoRefHead(orf))}` : ""}</span>
+              ${orf ? `<button type="button" class="ind-src-link" onclick="jumpFromSector(${orf.doc_id}, ${orf.article_seq})">原文第${orf.article_seq}条 →</button>` : `<span class="sec-muted-chip">未专门展开</span>`}
+            </div>
+            <p class="sec-quote-txt">${orf ? esc(orf.quote) : "人大正式纲要中未对该 L1 主行业作专门部署。"}</p>
+          </div>
+        </div>
+      </article>`;
+    }).join("")}</div>` : `<div class="sec-empty">当前筛选条件下暂无匹配演进行业。</div>`;
+
+    return bar + caveatHtml + pairBanner + indsHtml + cardsHtml;
+  }
+
   window.renderSectorsView = function () {
     const shell = document.getElementById("sectorsShell");
     if (!shell) return;
     const sd = getSecData();
     if (!sd) {
-      shell.innerHTML = `<div class="sec-empty">正在载入「十五五重点行业 v2.3」全量结构化数据库...</div>`;
+      shell.innerHTML = `<div class="sec-empty">正在载入「十五五重点行业 v2.4」全量结构化数据库...</div>`;
       return;
     }
     const maps = buildMaps(sd);
@@ -1642,11 +1940,12 @@
 
     const headHtml = `<div class="ind-head">
       <div>
-        <h2><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 十五五重点行业全景分析区（v2.3）</h2>
-        <p class="ind-head-sub">6 大板块 × 18 对称 L1 主行业省内预算归一化 · 国家三层侧重（L-N1/N2/N3）· 十五五量化目标与 2025 宏观底盘三维联动 · 专栏与重大工程项目级下钻 · 研报导出与直链分享</p>
+        <h2><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 十五五重点行业全景分析区（v2.4）</h2>
+        <p class="ind-head-sub">6 大板块 × 18 对称 L1 · 国家三层侧重（L-N1/N2/N3）· 808 专栏与 895 工程 · 32 区「建议→纲要」演进对照 · 研报导出与直链分享</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="toggle-btn" onclick="openSecCrossCut('columns')"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 专栏与工程</button>
+        <button type="button" class="toggle-btn" onclick="openSecEvolution(secState.evoRegion || '全国')"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg> 建议→纲要</button>
         <button type="button" class="toggle-btn" onclick="openIndicatorsPage('matrix')"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 量化指标</button>
         <button type="button" class="toggle-btn" onclick="openMacroPage('trend', { region: 'CN', period: '15th' })"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg> 宏观底盘</button>
         <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 返回工作台</button>
@@ -1655,7 +1954,7 @@
     <div class="ind-kpis">
       <div class="ind-kpi"><div class="ind-kpi-val">${au.taxonomy_pillars || 6} 板块 × ${au.taxonomy_l1_sectors || 18} L1</div><div class="ind-kpi-lbl">对称主行业（${au.taxonomy_l2_directions || 68} 个 L2 细分标签）</div></div>
       <div class="ind-kpi"><div class="ind-kpi-val">${au.matrix_cells_total || 558} 评估单元</div><div class="ind-kpi-lbl">31 省 × 18 L1（各省 Σw = 100%，P1 收敛 4–5 个）</div></div>
-      <div class="ind-kpi"><div class="ind-kpi-val">${au.policy_columns_total || 0} 专栏 · ${au.major_projects_total || 0} 工程</div><div class="ind-kpi-lbl">${au.corpus_15th_docs || 118} 份十五五 · ${au.special_plans_bound || 54}/${au.special_plans_total || 54} 专项全覆盖</div></div>
+      <div class="ind-kpi"><div class="ind-kpi-val">${au.policy_columns_total || 0} 专栏 · ${au.major_projects_total || 0} 工程</div><div class="ind-kpi-lbl">${au.evolution_regions_total || 32} 区建议→纲要对照 · 新增定量 ${au.evolution_newly_quantified_total || 0} 项</div></div>
       <div class="ind-kpi"><div class="ind-kpi-val">${qRate} · 覆盖 ${covRate}</div><div class="ind-kpi-lbl">原文子串核验率 & 产业词表闭环覆盖率</div></div>
     </div>
     <div class="ind-tabs">
@@ -1663,6 +1962,7 @@
         <button type="button" class="ind-tab-btn ${secState.tab === "sector" ? "active" : ""}" onclick="setSecTab('sector')">行业穿透视角</button>
         <button type="button" class="ind-tab-btn ${secState.tab === "province" ? "active" : ""}" onclick="setSecTab('province')">省域画像与双省对比</button>
         <button type="button" class="ind-tab-btn ${secState.tab === "crosscut" ? "active" : ""}" onclick="setSecTab('crosscut')">横切反查索引</button>
+        <button type="button" class="ind-tab-btn ${secState.tab === "evolution" ? "active" : ""}" onclick="setSecTab('evolution')">建议→纲要演进（${au.evolution_regions_total || 32}区）</button>
         <button type="button" class="ind-tab-btn ${secState.tab === "audit" ? "active" : ""}" onclick="setSecTab('audit')">兜底审计与非产业专题</button>
       </div>
       <div class="sec-action-bar" role="group" aria-label="研报导出与直链分享">
@@ -1677,6 +1977,7 @@
     if (secState.tab === "sector") bodyHtml = renderSectorPenetrationTab(sd, maps);
     else if (secState.tab === "province") bodyHtml = renderProvinceCompareTab(sd, maps);
     else if (secState.tab === "crosscut") bodyHtml = renderCrossCutTab(sd);
+    else if (secState.tab === "evolution") bodyHtml = renderEvolutionTab(sd);
     else bodyHtml = renderAuditFallbackTab(sd);
 
     shell.innerHTML = headHtml + bodyHtml;

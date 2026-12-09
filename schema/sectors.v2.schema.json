@@ -21,11 +21,12 @@
     "sector_records",
     "vertical_chains",
     "cross_cutting_indexes",
+    "advice_outline_evolution",
     "unmapped_industry_residual",
     "audit_summary"
   ],
   "properties": {
-    "version": { "type": "string", "enum": ["2.0.0", "2.1.0", "2.2.0"] },
+    "version": { "type": "string", "enum": ["2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0"] },
     "cycle": { "type": "string", "const": "15th" },
     "cycle_label": { "type": "string", "const": "十五五" },
     "period": { "type": "string", "minLength": 1 },
@@ -295,6 +296,55 @@
           }
         },
         "national_badges_index": { "type": "array" }
+      }
+    },
+    "advice_outline_evolution": {
+      "type": "array",
+      "minItems": 32,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": [
+          "region", "is_national", "advice_doc_id", "advice_doc_title", "advice_articles_count",
+          "advice_chars", "advice_completeness", "outline_doc_id", "outline_doc_title",
+          "outline_articles_count", "outline_chars", "expansion_ratio", "summary",
+          "sector_diffs", "indicator_refinements"
+        ],
+        "properties": {
+          "region": { "type": "string", "minLength": 1 },
+          "is_national": { "type": "boolean" },
+          "advice_doc_id": { "type": "integer", "minimum": 1 },
+          "outline_doc_id": { "type": "integer", "minimum": 1 },
+          "advice_completeness": { "type": "string", "enum": ["full_text", "communique_summary"] },
+          "sector_diffs": {
+            "type": "array",
+            "minItems": 18,
+            "maxItems": 18,
+            "items": {
+              "type": "object",
+              "required": [
+                "sector_id", "sector_code", "sector_name", "evolution_tag", "evolution_label",
+                "advice_share", "outline_share", "delta_share_pp", "added_l2_tags",
+                "outline_columns_count", "outline_projects_count"
+              ],
+              "properties": {
+                "evolution_tag": { "type": "string", "enum": ["outline_added", "upgraded", "advice_only", "sustained", "minor"] },
+                "advice_ref": { "type": ["object", "null"] },
+                "outline_ref": { "type": ["object", "null"] }
+              }
+            }
+          },
+          "indicator_refinements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["indicator_id", "raw_name", "target_2030", "quant_status", "doc_id", "article_seq"],
+              "properties": {
+                "quant_status": { "type": "string", "enum": ["newly_quantified", "carried_from_advice"] }
+              }
+            }
+          }
+        }
       }
     },
     "unmapped_industry_residual": {

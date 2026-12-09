@@ -1073,7 +1073,7 @@ def main() -> None:
 
     # ---------- 10b) 编译十五五重点行业全景数据 sectors.js 与独立前端引擎 sectors_ui.js ----------
     sec_src = ROOT / "data" / "sectors.json"
-    sec_stats = {"l1": 0, "matrix_cells": 0, "columns": 0, "projects": 0, "kb": 0.0}
+    sec_stats = {"l1": 0, "matrix_cells": 0, "columns": 0, "projects": 0, "evolution_regions": 0, "kb": 0.0}
     if sec_src.exists():
         sec_raw = json.loads(sec_src.read_text(encoding="utf-8"))
         slim_tax = [
@@ -1110,6 +1110,7 @@ def main() -> None:
             "vertical_chains": sec_raw.get("vertical_chains", []),
             "national_records": nat_recs,
             "cross_cutting_indexes": sec_raw.get("cross_cutting_indexes", {}),
+            "advice_outline_evolution": sec_raw.get("advice_outline_evolution", []),
             "unmapped_industry_residual": sec_raw.get("unmapped_industry_residual", {}),
             "audit_summary": sec_raw.get("audit_summary", {}),
         }
@@ -1121,6 +1122,7 @@ def main() -> None:
             "matrix_cells": len(sec_payload["province_sector_matrix"]),
             "columns": len(xidx.get("policy_columns_index", [])),
             "projects": len(xidx.get("major_projects_index", [])),
+            "evolution_regions": len(sec_payload.get("advice_outline_evolution", [])),
             "kb": round(len(sec_js.encode("utf-8")) / 1024, 1),
         }
 
@@ -1191,6 +1193,7 @@ def main() -> None:
         "sectors_matrix_cells": sec_stats["matrix_cells"],
         "sectors_columns": sec_stats["columns"],
         "sectors_projects": sec_stats["projects"],
+        "sectors_evolution_regions": sec_stats["evolution_regions"],
         "sectors_js_kb": sec_stats["kb"],
     }
     print(json.dumps(stats, ensure_ascii=False, indent=2))

@@ -47,13 +47,13 @@ def validate_file(in_path: Path) -> None:
         "provincial_capacity", "national_emphasis_anchors", "aliases_and_clusters",
         "special_plan_bindings", "non_industry_topics", "province_sector_matrix",
         "sector_records", "vertical_chains", "cross_cutting_indexes",
-        "unmapped_industry_residual", "audit_summary",
+        "advice_outline_evolution", "unmapped_industry_residual", "audit_summary",
     }
     missing = req_top - set(data.keys())
     if missing:
         errors.append(f"Missing top-level keys: {sorted(missing)}")
-    if data.get("version") not in ("2.0.0", "2.1.0", "2.2.0"):
-        errors.append(f"Expected version 2.0.0, 2.1.0 or 2.2.0, got {data.get('version')}")
+    if data.get("version") not in ("2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0"):
+        errors.append(f"Expected version 2.0.0..2.4.0, got {data.get('version')}")
 
     pillars = data.get("pillars", [])
     taxonomy = data.get("taxonomy", [])
@@ -248,6 +248,58 @@ def validate_file(in_path: Path) -> None:
     if proj_nat_sp_cnt == 0:
         errors.append("major_projects_index has 0 national_special entries")
 
+    # 5d) 建议→纲要演进对照门禁校验（v2.4 M3A）
+    evo_list = data.get("advice_outline_evolution", [])
+    evo_regs_set: set[str] = set()
+    evo_quotes_total = 0
+    evo_quotes_verified = 0
+    evo_added_l2_total = 0
+    evo_newly_quant_total = 0
+    if len(evo_list) != 32:
+        errors.append(f"advice_outline_evolution count={len(evo_list)} (expected 32: 全国 + 31省)")
+    xj_entry = None
+    for ev in evo_list:
+        ereg = ev.get("region", "")
+        if ereg in evo_regs_set:
+            errors.append(f"Duplicate advice_outline_evolution region={ereg}")
+        evo_regs_set.add(ereg)
+        if ereg == "新疆":
+            xj_entry = ev
+        adv_did = ev.get("advice_doc_id")
+        out_did = ev.get("outline_doc_id")
+        if adv_did not in doc_by_id:
+            errors.append(f"Evolution {ereg} missing advice_doc_id={adv_did}")
+        if out_did not in doc_by_id:
+            errors.append(f"Evolution {ereg} missing outline_doc_id={out_did}")
+        sdiffs = ev.get("sector_diffs", [])
+        if len(sdiffs) != 18:
+            errors.append(f"Evolution {ereg} sector_diffs count={len(sdiffs)} (expected 18)")
+        for sd_item in sdiffs:
+            if sd_item.get("sector_id") not in sector_ids:
+                errors.append(f"Evolution {ereg} invalid sector_id={sd_item.get('sector_id')}")
+            evo_added_l2_total += len(sd_item.get("added_l2_tags") or [])
+            for rf_key in ("advice_ref", "outline_ref"):
+                rf = sd_item.get(rf_key)
+                if not rf:
+                    continue
+                evo_quotes_total += 1
+                rdid = rf.get("doc_id")
+                rseq = rf.get("article_seq", 0)
+                rdoc = doc_by_id.get(rdid)
+                if not rdoc or rseq < 1 or rseq > len(rdoc.get("articles") or []):
+                    errors.append(f"Evolution {ereg}/{sd_item.get('sector_id')} {rf_key} invalid ref doc={rdid} seq={rseq}")
+                    continue
+                raw_art = rdoc["articles"][rseq - 1].get("text") or ""
+                if rf.get("quote") and compact_ws(rf["quote"]) in compact_ws(raw_art):
+                    evo_quotes_verified += 1
+                else:
+                    errors.append(f"Evolution {ereg}/{sd_item.get('sector_id')} {rf_key} quote substring mismatch")
+        for ir in ev.get("indicator_refinements", []):
+            if ir.get("quant_status") == "newly_quantified":
+                evo_newly_quant_total += 1
+    if not xj_entry or xj_entry.get("advice_completeness") != "communique_summary":
+        errors.append("Evolution 新疆 must be marked advice_completeness=communique_summary")
+
     # 6) 兜底审计池覆盖率门禁与不计分属性
     res_pool = data.get("unmapped_industry_residual", {})
     if not res_pool.get("scoring_excluded"):
@@ -285,6 +337,10 @@ def validate_file(in_path: Path) -> None:
         "major_projects_regions": len(proj_regs_set),
         "major_projects_national_specials": proj_nat_sp_cnt,
         "major_projects_quote_verified": f"{proj_verified}/{len(projs_idx)}",
+        "evolution_regions": len(evo_list),
+        "evolution_quotes_verified": f"{evo_quotes_verified}/{evo_quotes_total}",
+        "evolution_added_l2_total": evo_added_l2_total,
+        "evolution_newly_quantified_total": evo_newly_quant_total,
         "privacy_leaks": len(priv_hits),
         "errors": len(errors),
     }

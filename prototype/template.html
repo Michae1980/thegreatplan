@@ -616,7 +616,7 @@
       if (typeof window.secState === "undefined") return;
       const st = window.secState;
       const prevSector = st.sectorId;
-      if (tab && ["sector", "province", "crosscut", "audit"].includes(tab)) st.tab = tab;
+      if (tab && ["sector", "province", "crosscut", "audit", "evolution"].includes(tab)) st.tab = tab;
       if (!opts) return;
       if (opts.sectorId && opts.sectorId !== prevSector && st.expandedCells && typeof st.expandedCells.clear === "function") {
         st.expandedCells.clear();
@@ -645,6 +645,9 @@
       if (opts.xcKind) st.xcKind = opts.xcKind;
       if (opts.xcEntrySource) st.xcEntrySource = opts.xcEntrySource;
       if (typeof opts.xcQuery === "string") st.xcQuery = opts.xcQuery;
+      if (opts.evoRegion) st.evoRegion = opts.evoRegion;
+      if (opts.evoKind) st.evoKind = opts.evoKind;
+      if (typeof opts.evoQuery === "string") st.evoQuery = opts.evoQuery;
     };
     window.getSectorsSearchParams = function (targetParams) {
       const p = targetParams || new URLSearchParams();
@@ -683,6 +686,10 @@
         if (st.xcKind && st.xcKind !== "all") p.set("sxkind", st.xcKind);
         if (st.xcEntrySource && st.xcEntrySource !== "all") p.set("sxsrc", st.xcEntrySource);
         if (st.xcQuery && st.xcQuery.trim()) p.set("sxq", st.xcQuery.trim());
+      } else if (st.tab === "evolution") {
+        if (st.evoRegion && st.evoRegion !== "全国") p.set("sereg", st.evoRegion);
+        if (st.evoKind && st.evoKind !== "all") p.set("sekind", st.evoKind);
+        if (st.evoQuery && st.evoQuery.trim()) p.set("seq", st.evoQuery.trim());
       }
       return p;
     };
@@ -5327,7 +5334,10 @@
         xcLevel: p.get("sxlv") || undefined,
         xcKind: p.get("sxkind") || undefined,
         xcEntrySource: p.get("sxsrc") || undefined,
-        xcQuery: p.get("sxq") || undefined
+        xcQuery: p.get("sxq") || undefined,
+        evoRegion: p.get("sereg") || undefined,
+        evoKind: p.get("sekind") || undefined,
+        evoQuery: p.get("seq") || undefined
       });
     } else if (["mode", "topic", "fw", "domain", "q", "doc", "view"].some(k => p.has(k))) {
       const initDocId = p.get("doc") ? Number(p.get("doc")) : undefined;

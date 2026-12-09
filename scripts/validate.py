@@ -484,6 +484,7 @@ def main() -> None:
     sec_mat_cnt = 0
     sec_col_cnt = 0
     sec_proj_cnt = 0
+    sec_evo_cnt = 0
     if not sec_js_path.exists():
         errors.append("Missing site/data/sectors.js")
     else:
@@ -519,6 +520,15 @@ def main() -> None:
             for pr in projs_js:
                 if pr.get("doc_id") not in doc_ids:
                     errors.append(f"sectors.js project {pr.get('id')} references missing doc_id {pr.get('doc_id')}")
+            evo_js = sec_data.get("advice_outline_evolution", [])
+            sec_evo_cnt = len(evo_js)
+            if sec_evo_cnt != 32:
+                errors.append(f"sectors.js expected 32 advice_outline_evolution regions, got {sec_evo_cnt}")
+            for ev in evo_js:
+                if ev.get("advice_doc_id") not in doc_ids:
+                    errors.append(f"sectors.js evolution {ev.get('region')} missing advice_doc_id {ev.get('advice_doc_id')}")
+                if ev.get("outline_doc_id") not in doc_ids:
+                    errors.append(f"sectors.js evolution {ev.get('region')} missing outline_doc_id {ev.get('outline_doc_id')}")
         if "./data/sectors.js" not in html_txt:
             errors.append("site/index.html does not load ./data/sectors.js")
     if not sec_ui_path.exists():
@@ -529,9 +539,9 @@ def main() -> None:
             errors.append("Privacy leak in site/data/sectors_ui.js")
         if "./data/sectors_ui.js" not in html_txt:
             errors.append("site/index.html does not load ./data/sectors_ui.js")
-        for fn_sym in ("buildSectorsMarkdownReport", "buildSectorsMatrixCSV", "buildCrossCutFilteredCSV", "copySectorsShareLink", "buildSectorsShareURL"):
+        for fn_sym in ("buildSectorsMarkdownReport", "buildSectorsMatrixCSV", "buildCrossCutFilteredCSV", "copySectorsShareLink", "buildSectorsShareURL", "buildEvolutionCSV", "openSecEvolution"):
             if fn_sym not in sec_ui_txt:
-                errors.append(f"site/data/sectors_ui.js missing M4 symbol: {fn_sym}")
+                errors.append(f"site/data/sectors_ui.js missing M4/M3A symbol: {fn_sym}")
         for tpl_sym in ("window.docById", "getSectorsSearchParams"):
             if tpl_sym not in html_txt:
                 errors.append(f"site/index.html missing M4 symbol: {tpl_sym}")
@@ -601,6 +611,7 @@ def main() -> None:
         "sectors_matrix_cells": sec_mat_cnt,
         "sectors_columns": sec_col_cnt,
         "sectors_projects": sec_proj_cnt,
+        "sectors_evolution_regions": sec_evo_cnt,
         "supplement_items": sup_items_cnt,
         "supplement_docs": sup_docs_cnt,
         "supplement_images": sup_imgs_cnt,
