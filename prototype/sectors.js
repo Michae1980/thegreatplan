@@ -428,10 +428,17 @@
   };
 
   window.toggleSecCellExpand = function (cellId) {
-    if (secState.expandedCells.has(cellId)) secState.expandedCells.delete(cellId);
-    else secState.expandedCells.add(cellId);
+    const willExpand = !secState.expandedCells.has(cellId);
+    if (willExpand) secState.expandedCells.add(cellId);
+    else secState.expandedCells.delete(cellId);
     triggerSecUrlSync();
     renderSectorsView();
+    if (willExpand && typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`sec-prov-item-${cellId}`);
+        if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
   };
 
   window.focusSecProvince = function (region) {
@@ -1098,61 +1105,70 @@
     const regSecCols = maps.colsByRegSec[regSecKey] || [];
     const regSecProjs = maps.projsByRegSec[regSecKey] || [];
     const hasExpCols = maps.hasExplicitColsByReg.has(c.region);
+    const slotRows = [
+      sl.positioning ? `<div class="sec-drawer-slot-row"><strong>发展定位</strong><span>${esc(sl.positioning)}</span></div>` : "",
+      (sl.value_chain || []).length ? `<div class="sec-drawer-slot-row"><strong>主攻细分环节</strong><span>${esc(sl.value_chain.join(" ｜ "))}</span></div>` : "",
+      (sl.tech_and_policy || []).length ? `<div class="sec-drawer-slot-row"><strong>技术与政策抓手</strong><span>${esc(sl.tech_and_policy.join("；"))}</span></div>` : "",
+      (sl.carriers || []).length ? `<div class="sec-drawer-slot-row"><strong>重大载体与基地</strong><span>${esc(sl.carriers.join("、"))}</span></div>` : "",
+      (sl.quantitative_anchors || []).length ? `<div class="sec-drawer-slot-row"><strong>量化指标锚点</strong><span>${esc(sl.quantitative_anchors.join("；"))}</span></div>` : "",
+      (ne.l_n1_refs || []).length ? `<div class="sec-drawer-slot-row"><strong>国家文件点名</strong><span>${ne.l_n1_refs.map(r => `[${esc(r.matched_place)}]《${esc(r.title)}》第${r.article_seq}条“${esc(r.quote)}” <button type="button" class="ind-src-link" onclick="jumpFromSector(${r.doc_id}, ${r.article_seq})">原文→</button>`).join(" ｜ ")}</span></div>` : "",
+      (ne.l_n3_designations || []).length ? `<div class="sec-drawer-slot-row"><strong>国家级牌照</strong><span>${esc(ne.l_n3_designations.map(x => x.name).join("；"))}</span></div>` : "",
+      (ne.l_n2_strategies || []).length ? `<div class="sec-drawer-slot-row"><strong>国家区域战略</strong><span>${esc(ne.l_n2_strategies.join("；"))}</span></div>` : ""
+    ].filter(Boolean).join("");
 
     return `<div class="sec-slots-drawer">
-      ${c.quote ? `<div class="sec-drawer-full-quote"><strong>完整核验引文（${esc(c.article_no)} ${esc(c.article_title)}）：</strong>${esc(c.quote)}</div>` : ""}
-      ${sl.positioning ? `<div><strong>发展定位：</strong>${esc(sl.positioning)}</div>` : ""}
-      ${(sl.value_chain || []).length ? `<div><strong>主攻细分环节：</strong>${esc(sl.value_chain.join(" ｜ "))}</div>` : ""}
-      ${(sl.tech_and_policy || []).length ? `<div><strong>技术与政策抓手：</strong>${esc(sl.tech_and_policy.join("；"))}</div>` : ""}
-      ${(sl.carriers || []).length ? `<div><strong>重大载体与基地：</strong>${esc(sl.carriers.join("、"))}</div>` : ""}
-      ${(sl.quantitative_anchors || []).length ? `<div><strong>量化指标锚点：</strong>${esc(sl.quantitative_anchors.join("；"))}</div>` : ""}
-      ${(ne.l_n1_refs || []).length ? `<div><strong>国家文件点名依据：</strong>${ne.l_n1_refs.map(r => `[${esc(r.matched_place)}]《${esc(r.title)}》第${r.article_seq}条“${esc(r.quote)}” <button type="button" class="ind-src-link" onclick="jumpFromSector(${r.doc_id}, ${r.article_seq})">原文→</button>`).join(" ｜ ")}</div>` : ""}
-      ${(ne.l_n3_designations || []).length ? `<div><strong>国家级牌照：</strong>${esc(ne.l_n3_designations.map(x => x.name).join("；"))}</div>` : ""}
-      ${(ne.l_n2_strategies || []).length ? `<div><strong>国家区域战略：</strong>${esc(ne.l_n2_strategies.join("；"))}</div>` : ""}
-      <div class="sec-3d-box">
-        <div class="sec-3d-col">
-          <div class="sec-3d-head">
-            <strong>本省十五五量化目标</strong>
-            ${(provInd.docId || c.doc_id) ? `<button type="button" class="ind-src-link" onclick="openIndicatorsPage('ledger', { docId: ${provInd.docId || c.doc_id} })">本省指标台账 ↗</button>` : ""}
-          </div>
-          ${provInd.items.length ? `<div class="sec-3d-list">${provInd.items.map(({ rec: ir, isCoreFallback }) => `
-            <div class="sec-3d-item">
-              <span>${esc(ir.metric_name || ir.raw_name)}${isCoreFallback ? ' <small class="sec-3d-note">省域核心目标</small>' : ""}</span>
-              <span class="sec-3d-val">${ir.base_2025 && ir.base_2025 !== "—" ? esc(ir.base_2025) + " → " : ""}<b>${esc(ir.display_target)}</b> <small class="cmp-pill cmp-${esc(ir.cmp_status)}">${esc(ir.cmp_label)}</small></span>
-            </div>`).join("")}</div>` : `<div class="sec-3d-note">该省此行业暂未提取专项量化指标，可点右上进入指标台账。</div>`}
+      <div class="sec-drawer-grid">
+        <div class="sec-drawer-col-evidence">
+          ${c.quote ? `<div class="sec-drawer-full-quote"><strong>完整核验引文（${esc(c.article_no)} ${esc(c.article_title)}）：</strong>${esc(c.quote)}</div>` : ""}
+          ${slotRows ? `<div class="sec-drawer-slots">${slotRows}</div>` : (!c.quote ? `<div class="sec-3d-note">本省纲要未抽出该行业专项表述，右侧展示省域底盘与工程参考。</div>` : "")}
         </div>
-        <div class="sec-3d-col">
-          <div class="sec-3d-head">
-            <strong>2025 起点宏观底盘</strong>
-            ${macroSnap && macroSnap.items.length ? `<button type="button" class="ind-src-link" onclick="openMacroPage('trend', { region: '${esc(macroSnap.regId)}', indicatorId: '${esc(macroSnap.items[0].id)}', period: '15th' })">查看宏观趋势 ↗</button>` : ""}
+        <div class="sec-drawer-col-data">
+          <div class="sec-3d-box">
+            <div class="sec-3d-col">
+              <div class="sec-3d-head">
+                <strong>本省十五五量化目标</strong>
+                ${(provInd.docId || c.doc_id) ? `<button type="button" class="ind-src-link" onclick="openIndicatorsPage('ledger', { docId: ${provInd.docId || c.doc_id} })">本省指标台账 ↗</button>` : ""}
+              </div>
+              ${provInd.items.length ? `<div class="sec-3d-list">${provInd.items.map(({ rec: ir, isCoreFallback }) => `
+                <div class="sec-3d-item">
+                  <span>${esc(ir.metric_name || ir.raw_name)}${isCoreFallback ? ' <small class="sec-3d-note">省域核心目标</small>' : ""}</span>
+                  <span class="sec-3d-val">${ir.base_2025 && ir.base_2025 !== "—" ? esc(ir.base_2025) + " → " : ""}<b>${esc(ir.display_target)}</b> <small class="cmp-pill cmp-${esc(ir.cmp_status)}">${esc(ir.cmp_label)}</small></span>
+                </div>`).join("")}</div>` : `<div class="sec-3d-note">该省此行业暂未提取专项量化指标，可点右上进入指标台账。</div>`}
+            </div>
+            <div class="sec-3d-col">
+              <div class="sec-3d-head">
+                <strong>2025 起点宏观底盘</strong>
+                ${macroSnap && macroSnap.items.length ? `<button type="button" class="ind-src-link" onclick="openMacroPage('trend', { region: '${esc(macroSnap.regId)}', indicatorId: '${esc(macroSnap.items[0].id)}', period: '15th' })">查看宏观趋势 ↗</button>` : ""}
+              </div>
+              ${macroSnap && macroSnap.items.length ? `<div class="sec-3d-list">${macroSnap.items.map(mi => `
+                <div class="sec-3d-item">
+                  <span>${esc(mi.name)}</span>
+                  <span class="sec-3d-val"><b>${esc(mi.val25Text)}</b>${mi.diffText ? ` <small class="sec-3d-note">${esc(mi.diffText)}</small>` : ""}</span>
+                </div>`).join("")}</div>` : `<div class="sec-3d-list">
+                <div class="sec-3d-item"><span>2025 地区生产总值</span><span class="sec-3d-val"><b>${fmtNum(cap.gdp_2025_yi, " 亿元")}</b></span></div>
+                <div class="sec-3d-item"><span>2025 一般公共预算收入</span><span class="sec-3d-val"><b>${fmtNum(cap.fiscal_rev_2025_yi, " 亿元")}</b></span></div>
+                <div class="sec-3d-item"><span>2025 一般公共预算支出</span><span class="sec-3d-val"><b>${fmtNum(cap.fiscal_exp_2025_yi, " 亿元")}</b></span></div>
+                <div class="sec-3d-note">该省分项宏观年度序列待后续扩充</div>
+              </div>`}
+            </div>
           </div>
-          ${macroSnap && macroSnap.items.length ? `<div class="sec-3d-list">${macroSnap.items.map(mi => `
-            <div class="sec-3d-item">
-              <span>${esc(mi.name)}</span>
-              <span class="sec-3d-val"><b>${esc(mi.val25Text)}</b>${mi.diffText ? ` <small class="sec-3d-note">${esc(mi.diffText)}</small>` : ""}</span>
-            </div>`).join("")}</div>` : `<div class="sec-3d-list">
-            <div class="sec-3d-item"><span>2025 地区生产总值</span><span class="sec-3d-val"><b>${fmtNum(cap.gdp_2025_yi, " 亿元")}</b></span></div>
-            <div class="sec-3d-item"><span>2025 一般公共预算收入</span><span class="sec-3d-val"><b>${fmtNum(cap.fiscal_rev_2025_yi, " 亿元")}</b></span></div>
-            <div class="sec-3d-item"><span>2025 一般公共预算支出</span><span class="sec-3d-val"><b>${fmtNum(cap.fiscal_exp_2025_yi, " 亿元")}</b></span></div>
-            <div class="sec-3d-note">该省分项宏观年度序列待后续扩充</div>
-          </div>`}
-        </div>
-      </div>
-      <div class="sec-drawer-proj-box">
-        <div class="sec-drawer-proj-head">
-          <strong>本省该行业十五五专栏与重大工程</strong>
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="sec-muted-chip">${hasExpCols ? `专栏 ${regSecCols.length} 处 · 工程 ${regSecProjs.length} 项` : `段落级工程 ${regSecProjs.length} 项（本省纲要未设独立专栏）`}</span>
-            <button type="button" class="ind-src-link" onclick="openSecCrossCut('project', { region: '${esc(c.region)}', sectorId: '${esc(c.sector_id)}' })">全部工程 →</button>
+          <div class="sec-drawer-proj-box">
+            <div class="sec-drawer-proj-head">
+              <strong>本省该行业十五五专栏与重大工程</strong>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="sec-muted-chip">${hasExpCols ? `专栏 ${regSecCols.length} 处 · 工程 ${regSecProjs.length} 项` : `段落级工程 ${regSecProjs.length} 项（本省纲要未设独立专栏）`}</span>
+                <button type="button" class="ind-src-link" onclick="openSecCrossCut('project', { region: '${esc(c.region)}', sectorId: '${esc(c.sector_id)}' })">全部工程 →</button>
+              </div>
+            </div>
+            ${regSecCols.length ? `<div class="sec-drawer-col-list">${regSecCols.slice(0, 3).map(col => `
+              <div class="sec-drawer-col-item">
+                <span><b class="sec-col-no">专栏${esc(col.col_no)}</b> <strong>${esc(col.title)}</strong>${(col.sub_items || []).length ? ` <small class="sec-3d-note">（${esc(col.sub_items.slice(0, 3).join("、"))}）</small>` : ""}</span>
+                <button type="button" class="ind-src-link" onclick="jumpFromSector(${col.doc_id}, ${col.article_seq})">第${col.article_seq}条 →</button>
+              </div>`).join("")}</div>` : ""}
+            ${regSecProjs.length ? `<div class="sec-drawer-proj-chips">${regSecProjs.slice(0, 8).map(pr => `
+              <button type="button" class="sec-proj-chip" onclick="jumpFromSector(${pr.doc_id}, ${pr.article_seq})" title="${esc(pr.quote)}">${esc(pr.project_name)} <small>${esc(ENTRY_SOURCE_LABEL[pr.entry_source] || "")}→</small></button>`).join("")}</div>` : `<div class="sec-3d-note">本省此行业暂未抽出独立专栏或重大工程，可点右上查看本省全部工程清单。</div>`}
           </div>
         </div>
-        ${regSecCols.length ? `<div class="sec-drawer-col-list">${regSecCols.slice(0, 3).map(col => `
-          <div class="sec-drawer-col-item">
-            <span><b class="sec-col-no">专栏${esc(col.col_no)}</b> <strong>${esc(col.title)}</strong>${(col.sub_items || []).length ? ` <small class="sec-3d-note">（${esc(col.sub_items.slice(0, 3).join("、"))}）</small>` : ""}</span>
-            <button type="button" class="ind-src-link" onclick="jumpFromSector(${col.doc_id}, ${col.article_seq})">第${col.article_seq}条 →</button>
-          </div>`).join("")}</div>` : ""}
-        ${regSecProjs.length ? `<div class="sec-drawer-proj-chips">${regSecProjs.slice(0, 8).map(pr => `
-          <button type="button" class="sec-proj-chip" onclick="jumpFromSector(${pr.doc_id}, ${pr.article_seq})" title="${esc(pr.quote)}">${esc(pr.project_name)} <small>${esc(ENTRY_SOURCE_LABEL[pr.entry_source] || "")}→</small></button>`).join("")}</div>` : `<div class="sec-3d-note">本省此行业暂未抽出独立专栏或重大工程，可点右上查看本省全部工程清单。</div>`}
       </div>
     </div>`;
   }
@@ -1440,7 +1456,7 @@
         const regSecProjs = maps.projsByRegSec[regSecKey] || [];
         const canExpand = c.article_seq > 0 || regSecCols.length > 0 || regSecProjs.length > 0 || hasLn;
 
-        return `<article id="sec-prov-item-${esc(c.id)}" class="sec-prov-card ${c.priority_tier === "P1" ? "is-p1" : ""}${secState.focusRegion === c.region ? " is-focused" : ""}">
+        return `<article id="sec-prov-item-${esc(c.id)}" class="sec-prov-card ${c.priority_tier === "P1" ? "is-p1" : ""}${secState.focusRegion === c.region ? " is-focused" : ""}${expanded ? " is-expanded" : ""}">
           <div class="sec-card-top">
             <div class="sec-card-id">
               <strong class="sec-card-reg">${esc(c.region)}</strong>

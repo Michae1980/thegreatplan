@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>五年规划通 · 中国历次五年计划（规划）文件知识库</title>
-  <link rel="stylesheet" href="./assets/app.css?v=4c9a8dea56" />
+  <link rel="stylesheet" href="./assets/app.css?v=683a5c180b" />
 </head>
 <body>
   <svg id="uiIconSprite" style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -142,6 +142,15 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="nav-dock-bar" id="siteNavDock" aria-label="返回与页面暂留空间">
+        <div class="nav-dock-actions">
+          <button type="button" class="nav-dock-btn nav-dock-back" id="dockBackBtn" onclick="siteNavBack()" disabled title="返回上一浏览页面">← 返回</button>
+          <button type="button" class="nav-dock-btn nav-dock-pin" id="dockPinBtn" onclick="toggleSiteNavPin()" title="固定当前页到暂留栏，便于随时回看"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"/></svg><span>固定当前页</span></button>
+        </div>
+        <div class="nav-dock-rail" id="dockRail"></div>
+        <button type="button" class="nav-dock-clear" id="dockClearRecentBtn" onclick="clearSiteNavRecent()" title="清空最近打开记录（保留已固定页面）" style="display:none">清空最近</button>
       </div>
 
       <div class="filterbar">
@@ -542,7 +551,7 @@
   <div class="local-toast" id="localToast" aria-live="polite"></div>
   <button type="button" class="scroll-top-fab" id="scrollTopFab" title="返回顶部" aria-label="返回顶部">↑</button>
 
-  <script src="./data/index.js?v=ddcc796d84"></script>
+  <script src="./data/index.js?v=5e6ee7e6bb"></script>
   <script>
     const DATA = window.THEGREATPLAN_INDEX;
     // 非首屏数据模块按需加载（首屏仅加载 index.js，进入对应视图再载入）
@@ -552,7 +561,7 @@
       supplements: "./data/supplements.js?v=78ac5f8d42",
       panorama: "./data/panorama.js?v=c6c8f7bab0",
       sectors: "./data/sectors.js?v=861f7f9d1c",
-      sectors_ui: "./data/sectors_ui.js?v=f2669d3960"
+      sectors_ui: "./data/sectors_ui.js?v=c1c71f3ddb"
     };
     const _lazyPromises = {};
     let IND_DATA = window.THEGREATPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [], provincial_closures: [] };
@@ -4318,7 +4327,312 @@
       enterWorkspace({ fw, domain: "all", query: q, viewMode: "list" });
     }
 
+    /* ─── 全站返回栈 + 最近打开 / 固定页面暂留栏 ─── */
+    const SITE_DOCK_PINNED_KEY = "tgp_dock_pinned_v1";
+    const SITE_DOCK_RECENT_KEY = "tgp_dock_recent_v1";
+    const SITE_DOCK_MAX_PINNED = 12;
+    const SITE_DOCK_MAX_RECENT = 10;
+    const SITE_DOCK_MAX_STACK = 40;
+    const siteNavStack = [];
+    function loadSiteDockList(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(x => x && x.key && x.payload) : [];
+      } catch (_) { return []; }
+    }
+    function saveSiteDockList(storageKey, arr) {
+      try { localStorage.setItem(storageKey, JSON.stringify(arr)); } catch (_) {}
+    }
+    let siteNavPinned = loadSiteDockList(SITE_DOCK_PINNED_KEY);
+    let siteNavRecent = loadSiteDockList(SITE_DOCK_RECENT_KEY);
+
+    function clipDockLabel(s, maxLen = 15) {
+      const txt = String(s || "").trim();
+      return txt.length > maxLen ? txt.slice(0, maxLen - 1) + "…" : txt;
+    }
+    function captureSiteNavSnapshot() {
+      if (state.pageMode === "home") return null;
+      if (state.pageMode === "sectors") {
+        if (window.__sectorsLoading || !window.THEGREATPLAN_SECTORS || !window.secState) return null;
+        const st = window.secState;
+        const sd = window.THEGREATPLAN_SECTORS;
+        const tab = st.tab || "sector";
+        let modTag = "行业", label = "重点行业", key = `sec:${tab}`;
+        if (tab === "sector") {
+          const sec = (sd.taxonomy || []).find(s => s.id === st.sectorId) || (sd.taxonomy || [])[0];
+          const sid = sec ? sec.id : (st.sectorId || "");
+          label = clipDockLabel(sec ? (sec.short_name || sec.name) : "行业穿透", 14);
+          key = `sec:sector:${sid}`;
+        } else if (tab === "province") {
+          modTag = "双省";
+          label = st.provB && st.provB !== "none" ? `${st.provA} vs ${st.provB}` : `${st.provA || "省域"}画像`;
+          key = `sec:prov:${st.provA || ""}:${st.provB || "none"}`;
+        } else if (tab === "crosscut") {
+          modTag = "横切";
+          const xm = { project: "专栏工程", national: "国家背书", capacity: "财力承载" }[st.xcMode] || "横切";
+          const regPart = st.xcRegion && st.xcRegion !== "all" ? `·${st.xcRegion}` : "";
+          label = clipDockLabel(`${xm}${regPart}`, 14);
+          key = `sec:xc:${st.xcMode || "project"}:${st.xcRegion || "all"}:${st.xcSector || "all"}`;
+        } else if (tab === "evolution") {
+          modTag = "演进";
+          label = clipDockLabel(`${st.evoRegion || "全国"}·演进`, 14);
+          key = `sec:evo:${st.evoRegion || "全国"}:${st.evoKind || "all"}`;
+        } else if (tab === "audit") {
+          modTag = "审计";
+          label = "行业覆盖审计";
+          key = "sec:audit";
+        }
+        return {
+          key, modTag, label, module: "sectors", ts: Date.now(),
+          payload: {
+            pageMode: "sectors", tab,
+            opts: {
+              sectorId: st.sectorId, l2Filter: st.l2Filter, sortView: st.sortView,
+              priorityFilter: st.priorityFilter, capFilter: st.capFilter, lnFilter: st.lnFilter,
+              query: st.query, provA: st.provA, provB: st.provB,
+              xcMode: st.xcMode, xcSector: st.xcSector, xcRegion: st.xcRegion,
+              xcLevel: st.xcLevel, xcKind: st.xcKind, xcEntrySource: st.xcEntrySource,
+              xcQuery: st.xcQuery, evoRegion: st.evoRegion, evoKind: st.evoKind, evoQuery: st.evoQuery
+            }
+          }
+        };
+      }
+      if (state.pageMode === "indicators") {
+        if (!window.THEGREATPLAN_INDICATORS) return null;
+        const tabLabels = { matrix: "央地对标", decomp: "指标分解", ledger: "指标台账", evolution: "规划演进" };
+        const tab = indState.tab || "matrix";
+        let label = tabLabels[tab] || "量化指标";
+        if (tab === "ledger" && indState.docFilter && indState.docFilter !== "all" && docById[Number(indState.docFilter)]) {
+          const td = docById[Number(indState.docFilter)];
+          label = clipDockLabel(td.region ? `${td.region}指标台账` : (td.display_title || td.title), 14);
+        } else if (indState.focusCanonId && window.THEGREATPLAN_INDICATORS.canonical_metrics) {
+          const cm = window.THEGREATPLAN_INDICATORS.canonical_metrics.find(m => m.id === indState.focusCanonId);
+          if (cm) label = clipDockLabel(`${label}·${cm.name}`, 14);
+        }
+        return {
+          key: `ind:${tab}:${indState.docFilter || "all"}:${indState.focusCanonId || ""}`,
+          modTag: "指标", label, module: "indicators", ts: Date.now(),
+          payload: {
+            pageMode: "indicators", tab,
+            opts: {
+              docId: (indState.docFilter && indState.docFilter !== "all") ? Number(indState.docFilter) : undefined,
+              canonicalId: indState.focusCanonId || undefined
+            }
+          }
+        };
+      }
+      if (state.pageMode === "macro") {
+        if (!window.THEGREATPLAN_MACRO) return null;
+        const regs = (window.THEGREATPLAN_MACRO.regions || []);
+        const inds = (window.THEGREATPLAN_MACRO.indicators || []);
+        const rObj = regs.find(r => r.id === macroState.region);
+        const iObj = inds.find(x => x.id === macroState.selectedId);
+        const rName = rObj ? rObj.name : (macroState.region || "全国");
+        const tab = macroState.tab || "trend";
+        const label = tab === "trend" && iObj
+          ? clipDockLabel(`${rName}·${iObj.name}`, 14)
+          : clipDockLabel(`${({ compare: "省际对比", matrix: "统计总表", trend: "趋势" }[tab] || "宏观")}·${rName}`, 14);
+        return {
+          key: `mac:${tab}:${macroState.region || "CN"}:${macroState.selectedId || ""}:${macroState.freq || "annual"}`,
+          modTag: "宏观", label, module: "macro", ts: Date.now(),
+          payload: {
+            pageMode: "macro", tab,
+            freq: macroState.freq || "annual",
+            opts: { region: macroState.region, indicatorId: macroState.selectedId, period: macroState.period }
+          }
+        };
+      }
+      if (state.pageMode === "panorama") {
+        const pm = (typeof panoState !== "undefined" && panoState && panoState.mode) || "2d";
+        return {
+          key: `pano:${pm}`, modTag: "图景", label: pm === "3d" ? "规划星图" : "无限长卷", module: "panorama", ts: Date.now(),
+          payload: { pageMode: "panorama", mode: pm }
+        };
+      }
+      if (state.pageMode === "workspace") {
+        const doc = state.selectedDocId ? docById[state.selectedDocId] : null;
+        if (doc) {
+          return {
+            key: `ws:doc:${doc.id}`, modTag: "原文",
+            label: clipDockLabel(doc.display_title || doc.title, 15),
+            module: "workspace", ts: Date.now(),
+            payload: {
+              pageMode: "workspace", docId: doc.id, topic: state.topicFilter,
+              fw: state.frameworkFilter, domain: state.domainFilter,
+              query: state.searchQuery.trim(), viewMode: state.viewMode
+            }
+          };
+        }
+        const vmMap = { list: "规划列表", table: "台账表格", graph: "聚焦图谱" };
+        const q = state.searchQuery.trim();
+        return {
+          key: `ws:list:${state.viewMode}:${state.topicFilter}:${state.frameworkFilter}:${state.domainFilter}:${q}`,
+          modTag: "工作台", label: q ? clipDockLabel(`检索「${q}」`, 14) : (vmMap[state.viewMode] || "工作台"),
+          module: "workspace", ts: Date.now(),
+          payload: {
+            pageMode: "workspace", topic: state.topicFilter,
+            fw: state.frameworkFilter, domain: state.domainFilter,
+            query: q, viewMode: state.viewMode
+          }
+        };
+      }
+      return null;
+    }
+
+    function restoreSiteNavSnapshot(snap) {
+      if (!snap || !snap.payload) return;
+      const pl = snap.payload;
+      if (pl.pageMode === "sectors") {
+        window.openSectorsPage(pl.tab || "sector", pl.opts || {});
+      } else if (pl.pageMode === "indicators") {
+        openIndicatorsPage(pl.tab || "matrix", pl.opts || {});
+      } else if (pl.pageMode === "macro") {
+        if (pl.freq === "quarterly" || pl.freq === "annual") macroState.freq = pl.freq;
+        openMacroPage(pl.tab || "trend", pl.opts || {});
+      } else if (pl.pageMode === "panorama") {
+        window.openPanoramaPage(pl.mode || "2d");
+      } else if (pl.pageMode === "workspace") {
+        enterWorkspace({
+          topic: pl.topic !== undefined ? pl.topic : "15th",
+          fw: pl.fw !== undefined ? pl.fw : "all",
+          domain: pl.domain !== undefined ? pl.domain : "all",
+          query: pl.query || "",
+          docId: pl.docId || undefined,
+          viewMode: pl.viewMode || "list",
+          clearQuery: !pl.query
+        });
+      }
+    }
+
+    function recordSiteNavVisit() {
+      const snap = captureSiteNavSnapshot();
+      if (!snap) { renderSiteNavDock(); return; }
+      if (!window.__restoringSiteDock) {
+        const top = siteNavStack[siteNavStack.length - 1];
+        if (top && top.key === snap.key) {
+          siteNavStack[siteNavStack.length - 1] = snap;
+        } else {
+          siteNavStack.push(snap);
+          if (siteNavStack.length > SITE_DOCK_MAX_STACK) siteNavStack.shift();
+        }
+      }
+      siteNavRecent = [snap, ...siteNavRecent.filter(x => x.key !== snap.key)].slice(0, SITE_DOCK_MAX_RECENT);
+      saveSiteDockList(SITE_DOCK_RECENT_KEY, siteNavRecent);
+      const pinIdx = siteNavPinned.findIndex(x => x.key === snap.key);
+      if (pinIdx >= 0) {
+        siteNavPinned[pinIdx] = snap;
+        saveSiteDockList(SITE_DOCK_PINNED_KEY, siteNavPinned);
+      }
+      renderSiteNavDock();
+    }
+
+    function siteNavBack() {
+      if (siteNavStack.length <= 1) return;
+      siteNavStack.pop();
+      const target = siteNavStack[siteNavStack.length - 1];
+      if (!target) return;
+      window.__restoringSiteDock = true;
+      try { restoreSiteNavSnapshot(target); } finally { window.__restoringSiteDock = false; }
+      renderSiteNavDock();
+    }
+    window.siteNavBack = siteNavBack;
+
+    function toggleSiteNavPin() {
+      const snap = captureSiteNavSnapshot();
+      if (!snap) return;
+      const exists = siteNavPinned.some(x => x.key === snap.key);
+      if (exists) {
+        siteNavPinned = siteNavPinned.filter(x => x.key !== snap.key);
+        saveSiteDockList(SITE_DOCK_PINNED_KEY, siteNavPinned);
+        showLocalToast(`已取消固定：${snap.modTag}·${snap.label}`);
+      } else {
+        siteNavPinned = [snap, ...siteNavPinned.filter(x => x.key !== snap.key)].slice(0, SITE_DOCK_MAX_PINNED);
+        saveSiteDockList(SITE_DOCK_PINNED_KEY, siteNavPinned);
+        showLocalToast(`已固定到暂留栏：${snap.modTag}·${snap.label}`);
+      }
+      renderSiteNavDock();
+    }
+    window.toggleSiteNavPin = toggleSiteNavPin;
+
+    function unpinSiteNavItem(key, ev) {
+      if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+      const item = siteNavPinned.find(x => x.key === key);
+      siteNavPinned = siteNavPinned.filter(x => x.key !== key);
+      saveSiteDockList(SITE_DOCK_PINNED_KEY, siteNavPinned);
+      if (item) showLocalToast(`已取消固定：${item.modTag}·${item.label}`);
+      renderSiteNavDock();
+    }
+    window.unpinSiteNavItem = unpinSiteNavItem;
+
+    function openSiteNavByKey(src, key) {
+      const list = src === "pin" ? siteNavPinned : siteNavRecent;
+      const item = list.find(x => x.key === key);
+      if (!item) return;
+      const cur = captureSiteNavSnapshot();
+      if (cur && cur.key === item.key) return;
+      restoreSiteNavSnapshot(item);
+    }
+    window.openSiteNavByKey = openSiteNavByKey;
+
+    function clearSiteNavRecent() {
+      siteNavRecent = [];
+      saveSiteDockList(SITE_DOCK_RECENT_KEY, siteNavRecent);
+      renderSiteNavDock();
+      showLocalToast("已清空最近打开记录（保留已固定页面）");
+    }
+    window.clearSiteNavRecent = clearSiteNavRecent;
+
+    function renderSiteNavDock() {
+      const backBtn = document.getElementById("dockBackBtn");
+      const pinBtn = document.getElementById("dockPinBtn");
+      const rail = document.getElementById("dockRail");
+      const clearBtn = document.getElementById("dockClearRecentBtn");
+      if (!rail) return;
+      const cur = captureSiteNavSnapshot();
+      const curKey = cur ? cur.key : "";
+      const prev = siteNavStack.length > 1 ? siteNavStack[siteNavStack.length - 2] : null;
+      if (backBtn) {
+        backBtn.disabled = !prev;
+        backBtn.title = prev ? `返回上一页：${prev.modTag}·${prev.label}` : "暂无上一浏览页面";
+      }
+      const isPinned = Boolean(curKey && siteNavPinned.some(x => x.key === curKey));
+      if (pinBtn) {
+        pinBtn.classList.toggle("is-pinned", isPinned);
+        pinBtn.disabled = !curKey;
+        pinBtn.title = isPinned ? "点击取消固定当前页" : "固定当前页到暂留栏，便于随时回看";
+        pinBtn.innerHTML = `<svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"/></svg><span>${isPinned ? "已固定" : "固定当前页"}</span>`;
+      }
+      const pinnedKeys = new Set(siteNavPinned.map(x => x.key));
+      const recentFiltered = siteNavRecent.filter(x => !pinnedKeys.has(x.key));
+      if (clearBtn) clearBtn.style.display = recentFiltered.length ? "inline-flex" : "none";
+      const parts = [];
+      if (siteNavPinned.length) {
+        parts.push(`<span class="nav-dock-grp-lbl">已固定</span>`);
+        siteNavPinned.forEach(item => {
+          const kEsc = escapeHTML(item.key).replace(/'/g, "&#39;");
+          parts.push(`<div class="nav-dock-chip is-pinned${item.key === curKey ? " is-active" : ""}" role="button" tabindex="0" onclick="openSiteNavByKey('pin','${kEsc}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSiteNavByKey('pin','${kEsc}');}" title="[已固定] ${escapeHTML(item.modTag)} · ${escapeHTML(item.label)}"><svg class="ico ico-xs" aria-hidden="true"><use href="#i-pin"/></svg><em class="nav-dock-tag">${escapeHTML(item.modTag)}</em><span class="nav-dock-lbl">${escapeHTML(item.label)}</span><button type="button" class="nav-dock-x" onclick="unpinSiteNavItem('${kEsc}', event)" title="取消固定" aria-label="取消固定">×</button></div>`);
+        });
+      }
+      if (siteNavPinned.length && recentFiltered.length) {
+        parts.push(`<span class="nav-dock-sep" aria-hidden="true"></span>`);
+      }
+      if (recentFiltered.length) {
+        parts.push(`<span class="nav-dock-grp-lbl">最近</span>`);
+        recentFiltered.forEach(item => {
+          const kEsc = escapeHTML(item.key).replace(/'/g, "&#39;");
+          parts.push(`<button type="button" class="nav-dock-chip${item.key === curKey ? " is-active" : ""}" onclick="openSiteNavByKey('recent','${kEsc}')" title="[最近打开] ${escapeHTML(item.modTag)} · ${escapeHTML(item.label)}"><em class="nav-dock-tag">${escapeHTML(item.modTag)}</em><span class="nav-dock-lbl">${escapeHTML(item.label)}</span></button>`);
+        });
+      }
+      if (!parts.length) {
+        parts.push(`<span class="nav-dock-empty">浏览各板块或原文将自动记录最近页面，点击「固定当前页」可常驻回看</span>`);
+      }
+      rail.innerHTML = parts.join("");
+    }
+    window.renderSiteNavDock = renderSiteNavDock;
+
     function syncStateToURL() {
+      recordSiteNavVisit();
       if (location.protocol !== "http:" && location.protocol !== "https:") return;
       const p = new URLSearchParams();
       if (state.pageMode === "indicators") {
