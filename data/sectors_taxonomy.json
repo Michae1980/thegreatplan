@@ -3751,7 +3751,7 @@
       "sources": [
         "宁夏2025年国民经济和社会发展统计公报（一般公共预算支出决算待核实，严禁估算填值）"
       ],
-      "note": "2026-12-09 Batch 2 复核 czt.nx.gov.cn 与 nx.gov.cn：区直部门 2025 年部门决算已陆续公开，但全区口径 2025 年财政总决算及一般公共预算支出终版数字仍未形成单一权威政府公报；第三方信用评级仍存在 1751.38 亿元与 1773.06 亿元分歧，继续保持 null / 待核实，待官方决算正式公布后核填"
+      "note": "2026-12-13 Batch 3 再次复核 czt.nx.gov.cn（宁财（资）发〔2026〕204号批复2025年度自治区本级及区直部门决算）：仍未公开发布全区口径2025年财政总决算及一般公共预算支出决算终版，继续保持 null / 待核实，待官方总决算正式公布后核填"
     },
     {
       "region": "青海",
@@ -5411,6 +5411,226 @@
         "green_circular_eco"
       ],
       "note": "省级城市更新、韧性生命线与既有建筑改造专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 240,
+      "level": "provincial_special",
+      "region": "湖北",
+      "title": "湖北省城市更新“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "urban_construction_re",
+        "green_circular_eco"
+      ],
+      "note": "省级城市更新、地下管网与建筑绿色改造专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 241,
+      "level": "provincial_special",
+      "region": "湖南",
+      "title": "湖南省推进新型工业化和制造强省建设“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "high_end_equip",
+        "basic_materials",
+        "ic_electronics",
+        "nev_robotics",
+        "frontier_future"
+      ],
+      "note": "省级新型工业化与先进制造业集群专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 242,
+      "level": "provincial_special",
+      "region": "天津",
+      "title": "天津市综合交通运输“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "transport_logistics",
+        "marine_econ",
+        "aerospace_lowalt"
+      ],
+      "note": "省级国际性综合交通枢纽与港口航运空港低空协同专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 243,
+      "level": "provincial_special",
+      "region": "重庆",
+      "title": "重庆市“十五五”社会发展规划（2026—2030年）",
+      "binding_type": "non_industry_topic",
+      "sector_ids": [],
+      "note": "省级人口、教育、医疗与社会保障民生专项，属社会民生议题（不计入重点行业锚点）"
+    },
+    {
+      "doc_id": 244,
+      "level": "provincial_special",
+      "region": "宁夏",
+      "title": "宁夏新型能源体系建设“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "modern_energy",
+        "green_circular_eco"
+      ],
+      "note": "省级新型能源体系、储能与绿电外送专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 245,
+      "level": "provincial_special",
+      "region": "西藏",
+      "title": "西藏自治区生态环境保护“十五五”规划",
+      "binding_type": "cross_cutting_enabler",
+      "sector_ids": [
+        "green_circular_eco"
+      ],
+      "note": "省级高原生态环境保护与绿色低碳转型专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 246,
+      "level": "provincial_special",
+      "region": "黑龙江",
+      "title": "黑龙江省卫生健康发展“十五五”规划",
+      "binding_type": "non_industry_topic",
+      "sector_ids": [],
+      "note": "省级卫生健康与公共卫生服务专项，属民生健康议题（不计入重点行业锚点）"
+    },
+    {
+      "doc_id": 247,
+      "level": "provincial_special",
+      "region": "贵州",
+      "title": "贵州省国民健康“十五五”规划",
+      "binding_type": "non_industry_topic",
+      "sector_ids": [],
+      "note": "省级国民健康与医药卫生服务体系专项，属民生健康议题（不计入重点行业锚点）"
+    },
+    {
+      "doc_id": 248,
+      "level": "provincial_special",
+      "region": "云南",
+      "title": "云南省新型能源体系建设“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "modern_energy",
+        "green_circular_eco"
+      ],
+      "note": "省级水风光储一体与绿色能源强省专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 249,
+      "level": "provincial_special",
+      "region": "海南",
+      "title": "海南省“十五五”高新技术产业发展规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "ic_electronics",
+        "frontier_future",
+        "biomed_health",
+        "aerospace_lowalt",
+        "marine_econ"
+      ],
+      "note": "省级数字经济、商业航天、深海科技与生物医药高新产业专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 250,
+      "level": "provincial_special",
+      "region": "山西",
+      "title": "山西省“十五五”深入实施特优战略加快农业农村现代化规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "modern_agri_forestry",
+        "light_food_consumer"
+      ],
+      "note": "省级特优农业、粮食安全与农产品加工专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 251,
+      "level": "provincial_special",
+      "region": "河南",
+      "title": "河南省加快农业农村现代化“十五五”规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "modern_agri_forestry",
+        "light_food_consumer"
+      ],
+      "note": "省级粮食主产区农业强省与县域富民产业专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 252,
+      "level": "provincial_special",
+      "region": "甘肃",
+      "title": "美丽甘肃建设“十五五”规划",
+      "binding_type": "cross_cutting_enabler",
+      "sector_ids": [
+        "green_circular_eco"
+      ],
+      "note": "省级西部生态安全屏障与减污降碳专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 253,
+      "level": "provincial_special",
+      "region": "江西",
+      "title": "美丽江西建设“十五五”规划",
+      "binding_type": "cross_cutting_enabler",
+      "sector_ids": [
+        "green_circular_eco"
+      ],
+      "note": "省级生态文明与水气土污染治理专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 254,
+      "level": "provincial_special",
+      "region": "内蒙古",
+      "title": "内蒙古自治区“十五五”旅游业发展规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "culture_tourism_silver"
+      ],
+      "note": "省级旅游强区与文旅融合专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 255,
+      "level": "provincial_special",
+      "region": "内蒙古",
+      "title": "内蒙古自治区“十五五”医疗保障事业发展规划",
+      "binding_type": "non_industry_topic",
+      "non_industry_topic_id": "topic_health_medicare_cdc",
+      "sector_ids": [],
+      "note": "省级多层次医疗保障与长护险民生专题（不计入跨省产业占比）"
+    },
+    {
+      "doc_id": 256,
+      "level": "provincial_special",
+      "region": "浙江",
+      "title": "浙江省“十五五”数字经济和数字基础设施规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "ai_compute_security",
+        "ic_electronics"
+      ],
+      "note": "省级数字经济创新试验区与算力人工智能基础设施专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 257,
+      "level": "provincial_special",
+      "region": "浙江",
+      "title": "浙江省“十五五”海洋经济发展规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "marine_econ",
+        "transport_logistics",
+        "high_end_equip"
+      ],
+      "note": "省级海洋强省、世界一流强港与船舶海工专项（不计入跨省评分）"
+    },
+    {
+      "doc_id": 258,
+      "level": "provincial_special",
+      "region": "新疆",
+      "title": "新疆维吾尔自治区“十五五”文化和旅游发展规划",
+      "binding_type": "core_sector",
+      "sector_ids": [
+        "culture_tourism_silver"
+      ],
+      "note": "省级文化润疆与旅游兴疆文旅融合专项（不计入跨省评分）"
     }
   ],
   "non_industry_topics": [
