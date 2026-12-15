@@ -11,7 +11,7 @@ import json
 import re
 import shutil
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -875,12 +875,87 @@ def main() -> None:
         "summary": "权威官方发布平台：中央建议、国家纲要、国务院专项规划与各地规划文件的标准文本与解读。",
         "url": "https://www.gov.cn/",
     })
-    # 事件排序（日期升序展示进程感）
+
+    # 合并 events.json 非 D 层最近 12 条已发生事件 + 未来 30 天预排
+    ev_src_for_news = ROOT / "data" / "events.json"
+    if ev_src_for_news.exists():
+        ev_raw_news = json.loads(ev_src_for_news.read_text(encoding="utf-8"))
+        ev_list_news = ev_raw_news.get("events", [])
+        occurred_non_d = [
+            ev for ev in ev_list_news
+            if ev.get("layer") != "D" and ev.get("status") != "planned"
+        ]
+        occurred_non_d.sort(
+            key=lambda ev: (ev.get("release_date") or ev.get("date_start") or ""),
+            reverse=True,
+        )
+        for ev in occurred_non_d[:12]:
+            is_ae = ev.get("layer") in ("A", "E")
+            decs = ev.get("decisions") or []
+            ev_sum = decs[0].get("text", "") if decs else (ev.get("note") or "")
+            home_news.append({
+                "category": "meeting" if is_ae else "policy_action",
+                "tag": "会议决定" if is_ae else "政策落地",
+                "date": ev.get("release_date") or ev.get("date_start") or "",
+                "source": ev.get("organizer") or (ev.get("source") or {}).get("name", ""),
+                "title": ev.get("title", ""),
+                "summary": ev_sum,
+                "event_id": ev["id"],
+                "url": (ev.get("source") or {}).get("url", ""),
+            })
+
+        ref_iso = max(date.today().isoformat(), ev_raw_news.get("updated_at") or "2026-01-01")
+        ref_dt = date.fromisoformat(ref_iso)
+        cutoff_iso = (ref_dt + timedelta(days=30)).isoformat()
+        real_keys = {
+            (str(ev.get("date_start", ""))[:7], ev.get("layer"), ev.get("type"))
+            for ev in ev_list_news
+        }
+        planned_items: list[dict] = []
+        for ev in ev_list_news:
+            ds = ev.get("date_start") or ""
+            if ev.get("layer") != "D" and ev.get("status") == "planned" and ref_iso < ds <= cutoff_iso:
+                planned_items.append({
+                    "category": "planned_ev",
+                    "tag": "即将发布",
+                    "date": ds,
+                    "source": ev.get("organizer") or "官方预排",
+                    "title": ev.get("title", ""),
+                    "summary": ev.get("note") or "计划中日程，具体以官方发布为准。",
+                    "event_id": ev["id"],
+                })
+        # 投射 ref_dt 至 cutoff_dt 所跨月份的惯例日历项（排除 D 层）
+        seen_ym: set[tuple[int, int]] = set()
+        for day_off in range(1, 31):
+            cur_d = ref_dt + timedelta(days=day_off)
+            seen_ym.add((cur_d.year, cur_d.month))
+        for yy, mm in sorted(seen_ym):
+            ym = f"{yy:04d}-{mm:02d}"
+            cand_iso = f"{ym}-15"
+            if not (ref_iso < cand_iso <= cutoff_iso):
+                continue
+            for cal in ev_raw_news.get("calendar", []):
+                if cal.get("layer") == "D" or mm not in (cal.get("expected_months") or []):
+                    continue
+                if (ym, cal.get("layer"), cal.get("type")) in real_keys:
+                    continue
+                planned_items.append({
+                    "category": "planned_ev",
+                    "tag": "即将发布",
+                    "date": cand_iso,
+                    "source": "历年惯例预排",
+                    "title": str(cal.get("title_tpl", "")).replace("{year}", str(yy)),
+                    "summary": cal.get("note") or "历年惯例，以当年官方发布为准。",
+                    "event_id": f"virt-{cal['id']}-{ym}",
+                })
+        home_news.extend(planned_items)
+
+    # 事件排序（日期倒序：最新在前，非日期项排末尾）
     def news_sort_key(n):
-        try:
-            return (0, n["date"]) if re.match(r"^\d{4}-\d{2}-\d{2}$", n["date"]) else (1, "")
-        except Exception:
-            return (2, "")
+        d = n.get("date", "")
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", d):
+            return (0, -int(d.replace("-", "")))
+        return (1, 0)
     home_news.sort(key=news_sort_key)
 
     # ---------- 7) 汇总输出 index.js ----------
@@ -1132,7 +1207,7 @@ def main() -> None:
 
     # ---------- 10c) 编译政策动态事件库 events.js 与独立前端引擎 events_ui.js ----------
     ev_src = ROOT / "data" / "events.json"
-    ev_stats = {"events": 0, "kb": 0.0}
+    ev_stats = {"events": 0, "briefs": 0, "kb": 0.0}
     if ev_src.exists():
         ev_raw = json.loads(ev_src.read_text(encoding="utf-8"))
         tax_lookup: dict[str, str] = {}
@@ -1158,7 +1233,25 @@ def main() -> None:
             for r in macro_json.get("regions", []):
                 if isinstance(r, dict) and r.get("id"):
                     region_lookup[r["id"]] = r.get("name") or r["id"]
+        briefs_archive: list[dict[str, str]] = []
+        briefs_dir = ROOT / "data" / "briefs"
+        if briefs_dir.exists():
+            for bf in sorted(briefs_dir.glob("*.md"), reverse=True):
+                btxt = bf.read_text(encoding="utf-8")
+                btitle = bf.stem
+                for line in btxt.splitlines():
+                    if line.startswith("# "):
+                        btitle = line[2:].strip()
+                        break
+                briefs_archive.append({
+                    "id": bf.stem,
+                    "title": btitle,
+                    "period": bf.stem,
+                    "filename": bf.name,
+                    "content": btxt,
+                })
         ev_payload = dict(ev_raw)
+        ev_payload["briefs_archive"] = briefs_archive
         ev_payload["_lookups"] = {
             "sectors": tax_lookup,
             "canonical": canon_lookup,
@@ -1169,6 +1262,7 @@ def main() -> None:
         (data_out / "events.js").write_text(ev_js, encoding="utf-8")
         ev_stats = {
             "events": len(ev_raw.get("events", [])),
+            "briefs": len(briefs_archive),
             "kb": round(len(ev_js.encode("utf-8")) / 1024, 1),
         }
 
@@ -1242,6 +1336,7 @@ def main() -> None:
         "sectors_evolution_regions": sec_stats["evolution_regions"],
         "sectors_js_kb": sec_stats["kb"],
         "events_records": ev_stats["events"],
+        "events_briefs": ev_stats["briefs"],
         "events_js_kb": ev_stats["kb"],
     }
     print(json.dumps(stats, ensure_ascii=False, indent=2))

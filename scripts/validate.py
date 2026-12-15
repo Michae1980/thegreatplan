@@ -573,14 +573,34 @@ def main() -> None:
             privacy_leaks += len(hits)
             errors.append(f"Privacy leak in {p.relative_to(ROOT)}: {hits[:2]}")
 
-    # 4) 首页动态 doc_query 全部可解析
+    # 4) 首页动态 doc_query 全部可解析 + P2c 事件合并倒序校验
     news = data.get("home_news", [])
     unresolved_news = []
+    ev_data_chk = json.loads((DATA_DIR / "events.json").read_text(encoding="utf-8")) if (DATA_DIR / "events.json").exists() else {}
+    ev_by_id_chk = {ev["id"]: ev for ev in ev_data_chk.get("events", []) if isinstance(ev, dict) and "id" in ev}
+    virt_id_re = re.compile(r"^virt-cal-[a-z0-9-]+-\d{4}-\d{2}$")
+    news_ev_cnt = 0
+    prev_news_date: str | None = None
     for item in news:
         dq = item.get("doc_query")
         if dq:
             if not any(dq in (d["title"] or "") or dq == d.get("display_title") for d in docs):
                 unresolved_news.append(dq)
+        eid = item.get("event_id")
+        if eid:
+            news_ev_cnt += 1
+            if eid in ev_by_id_chk:
+                if ev_by_id_chk[eid].get("layer") == "D":
+                    errors.append(f"home_news should not include D-layer event: {eid}")
+            elif not virt_id_re.match(eid):
+                errors.append(f"Unresolved home_news event_id: {eid}")
+        nd = item.get("date", "")
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", nd):
+            if prev_news_date is not None and nd > prev_news_date:
+                errors.append(f"home_news dates not in descending order: {prev_news_date} before {nd}")
+            prev_news_date = nd
+    if ev_by_id_chk and news_ev_cnt < 1:
+        errors.append("home_news missing merged event_id items from events.json")
     if unresolved_news:
         errors.append(f"Unresolved home_news doc_query: {unresolved_news}")
 
@@ -831,7 +851,19 @@ def main() -> None:
         if "./assets/app.css" not in html_txt:
             errors.append("site/index.html does not load ./assets/app.css")
 
-    # 11c) 政策动态 P2a 产物与符号校验（events.js & events_ui.js）
+    # 11c) 政策动态 P2a/P2b 产物与符号校验（events.js & events_ui.js & briefs）
+    briefs_dir = DATA_DIR / "briefs"
+    briefs_files = sorted(briefs_dir.glob("*.md")) if briefs_dir.exists() else []
+    ev_briefs_cnt = len(briefs_files)
+    if ev_briefs_cnt < 1:
+        errors.append("Missing quarterly brief archive in data/briefs/*.md")
+    for md_path in briefs_files:
+        btxt = md_path.read_text(encoding="utf-8")
+        if local_path_re.search(btxt):
+            errors.append(f"Privacy leak in {md_path.relative_to(ROOT)}")
+        for sec_hdr in ("本期结论", "会议决定", "文件与法规", "资金项目", "数据与口径修订", "闭环状态变化", "下期日历", "来源"):
+            if sec_hdr not in btxt:
+                errors.append(f"{md_path.relative_to(ROOT)} missing brief section: {sec_hdr}")
     ev_js_path = SITE / "data" / "events.js"
     ev_ui_path = SITE / "data" / "events_ui.js"
     if not ev_js_path.exists():
@@ -850,12 +882,19 @@ def main() -> None:
             errors.append("Privacy leak in site/data/events_ui.js")
         if "./data/events_ui.js" not in html_txt:
             errors.append("site/index.html does not load ./data/events_ui.js")
-        for fn_sym in ("renderEventsView", "openEventDrawer", "copyEventCitation", "buildEventsShareURL"):
+        for fn_sym in (
+            "renderEventsView", "openEventDrawer", "copyEventCitation", "buildEventsShareURL",
+            "buildEventsBriefMarkdown", "selectLoopCell", "setEventsGraphCenter", "downloadEventsBrief",
+        ):
             if fn_sym not in ev_ui_txt:
-                errors.append(f"site/data/events_ui.js missing P2a symbol: {fn_sym}")
-        for tpl_sym in ("eventsNavBtn", "eventsView", "toggleEventsPage", "getEventsSearchParams"):
+                errors.append(f"site/data/events_ui.js missing P2a/P2b symbol: {fn_sym}")
+        for tpl_sym in (
+            "eventsNavBtn", "eventsView", "toggleEventsPage", "getEventsSearchParams",
+            "getRelatedEventsForDoc", "toggleMacroEventMarks", "getMacroLinkedEvents",
+            "doc-events-strip", "macro-rev-banner",
+        ):
             if tpl_sym not in html_txt:
-                errors.append(f"site/index.html missing P2a symbol: {tpl_sym}")
+                errors.append(f"site/index.html missing P2a/P2b/P2c symbol: {tpl_sym}")
 
     # 12) B2 性能预算门禁（单文件、索引与 data 目录体积）
     index_html_kb = round(index_html.stat().st_size / 1024, 1)
@@ -894,6 +933,7 @@ def main() -> None:
         "events_topics": events_stats["topics"],
         "events_calendar": events_stats["calendar"],
         "events_loop_status": events_stats["loop_status"],
+        "events_briefs": ev_briefs_cnt,
         "documents": len(docs),
         "connected": data["meta"]["connected_doc_count"],
         "articles": data["meta"]["article_count"],

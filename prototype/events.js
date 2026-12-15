@@ -1,6 +1,6 @@
-/* 「五年规划通」政策动态与宏观事件追踪台引擎（P2a 基础视图）
- * 覆盖：首屏 KPI 条与三栏「本期速览」、A–E 五泳道时间轴（含外部冲击窄带、D层压缩刻度与修订警示）、
- *       事件详情抽屉（召开/发布日分离、原文摘录、四库直达、前序/后续链与标准引用复制），以及 URL 直链分享。
+/* 「五年规划通」政策动态与宏观事件追踪台引擎（P2a+P2b）
+ * 覆盖：首屏 KPI 与三栏速览、A–E 五泳道时间轴、5 列 2 跳决策穿透关联图谱、
+ *       9 议题×4 阶段闭环追踪看板、固定 8 段简报生成导出与历期存档，以及详情抽屉与四库跳转。
  */
 (function () {
   "use strict";
@@ -12,7 +12,13 @@
     region: "all",
     range: "12m",        // 1m | 3m | 12m | all
     query: "",
-    selectedEventId: ""
+    selectedEventId: "",
+    graphCenterType: "topic", // topic | decision
+    graphCenterId: "domestic_demand",
+    loopSector: "all",
+    loopCellKey: "",
+    briefScope: "2026Q4",     // 2026Q4 | 30d | all
+    briefArchiveId: ""
   };
   window.evState = evState;
 
@@ -501,37 +507,473 @@
     </div>`;
   }
 
-  function renderPlaceholderTab(data, tabId) {
-    if (tabId === "graph") {
-      return `<div class="ev-placeholder-card">
-        <h3>决策穿透关联图谱（将在 P2b 上线）</h3>
-        <p>下一阶段将复用泳道式布局引擎，按「会议决定 → 规划条文 → 部委文件/法规 → 资金项目 → 指标与宏观数据」5 列展开 2 跳穿透链路。</p>
-        <button type="button" class="mini-btn primary" onclick="setEventsTab('timeline')">返回五泳道时间轴</button>
-      </div>`;
+  function buildGraphModel(data) {
+    const lookups = getLookups(data);
+    const events = data.events || [];
+    const topics = data.topics || [];
+    const cols = [[], [], [], [], []];
+    const nodeSeen = new Set();
+    const edges = [];
+    const edgeSeen = new Set();
+
+    function addNode(colIdx, id, tag, title, sub, clickAttr, isCenter) {
+      if (nodeSeen.has(id)) return id;
+      nodeSeen.add(id);
+      cols[colIdx].push({ id, colIdx, tag, title, sub, clickAttr, isCenter: Boolean(isCenter) });
+      return id;
     }
-    if (tabId === "loop") {
-      const topicRows = (data.topics || []).map(tp => {
-        const stages = ["proposal", "policy", "funding", "data"].map(stg => {
-          const hit = (data.loop_status || []).find(l => l.topic_id === tp.id && l.stage === stg);
-          const sm = LOOP_STATE_META[hit ? hit.state : "none"] || LOOP_STATE_META.none;
-          return `<td><span class="ev-loop-pill ${sm.cls}">${esc(sm.label)}</span></td>`;
-        }).join("");
-        return `<tr><td><strong>${esc(tp.label)}</strong></td>${stages}</tr>`;
+    function addEdge(fromId, toId, kind) {
+      if (!fromId || !toId || fromId === toId) return;
+      const k = `${fromId}->${toId}|${kind}`;
+      if (edgeSeen.has(k)) return;
+      edgeSeen.add(k);
+      edges.push({ fromId, toId, kind });
+    }
+
+    function addLinksFromDecision(decNodeId, links, ev) {
+      const planNodes = [];
+      (links.plan_refs || []).forEach(pr => {
+        const pid = `g-plan-${pr.doc_id}-${pr.article_seq || 0}`;
+        const label = `《${getDocTitle(pr.doc_id)}》${pr.article_seq ? `第${pr.article_seq}章` : ""}`;
+        addNode(1, pid, "规划条文", label, "点击直达工作台原文", `jumpFromEventPlan(${Number(pr.doc_id)}, ${Number(pr.article_seq || 1)})`, false);
+        addEdge(decNodeId, pid, "basis");
+        planNodes.push(pid);
+      });
+      const targetRef = planNodes[0] || decNodeId;
+      (links.canonical_ids || []).forEach(cid => {
+        const gid = `g-can-${cid}`;
+        const cname = (lookups.canonical && lookups.canonical[cid]) || cid;
+        addNode(4, gid, "量化指标", cname, "点击跳转量化指标矩阵", `jumpFromEventCanonical('${esc(cid)}')`, false);
+        addEdge(targetRef, gid, "verify");
+      });
+      (links.macro_ids || []).forEach(mid => {
+        const gid = `g-mac-${mid}`;
+        const minfo = (lookups.macro && lookups.macro[mid]) || { name: mid, unit: "" };
+        addNode(4, gid, "宏观统计", minfo.name, minfo.unit ? `单位：${minfo.unit}` : "宏观实绩序列", `jumpFromEventMacro('${esc(mid)}','${esc((ev && ev.region) || "CN")}')`, false);
+        addEdge(targetRef, gid, "verify");
+      });
+      return planNodes;
+    }
+
+    const isDecisionCenter = evState.graphCenterType === "decision";
+    if (isDecisionCenter) {
+      const parts = String(evState.graphCenterId || "").split("#");
+      const evId = parts[0];
+      const decIdx = Number(parts[1] || 0);
+      const centerEv = events.find(e => e.id === evId) || events[0];
+      const centerDec = centerEv && (centerEv.decisions || [])[decIdx] ? (centerEv.decisions || [])[decIdx] : (centerEv && (centerEv.decisions || [])[0]);
+      if (centerEv && centerDec) {
+        const cNodeId = `g-dec-${centerEv.id}-${decIdx}`;
+        addNode(0, cNodeId, TYPE_LABELS[centerEv.type] || "决定", centerDec.text, `${centerEv.date_start} · ${centerEv.title}`, `openEventDrawer('${esc(centerEv.id)}')`, true);
+        const planNodes = addLinksFromDecision(cNodeId, centerDec.links || {}, centerEv);
+        const pivotFrom = planNodes[0] || cNodeId;
+        const followIds = new Set(centerDec.follow_ups || []);
+        events.forEach(other => {
+          if (other.id === centerEv.id) return;
+          const isFollow = followIds.has(other.id);
+          const sameTopic = (other.topics || []).some(t => (centerEv.topics || []).includes(t));
+          if (!isFollow && !sameTopic) return;
+          if (other.layer === "C" && other.type === "funding") {
+            const fnId = `g-fund-${other.id}`;
+            addNode(3, fnId, "资金下达", other.title, other.release_date || other.date_start, `openEventDrawer('${esc(other.id)}')`, false);
+            addEdge(pivotFrom, fnId, "follow");
+            (other.decisions || []).forEach(od => addLinksFromDecision(fnId, od.links || {}, other));
+          } else if (other.layer === "C" || other.type === "policy" || other.type === "law") {
+            const plId = `g-pol-${other.id}`;
+            addNode(2, plId, TYPE_LABELS[other.type] || "文件", other.title, other.release_date || other.date_start, `openEventDrawer('${esc(other.id)}')`, false);
+            addEdge(pivotFrom, plId, "follow");
+          } else if (other.layer === "D") {
+            const dId = `g-data-${other.id}`;
+            addNode(4, dId, TYPE_LABELS[other.type] || "数据", other.title, other.date_start, `openEventDrawer('${esc(other.id)}')`, false);
+            addEdge(pivotFrom, dId, "verify");
+          }
+        });
+      }
+    } else {
+      const centerTopic = topics.find(t => t.id === evState.graphCenterId) || topics[0];
+      if (centerTopic) {
+        const topicPlanNodes = [];
+        (centerTopic.basis || []).forEach(bs => {
+          const pid = `g-plan-${bs.doc_id}-${bs.article_seq || 0}`;
+          const label = `《${getDocTitle(bs.doc_id)}》第${bs.article_seq}章`;
+          addNode(1, pid, "纲要依据", label, bs.excerpt, `jumpFromEventPlan(${Number(bs.doc_id)}, ${Number(bs.article_seq || 1)})`, false);
+          topicPlanNodes.push(pid);
+        });
+        const matchedEvents = events.filter(e => (e.topics || []).includes(centerTopic.id));
+        const aeNodes = [];
+        matchedEvents.forEach(ev => {
+          if (ev.layer === "A" || ev.layer === "E") {
+            (ev.decisions || []).forEach((dec, idx) => {
+              const decText = `${dec.text}`;
+              const matchSelf = idx === 0 || (centerTopic.label && decText.includes(centerTopic.label.slice(0, 2))) || (dec.links && (dec.links.sector_ids || []).some(s => (centerTopic.sector_ids || []).includes(s)));
+              if (!matchSelf && aeNodes.length >= 4) return;
+              const did = `g-dec-${ev.id}-${idx}`;
+              addNode(0, did, `${ev.layer}层·${TYPE_LABELS[ev.type] || ""}`, dec.text, `${ev.date_start} · ${ev.title}`, `openEventDrawer('${esc(ev.id)}')`, idx === 0 && ev.id === "evt-2026-cewc");
+              aeNodes.push(did);
+              const pNodes = addLinksFromDecision(did, dec.links || {}, ev);
+              if (!pNodes.length && topicPlanNodes[0]) addEdge(did, topicPlanNodes[0], "basis");
+            });
+          } else if (ev.layer === "B") {
+            const bid = `g-plan-ev-${ev.id}`;
+            addNode(1, bid, TYPE_LABELS[ev.type] || "规划", ev.title, ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
+            if (aeNodes[0]) addEdge(aeNodes[0], bid, "basis");
+          } else if (ev.layer === "C" && ev.type === "funding") {
+            const fid = `g-fund-${ev.id}`;
+            addNode(3, fid, "资金下达", ev.title, ev.release_date || ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
+            addEdge(topicPlanNodes[0] || aeNodes[0], fid, "follow");
+            (ev.decisions || []).forEach(dec => addLinksFromDecision(fid, dec.links || {}, ev));
+          } else if (ev.layer === "C") {
+            const cid = `g-pol-${ev.id}`;
+            addNode(2, cid, TYPE_LABELS[ev.type] || "政策", ev.title, ev.release_date || ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
+            addEdge(topicPlanNodes[0] || aeNodes[0], cid, "follow");
+          } else if (ev.layer === "D") {
+            const did = `g-data-${ev.id}`;
+            addNode(4, did, TYPE_LABELS[ev.type] || "数据", ev.title, ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
+            addEdge(topicPlanNodes[0] || aeNodes[0], did, "verify");
+            (ev.decisions || []).forEach(dec => addLinksFromDecision(did, dec.links || {}, ev));
+          }
+        });
+      }
+    }
+
+    const MAX_PER_COL = 8;
+    const totalCounts = cols.map(c => c.length);
+    const visCols = cols.map(c => c.slice(0, MAX_PER_COL));
+    const visIds = new Set(visCols.flat().map(n => n.id));
+    const visEdges = edges.filter(e => visIds.has(e.fromId) && visIds.has(e.toId));
+
+    const COL_W = 208;
+    const COL_GAP = 42;
+    const PAD_X = 16;
+    const HEAD_H = 44;
+    const NODE_H = 68;
+    const ROW_GAP = 10;
+    const maxRows = Math.max(1, ...visCols.map(c => c.length));
+    const stageW = PAD_X * 2 + COL_W * 5 + COL_GAP * 4;
+    const stageH = HEAD_H + maxRows * (NODE_H + ROW_GAP) + 16;
+
+    const posMap = {};
+    visCols.forEach((col, cIdx) => {
+      const x = PAD_X + cIdx * (COL_W + COL_GAP);
+      col.forEach((node, rIdx) => {
+        const y = HEAD_H + rIdx * (NODE_H + ROW_GAP);
+        node.x = x;
+        node.y = y;
+        node.w = COL_W;
+        node.h = NODE_H;
+        posMap[node.id] = node;
+      });
+    });
+
+    return { visCols, totalCounts, visEdges, posMap, stageW, stageH, COL_W, COL_GAP, PAD_X };
+  }
+
+  function renderGraphTab(data) {
+    const topics = data.topics || [];
+    const events = data.events || [];
+    const decisionOpts = [];
+    events.forEach(ev => {
+      (ev.decisions || []).forEach((dec, idx) => {
+        const val = `${ev.id}#${idx}`;
+        const label = `${ev.title} · 要点${idx + 1}：${String(dec.text || "").slice(0, 22)}…`;
+        decisionOpts.push({ val, label });
+      });
+    });
+    if (evState.graphCenterType === "topic" && !topics.some(t => t.id === evState.graphCenterId) && topics[0]) {
+      evState.graphCenterId = topics[0].id;
+    }
+    if (evState.graphCenterType === "decision" && !decisionOpts.some(d => d.val === evState.graphCenterId) && decisionOpts[0]) {
+      evState.graphCenterId = decisionOpts[0].val;
+    }
+
+    const selectOptsHtml = evState.graphCenterType === "topic"
+      ? topics.map(t => `<option value="${esc(t.id)}" ${evState.graphCenterId === t.id ? "selected" : ""}>${esc(t.label)}</option>`).join("")
+      : decisionOpts.map(d => `<option value="${esc(d.val)}" ${evState.graphCenterId === d.val ? "selected" : ""}>${esc(d.label)}</option>`).join("");
+
+    const model = buildGraphModel(data);
+    const colTitles = ["会议决定", "规划条文", "部委文件 / 法规", "资金项目", "指标与宏观数据"];
+
+    const colHeadsHtml = colTitles.map((title, idx) => {
+      const x = model.PAD_X + idx * (model.COL_W + model.COL_GAP);
+      const visN = model.visCols[idx].length;
+      const totN = model.totalCounts[idx];
+      const cntTxt = totN > visN ? `展示 ${visN} / ${totN}` : `${totN} 项`;
+      return `<div class="ev-graph-col-head" style="left:${x}px;width:${model.COL_W}px;">
+        <span class="ev-graph-col-title">${esc(title)}</span>
+        <span class="ev-graph-col-cnt">${esc(cntTxt)}</span>
+      </div>`;
+    }).join("");
+
+    const svgPaths = model.visEdges.map(ed => {
+      const a = model.posMap[ed.fromId];
+      const b = model.posMap[ed.toId];
+      if (!a || !b) return "";
+      const x1 = a.x + a.w;
+      const y1 = a.y + a.h / 2;
+      const x2 = b.x;
+      const y2 = b.y + b.h / 2;
+      const dx = Math.max(26, Math.abs(x2 - x1) * 0.45);
+      const cls = ed.kind === "follow" ? "is-follow" : (ed.kind === "verify" ? "is-verify" : "is-basis");
+      return `<path class="${cls}" d="M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}" />`;
+    }).join("");
+
+    const nodesHtml = model.visCols.map((col, cIdx) => {
+      if (!col.length) {
+        const x = model.PAD_X + cIdx * (model.COL_W + model.COL_GAP);
+        return `<div class="ev-graph-empty" style="left:${x}px;top:54px;width:${model.COL_W}px;">暂无直接关联项</div>`;
+      }
+      return col.map(n => `<button type="button" class="ev-graph-node is-col-${cIdx} ${n.isCenter ? "is-center" : ""}" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px;" onclick="${n.clickAttr}">
+        <span class="ev-graph-node-tag">${esc(n.tag)}</span>
+        <span class="ev-graph-node-title">${esc(n.title)}</span>
+        <span class="ev-graph-node-sub">${esc(n.sub)}</span>
+      </button>`).join("");
+    }).join("");
+
+    return `<div class="ev-graph-bar">
+      <div class="ev-graph-mode" role="group" aria-label="图谱聚焦模式">
+        <button type="button" class="ev-range-btn ${evState.graphCenterType === "topic" ? "active" : ""}" onclick="setEventsGraphCenter('topic','${esc((topics[0] && topics[0].id) || "domestic_demand")}')">按议题聚焦</button>
+        <button type="button" class="ev-range-btn ${evState.graphCenterType === "decision" ? "active" : ""}" onclick="setEventsGraphCenter('decision','${esc((decisionOpts[0] && decisionOpts[0].val) || "")}')">按单条决定聚焦</button>
+      </div>
+      <select class="ev-graph-select" aria-label="选择图谱中心" onchange="setEventsGraphCenter('${esc(evState.graphCenterType)}', this.value)">${selectOptsHtml}</select>
+      <div class="ev-graph-legend">
+        <span><i class="ev-lg-line is-basis"></i> 规划依据</span>
+        <span><i class="ev-lg-line is-follow"></i> 政策/资金承接</span>
+        <span><i class="ev-lg-line is-verify"></i> 指标与宏观验证</span>
+      </div>
+    </div>
+    <div class="ev-graph-wrap" aria-label="5列2跳决策穿透关联图谱">
+      <div class="ev-graph-stage" style="width:${model.stageW}px;height:${model.stageH}px;">
+        <svg class="ev-graph-svg" width="${model.stageW}" height="${model.stageH}" viewBox="0 0 ${model.stageW} ${model.stageH}" aria-hidden="true">${svgPaths}</svg>
+        ${colHeadsHtml}
+        ${nodesHtml}
+      </div>
+    </div>`;
+  }
+
+  function renderLoopTab(data, allEvents) {
+    const lookups = getLookups(data);
+    const secOpts = Object.entries(lookups.sectors || {}).map(([id, name]) => `<option value="${esc(id)}" ${evState.loopSector === id ? "selected" : ""}>${esc(name)}</option>`).join("");
+    const topics = (data.topics || []).filter(tp => evState.loopSector === "all" || (tp.sector_ids || []).includes(evState.loopSector));
+    const loops = data.loop_status || [];
+    const loopMap = Object.fromEntries(loops.map(l => [`${l.topic_id}:${l.stage}`, l]));
+    const stages = ["proposal", "policy", "funding", "data"];
+
+    if (!evState.loopCellKey || !topics.some(t => evState.loopCellKey.startsWith(`${t.id}:`))) {
+      const firstHit = topics.map(t => stages.map(s => loopMap[`${t.id}:${s}`]).find(Boolean)).find(Boolean);
+      evState.loopCellKey = firstHit ? `${firstHit.topic_id}:${firstHit.stage}` : (topics[0] ? `${topics[0].id}:proposal` : "");
+    }
+
+    const matrixRowsHtml = topics.map(tp => {
+      const secBadges = (tp.sector_ids || []).slice(0, 2).map(sid => esc((lookups.sectors && lookups.sectors[sid]) || sid)).join(" · ");
+      const tds = stages.map(stg => {
+        const key = `${tp.id}:${stg}`;
+        const hit = loopMap[key];
+        const sm = LOOP_STATE_META[hit ? hit.state : "none"] || LOOP_STATE_META.none;
+        const isSelected = evState.loopCellKey === key;
+        return `<td>
+          <button type="button" class="ev-loop-cell-btn ${isSelected ? "is-selected" : ""}" onclick="selectLoopCell('${esc(tp.id)}','${esc(stg)}')">
+            <span class="ev-loop-pill ${sm.cls}">${esc(sm.label)}</span>
+            <span class="ev-loop-cell-date">${hit ? esc(hit.judged_at) : "待判定"}</span>
+          </button>
+        </td>`;
       }).join("");
-      return `<div class="ev-placeholder-card">
-        <h3>议题闭环追踪看板（完整交互矩阵将在 P2b 上线）</h3>
-        <p>当前已完成 ${data.topics.length} 项跨行业议题与 ${(data.loop_status || []).length} 条强证据阶段判定预览，P2b 将补齐证据弹窗与行业筛选：</p>
-        <div class="ev-mini-table-wrap"><table class="ev-mini-table">
-          <thead><tr><th>跨行业议题</th><th>高层提出</th><th>文件与法规</th><th>资金项目</th><th>数据验证</th></tr></thead>
-          <tbody>${topicRows}</tbody>
-        </table></div>
-        <div style="margin-top:12px;"><button type="button" class="mini-btn primary" onclick="setEventsTab('timeline')">返回五泳道时间轴</button></div>
+      return `<tr><td><strong>${esc(tp.label)}</strong><div class="ev-loop-note">${secBadges}</div></td>${tds}</tr>`;
+    }).join("");
+
+    const mobileCardsHtml = topics.map(tp => {
+      const gridBtns = stages.map(stg => {
+        const key = `${tp.id}:${stg}`;
+        const hit = loopMap[key];
+        const sm = LOOP_STATE_META[hit ? hit.state : "none"] || LOOP_STATE_META.none;
+        const isSelected = evState.loopCellKey === key;
+        return `<button type="button" class="ev-loop-mcell ${isSelected ? "is-selected" : ""}" onclick="selectLoopCell('${esc(tp.id)}','${esc(stg)}')">
+          <span>${esc(STAGE_LABELS[stg] || stg)}</span>
+          <span class="ev-loop-pill ${sm.cls}">${esc(sm.label)}</span>
+        </button>`;
+      }).join("");
+      return `<div class="ev-loop-mcard">
+        <div class="ev-loop-mcard-head"><strong>${esc(tp.label)}</strong></div>
+        <div class="ev-loop-mcard-grid">${gridBtns}</div>
+      </div>`;
+    }).join("");
+
+    let evidenceHtml = `<div class="ev-loop-evidence"><div class="ev-empty-mini">请点击上方任意闭环单元格查看判定证据</div></div>`;
+    if (evState.loopCellKey) {
+      const [selTid, selStg] = evState.loopCellKey.split(":");
+      const selTp = (data.topics || []).find(t => t.id === selTid);
+      const hit = loopMap[evState.loopCellKey];
+      const sm = LOOP_STATE_META[hit ? hit.state : "none"] || LOOP_STATE_META.none;
+      const evIds = (hit && hit.evidence && hit.evidence.event_ids) || [];
+      const macRefs = (hit && hit.evidence && hit.evidence.macro_refs) || [];
+      const evBtns = evIds.map(eid => {
+        const ev = findEventById(allEvents, eid);
+        const label = ev ? `${ev.date_start} · ${ev.title}` : eid;
+        return `<button type="button" class="ev-chain-chip" onclick="openEventDrawer('${esc(eid)}')">${esc(label)} →</button>`;
+      }).join("");
+      const macBtns = macRefs.map(mr => {
+        const info = (lookups.macro && lookups.macro[mr.macro_id]) || { name: mr.macro_id, unit: "" };
+        return `<button type="button" class="ev-link-chip is-macro" onclick="jumpFromEventMacro('${esc(mr.macro_id)}','${esc(mr.region || "CN")}')">${esc(info.name)} (${esc(mr.period)}): ${esc(mr.value)}${esc(info.unit)} ↗</button>`;
+      }).join("");
+
+      evidenceHtml = `<div class="ev-loop-evidence">
+        <div class="ev-loop-ev-head">
+          <div>
+            <strong>${esc((selTp && selTp.label) || selTid)} · ${esc(STAGE_LABELS[selStg] || selStg)}</strong>
+            <span class="ev-loop-note">判定日期：${hit ? esc(hit.judged_at) : "暂无记录"}</span>
+          </div>
+          <span class="ev-loop-pill ${sm.cls}">${esc(sm.label)}</span>
+        </div>
+        <div class="ev-loop-ev-body">
+          <p>${hit ? esc(hit.note) : "该阶段当前暂无已核实动作或数据印证记录。"}</p>
+          ${(evBtns || macBtns) ? `<div class="ev-loop-ev-list">${evBtns}${macBtns}</div>` : ""}
+        </div>
       </div>`;
     }
-    return `<div class="ev-placeholder-card">
-      <h3>月度与季度简报存档（将在 P2b 上线）</h3>
-      <p>下一阶段将提供固定 8 段结构的 Markdown 简报一键导出，以及季度复盘简报历期回看。</p>
-      <button type="button" class="mini-btn primary" onclick="setEventsTab('timeline')">返回五泳道时间轴</button>
+
+    return `<div class="ev-loop-bar">
+      <div class="ev-loop-filter">
+        <select aria-label="按主行业筛选议题" onchange="setLoopSectorFilter(this.value)"><option value="all">全部行业映射</option>${secOpts}</select>
+        <span class="ev-loop-note">仅显示附带事件或宏观数值强证据的人工判定</span>
+      </div>
+      <div class="ev-loop-legend">
+        <span class="ev-loop-pill ev-st-none">未见动作</span>
+        <span class="ev-loop-pill ev-st-acted">已有动作</span>
+        <span class="ev-loop-pill ev-st-confirmed">数据印证</span>
+        <span class="ev-loop-pill ev-st-diverged">数据背离</span>
+      </div>
+    </div>
+    <div class="ev-loop-matrix-wrap">
+      <table class="ev-loop-matrix">
+        <thead><tr><th>跨行业议题</th><th>高层提出</th><th>文件与法规</th><th>资金项目</th><th>数据验证</th></tr></thead>
+        <tbody>${matrixRowsHtml || `<tr><td colspan="5" class="ev-empty-mini">暂无匹配该行业的议题</td></tr>`}</tbody>
+      </table>
+    </div>
+    <div class="ev-loop-mobile-cards">${mobileCardsHtml}</div>
+    ${evidenceHtml}`;
+  }
+
+  window.buildEventsBriefMarkdown = function (scope) {
+    const data = getData();
+    const refDate = getRefDate(data);
+    const allEvents = getAllTimelineEvents(data, refDate);
+    const lookups = getLookups(data);
+    const sc = scope || evState.briefScope || "2026Q4";
+    const realEvents = allEvents.filter(e => !e.isVirtual && e.status !== "planned");
+    let scoped = realEvents;
+    let scopeTitle = "2026Q4 本季";
+    if (sc === "30d") {
+      const past30 = addDays(refDate, -30);
+      scoped = realEvents.filter(e => e.date_start >= past30 && e.date_start <= refDate);
+      scopeTitle = "近 30 天";
+    } else if (sc === "all") {
+      scopeTitle = "全部已收录";
+    } else {
+      scoped = realEvents.filter(e => e.date_start >= "2026-10-01" || e.id === "evt-2026-waic" || e.layer === "C" || e.type === "revision");
+    }
+
+    const meetings = scoped.filter(e => e.layer === "A" || e.layer === "E");
+    const policies = scoped.filter(e => e.layer === "B" || (e.layer === "C" && e.type !== "funding"));
+    const fundings = scoped.filter(e => e.type === "funding");
+    const datas = scoped.filter(e => e.layer === "D");
+    const next60 = addDays(refDate, 60);
+    const upcoming = allEvents.filter(e => e.status === "planned" && e.date_start > refDate && e.date_start <= next60);
+    const topicMap = Object.fromEntries((data.topics || []).map(t => [t.id, t.label]));
+
+    const lines = [
+      `# 五年规划通政策动态简报（${scopeTitle}）`,
+      ``,
+      `## 一、本期结论`,
+      `截至 ${data.updated_at || refDate}，范围内收录官方核实事件 ${scoped.length} 条，覆盖 ${(data.topics || []).length} 项跨行业议题及 ${(data.loop_status || []).length} 条强证据闭环判定。`,
+      ``,
+      `## 二、会议决定`,
+      ...(meetings.length ? meetings.map(e => `- **${e.title}**（${e.date_start}${e.date_end && e.date_end !== e.date_start ? " 至 " + e.date_end : ""}，${e.organizer}）：${((e.decisions || [])[0] || {}).text || "详见正文"}`) : ["- 本期范围内暂无新增 A/E 层会议。"]),
+      ``,
+      `## 三、文件与法规`,
+      ...(policies.length ? policies.map(e => `- **${e.title}**（发布：${e.release_date || e.date_start}，${e.organizer}）`) : ["- 本期范围内暂无单独录入的 B/C 层政策法规文件，待后续周扫补齐。"]),
+      ``,
+      `## 四、资金项目`,
+      ...(fundings.length ? fundings.map(e => `- **${e.title}**（发布：${e.release_date || e.date_start}）：${((e.decisions || [])[0] || {}).text || ""}`) : ["- 本期范围内暂无新增资金项目下达记录。"]),
+      ``,
+      `## 五、数据与口径修订`,
+      ...(datas.length ? datas.map(e => {
+        const mTxt = (e.metrics || []).slice(0, 3).map(m => `${(lookups.macro[m.macro_id] || {}).name || m.macro_id} ${m.value}${m.unit}`).join("、");
+        return `- **${e.title}**（${e.release_date || e.date_start}）：${mTxt || ((e.decisions || [])[0] || {}).text || ""}`;
+      }) : ["- 本期范围内暂无 D 层宏观数据或修订发布。"]),
+      ``,
+      `## 六、闭环状态变化`,
+      ...((data.loop_status || []).map(l => `- **${topicMap[l.topic_id] || l.topic_id} · ${STAGE_LABELS[l.stage] || l.stage}**：${(LOOP_STATE_META[l.state] || LOOP_STATE_META.none).label}（判定日：${l.judged_at}）— ${l.note}`)),
+      ``,
+      `## 七、下期日历`,
+      ...(upcoming.length ? upcoming.map(u => `- **${u.display_date || u.date_start}**：${u.title}（历年惯例，以当年官方发布为准）`) : ["- 未来 60 天暂无惯例预排节点（历年惯例，以当年官方发布为准）。"]),
+      ``,
+      `## 八、来源`,
+      ...(scoped.filter(e => e.source && e.source.url).map((e, i) => `${i + 1}. ${e.source.name}（${e.source.date}）：${e.source.url}`))
+    ];
+    return lines.join("\n");
+  };
+
+  function renderSafeMarkdown(mdText) {
+    return String(mdText || "").split("\n").map(raw => {
+      const line = raw.trimEnd();
+      if (line.startsWith("# ")) return `<h4>${esc(line.slice(2))}</h4>`;
+      if (line.startsWith("## ")) return `<h5>${esc(line.slice(3))}</h5>`;
+      if (!line.trim()) return "";
+      let html = esc(line)
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      if (line.startsWith("- ")) return `<div class="ev-brief-empty" style="text-align:left;padding:2px 0;">• ${html.slice(2)}</div>`;
+      return `<p>${html}</p>`;
+    }).join("");
+  }
+
+  function downloadMdFile(filename, content) {
+    if (typeof document === "undefined" || typeof Blob === "undefined") return;
+    const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function renderBriefsTab(data) {
+    const archive = data.briefs_archive || [];
+    if (!evState.briefArchiveId && archive[0]) evState.briefArchiveId = archive[0].id;
+    const curArch = archive.find(a => a.id === evState.briefArchiveId) || archive[0] || null;
+    const mdText = window.buildEventsBriefMarkdown(evState.briefScope);
+
+    const archBtns = archive.map(a => `<button type="button" class="ev-brief-arch-btn ${curArch && curArch.id === a.id ? "active" : ""}" onclick="selectBriefArchive('${esc(a.id)}')">${esc(a.period)} · ${esc(a.title.replace(/^五年规划通政策动态/, ""))}</button>`).join("");
+
+    return `<div class="ev-briefs-grid">
+      <div class="ev-brief-pane">
+        <div class="ev-brief-head">
+          <h3>即时生成与导出（固定 8 段）</h3>
+          <div class="ev-brief-actions">
+            <select aria-label="简报范围" onchange="setEventsFilter('briefScope', this.value)">
+              <option value="2026Q4" ${evState.briefScope === "2026Q4" ? "selected" : ""}>2026Q4 本季</option>
+              <option value="30d" ${evState.briefScope === "30d" ? "selected" : ""}>近 30 天</option>
+              <option value="all" ${evState.briefScope === "all" ? "selected" : ""}>全部已收录</option>
+            </select>
+            <button type="button" class="mini-btn primary" onclick="copyEventsBrief(this)">复制 Markdown</button>
+            <button type="button" class="mini-btn" onclick="downloadEventsBrief()">下载 .md</button>
+          </div>
+        </div>
+        <pre class="ev-brief-preview">${esc(mdText)}</pre>
+      </div>
+      <div class="ev-brief-pane">
+        <div class="ev-brief-head">
+          <h3>历期季度存档（${archive.length} 期）</h3>
+          ${curArch ? `<div class="ev-brief-actions">
+            <button type="button" class="mini-btn primary" onclick="copyArchiveBrief(this)">复制存档</button>
+            <button type="button" class="mini-btn" onclick="downloadArchiveBrief()">下载存档 .md</button>
+          </div>` : ""}
+        </div>
+        ${archive.length ? `<div class="ev-brief-arch-tabs">${archBtns}</div><div class="ev-brief-rendered">${renderSafeMarkdown(curArch.content)}</div>` : `<div class="ev-brief-empty">暂无历期存档文件</div>`}
+      </div>
     </div>`;
   }
 
@@ -676,7 +1118,9 @@
 
     let bodyHtml = "";
     if (evState.tab === "timeline") bodyHtml = renderTimelineTab(data, allEvents, refDate);
-    else bodyHtml = renderPlaceholderTab(data, evState.tab);
+    else if (evState.tab === "graph") bodyHtml = renderGraphTab(data);
+    else if (evState.tab === "loop") bodyHtml = renderLoopTab(data, allEvents);
+    else bodyHtml = renderBriefsTab(data);
 
     shell.innerHTML = `<div class="ev-shell-inner">
       <div class="ev-top-head">
@@ -776,6 +1220,58 @@
   };
   window.jumpFromEventMacro = function (macroId, region) {
     if (typeof window.openMacroPage === "function") window.openMacroPage("trend", { region: region || "CN", indicatorId: macroId, period: "15th" });
+  };
+
+  window.setEventsGraphCenter = function (centerType, centerId) {
+    evState.graphCenterType = centerType === "decision" ? "decision" : "topic";
+    if (centerId) evState.graphCenterId = centerId;
+    if (typeof window.syncStateToURL === "function") window.syncStateToURL();
+    window.renderEventsView();
+  };
+
+  window.selectLoopCell = function (topicId, stage) {
+    evState.loopCellKey = `${topicId}:${stage}`;
+    window.renderEventsView();
+  };
+
+  window.setLoopSectorFilter = function (sectorId) {
+    evState.loopSector = sectorId || "all";
+    if (typeof window.syncStateToURL === "function") window.syncStateToURL();
+    window.renderEventsView();
+  };
+
+  window.copyEventsBrief = function (btnEl) {
+    const md = window.buildEventsBriefMarkdown(evState.briefScope);
+    copyToClipboard(md).then(() => flashBtnOk(btnEl, "已复制简报")).catch(() => {});
+    return md;
+  };
+
+  window.downloadEventsBrief = function () {
+    const md = window.buildEventsBriefMarkdown(evState.briefScope);
+    downloadMdFile(`policy-brief-${evState.briefScope || "2026Q4"}.md`, md);
+    return md;
+  };
+
+  window.selectBriefArchive = function (id) {
+    evState.briefArchiveId = String(id || "");
+    if (typeof window.syncStateToURL === "function") window.syncStateToURL();
+    window.renderEventsView();
+  };
+
+  window.copyArchiveBrief = function (btnEl) {
+    const archive = getData().briefs_archive || [];
+    const cur = archive.find(a => a.id === evState.briefArchiveId) || archive[0];
+    if (!cur) return "";
+    copyToClipboard(cur.content).then(() => flashBtnOk(btnEl, "已复制存档")).catch(() => {});
+    return cur.content;
+  };
+
+  window.downloadArchiveBrief = function () {
+    const archive = getData().briefs_archive || [];
+    const cur = archive.find(a => a.id === evState.briefArchiveId) || archive[0];
+    if (!cur) return "";
+    downloadMdFile(cur.filename || `${cur.id}.md`, cur.content);
+    return cur.content;
   };
 
   if (typeof document !== "undefined") {

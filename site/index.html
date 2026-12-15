@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>五年规划通 · 中国历次五年计划（规划）文件知识库</title>
-  <link rel="stylesheet" href="./assets/app.css?v=c8fbd1384d" />
+  <link rel="stylesheet" href="./assets/app.css?v=8096c9a0de" />
 </head>
 <body>
   <svg id="uiIconSprite" style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -558,7 +558,7 @@
   <div class="local-toast" id="localToast" aria-live="polite"></div>
   <button type="button" class="scroll-top-fab" id="scrollTopFab" title="返回顶部" aria-label="返回顶部">↑</button>
 
-  <script src="./data/index.js?v=70047331f0"></script>
+  <script src="./data/index.js?v=583e42e483"></script>
   <script>
     const DATA = window.THEGREATPLAN_INDEX;
     // 非首屏数据模块按需加载（首屏仅加载 index.js，进入对应视图再载入）
@@ -569,8 +569,8 @@
       panorama: "./data/panorama.js?v=c6c8f7bab0",
       sectors: "./data/sectors.js?v=4a303fc460",
       sectors_ui: "./data/sectors_ui.js?v=c1c71f3ddb",
-      events: "./data/events.js?v=4a5d5e450c",
-      events_ui: "./data/events_ui.js?v=21eafd5222"
+      events: "./data/events.js?v=dc9155c5f2",
+      events_ui: "./data/events_ui.js?v=e6ba7747fc"
     };
     const _lazyPromises = {};
     let IND_DATA = window.THEGREATPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [], provincial_closures: [] };
@@ -765,6 +765,10 @@
       if (opts.range && ["1m", "3m", "12m", "all"].includes(opts.range)) st.range = opts.range;
       if (typeof opts.query === "string") st.query = opts.query;
       if (opts.selectedEventId !== undefined) st.selectedEventId = String(opts.selectedEventId || "");
+      if (opts.graphCenterType && ["topic", "decision"].includes(opts.graphCenterType)) st.graphCenterType = opts.graphCenterType;
+      if (opts.graphCenterId) st.graphCenterId = opts.graphCenterId;
+      if (opts.loopSector) st.loopSector = opts.loopSector;
+      if (opts.briefArchiveId) st.briefArchiveId = opts.briefArchiveId;
     };
     window.getEventsSearchParams = function (targetParams) {
       const p = targetParams || new URLSearchParams();
@@ -778,6 +782,14 @@
       if (st.range && st.range !== "12m") p.set("erange", st.range);
       if (st.query && st.query.trim()) p.set("eq", st.query.trim());
       if (st.selectedEventId) p.set("ev", st.selectedEventId);
+      if (st.tab === "graph") {
+        if (st.graphCenterType && st.graphCenterType !== "topic") p.set("gtype", st.graphCenterType);
+        if (st.graphCenterId && st.graphCenterId !== "domestic_demand") p.set("gid", st.graphCenterId);
+      } else if (st.tab === "loop") {
+        if (st.loopSector && st.loopSector !== "all") p.set("lsec", st.loopSector);
+      } else if (st.tab === "briefs") {
+        if (st.briefArchiveId) p.set("bid", st.briefArchiveId);
+      }
       return p;
     };
     window.openEventsPage = function (tab, opts) {
@@ -2239,6 +2251,38 @@
       if (btn) btn.textContent = `字体：${state.artFont === "serif" ? "宋体" : "黑体"}`;
     }
 
+    function getRelatedEventsForDoc(docId) {
+      const ed = window.THEGREATPLAN_EVENTS;
+      if (!ed || !Array.isArray(ed.events)) return [];
+      const did = Number(docId);
+      const out = [];
+      ed.events.forEach(ev => {
+        const hitSeqs = new Set();
+        let matched = false;
+        (ev.decisions || []).forEach(dec => {
+          const refs = (dec.links && dec.links.plan_refs) || [];
+          refs.forEach(pr => {
+            if (Number(pr.doc_id) === did) {
+              matched = true;
+              if (pr.article_seq) hitSeqs.add(Number(pr.article_seq));
+            }
+          });
+        });
+        if (matched) {
+          out.push({
+            ev,
+            seqs: Array.from(hitSeqs).sort((a, b) => a - b)
+          });
+        }
+      });
+      out.sort((a, b) => String(b.ev.release_date || b.ev.date_start || "").localeCompare(String(a.ev.release_date || a.ev.date_start || "")));
+      return out;
+    }
+    function scrollToDocRelatedEvents() {
+      const el = document.getElementById("docRelatedEvents");
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
     function renderDrawer() {
       const body = document.getElementById("drawerBody");
       document.querySelectorAll(".drawer-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === state.activeTab));
@@ -2270,10 +2314,28 @@
         ];
         const tierPills = TIER_META.filter(t => tierBuckets[t.key].length).map(t => `<button type="button" class="overview-pill" onclick="openRelationsTier('${t.key}')"><span class="dot" style="background:${t.color}"></span>${t.label} ${tierBuckets[t.key].length}</button>`).join("");
         const supPill = docSups.length ? `<button type="button" class="overview-pill" style="border-color:#fde68a;background:#fffbeb;color:#b45309;" onclick="openSupplementsTab()"><span class="dot" style="background:#d97706"></span>🖼 官方图解与解读 ${docSups.length}</button>` : "";
+        const relEvents = getRelatedEventsForDoc(d.id);
+        const relEvPill = relEvents.length ? `<button type="button" class="overview-pill" style="border-color:var(--primary-border);background:var(--primary-soft);color:var(--primary);" onclick="scrollToDocRelatedEvents()"><span class="dot" style="background:var(--primary)"></span>📅 相关动态 ${relEvents.length}</button>` : "";
+        const relEventsStrip = relEvents.length ? `<div class="doc-events-strip" id="docRelatedEvents">
+          <div class="doc-ev-head">
+            <span><strong>📅 相关政策动态</strong>（${relEvents.length} 条会议/政策/数据事件引用本文件）</span>
+            <button type="button" class="mini-btn" onclick="openEventsPage('timeline')">进入政策动态台 ↗</button>
+          </div>
+          <div class="doc-ev-list">${relEvents.map(({ ev, seqs }) => {
+            const seqHint = seqs.length ? `第${seqs.slice(0, 4).join("、")}章${seqs.length > 4 ? "等" : ""}` : "全文引用";
+            const dStr = ev.release_date || ev.date_start || "";
+            return `<button type="button" class="doc-ev-item" onclick="openEventsPage('timeline',{selectedEventId:'${escapeHTML(ev.id)}'})">
+              <span class="doc-ev-badge">${escapeHTML(ev.layer)}层</span>
+              <span class="doc-ev-date">${escapeHTML(dStr)}</span>
+              <span class="doc-ev-title">${escapeHTML(ev.title)}</span>
+              <span class="doc-ev-seq">${escapeHTML(seqHint)} →</span>
+            </button>`;
+          }).join("")}</div>
+        </div>` : "";
         const fwRow = fwParent
           ? `<div class="overview-row"><span class="overview-label">上位总纲</span><button type="button" class="overview-framework" onclick="jumpToDoc(${fwParent.umbrellaDoc.id})">🏛 ${escapeHTML(fwParent.umbrellaDoc.display_title)}</button><span style="font-size:11px;color:var(--ink-muted)">上位纲要 · 衔接关系已上图</span></div>`
           : (fwGroup ? `<div class="overview-row"><span class="overview-label">纲要统领</span><span style="font-size:11.5px;color:var(--ink-secondary)">统一衔接的国家规划体系，统领 <strong>${fwGroup.childDocs.length}</strong> 件地方与专项文件</span><button type="button" class="mini-btn" onclick="filterUmbrellaChildren('${fwGroup.key}')">查看体系文件</button></div>` : "");
-        const overviewStrip = (allRel.length || supPill || fwRow) ? `<div class="overview-strip">${(allRel.length || supPill) ? `<div class="overview-row"><span class="overview-label">全貌速览</span>${tierPills}${supPill}</div>` : ""}${fwRow}</div>` : "";
+        const overviewStrip = (allRel.length || supPill || relEvPill || fwRow) ? `<div class="overview-strip">${(allRel.length || supPill || relEvPill) ? `<div class="overview-row"><span class="overview-label">全貌速览</span>${tierPills}${supPill}${relEvPill}</div>` : ""}${fwRow}</div>` : "";
 
         body.innerHTML = `<div class="reader-shell ${state.inlineTocOpen ? "" : "toc-collapsed"}">
           ${pathBanner}
@@ -2305,6 +2367,7 @@
             </div>
           </div>
           ${overviewStrip}
+          ${relEventsStrip}
           <div class="section-label">
             <span>正文章条（共 ${d.article_count} 章）</span>
             <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:400;">
@@ -3031,6 +3094,7 @@
     function openHomeNewsItem(idx) {
       const list = (DATA.home_news || []).filter(x => homeNewsCategory === "all" || x.category === homeNewsCategory);
       const it = list[idx]; if (!it) return;
+      if (it.event_id) { openEventsPage("timeline", { selectedEventId: it.event_id }); return; }
       if (it.doc_query) { const t = resolveNewsTargetDoc(it.doc_query); if (t) { enterWorkspace({ docId: t.id, clearQuery: true }); return; } }
       if (it.url) window.open(it.url, "_blank", "noopener,noreferrer");
     }
@@ -3043,10 +3107,20 @@
       const track = document.getElementById("homeNewsTrack"); if (!track) return;
       const list = (DATA.home_news || []).filter(x => cat === "all" || x.category === cat);
       if (!list.length) { track.style.animation = "none"; track.innerHTML = `<div style="padding:24px;text-align:center;font-size:12px;color:var(--ink-muted);">暂无该分类动态</div>`; return; }
+      const tagClsMap = {
+        enacted: "news-tag-enacted",
+        upcoming: "news-tag-upcoming",
+        meeting: "news-tag-meeting",
+        policy_action: "news-tag-action",
+        planned_ev: "news-tag-planned",
+        policy: "news-tag-policy"
+      };
       const once = list.map((it, i) => {
+        const isEv = Boolean(it.event_id);
         const isDoc = Boolean(it.doc_query && resolveNewsTargetDoc(it.doc_query));
-        const tagCls = it.category === "enacted" ? "news-tag-enacted" : (it.category === "upcoming" ? "news-tag-upcoming" : "news-tag-policy");
-        return `<button type="button" class="news-item" onclick="openHomeNewsItem(${i})"><div class="news-item-top"><span class="news-item-meta"><span class="news-tag ${tagCls}">${escapeHTML(it.tag)}</span><span>${escapeHTML(it.source)} · ${escapeHTML(it.date)}</span></span><span style="color:var(--primary);font-weight:600;flex-shrink:0;">${isDoc ? "站内直达 →" : "官方原文 ↗"}</span></div><div class="news-item-title">${escapeHTML(it.title)}</div><div class="news-item-sum">${escapeHTML(it.summary)}</div></button>`;
+        const tagCls = tagClsMap[it.category] || "news-tag-policy";
+        const actionTxt = isEv ? "动态直达 →" : (isDoc ? "站内直达 →" : "官方原文 ↗");
+        return `<button type="button" class="news-item" onclick="openHomeNewsItem(${i})"><div class="news-item-top"><span class="news-item-meta"><span class="news-tag ${tagCls}">${escapeHTML(it.tag)}</span><span>${escapeHTML(it.source)} · ${escapeHTML(it.date)}</span></span><span style="color:var(--primary);font-weight:600;flex-shrink:0;">${actionTxt}</span></div><div class="news-item-title">${escapeHTML(it.title)}</div><div class="news-item-sum">${escapeHTML(it.summary)}</div></button>`;
       }).join("");
       track.innerHTML = once + once;
       track.style.setProperty("--ticker-dur", `${Math.max(18, list.length * 4.2)}s`);
@@ -3062,6 +3136,9 @@
           <div class="news-hub-tabs" id="homeNewsTabs">
             <button type="button" class="news-tab-btn active" data-cat="all" onclick="setHomeNewsFilter('all')">全部</button>
             <button type="button" class="news-tab-btn" data-cat="enacted" onclick="setHomeNewsFilter('enacted')">规划进程</button>
+            <button type="button" class="news-tab-btn" data-cat="meeting" onclick="setHomeNewsFilter('meeting')">会议决定</button>
+            <button type="button" class="news-tab-btn" data-cat="policy_action" onclick="setHomeNewsFilter('policy_action')">政策落地</button>
+            <button type="button" class="news-tab-btn" data-cat="planned_ev" onclick="setHomeNewsFilter('planned_ev')">即将发布</button>
             <button type="button" class="news-tab-btn" data-cat="upcoming" onclick="setHomeNewsFilter('upcoming')">待补充档案</button>
             <button type="button" class="news-tab-btn" data-cat="policy" onclick="setHomeNewsFilter('policy')">官方来源</button>
           </div>
@@ -3712,7 +3789,8 @@
       selectedId: (MACRO_DATA.indicators && MACRO_DATA.indicators[0]) ? MACRO_DATA.indicators[0].id : "",
       chartMode: "auto",
       matrixMode: "period",
-      compareIndId: "gdp_total"
+      compareIndId: "gdp_total",
+      showEventMarks: true
     };
 
     function getMacroPeriods() {
@@ -3786,6 +3864,9 @@
       state.pageMode = "macro";
       closeSearchSuggestions(); closeHomeSuggestions();
       applyPageMode();
+      if (!window.THEGREATPLAN_EVENTS) {
+        ensureLazyModule("events").then(() => { if (state.pageMode === "macro") renderMacroView(); }).catch(() => {});
+      }
       if (!window.THEGREATPLAN_MACRO) {
         const body = document.getElementById("macroBody");
         if (body) body.innerHTML = '<div class="empty-box" style="padding:48px 16px;">正在载入宏观统计库…</div>';
@@ -3827,6 +3908,44 @@
       if (switchToTrend) macroState.tab = "trend";
       renderMacroView();
       syncStateToURL();
+    }
+    function toggleMacroEventMarks() {
+      macroState.showEventMarks = !macroState.showEventMarks;
+      renderMacroView();
+    }
+    function getMacroLinkedEvents(indId, region) {
+      const ed = window.THEGREATPLAN_EVENTS;
+      if (!ed || !Array.isArray(ed.events)) return [];
+      const reg = region || "CN";
+      return ed.events.filter(ev => {
+        if (ev.region && ev.region !== "CN" && ev.region !== reg) return false;
+        const hitMetric = (ev.metrics || []).some(mt => mt.macro_id === indId && (!mt.region || mt.region === "CN" || mt.region === reg));
+        const hitDec = (ev.decisions || []).some(dec => ((dec.links && dec.links.macro_ids) || []).includes(indId));
+        return hitMetric || hitDec;
+      }).sort((a, b) => String(a.date_start || "").localeCompare(String(b.date_start || "")));
+    }
+    function mapEventToMacroPointIndex(ev, points, freq, indId) {
+      if (!points || !points.length) return -1;
+      const hitMt = (ev.metrics || []).find(mt => mt.macro_id === indId);
+      if (hitMt && hitMt.period) {
+        const idxExact = points.findIndex(pt => pt.key === hitMt.period);
+        if (idxExact >= 0) return idxExact;
+      }
+      const ds = String(ev.date_start || "");
+      const yr = ds.slice(0, 4);
+      const mo = Number(ds.slice(5, 7) || 0);
+      if (freq === "quarterly" && yr && mo >= 1 && mo <= 12) {
+        const qKey = `${yr}Q${Math.ceil(mo / 3)}`;
+        const idxQ = points.findIndex(pt => pt.key === qKey);
+        if (idxQ >= 0) return idxQ;
+      }
+      if (yr) {
+        const idxY = points.findIndex(pt => pt.key === yr);
+        if (idxY >= 0) return idxY;
+        const idxPrefix = points.reduce((acc, pt, idx) => (String(pt.key).startsWith(yr) ? idx : acc), -1);
+        if (idxPrefix >= 0) return idxPrefix;
+      }
+      return -1;
     }
     function formatMacroNum(val, unit) {
       if (val === null || val === undefined || Number.isNaN(val)) return "—";
@@ -3975,9 +4094,32 @@
         });
       }
 
+      let eventSVG = "";
+      if (macroState.showEventMarks) {
+        const linkedEvs = getMacroLinkedEvents(ind.id, region);
+        const xSeen = {};
+        linkedEvs.forEach(ev => {
+          const pIdx = mapEventToMacroPointIndex(ev, points, freq, ind.id);
+          if (pIdx < 0) return;
+          const ex = isBar ? xBar(pIdx) : xAt(pIdx);
+          const count = (xSeen[pIdx] = (xSeen[pIdx] || 0) + 1);
+          const my = mt + 8 + (count - 1) * 12;
+          const isRev = ev.type === "revision" || (ev.tags || []).includes("baseline_revision");
+          const color = isRev ? "#dc2626" : "#0f766e";
+          const tip = `${ev.date_start}｜${ev.title}${isRev ? "（口径修订：前后不可直接比较）" : ""}`;
+          const clickAttr = `style="cursor:pointer" onclick="openEventsPage('timeline',{selectedEventId:'${escapeHTML(ev.id)}'})"`;
+          eventSVG += `<line x1="${ex.toFixed(1)}" y1="${mt}" x2="${ex.toFixed(1)}" y2="${(mt + ph).toFixed(1)}" stroke="${color}" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.75" />`;
+          if (isRev) {
+            eventSVG += `<polygon points="${ex.toFixed(1)},${(my - 5).toFixed(1)} ${(ex + 5).toFixed(1)},${my.toFixed(1)} ${ex.toFixed(1)},${(my + 5).toFixed(1)} ${(ex - 5).toFixed(1)},${my.toFixed(1)}" fill="${color}" stroke="#ffffff" stroke-width="1" ${clickAttr}><title>${escapeHTML(tip)}</title></polygon>`;
+          } else {
+            eventSVG += `<circle cx="${ex.toFixed(1)}" cy="${my.toFixed(1)}" r="4.2" fill="${color}" stroke="#ffffff" stroke-width="1.2" ${clickAttr}><title>${escapeHTML(tip)}</title></circle>`;
+          }
+        });
+      }
+
       return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:820px;height:auto;display:block;margin:0 auto;" role="img" aria-label="${escapeHTML(ind.name)} ${escapeHTML(periodObj.label)}趋势图">
         <text x="${ml}" y="17" font-size="11" fill="#64748b">${escapeHTML(seriesUnitNote)} · 区间：${escapeHTML(periodObj.label)}</text>
-        ${gridSVG}${refSVG}${seriesSVG}${xLabelsSVG}
+        ${gridSVG}${eventSVG}${refSVG}${seriesSVG}${xLabelsSVG}
       </svg>`;
     }
 
@@ -4156,11 +4298,19 @@
                   <div style="display:inline-flex;gap:3px;">
                     <button type="button" class="mini-btn ${!isBarNow ? "primary" : ""}" onclick="macroState.chartMode='line';renderMacroView()">折线图</button>
                     <button type="button" class="mini-btn ${isBarNow ? "primary" : ""}" onclick="macroState.chartMode='bar';renderMacroView()">柱状图</button>
+                    <button type="button" class="mini-btn ${macroState.showEventMarks ? "primary" : ""}" id="macroEventMarksBtn" onclick="toggleMacroEventMarks()" title="在趋势图叠加政策事件与口径修订标注">事件标注</button>
                   </div>
                 </div>
               </div>
               <div class="macro-stat-strip">${statCardsHTML}</div>
               <div class="macro-svg-wrap">${renderMacroSVG(cur, periodObj, reg, activeFreq)}</div>
+              ${(() => {
+                if (!macroState.showEventMarks) return "";
+                const revEvs = getMacroLinkedEvents(cur.id, reg).filter(e => e.type === "revision" || (e.tags || []).includes("baseline_revision"));
+                if (!revEvs.length) return "";
+                const rv = revEvs[revEvs.length - 1];
+                return `<div class="macro-rev-banner"><span>⚠ <strong>口径修订提示（${escapeHTML(rv.release_date || rv.date_start)}）：</strong>${escapeHTML(rv.title)} — 修订前后数据不可直接比较</span><button type="button" class="mini-btn" onclick="openEventsPage('timeline',{selectedEventId:'${escapeHTML(rv.id)}'})">查看修订详情 →</button></div>`;
+              })()}
               <div class="macro-note-box">
                 ${lp ? `<div><strong>🟢 十五五开局最新进展（${escapeHTML(lp.label)}）：</strong>${escapeHTML(lp.note)}</div>` : ""}
                 ${cur.plan_note ? `<div><strong>📌 趋势与规划对标要点：</strong>${escapeHTML(cur.plan_note)}</div>` : ""}
@@ -4354,6 +4504,9 @@
       if (!window.THEGREATPLAN_SUPPLEMENTS) {
         ensureLazyModule("supplements").then(() => { if (state.pageMode === "workspace") renderDrawer(); }).catch(() => {});
       }
+      if (!window.THEGREATPLAN_EVENTS) {
+        ensureLazyModule("events").then(() => { if (state.pageMode === "workspace") renderDrawer(); }).catch(() => {});
+      }
       if (opts.topic !== undefined) state.topicFilter = opts.topic;
       if (opts.fw !== undefined) state.frameworkFilter = opts.fw;
       if (opts.domain !== undefined) state.domainFilter = opts.domain;
@@ -4452,7 +4605,9 @@
             pageMode: "events", tab: st.tab,
             opts: {
               topic: st.topic, sector: st.sector, region: st.region,
-              range: st.range, query: st.query, selectedEventId: st.selectedEventId
+              range: st.range, query: st.query, selectedEventId: st.selectedEventId,
+              graphCenterType: st.graphCenterType, graphCenterId: st.graphCenterId,
+              loopSector: st.loopSector, briefArchiveId: st.briefArchiveId
             }
           }
         };
@@ -5762,7 +5917,11 @@
         region: p.get("ereg") || undefined,
         range: p.get("erange") || p.get("range") || undefined,
         query: p.get("eq") || undefined,
-        selectedEventId: p.get("ev") || undefined
+        selectedEventId: p.get("ev") || undefined,
+        graphCenterType: p.get("gtype") || undefined,
+        graphCenterId: p.get("gid") || undefined,
+        loopSector: p.get("lsec") || undefined,
+        briefArchiveId: p.get("bid") || undefined
       });
     } else if (p.get("mode") === "sectors" || p.get("view") === "sectors") {
       openSectorsPage(p.get("stab") || "sector", {
