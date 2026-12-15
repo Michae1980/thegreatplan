@@ -41,30 +41,32 @@ EVENT_TYPES = ("meeting", "conference", "policy", "law", "funding", "data_releas
 
 CADENCE_CHANNELS = {
     "weekly": {
-        "title": "每周轻扫（建议每周一）",
+        "title": "每周轻扫（建议每周一 · 含国家新专项规划与重大工程）",
         "layers": ["A", "B", "C"],
         "sources": [
-            ("国务院政策文件库", "https://www.gov.cn/zhengce/zhengcewenjianku/", "C 层部委/国务院新发文"),
+            ("国务院政策文件库（含国发/部门文件）", "https://www.gov.cn/zhengce/zhengcewenjianku/", "重点捕获国家级「十五五」新专项规划（双库分流：全文入 plans.json + B 层事件）、重大工程/特别国债与核心行动方案（C 层）"),
+            ("国家发改委规范性文件与投资司", "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/", "B/C 层规划管理办法、价格/投资/两重两新配套细则"),
             ("国新办新闻发布会", "http://www.scio.gov.cn/", "A/C 层权威政策解读与发布（WAF拦截时改用搜索核验）"),
-            ("国务院常务会议通稿", "https://www.gov.cn/yaowen/liebiao/", "A 层仅录可挂接五年规划的条目"),
-            ("全国人大/司法部法规库", "https://flk.npc.gov.cn/", "B/C 层新出台法律与行政法规"),
+            ("国务院常务会议通稿", "https://www.gov.cn/yaowen/liebiao/", "A 层仅录可挂接五年规划与重大工程部署的条目"),
+            ("全国人大/司法部法规库", "https://flk.npc.gov.cn/", "B/C 层新出台法律与行政法规（省级新专项留至季度定向查）"),
         ],
     },
     "monthly": {
-        "title": "每月数据更新（建议每月 18 日前后，统计局月度运行数据出齐后）",
+        "title": "每月宏观异动与资金巡检（方案 A：建议每月 18 日前后 · 不录常规月报）",
         "layers": ["C", "D"],
         "sources": [
-            ("国家统计局月度发布", "https://www.stats.gov.cn/sj/zxfb/", "CPI/PPI（惯例9–10日）、国民经济运行（惯例15–17日）、PMI（月末并入下期）"),
-            ("央行金融统计与 LPR", "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/3876551/index.html", "仅在 LPR 利率发生调整时单条建档"),
-            ("发改委与财政部月度动态", "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/", "超长期特别国债/中央预算内资金与规划配套规章"),
+            ("央行金融统计与 LPR", "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/3876551/index.html", "仅在 LPR 实际发生下调或上调时建档；维持不变不录事件"),
+            ("国家统计局月度异动复核", "https://www.stats.gov.cn/sj/zxfb/", "不录常规月度 CPI/PPI/运行流水；仅当出现统计口径修订或红灯指标（固投/房地产投资）明显拐点时单条录入"),
+            ("发改委与财政部重大资金批复", "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/", "超长期特别国债、中央预算内投资与重大工程资金下达（C 层）"),
         ],
     },
     "quarterly": {
-        "title": "每季度深度复盘（1、4、7、10 月下旬）",
-        "layers": ["A", "D", "E"],
+        "title": "每季度深度复盘与全口径宏观主更新（1、4、7、10 月下旬）",
+        "layers": ["A", "B", "D", "E"],
         "sources": [
-            ("国家统计局季度 GDP 与省级统计局", "https://www.stats.gov.cn/sj/zxfb/", "全国及 14 重点省市季度运行数据"),
+            ("国家统计局季度 GDP 与省级运行", "https://www.stats.gov.cn/sj/zxfb/", "季度宏观主更新（同步更新 macro.json 与 events.json；2 月衔接年度统计公报）"),
             ("政治局经济形势会议与央行货币政策例会", "https://www.news.cn/", "A 层季度宏观定调与最新部署"),
+            ("省级新发布十五五专项规划定向抽查", "https://www.gov.cn/", "按季定向核查空白省区（如陕西）及重点省市新印发专项规划并录入 plans.json / B 层"),
             ("美联储 FOMC 议息声明（external_shock）", "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "外部冲击窄带监测（GLOBAL），不入国内闭环"),
             ("闭环看板人工复判与简报归档", "data/briefs/", "逐项更新 loop_status 强证据并新增 YYYYQn.md 季度简报"),
         ],
@@ -299,6 +301,20 @@ def _parse_anchor_items(base_url: str, html: str, href_pat: str, limit: int) -> 
     return items
 
 
+PRIORITY_RULES = (
+    ("high_plan", "★新专项规划·双库分流", ("十五五", "专项规划", "规划纲要", "发展规划")),
+    ("high_project", "★重大工程/专项资金", ("重大工程", "特别国债", "中央预算内", "城市更新", "行动方案", "行动计划", "两重", "两新")),
+    ("high_alert", "★利率/口径异动", ("LPR", "贷款市场报价利率", "数据修订", "口径修订", "经济普查")),
+)
+
+
+def classify_priority(title: str) -> tuple[str | None, str | None]:
+    for tag, label, kws in PRIORITY_RULES:
+        if any(kw in title for kw in kws):
+            return tag, label
+    return None, None
+
+
 def run_probe(cadence: str, ref_str: str, limit: int, timeout: int) -> dict:
     ref = date.fromisoformat(ref_str)
     ev_data = load_events()
@@ -370,6 +386,9 @@ def run_probe(cadence: str, ref_str: str, limit: int, timeout: int) -> dict:
                 parsed = fomc_all[:limit]
             for item in parsed:
                 item["already_tracked"] = item["url"] in known_urls
+                ptag, plabel = classify_priority(item["title"])
+                item["priority_tag"] = ptag
+                item["priority_label"] = plabel
             rec["items"] = parsed
             rec["ok"] = True
         except Exception as exc:
@@ -377,12 +396,17 @@ def run_probe(cadence: str, ref_str: str, limit: int, timeout: int) -> dict:
         results.append(rec)
 
     new_cnt = sum(1 for r in results for it in r["items"] if not it["already_tracked"])
+    high_cnt = sum(
+        1 for r in results for it in r["items"]
+        if not it["already_tracked"] and it.get("priority_tag")
+    )
     return {
         "ref_date": ref_str,
         "cadence": cadence,
         "channels_probed": len(results),
         "channels_ok": sum(1 for r in results if r["ok"]),
         "new_candidates_total": new_cnt,
+        "high_priority_candidates": high_cnt,
         "results": results,
     }
 
@@ -391,9 +415,23 @@ def format_probe_md(payload: dict) -> str:
     lines = [
         f"# 政策动态官方直连轻量探测报告（基准日：{payload['ref_date']}）",
         "",
-        f"- 请求节律：`{payload['cadence']}` ｜ 通道可用：`{payload['channels_ok']} / {payload['channels_probed']}` ｜ 未入库候选项：`{payload['new_candidates_total']}` 条（仅报告清单，绝不自动写入主库）",
+        f"- 请求节律：`{payload['cadence']}` ｜ 通道可用：`{payload['channels_ok']} / {payload['channels_probed']}` ｜ 未入库候选项：`{payload['new_candidates_total']}` 条（高优命中：**`{payload.get('high_priority_candidates', 0)}` 条**；仅报告清单，绝不自动写入主库）",
         "",
     ]
+    high_hits = [
+        (r["name"], it)
+        for r in payload["results"]
+        for it in r["items"]
+        if not it["already_tracked"] and it.get("priority_tag")
+    ]
+    if high_hits:
+        lines.append("## ★ 高优重点命中（新专项规划 / 重大工程资金 / 利率口径异动）")
+        for src_name, it in high_hits:
+            dt_txt = it.get("date") or "待核日期"
+            doc_txt = f"｜{it['doc_no']}" if it.get("doc_no") else ""
+            lines.append(f"- **[{it['priority_label']}]** `{dt_txt}`{doc_txt}（{src_name}）｜{it['title']} — {it['url']}")
+        lines.append("")
+
     for r in payload["results"]:
         status = f"HTTP {r['http_code']} 可用" if r["ok"] else f"降级跳过（{r['error']}）"
         lines.append(f"## {r['name']}（{status}）")
@@ -407,9 +445,10 @@ def format_probe_md(payload: dict) -> str:
             continue
         for it in r["items"]:
             mark = "已入库" if it["already_tracked"] else "**新候选**"
+            prio = f" `{it['priority_label']}`" if it.get("priority_label") else ""
             doc_txt = f"｜{it['doc_no']}" if it.get("doc_no") else ""
             dt_txt = it.get("date") or "待核日期"
-            lines.append(f"- [{mark}] `{dt_txt}`{doc_txt}｜{it['title']} — {it['url']}")
+            lines.append(f"- [{mark}]{prio} `{dt_txt}`{doc_txt}｜{it['title']} — {it['url']}")
         lines.append("")
     return "\n".join(lines)
 
