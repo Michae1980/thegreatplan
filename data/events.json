@@ -638,6 +638,82 @@
           "follow_ups": []
         }
       ]
+    },
+    {
+      "id": "evt-2025-ndrc-two-new-2026",
+      "layer": "C",
+      "type": "policy",
+      "title": "国家发展改革委、财政部关于2026年实施大规模设备更新和消费品以旧换新政策的通知",
+      "date_start": "2025-12-30",
+      "date_end": "2025-12-30",
+      "release_date": "2025-12-30",
+      "organizer": "国家发展改革委、财政部",
+      "level": "ministry",
+      "region": "CN",
+      "doc_no": "发改环资〔2025〕1745号",
+      "source": {
+        "name": "国家发展和改革委员会《国家发展改革委、财政部印发〈关于2026年实施大规模设备更新和消费品以旧换新政策的通知〉》",
+        "url": "https://www.ndrc.gov.cn/xxgk/jd/jd/202512/t20251230_1402853.html",
+        "date": "2025-12-30"
+      },
+      "status": "digested",
+      "topics": ["domestic_demand", "green_transition", "unified_market"],
+      "decisions": [
+        {
+          "text": "明确2026年“两新”政策的支持范围、补贴标准和工作要求：扩大设备更新至老旧小区加装电梯、养老机构与线下消费商业设施，消费品以旧换新执行全国统一补贴标准。",
+          "quote": "经国务院同意，国家发展改革委、财政部印发《关于2026年实施大规模设备更新和消费品以旧换新政策的通知》（发改环资〔2025〕1745号，以下简称《通知》），明确2026年“两新”政策的支持范围、补贴标准和工作要求。",
+          "quote_source": "https://www.ndrc.gov.cn/xxgk/jd/jd/202512/t20251230_1402853.html",
+          "links": {
+            "plan_refs": [
+              {"doc_id": 2, "article_seq": 15},
+              {"doc_id": 2, "article_seq": 16},
+              {"doc_id": 2, "article_seq": 17},
+              {"doc_id": 2, "article_seq": 50}
+            ],
+            "sector_ids": ["commerce_life_services", "high_end_equip", "green_circular_eco", "nev_robotics"],
+            "canonical_ids": ["resident_consumption_rate", "resource_productivity_gain"],
+            "macro_ids": ["retail_sales", "fai_growth", "nev_output"]
+          },
+          "follow_ups": ["evt-2025-ndrc-tradein-batch1", "evt-2026-ndrc-eq-batch1"]
+        }
+      ]
+    },
+    {
+      "id": "evt-2025-ndrc-budget-invest-rules",
+      "layer": "C",
+      "type": "law",
+      "title": "国家发展改革委关于印发《中央预算内投资计划管理办法》的通知",
+      "date_start": "2025-12-29",
+      "date_end": "2025-12-29",
+      "release_date": "2025-12-29",
+      "organizer": "国家发展改革委",
+      "level": "ministry",
+      "region": "CN",
+      "doc_no": "发改投资规〔2025〕1728号",
+      "source": {
+        "name": "国家发展和改革委员会《国家发展改革委关于印发〈中央预算内投资计划管理办法〉的通知》",
+        "url": "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20598",
+        "date": "2025-12-29"
+      },
+      "status": "digested",
+      "topics": ["domestic_demand", "unified_market", "property_debt_risk"],
+      "decisions": [
+        {
+          "text": "规范中央预算内投资计划编制、下达、执行和监管，明确依据国家发展规划编制年度投资计划并审查项目是否新增地方政府隐性债务。",
+          "quote": "国家发展改革委根据国家重大战略、国家发展规划、有关专项规划、区域规划和国家宏观调控政策等，每年印发编制下一年度投资计划的通知，明确投资计划编制的主要原则、重点安排方向、工作进度安排和有关工作要求等。",
+          "quote_source": "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20598",
+          "links": {
+            "plan_refs": [
+              {"doc_id": 2, "article_seq": 16},
+              {"doc_id": 2, "article_seq": 52}
+            ],
+            "sector_ids": ["urban_construction_re", "transport_logistics", "finance_prof_services"],
+            "canonical_ids": [],
+            "macro_ids": ["fai_growth", "fiscal_rev"]
+          },
+          "follow_ups": []
+        }
+      ]
     }
   ],
   "loop_status": [
@@ -651,6 +727,17 @@
       },
       "judged_at": "2026-12-15",
       "note": "2026年中央经济工作会议把实施扩大内需战略摆在明年经济工作突出位置。"
+    },
+    {
+      "topic_id": "domestic_demand",
+      "stage": "policy",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2025-ndrc-two-new-2026", "evt-2025-ndrc-budget-invest-rules"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "发改环资〔2025〕1745号明确2026年“两新”支持范围与全国统一补贴标准，发改投资规〔2025〕1728号规范中央预算内投资计划管理。"
     },
     {
       "topic_id": "domestic_demand",
@@ -717,6 +804,17 @@
       },
       "judged_at": "2026-12-15",
       "note": "2026年中央经济工作会议部署稳步落实碳排放双控制度，推进绿色低碳转型。"
+    },
+    {
+      "topic_id": "green_transition",
+      "stage": "policy",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2025-ndrc-two-new-2026"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "发改环资〔2025〕1745号将家电以旧换新调整为补贴1级能效或水效产品，并优先支持更新为电动货车。"
     },
     {
       "topic_id": "green_transition",
