@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>五年规划通 · 中国历次五年计划（规划）文件知识库</title>
-  <link rel="stylesheet" href="./assets/app.css?v=c3655b8268" />
+  <link rel="stylesheet" href="./assets/app.css?v=73b3f29335" />
 </head>
 <body>
   <svg id="uiIconSprite" style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -558,7 +558,7 @@
   <div class="local-toast" id="localToast" aria-live="polite"></div>
   <button type="button" class="scroll-top-fab" id="scrollTopFab" title="返回顶部" aria-label="返回顶部">↑</button>
 
-  <script src="./data/index.js?v=5e12ea7e1e"></script>
+  <script src="./data/index.js?v=035a0dcbca"></script>
   <script>
     const DATA = window.THEGREATPLAN_INDEX;
     // 非首屏数据模块按需加载（首屏仅加载 index.js，进入对应视图再载入）
@@ -2207,9 +2207,23 @@
       }
       return blocks.join("");
     }
-    function toggleTermHighlight() { state.termHighlight = !state.termHighlight; renderDrawer(); }
+    function toggleTermHighlight() {
+      const body = document.getElementById("drawerBody");
+      const prevScroll = body ? body.scrollTop : 0;
+      state.termHighlight = !state.termHighlight;
+      renderDrawer();
+      if (body) body.scrollTop = prevScroll;
+      syncReaderStickyHeight();
+    }
     const READER_WIDTH_ORDER = ["wide", "full", "comfort"];
     const READER_WIDTH_LABELS = { comfort: "适中", wide: "宽幅", full: "铺满" };
+    function syncReaderStickyHeight() {
+      const bar = document.getElementById("readerStickyBar");
+      const shell = document.querySelector("#drawerBody .reader-shell");
+      if (!bar || !shell) return;
+      const h = Math.ceil(bar.getBoundingClientRect().height);
+      if (h > 0) shell.style.setProperty("--reader-sticky-h", `${h}px`);
+    }
     function toggleInlineToc() {
       state.inlineTocOpen = !state.inlineTocOpen;
       const tocEl = document.getElementById("inlineToc");
@@ -2221,6 +2235,7 @@
         btnEl.classList.toggle("primary", state.inlineTocOpen);
         btnEl.innerHTML = state.inlineTocOpen ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：开' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：关';
       }
+      syncReaderStickyHeight();
     }
     function applyReaderPrefs() {
       document.documentElement.style.setProperty("--art-size", `${state.artSize}px`);
@@ -2233,7 +2248,13 @@
       state.artSize = Math.max(13, Math.min(21, +(state.artSize + delta).toFixed(1)));
       try { localStorage.setItem("thegreatplan_art_size", String(state.artSize)); } catch (e) {}
       applyReaderPrefs();
-      renderDrawer();
+      const grp = document.getElementById("artSizeGroup");
+      if (grp) grp.title = `调节正文字号（当前 ${state.artSize}px）`;
+      const decBtn = document.getElementById("artSizeDecBtn");
+      if (decBtn) decBtn.disabled = state.artSize <= 13;
+      const incBtn = document.getElementById("artSizeIncBtn");
+      if (incBtn) incBtn.disabled = state.artSize >= 21;
+      syncReaderStickyHeight();
     }
     function cycleReaderWidth() {
       const idx = READER_WIDTH_ORDER.indexOf(state.readerWidth);
@@ -2242,6 +2263,7 @@
       applyReaderPrefs();
       const btn = document.getElementById("readerWidthBtn");
       if (btn) btn.textContent = `版宽：${READER_WIDTH_LABELS[state.readerWidth]}`;
+      syncReaderStickyHeight();
     }
     function toggleArtFont() {
       state.artFont = state.artFont === "serif" ? "sans" : "serif";
@@ -2368,28 +2390,32 @@
           </div>
           ${overviewStrip}
           ${relEventsStrip}
-          <div class="section-label">
-            <span>正文章条（共 ${d.article_count} 章）</span>
-            <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:400;">
-              <span id="articleMatchCount"></span>
-              <span class="font-size-group" title="调节正文字号（当前 ${state.artSize}px）"><button type="button" class="mini-btn" onclick="setArtSize(-1)" ${state.artSize <= 13 ? "disabled" : ""}>A−</button><button type="button" class="mini-btn" onclick="setArtSize(1)" ${state.artSize >= 21 ? "disabled" : ""}>A＋</button></span>
-              <button type="button" class="mini-btn" id="readerWidthBtn" onclick="cycleReaderWidth()" title="切换专注阅读版宽（适中 / 宽幅 / 铺满）">版宽：${READER_WIDTH_LABELS[state.readerWidth] || "宽幅"}</button>
-              <button type="button" class="mini-btn" id="artFontBtn" onclick="toggleArtFont()" title="切换正文字体（无衬线黑体 / 衬线宋体）">字体：${state.artFont === "serif" ? "宋体" : "黑体"}</button>
-              <button type="button" class="mini-btn ${state.inlineTocOpen ? "primary" : ""}" id="inlineTocToggleBtn" onclick="toggleInlineToc()" title="显示或隐藏正文左侧动态目录">${state.inlineTocOpen ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：开' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：关'}</button>
-              <button type="button" class="mini-btn ${state.termHighlight ? "primary" : ""}" onclick="toggleTermHighlight()">${state.termHighlight ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-sparkle"/></svg> 术语标亮：开' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-sparkle"/></svg> 术语标亮：关'}</button>
-              <button type="button" class="mini-btn" id="onlyLinkedArtsBtn" style="display:none" onclick="toggleOnlyLinkedArticles()"></button>
-            </span>
+          <div class="reader-sticky-bar" id="readerStickyBar">
+            <div class="section-label reader-art-head">
+              <span>正文章条（共 ${d.article_count} 章）</span>
+              <span class="reader-art-tools">
+                <span id="articleMatchCount"></span>
+                <span class="font-size-group" id="artSizeGroup" title="调节正文字号（当前 ${state.artSize}px）"><button type="button" class="mini-btn" id="artSizeDecBtn" onclick="setArtSize(-1)" ${state.artSize <= 13 ? "disabled" : ""}>A−</button><button type="button" class="mini-btn" id="artSizeIncBtn" onclick="setArtSize(1)" ${state.artSize >= 21 ? "disabled" : ""}>A＋</button></span>
+                <button type="button" class="mini-btn" id="readerWidthBtn" onclick="cycleReaderWidth()" title="切换专注阅读版宽（适中 / 宽幅 / 铺满）">版宽：${READER_WIDTH_LABELS[state.readerWidth] || "宽幅"}</button>
+                <button type="button" class="mini-btn" id="artFontBtn" onclick="toggleArtFont()" title="切换正文字体（无衬线黑体 / 衬线宋体）">字体：${state.artFont === "serif" ? "宋体" : "黑体"}</button>
+                <button type="button" class="mini-btn ${state.inlineTocOpen ? "primary" : ""}" id="inlineTocToggleBtn" onclick="toggleInlineToc()" title="显示或隐藏正文左侧动态目录">${state.inlineTocOpen ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：开' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-table"/></svg> 目录：关'}</button>
+                <button type="button" class="mini-btn ${state.termHighlight ? "primary" : ""}" onclick="toggleTermHighlight()">${state.termHighlight ? '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-sparkle"/></svg> 术语标亮：开' : '<svg class="ico ico-sm" aria-hidden="true"><use href="#i-sparkle"/></svg> 术语标亮：关'}</button>
+                <button type="button" class="mini-btn" id="onlyLinkedArtsBtn" style="display:none" onclick="toggleOnlyLinkedArticles()"></button>
+              </span>
+            </div>
+            <div class="in-doc-controls">
+              <input class="in-doc-search" id="inDocSearchInput" type="search" value="${escapeHTML(state.inDocQuery)}" placeholder="在本文件章条中检索关键词..." />
+              <select class="toc-select" id="articleTocSelect"><option value="">目录跳转...</option></select>
+            </div>
           </div>
           ${state.termHighlight ? `<div class="term-hl-legend"><span>术语标亮：</span><span><span class="hl-std" style="cursor:default;">关联文件</span>（点击跳转）</span><span><span class="hl-acct">战略目标与核心概念</span></span><span><span class="hl-mech">重点任务与制度机制</span></span></div>` : ""}
-          <div class="in-doc-controls">
-            <input class="in-doc-search" id="inDocSearchInput" type="search" value="${escapeHTML(state.inDocQuery)}" placeholder="在本文件章条中检索关键词..." />
-            <select class="toc-select" id="articleTocSelect"><option value="">目录跳转...</option></select>
-          </div>
           <div class="articles-split" id="articlesSplit">
             <aside class="inline-toc ${state.inlineTocOpen ? "" : "collapsed"}" id="inlineToc" aria-label="本文动态目录"></aside>
             <div class="articles-main" id="articlesContainer"><div class="empty-state" style="min-height:120px;">正在加载正文章条...</div></div>
           </div>
         </div>`;
+        syncReaderStickyHeight();
+        requestAnimationFrame(syncReaderStickyHeight);
         document.getElementById("inDocSearchInput").oninput = e => { state.inDocQuery = e.target.value; state.articleRenderLimit = 24; const p = docArticlesCache[d.id] || {}; renderArticlesList(d, p.articles || [], p.preamble || []); };
         loadDocPayload(d.id, payload => {
           if (state.selectedDocId === d.id && state.activeTab === "detail") {
@@ -2638,7 +2664,9 @@
       const tocIdSet = new Set([...tocBtns].map(b => b.dataset.tocId));
       const anchors = [...box.querySelectorAll('[id^="art-card-"], [id^="art-sub-"]')].filter(el => tocIdSet.has(el.id));
       if (!anchors.length) return;
-      const threshold = body.getBoundingClientRect().top + 110;
+      const stickyBar = document.getElementById("readerStickyBar");
+      const stickyH = stickyBar ? stickyBar.getBoundingClientRect().height : 92;
+      const threshold = body.getBoundingClientRect().top + stickyH + 28;
       let activeId = anchors[0].id;
       for (let i = 0; i < anchors.length; i++) {
         if (anchors[i].getBoundingClientRect().top <= threshold) activeId = anchors[i].id;
@@ -5001,6 +5029,7 @@
 
       const checkMobile = () => document.getElementById("appRoot").classList.toggle("mode-mobile", window.innerWidth <= 680);
       window.addEventListener("resize", checkMobile);
+      window.addEventListener("resize", syncReaderStickyHeight, { passive: true });
       checkMobile();
 
       // C3 移动端手势：工作台四栏左右轻扫切换 + 灯箱左右轻扫翻图 + 返回顶部悬浮钮
