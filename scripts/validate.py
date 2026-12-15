@@ -354,7 +354,10 @@ def validate_events(
         if estatus == "planned" and ds_ok and ds < today_iso:
             warnings.append(f"data/events.json planned event {eid} has date_start {ds} earlier than {today_iso}")
 
-        if ev.get("region") not in macro_regions:
+        ev_tags = ev.get("tags") or []
+        is_ext_shock = "external_shock" in ev_tags
+        allowed_ev_regions = (macro_regions | {"GLOBAL"}) if is_ext_shock else macro_regions
+        if ev.get("region") not in allowed_ev_regions:
             errors.append(f"data/events.json event {eid} unknown region: {ev.get('region')}")
 
         doc_no = ev.get("doc_no")
@@ -370,6 +373,8 @@ def validate_events(
             surl = src.get("url", "")
             if not isinstance(surl, str) or not surl.startswith("http"):
                 errors.append(f"data/events.json event {eid} source.url must start with http: {surl!r}")
+            elif "vertexaisearch.cloud.google.com" in surl:
+                errors.append(f"data/events.json event {eid} source.url must be direct official URL, not redirect proxy: {surl!r}")
             check_date(src.get("date"), f"events[{eid}].source.date")
 
         for tid in ev.get("topics", []):
@@ -404,6 +409,11 @@ def validate_events(
             for mid in links.get("macro_ids", []):
                 if mid not in macro_ids:
                     errors.append(f"data/events.json event {eid} decisions[{d_idx}] dangling macro_id: {mid}")
+
+    ext_shock_ids = {
+        ev["id"] for ev in events
+        if isinstance(ev, dict) and "external_shock" in (ev.get("tags") or [])
+    }
 
     # 二次遍历校验事件间交叉引用（topics.cewc_refs & decisions.follow_ups）
     for tp in topics:
@@ -446,6 +456,8 @@ def validate_events(
         for ref_eid in ev_ids:
             if ref_eid not in event_ids:
                 errors.append(f"data/events.json loop_status[{tid}:{stg}] dangling evidence event_id: {ref_eid}")
+            elif ref_eid in ext_shock_ids:
+                errors.append(f"data/events.json loop_status[{tid}:{stg}] must not reference external_shock event: {ref_eid}")
         for m_idx, mr in enumerate(m_refs):
             if mr.get("macro_id") not in macro_ids:
                 errors.append(f"data/events.json loop_status[{tid}:{stg}] macro_refs[{m_idx}] dangling macro_id: {mr.get('macro_id')}")
@@ -592,6 +604,8 @@ def main() -> None:
             if eid in ev_by_id_chk:
                 if ev_by_id_chk[eid].get("layer") == "D":
                     errors.append(f"home_news should not include D-layer event: {eid}")
+                if "external_shock" in (ev_by_id_chk[eid].get("tags") or []):
+                    errors.append(f"home_news should not include external_shock event: {eid}")
             elif not virt_id_re.match(eid):
                 errors.append(f"Unresolved home_news event_id: {eid}")
         nd = item.get("date", "")

@@ -883,7 +883,9 @@ def main() -> None:
         ev_list_news = ev_raw_news.get("events", [])
         occurred_non_d = [
             ev for ev in ev_list_news
-            if ev.get("layer") != "D" and ev.get("status") != "planned"
+            if ev.get("layer") != "D"
+            and ev.get("status") != "planned"
+            and "external_shock" not in (ev.get("tags") or [])
         ]
         occurred_non_d.sort(
             key=lambda ev: (ev.get("release_date") or ev.get("date_start") or ""),
@@ -914,7 +916,12 @@ def main() -> None:
         planned_items: list[dict] = []
         for ev in ev_list_news:
             ds = ev.get("date_start") or ""
-            if ev.get("layer") != "D" and ev.get("status") == "planned" and ref_iso < ds <= cutoff_iso:
+            if (
+                ev.get("layer") != "D"
+                and ev.get("status") == "planned"
+                and "external_shock" not in (ev.get("tags") or [])
+                and ref_iso < ds <= cutoff_iso
+            ):
                 planned_items.append({
                     "category": "planned_ev",
                     "tag": "即将发布",
@@ -1233,6 +1240,7 @@ def main() -> None:
             for r in macro_json.get("regions", []):
                 if isinstance(r, dict) and r.get("id"):
                     region_lookup[r["id"]] = r.get("name") or r["id"]
+        region_lookup.setdefault("GLOBAL", "全球 / 外部环境")
         briefs_archive: list[dict[str, str]] = []
         briefs_dir = ROOT / "data" / "briefs"
         if briefs_dir.exists():

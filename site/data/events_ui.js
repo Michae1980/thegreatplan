@@ -326,16 +326,24 @@
       .filter(e => e.status === "planned" && e.date_start > refDate && e.date_start <= next30)
       .slice(0, 6);
 
+    const LOOP_WEIGHT = { diverged: 3, confirmed: 2, acted: 1, none: 0 };
     const recentLoops = [...(data.loop_status || [])]
-      .sort((a, b) => String(b.judged_at || "").localeCompare(String(a.judged_at || "")))
+      .sort((a, b) => {
+        const dc = String(b.judged_at || "").localeCompare(String(a.judged_at || ""));
+        if (dc !== 0) return dc;
+        return (LOOP_WEIGHT[b.state] || 0) - (LOOP_WEIGHT[a.state] || 0);
+      })
       .slice(0, 6);
 
     const col1Html = recentList.length
       ? recentList.map(ev => {
+          const isExt = (ev.tags || []).includes("external_shock");
           const lm = LAYER_MAP[ev.layer] || LAYER_META[0];
+          const badgeCls = isExt ? "ev-layer-shock" : lm.cls;
+          const badgeTxt = isExt ? "外部冲击" : lm.short;
           const eidEsc = esc(ev.id);
           return `<button type="button" class="ev-mini-item" onclick="openEventDrawer('${eidEsc}')">
-            <span class="ev-mini-top"><span class="ev-layer-badge ${lm.cls}">${esc(lm.short)}</span><span class="ev-mini-date">${esc(ev.release_date || ev.date_start)}</span></span>
+            <span class="ev-mini-top"><span class="ev-layer-badge ${badgeCls}">${esc(badgeTxt)}</span><span class="ev-mini-date">${esc(ev.release_date || ev.date_start)}</span></span>
             <span class="ev-mini-title">${esc(ev.title)}</span>
           </button>`;
         }).join("")
@@ -449,7 +457,7 @@
     }).join("");
 
     const lanesHtml = LAYER_META.map(lm => {
-      const laneEvents = filtered.filter(ev => ev.layer === lm.id);
+      const laneEvents = filtered.filter(ev => ev.layer === lm.id && !(ev.tags || []).includes("external_shock"));
       const cells = win.months.map(ym => {
         const cellEvents = laneEvents.filter(ev => String(ev.date_start || "").slice(0, 7) === ym);
         const isNow = ym === refYM;
@@ -555,38 +563,88 @@
       return planNodes;
     }
 
+    function isExternalShock(ev) {
+      return Boolean(ev && (ev.tags || []).includes("external_shock"));
+    }
+
+    const eventMainNode = {};
+    const pendingFollows = [];
+    const deferredVerify = [];
+
+    function registerEventNode(evId, nodeId, preferFirst) {
+      if (!eventMainNode[evId] || preferFirst) eventMainNode[evId] = nodeId;
+    }
+
+    function addEventByLayer(ev, fallbackFromId) {
+      if (!ev || isExternalShock(ev)) return "";
+      if (ev.layer === "B") {
+        const bid = `g-plan-ev-${ev.id}`;
+        addNode(1, bid, TYPE_LABELS[ev.type] || "规划", ev.title, ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
+        registerEventNode(ev.id, bid, true);
+        (ev.decisions || []).forEach(dec => {
+          addLinksFromDecision(bid, dec.links || {}, ev);
+          (dec.follow_ups || []).forEach(fid => pendingFollows.push([bid, fid]));
+        });
+        if (fallbackFromId) addEdge(fallbackFromId, bid, "basis");
+        return bid;
+      }
+      if (ev.layer === "C" && ev.type === "funding") {
+        const fid = `g-fund-${ev.id}`;
+        addNode(3, fid, "资金下达", ev.title, ev.release_date || ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
+        registerEventNode(ev.id, fid, true);
+        (ev.decisions || []).forEach(dec => {
+          addLinksFromDecision(fid, dec.links || {}, ev);
+          (dec.follow_ups || []).forEach(fup => pendingFollows.push([fid, fup]));
+        });
+        if (fallbackFromId) addEdge(fallbackFromId, fid, "follow");
+        return fid;
+      }
+      if (ev.layer === "C") {
+        const cid = `g-pol-${ev.id}`;
+        addNode(2, cid, TYPE_LABELS[ev.type] || "政策", ev.title, ev.release_date || ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
+        registerEventNode(ev.id, cid, true);
+        (ev.decisions || []).forEach(dec => {
+          addLinksFromDecision(cid, dec.links || {}, ev);
+          (dec.follow_ups || []).forEach(fup => pendingFollows.push([cid, fup]));
+        });
+        if (fallbackFromId) addEdge(fallbackFromId, cid, "follow");
+        return cid;
+      }
+      if (ev.layer === "D") {
+        const did = `g-data-${ev.id}`;
+        addNode(4, did, TYPE_LABELS[ev.type] || "数据", ev.title, ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
+        registerEventNode(ev.id, did, true);
+        (ev.decisions || []).forEach(dec => {
+          addLinksFromDecision(did, dec.links || {}, ev);
+          (dec.follow_ups || []).forEach(fup => pendingFollows.push([did, fup]));
+        });
+        if (fallbackFromId) deferredVerify.push([fallbackFromId, did]);
+        return did;
+      }
+      return "";
+    }
+
     const isDecisionCenter = evState.graphCenterType === "decision";
     if (isDecisionCenter) {
       const parts = String(evState.graphCenterId || "").split("#");
       const evId = parts[0];
       const decIdx = Number(parts[1] || 0);
-      const centerEv = events.find(e => e.id === evId) || events[0];
+      const centerEv = events.find(e => e.id === evId && !isExternalShock(e)) || events.find(e => !isExternalShock(e)) || events[0];
       const centerDec = centerEv && (centerEv.decisions || [])[decIdx] ? (centerEv.decisions || [])[decIdx] : (centerEv && (centerEv.decisions || [])[0]);
       if (centerEv && centerDec) {
         const cNodeId = `g-dec-${centerEv.id}-${decIdx}`;
         addNode(0, cNodeId, TYPE_LABELS[centerEv.type] || "决定", centerDec.text, `${centerEv.date_start} · ${centerEv.title}`, `openEventDrawer('${esc(centerEv.id)}')`, true);
+        registerEventNode(centerEv.id, cNodeId, true);
         const planNodes = addLinksFromDecision(cNodeId, centerDec.links || {}, centerEv);
         const pivotFrom = planNodes[0] || cNodeId;
         const followIds = new Set(centerDec.follow_ups || []);
         events.forEach(other => {
-          if (other.id === centerEv.id) return;
+          if (other.id === centerEv.id || isExternalShock(other)) return;
           const isFollow = followIds.has(other.id);
           const sameTopic = (other.topics || []).some(t => (centerEv.topics || []).includes(t));
           if (!isFollow && !sameTopic) return;
-          if (other.layer === "C" && other.type === "funding") {
-            const fnId = `g-fund-${other.id}`;
-            addNode(3, fnId, "资金下达", other.title, other.release_date || other.date_start, `openEventDrawer('${esc(other.id)}')`, false);
-            addEdge(pivotFrom, fnId, "follow");
-            (other.decisions || []).forEach(od => addLinksFromDecision(fnId, od.links || {}, other));
-          } else if (other.layer === "C" || other.type === "policy" || other.type === "law") {
-            const plId = `g-pol-${other.id}`;
-            addNode(2, plId, TYPE_LABELS[other.type] || "文件", other.title, other.release_date || other.date_start, `openEventDrawer('${esc(other.id)}')`, false);
-            addEdge(pivotFrom, plId, "follow");
-          } else if (other.layer === "D") {
-            const dId = `g-data-${other.id}`;
-            addNode(4, dId, TYPE_LABELS[other.type] || "数据", other.title, other.date_start, `openEventDrawer('${esc(other.id)}')`, false);
-            addEdge(pivotFrom, dId, "verify");
-          }
+          if (other.layer === "A" || other.layer === "E") return;
+          addEventByLayer(other, pivotFrom);
         });
       }
     } else {
@@ -599,42 +657,73 @@
           addNode(1, pid, "纲要依据", label, bs.excerpt, `jumpFromEventPlan(${Number(bs.doc_id)}, ${Number(bs.article_seq || 1)})`, false);
           topicPlanNodes.push(pid);
         });
-        const matchedEvents = events.filter(e => (e.topics || []).includes(centerTopic.id));
+        const TOPIC_KW = {
+          domestic_demand: ["内需", "消费", "投资", "以旧换新", "设备更新", "两新", "两重", "城市更新"],
+          employment_first: ["就业", "失业", "稳岗"],
+          ai_plus: ["人工智能", "智能体", "算力", "数智"],
+          tech_self_reliance: ["科技", "创新", "攻关", "未来产业", "保险"],
+          unified_market: ["统一大市场", "内卷", "拖欠", "规划法", "市场准入"],
+          green_transition: ["碳", "绿色", "生态", "新能源", "能源"],
+          property_debt_risk: ["房地产", "楼市", "化债", "债务", "金融风险", "城市更新"],
+          livelihood: ["民生", "养老", "育儿", "一老一小", "收入", "医保", "教育"],
+          opening_up: ["开放", "外资", "外贸", "进出口", "进博会", "离岸", "自贸"]
+        };
+        function decMatchesTopic(dec, ev) {
+          if ((ev.topics || []).length <= 2) return true;
+          const kws = TOPIC_KW[centerTopic.id] || [centerTopic.label];
+          const hay = `${dec.text || ""} ${dec.quote || ""}`;
+          if (kws.some(kw => hay.includes(kw))) return true;
+          const basisChapters = new Set((centerTopic.basis || []).map(b => `${b.doc_id}:${b.article_seq}`));
+          if ((dec.links && dec.links.plan_refs || []).some(pr => basisChapters.has(`${pr.doc_id}:${pr.article_seq}`))) return true;
+          return false;
+        }
+        const matchedEvents = events.filter(e => !isExternalShock(e) && (e.topics || []).includes(centerTopic.id));
         const aeNodes = [];
+        // 优先放置 B 层规划与法规节点至 Col 1（避免被多议题会议附带章节挤出 MAX_PER_COL）
         matchedEvents.forEach(ev => {
-          if (ev.layer === "A" || ev.layer === "E") {
-            (ev.decisions || []).forEach((dec, idx) => {
-              const decText = `${dec.text}`;
-              const matchSelf = idx === 0 || (centerTopic.label && decText.includes(centerTopic.label.slice(0, 2))) || (dec.links && (dec.links.sector_ids || []).some(s => (centerTopic.sector_ids || []).includes(s)));
-              if (!matchSelf && aeNodes.length >= 4) return;
-              const did = `g-dec-${ev.id}-${idx}`;
-              addNode(0, did, `${ev.layer}层·${TYPE_LABELS[ev.type] || ""}`, dec.text, `${ev.date_start} · ${ev.title}`, `openEventDrawer('${esc(ev.id)}')`, idx === 0 && ev.id === "evt-2026-cewc");
-              aeNodes.push(did);
-              const pNodes = addLinksFromDecision(did, dec.links || {}, ev);
-              if (!pNodes.length && topicPlanNodes[0]) addEdge(did, topicPlanNodes[0], "basis");
-            });
-          } else if (ev.layer === "B") {
-            const bid = `g-plan-ev-${ev.id}`;
-            addNode(1, bid, TYPE_LABELS[ev.type] || "规划", ev.title, ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
-            if (aeNodes[0]) addEdge(aeNodes[0], bid, "basis");
-          } else if (ev.layer === "C" && ev.type === "funding") {
-            const fid = `g-fund-${ev.id}`;
-            addNode(3, fid, "资金下达", ev.title, ev.release_date || ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
-            addEdge(topicPlanNodes[0] || aeNodes[0], fid, "follow");
-            (ev.decisions || []).forEach(dec => addLinksFromDecision(fid, dec.links || {}, ev));
-          } else if (ev.layer === "C") {
-            const cid = `g-pol-${ev.id}`;
-            addNode(2, cid, TYPE_LABELS[ev.type] || "政策", ev.title, ev.release_date || ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
-            addEdge(topicPlanNodes[0] || aeNodes[0], cid, "follow");
-          } else if (ev.layer === "D") {
-            const did = `g-data-${ev.id}`;
-            addNode(4, did, TYPE_LABELS[ev.type] || "数据", ev.title, ev.date_start, `openEventDrawer('${esc(ev.id)}')`, false);
-            addEdge(topicPlanNodes[0] || aeNodes[0], did, "verify");
-            (ev.decisions || []).forEach(dec => addLinksFromDecision(did, dec.links || {}, ev));
+          if (ev.layer === "B") addEventByLayer(ev, "");
+        });
+        // Pass 1a: A/E 顶层与平台大会节点（Col 0，仅收录命中该议题的要点）
+        matchedEvents.forEach(ev => {
+          if (ev.layer !== "A" && ev.layer !== "E") return;
+          const decs = ev.decisions || [];
+          const picked = decs.filter(d => decMatchesTopic(d, ev));
+          const list = picked.length ? picked : decs.slice(0, 1);
+          list.forEach((dec, i) => {
+            const idx = decs.indexOf(dec);
+            const did = `g-dec-${ev.id}-${idx}`;
+            addNode(0, did, `${ev.layer}层·${TYPE_LABELS[ev.type] || ""}`, dec.text, `${ev.date_start} · ${ev.title}`, `openEventDrawer('${esc(ev.id)}')`, i === 0 && ev.id === "evt-2026-cewc");
+            registerEventNode(ev.id, did, idx === 0);
+            aeNodes.push(did);
+            const pNodes = addLinksFromDecision(did, dec.links || {}, ev);
+            if (!pNodes.length && topicPlanNodes[0]) addEdge(did, topicPlanNodes[0], "basis");
+            (dec.follow_ups || []).forEach(fid => pendingFollows.push([did, fid]));
+          });
+        });
+        // Pass 1b: C / D 列节点，并补全 B 层上游连线
+        const defaultPivot = topicPlanNodes[0] || aeNodes[0] || "";
+        matchedEvents.forEach(ev => {
+          if (ev.layer === "A" || ev.layer === "E") return;
+          if (ev.layer === "B") {
+            const bid = eventMainNode[ev.id];
+            if (bid && aeNodes[0]) addEdge(aeNodes[0], bid, "basis");
+            return;
           }
+          addEventByLayer(ev, defaultPivot);
         });
       }
     }
+
+    // Pass 2: 解析 follow_ups 显式承接链（如 C 层政策 -> C 层资金项目，或 A -> B/C）
+    pendingFollows.forEach(([fromNodeId, targetEvId]) => {
+      const toNodeId = eventMainNode[targetEvId];
+      if (toNodeId && fromNodeId !== toNodeId) {
+        addEdge(fromNodeId, toNodeId, "follow");
+      }
+    });
+    deferredVerify.forEach(([fromNodeId, toNodeId]) => {
+      if (fromNodeId && toNodeId) addEdge(fromNodeId, toNodeId, "verify");
+    });
 
     const MAX_PER_COL = 8;
     const totalCounts = cols.map(c => c.length);
@@ -642,12 +731,12 @@
     const visIds = new Set(visCols.flat().map(n => n.id));
     const visEdges = edges.filter(e => visIds.has(e.fromId) && visIds.has(e.toId));
 
-    const COL_W = 208;
+    const COL_W = 212;
     const COL_GAP = 42;
     const PAD_X = 16;
     const HEAD_H = 44;
-    const NODE_H = 68;
-    const ROW_GAP = 10;
+    const NODE_H = 78;
+    const ROW_GAP = 12;
     const maxRows = Math.max(1, ...visCols.map(c => c.length));
     const stageW = PAD_X * 2 + COL_W * 5 + COL_GAP * 4;
     const stageH = HEAD_H + maxRows * (NODE_H + ROW_GAP) + 16;
@@ -993,6 +1082,9 @@
     if (!ev) return "";
     const lookups = getLookups(data);
     const lm = LAYER_MAP[ev.layer] || LAYER_META[0];
+    const isExt = (ev.tags || []).includes("external_shock");
+    const badgeCls = isExt ? "ev-layer-shock" : lm.cls;
+    const badgeTxt = isExt ? "外部冲击 · GLOBAL" : `${lm.id} 层 · ${lm.short}`;
     const topicMap = Object.fromEntries((data.topics || []).map(t => [t.id, t.label]));
 
     const dateSession = ev.isVirtual
@@ -1076,7 +1168,7 @@
     <aside class="ev-drawer" role="dialog" aria-modal="true" aria-label="事件详情抽屉">
       <div class="ev-drawer-head">
         <div class="ev-drawer-badges">
-          <span class="ev-layer-badge ${lm.cls}">${esc(lm.id)} 层 · ${esc(lm.short)}</span>
+          <span class="ev-layer-badge ${badgeCls}">${esc(badgeTxt)}</span>
           <span class="ev-type-pill">${esc(TYPE_LABELS[ev.type] || ev.type)}</span>
           <span class="ev-status-pill">${esc(STATUS_LABELS[ev.status] || ev.status)}</span>
         </div>
