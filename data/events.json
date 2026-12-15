@@ -357,7 +357,7 @@
       "topics": [
         "unified_market"
       ],
-      "note": "文件印发日期为2024-12-04，2025-01-07公开挂网并召开发布会解读。",
+      "note": "【跨期硬基线】文件印发日期为2024-12-04，2025-01-07公开挂网并召开发布会解读。",
       "decisions": [
         {
           "text": "从“要求做的”“禁止做的”“鼓励做的”三个维度立规矩、划红线，破除地方保护、区域壁垒与招标投标等突出梗阻。",
@@ -386,6 +386,9 @@
             "evt-2025-ndrc-budget-invest-rules"
           ]
         }
+      ],
+      "tags": [
+        "baseline"
       ]
     },
     {
@@ -401,7 +404,8 @@
       "region": "CN",
       "doc_no": null,
       "tags": [
-        "baseline_revision"
+        "baseline_revision",
+        "baseline"
       ],
       "source": {
         "name": "国家统计局《关于修订2023年国内生产总值数据的公告》",
@@ -438,7 +442,8 @@
           },
           "follow_ups": []
         }
-      ]
+      ],
+      "note": "【跨期硬基线】"
     },
     {
       "id": "evt-2025-05-lpr-cut",
@@ -463,9 +468,10 @@
         "property_debt_risk"
       ],
       "tags": [
-        "lpr_change"
+        "lpr_change",
+        "baseline"
       ],
-      "note": "仅在LPR发生实质利率变动时单条录入；2026年1—11月LPR维持1年期3.0%、5年期以上3.5%不变。",
+      "note": "【跨期硬基线】仅在LPR发生实质利率变动时单条录入；2026年1—11月LPR维持1年期3.0%、5年期以上3.5%不变。",
       "decisions": [
         {
           "text": "2025年5月20日1年期LPR调降至3.0%、5年期以上LPR调降至3.5%（各降10bp），降低实体与按揭综合融资成本。",
@@ -557,7 +563,11 @@
             "evt-2026-sc-ai-employment"
           ]
         }
-      ]
+      ],
+      "tags": [
+        "baseline"
+      ],
+      "note": "【跨期硬基线】"
     },
     {
       "id": "evt-2025-nhc-childcare-rules",
@@ -610,6 +620,278 @@
             ]
           },
           "follow_ups": []
+        }
+      ],
+      "tags": [
+        "baseline"
+      ],
+      "note": "【跨期硬基线】"
+    },
+    {
+      "id": "evt-2025-4th-plenum",
+      "layer": "A",
+      "type": "meeting",
+      "title": "党的二十届四中全会审议通过《“十五五”规划建议》",
+      "date_start": "2025-10-20",
+      "date_end": "2025-10-23",
+      "release_date": "2025-10-28",
+      "organizer": "中国共产党中央委员会",
+      "level": "central",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "中国政府网（新华社受权发布）",
+        "url": "https://www.gov.cn/zhengce/202510/content_7046050.htm",
+        "date": "2025-10-28"
+      },
+      "status": "digested",
+      "topics": [
+        "domestic_demand",
+        "employment_first",
+        "ai_plus",
+        "tech_self_reliance",
+        "unified_market",
+        "green_transition",
+        "property_debt_risk",
+        "livelihood",
+        "opening_up"
+      ],
+      "note": "十五五政策动态追踪主收集起点（2025-10-23通过，10-28全文公布），直连规划库 doc 1。",
+      "decisions": [
+        {
+          "text": "定位“十五五”时期为基本实现社会主义现代化夯实基础、全面发力的关键时期，具有承前启后的重要地位。",
+          "quote": "“十五五”时期是基本实现社会主义现代化夯实基础、全面发力的关键时期，要巩固拓展优势、破除瓶颈制约、补强短板弱项，在激烈国际竞争中赢得战略主动",
+          "quote_source": "https://www.gov.cn/zhengce/202510/content_7046050.htm",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 1,
+                "article_seq": 2
+              },
+              {
+                "doc_id": 2,
+                "article_seq": 2
+              }
+            ],
+            "sector_ids": [
+              "ai_compute_security",
+              "modern_energy",
+              "high_end_equip"
+            ],
+            "canonical_ids": [
+              "gdp_growth",
+              "rd_growth"
+            ],
+            "macro_ids": [
+              "gdp_growth",
+              "rd_growth"
+            ]
+          },
+          "follow_ups": [
+            "evt-2025-cewc",
+            "evt-2026-15th-fyp-outline"
+          ]
+        },
+        {
+          "text": "部署建设强大国内市场，坚持扩大内需战略基点，坚持惠民生和促消费、投资于物和投资于人紧密结合。",
+          "quote": "坚持扩大内需这个战略基点，坚持惠民生和促消费、投资于物和投资于人紧密结合，以新需求引领新供给，以新供给创造新需求",
+          "quote_source": "https://www.gov.cn/zhengce/202510/content_7046050.htm",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 1,
+                "article_seq": 5
+              },
+              {
+                "doc_id": 2,
+                "article_seq": 15
+              }
+            ],
+            "sector_ids": [
+              "commerce_life_services",
+              "light_food_consumer",
+              "urban_construction_re"
+            ],
+            "canonical_ids": [
+              "resident_consumption_rate",
+              "income_growth"
+            ],
+            "macro_ids": [
+              "retail_sales",
+              "fai_growth",
+              "disp_income"
+            ]
+          },
+          "follow_ups": [
+            "evt-2025-cewc",
+            "evt-2026-sc-expand-consumption"
+          ]
+        },
+        {
+          "text": "加快构建高水平社会主义市场经济体制，更好发挥经济体制改革牵引作用，完善宏观经济治理体系。",
+          "quote": "高水平社会主义市场经济体制是中国式现代化的重要保障。坚持和完善社会主义基本经济制度，更好发挥经济体制改革牵引作用，完善宏观经济治理体系",
+          "quote_source": "https://www.gov.cn/zhengce/202510/content_7046050.htm",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 1,
+                "article_seq": 6
+              }
+            ],
+            "sector_ids": [
+              "finance_prof_services",
+              "transport_logistics"
+            ],
+            "canonical_ids": [
+              "labor_productivity",
+              "non_fossil_share"
+            ],
+            "macro_ids": [
+              "labor_prod_growth",
+              "clean_energy_share"
+            ]
+          },
+          "follow_ups": [
+            "evt-2026-15th-fyp-outline",
+            "evt-2026-dev-plan-law"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evt-2025-cewc",
+      "layer": "A",
+      "type": "meeting",
+      "title": "2025年中央经济工作会议（部署2026年“十五五”开局之年经济工作）",
+      "date_start": "2025-12-10",
+      "date_end": "2025-12-11",
+      "release_date": "2025-12-11",
+      "organizer": "中共中央、国务院",
+      "level": "central",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "教育部官网（新华社通稿）",
+        "url": "http://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202512/t20251211_1423202.html",
+        "date": "2025-12-11"
+      },
+      "status": "digested",
+      "topics": [
+        "domestic_demand",
+        "employment_first",
+        "ai_plus",
+        "tech_self_reliance",
+        "unified_market",
+        "green_transition",
+        "property_debt_risk",
+        "livelihood",
+        "opening_up"
+      ],
+      "note": "部署2026年“十五五”开局之年八大重点任务，是2025年底提前批两新/特别国债与2026全年配套政策的A层直接上游。",
+      "decisions": [
+        {
+          "text": "坚持内需主导，深入实施提振消费专项行动，优化“两新”政策与“两重”项目实施，适当增加中央预算内投资规模并高质量推进城市更新。",
+          "quote": "深入实施提振消费专项行动，制定实施城乡居民增收计划。优化“两新”政策实施。推动投资止跌回稳，适当增加中央预算内投资规模，优化实施“两重”项目，高质量推进城市更新。",
+          "quote_source": "http://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202512/t20251211_1423202.html",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 15
+              },
+              {
+                "doc_id": 14,
+                "article_seq": 1
+              }
+            ],
+            "sector_ids": [
+              "commerce_life_services",
+              "urban_construction_re"
+            ],
+            "canonical_ids": [
+              "resident_consumption_rate",
+              "urban_pipe_renov_len_5y"
+            ],
+            "macro_ids": [
+              "retail_sales",
+              "fai_growth"
+            ]
+          },
+          "follow_ups": [
+            "evt-2025-ndrc-two-new-2026",
+            "evt-2025-ndrc-tradein-batch1",
+            "evt-2025-ndrc-budget-invest-rules",
+            "evt-2026-ndrc-liangchong-800b"
+          ]
+        },
+        {
+          "text": "坚持创新驱动与改革攻坚，深化拓展“人工智能+”，制定全国统一大市场建设条例并深入整治“内卷式”竞争。",
+          "quote": "深化拓展“人工智能+”，完善人工智能治理。创新科技金融服务。制定全国统一大市场建设条例，深入整治“内卷式”竞争。",
+          "quote_source": "http://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202512/t20251211_1423202.html",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 5
+              },
+              {
+                "doc_id": 1,
+                "article_seq": 6
+              }
+            ],
+            "sector_ids": [
+              "ai_compute_security",
+              "ic_electronics",
+              "transport_logistics"
+            ],
+            "canonical_ids": [
+              "rd_growth",
+              "digital_core_gdp"
+            ],
+            "macro_ids": [
+              "rd_growth",
+              "software_rev"
+            ]
+          },
+          "follow_ups": [
+            "evt-2026-two-sessions-gwr",
+            "evt-2026-most-tech-insurance"
+          ]
+        },
+        {
+          "text": "坚持“双碳”引领、民生为大与守牢底线，加快新型能源体系建设，实施稳岗扩容提质行动，着力稳定房地产市场并积极有序化解地方政府债务风险。",
+          "quote": "制定能源强国建设规划纲要，加快新型能源体系建设，扩大绿电应用。着力稳定房地产市场，因城施策控增量、去库存、优供给，有序推动“好房子”建设。积极有序化解地方政府债务风险，不得违规新增隐性债务。",
+          "quote_source": "http://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202512/t20251211_1423202.html",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 19,
+                "article_seq": 1
+              },
+              {
+                "doc_id": 14,
+                "article_seq": 3
+              }
+            ],
+            "sector_ids": [
+              "modern_energy",
+              "urban_construction_re",
+              "finance_prof_services"
+            ],
+            "canonical_ids": [
+              "non_fossil_share",
+              "unemployment_rate"
+            ],
+            "macro_ids": [
+              "clean_energy_share",
+              "re_invest_growth",
+              "unemployment_rate"
+            ]
+          },
+          "follow_ups": [
+            "evt-2026-sc-urban-renewal-plan",
+            "evt-2026-ndrc-new-energy-plan"
+          ]
         }
       ]
     },
@@ -1093,6 +1375,79 @@
       ]
     },
     {
+      "id": "evt-2026-15th-fyp-outline",
+      "layer": "B",
+      "type": "policy",
+      "title": "十四届全国人大四次会议表决批准《“十五五”规划纲要》并全文发布",
+      "date_start": "2026-03-12",
+      "date_end": "2026-03-12",
+      "release_date": "2026-03-13",
+      "organizer": "第十四届全国人民代表大会第四次会议",
+      "level": "central",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "中国政府网（新华社受权发布）",
+        "url": "https://www.gov.cn/yaowen/liebiao/202603/content_7062633.htm",
+        "date": "2026-03-13"
+      },
+      "status": "digested",
+      "topics": [
+        "domestic_demand",
+        "employment_first",
+        "ai_plus",
+        "tech_self_reliance",
+        "unified_market",
+        "green_transition",
+        "property_debt_risk",
+        "livelihood",
+        "opening_up"
+      ],
+      "note": "“十五五”国家发展规划体系法定总纲领正式批准施行，直连规划库 doc 2 与指标库全量国家指标。",
+      "decisions": [
+        {
+          "text": "正式批准《中华人民共和国国民经济和社会发展第十五个五年（2026—2030年）规划纲要》，确立未来五年国家战略意图、政府工作重点与核心发展目标。",
+          "quote": "中华人民共和国国民经济和社会发展第十五个五年（2026—2030 年）规划纲要，根据《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》编制，主要阐明国家战略意图，明确政府工作重点，引导规范社会主体行为",
+          "quote_source": "https://www.gov.cn/yaowen/liebiao/202603/content_7062633.htm",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 2
+              },
+              {
+                "doc_id": 2,
+                "article_seq": 3
+              }
+            ],
+            "sector_ids": [
+              "ai_compute_security",
+              "modern_energy",
+              "urban_construction_re",
+              "commerce_life_services"
+            ],
+            "canonical_ids": [
+              "gdp_growth",
+              "rd_growth",
+              "non_fossil_share",
+              "urbanization_rate"
+            ],
+            "macro_ids": [
+              "gdp_growth",
+              "rd_growth",
+              "clean_energy_share",
+              "urbanization_rate"
+            ]
+          },
+          "follow_ups": [
+            "evt-2026-sc-urban-renewal-plan",
+            "evt-2026-ndrc-new-energy-plan",
+            "evt-2026-sc-expand-consumption"
+          ]
+        }
+      ]
+    },
+    {
       "id": "evt-2026-dev-plan-law",
       "layer": "B",
       "type": "law",
@@ -1400,6 +1755,173 @@
       ]
     },
     {
+      "id": "evt-2026-sc-urban-renewal-plan",
+      "layer": "B",
+      "type": "policy",
+      "title": "国务院印发《城市更新“十五五”规划》（国发〔2026〕12号）",
+      "date_start": "2026-05-22",
+      "date_end": "2026-05-22",
+      "release_date": "2026-05-22",
+      "organizer": "国务院",
+      "level": "central",
+      "region": "CN",
+      "doc_no": "国发〔2026〕12号",
+      "source": {
+        "name": "国家发展改革委（国家级专项规划专栏）",
+        "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407863.html",
+        "date": "2026-09-28"
+      },
+      "status": "digested",
+      "topics": [
+        "property_debt_risk",
+        "domestic_demand",
+        "livelihood"
+      ],
+      "note": "国家级“十五五”重点专项规划双库分流示范条目，已全文入库 data/plans.json（doc 14）并同步挂载事件流 B 层。",
+      "decisions": [
+        {
+          "text": "推进“好房子”建设与存量更新，兼顾增量建设与存量更新，支持既有住房升级改造与老旧住房自主更新。",
+          "quote": "实施房屋品质提升工程，兼顾增量建设与存量更新，全链条提升住房标准、设计、材料、建造、运维水平，建设改造安全舒适绿色智慧的“好房子”。",
+          "quote_source": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407863.html",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 14,
+                "article_seq": 1
+              },
+              {
+                "doc_id": 14,
+                "article_seq": 3
+              }
+            ],
+            "sector_ids": [
+              "urban_construction_re"
+            ],
+            "canonical_ids": [
+              "urban_housing_digit_rate",
+              "urban_village_renov_5y"
+            ],
+            "macro_ids": [
+              "re_invest_growth",
+              "urbanization_rate"
+            ]
+          },
+          "follow_ups": [
+            "evt-2026-mof-mohurd-urban-renewal"
+          ]
+        },
+        {
+          "text": "增强城市安全韧性，对城市C、D级危旧房与老旧地下管网实施分类改造，统筹用好中央补助资金与地方政府专项债券。",
+          "quote": "对城市C、D级危险住房和非成套住房建档立卡并动态更新。用好中央补助资金、地方政府专项债券等，加快拆除改造D级危险住房，精准消除安全隐患。",
+          "quote_source": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407863.html",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 14,
+                "article_seq": 5
+              }
+            ],
+            "sector_ids": [
+              "urban_construction_re",
+              "finance_prof_services"
+            ],
+            "canonical_ids": [
+              "urban_pipe_renov_len_5y"
+            ],
+            "macro_ids": [
+              "fai_growth"
+            ]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-ndrc-new-energy-plan",
+      "layer": "B",
+      "type": "policy",
+      "title": "国家发改委、国家能源局印发《新型能源体系建设“十五五”规划》",
+      "date_start": "2026-06-13",
+      "date_end": "2026-06-13",
+      "release_date": "2026-06-25",
+      "organizer": "国家发展改革委、国家能源局",
+      "level": "ministry",
+      "region": "CN",
+      "doc_no": "发改能源〔2026〕884号",
+      "source": {
+        "name": "国家发展改革委官网",
+        "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202606/t20260625_1406079.html",
+        "date": "2026-06-25"
+      },
+      "status": "digested",
+      "topics": [
+        "green_transition"
+      ],
+      "note": "国家级“十五五”能源核心专项规划，直连 data/plans.json（doc 19）。",
+      "decisions": [
+        {
+          "text": "持续扩大非化石能源供给规模，统筹集中式与分布式发展，推动风光大规模平稳发展与海上风电向深远海拓展。",
+          "quote": "坚持集中式与分布式、发电与非电并举，加强新能源多品种互补开发、空间集约复合利用、一体化聚合运营，推进陆上风电、光伏发电大规模平稳发展，海上风电向深远海发展",
+          "quote_source": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202606/t20260625_1406079.html",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 19,
+                "article_seq": 1
+              },
+              {
+                "doc_id": 19,
+                "article_seq": 2
+              }
+            ],
+            "sector_ids": [
+              "modern_energy",
+              "green_circular_eco"
+            ],
+            "canonical_ids": [
+              "non_fossil_share",
+              "wind_solar_capacity",
+              "new_storage_capacity"
+            ],
+            "macro_ids": [
+              "clean_energy_share",
+              "energy_prod"
+            ]
+          },
+          "follow_ups": []
+        },
+        {
+          "text": "筑牢能源战略安全底线并强化重点领域节能降碳，实现原油年产量稳定在2亿吨水平、天然气产量稳步增长。",
+          "quote": "围绕深地、深海、非常规、老油气田四大领域，促进“稳油增气”，推动海域、非常规领域成为原油稳产主力。实现原油年产量稳定在2亿吨水平，天然气产量稳步增长。",
+          "quote_source": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202606/t20260625_1406079.html",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 19,
+                "article_seq": 3
+              },
+              {
+                "doc_id": 19,
+                "article_seq": 4
+              }
+            ],
+            "sector_ids": [
+              "modern_energy",
+              "basic_materials"
+            ],
+            "canonical_ids": [
+              "energy_capacity",
+              "co2_per_gdp_drop"
+            ],
+            "macro_ids": [
+              "energy_prod"
+            ]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
       "id": "evt-2026-lujiazui",
       "layer": "E",
       "type": "conference",
@@ -1569,6 +2091,121 @@
           "follow_ups": [
             "evt-2025-ndrc-budget-invest-rules"
           ]
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-sc-expand-consumption",
+      "layer": "B",
+      "type": "policy",
+      "title": "国务院批复印发《扩大消费“十五五”规划》（国函〔2026〕66号）",
+      "date_start": "2026-07-02",
+      "date_end": "2026-07-02",
+      "release_date": "2026-07-13",
+      "organizer": "国务院",
+      "level": "central",
+      "region": "CN",
+      "doc_no": "国函〔2026〕66号",
+      "source": {
+        "name": "中国政府网（国务院政策文件库）",
+        "url": "https://www.gov.cn/zhengce/zhengceku/202607/content_7075217.htm",
+        "date": "2026-07-13"
+      },
+      "status": "digested",
+      "topics": [
+        "domestic_demand",
+        "livelihood"
+      ],
+      "note": "围绕扩大内需战略基点的国家级“十五五”消费专项规划，设定2030年社零总额达到60万亿元左右目标。",
+      "decisions": [
+        {
+          "text": "明确到2030年居民消费率明显提高、社会消费品零售总额达到60万亿元左右，扩大服务消费并升级大宗耐用商品消费。",
+          "quote": "到2030年，消费市场总体规模持续扩大，居民消费率明显提高，全社会商品和服务消费较快增长，社会消费品零售总额达到60万亿元左右，消费对经济增长的拉动作用进一步增强。",
+          "quote_source": "https://www.gov.cn/zhengce/zhengceku/202607/content_7075217.htm",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 15
+              }
+            ],
+            "sector_ids": [
+              "commerce_life_services",
+              "culture_tourism_silver",
+              "light_food_consumer"
+            ],
+            "canonical_ids": [
+              "resident_consumption_rate",
+              "income_growth"
+            ],
+            "macro_ids": [
+              "retail_sales",
+              "disp_income"
+            ]
+          },
+          "follow_ups": [
+            "evt-2026-ndrc-tradein-250b-complete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-ndrc-liangchong-800b",
+      "layer": "C",
+      "type": "funding",
+      "title": "国家发改委下达第三批1935亿元超长期特别国债，2026年8000亿元“两重”项目清单全部下达",
+      "date_start": "2026-07-06",
+      "date_end": "2026-07-06",
+      "release_date": "2026-07-07",
+      "organizer": "国家发展改革委",
+      "level": "ministry",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "人民日报海外版",
+        "url": "http://paper.people.com.cn/rmrbhwb/pc/content/202607/07/content_30167121.html",
+        "date": "2026-07-07"
+      },
+      "status": "digested",
+      "topics": [
+        "tech_self_reliance",
+        "green_transition",
+        "domestic_demand",
+        "livelihood"
+      ],
+      "note": "2026年全年8000亿元超长期特别国债支持1417个“两重”重大项目全部下达收官节点。",
+      "decisions": [
+        {
+          "text": "下达第三批1935亿元超长期特别国债，2026年累计安排8000亿元支持1417个“两重”重大项目，覆盖科技创新、生态修复、交通基建、地下管网、水利及高等教育。",
+          "quote": "2026年第三批“两重”建设项目近日已下达，共安排超长期特别国债资金1935亿元。至此，今年“两重”建设项目清单已全部下达完毕。今年以来，国家发展改革委联合有关行业主管部门，共安排8000亿元支持了1417个重大项目建设，涉及科技创新、长江流域生态保护修复、长江沿线重大交通基础设施、城市地下管网、重大水利工程、西部陆海新通道、高等教育提质升级、“三北”工程等重点领域。",
+          "quote_source": "http://paper.people.com.cn/rmrbhwb/pc/content/202607/07/content_30167121.html",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 5
+              },
+              {
+                "doc_id": 14,
+                "article_seq": 5
+              }
+            ],
+            "sector_ids": [
+              "high_end_equip",
+              "transport_logistics",
+              "green_circular_eco",
+              "urban_construction_re"
+            ],
+            "canonical_ids": [
+              "rd_growth",
+              "urban_pipe_renov_len_5y"
+            ],
+            "macro_ids": [
+              "fai_growth",
+              "rd_growth"
+            ]
+          },
+          "follow_ups": []
         }
       ]
     },
@@ -1851,6 +2488,56 @@
           "follow_ups": [
             "evt-2026-cewc"
           ]
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-ndrc-tradein-250b-complete",
+      "layer": "C",
+      "type": "funding",
+      "title": "国家发改委、财政部下达第四批625亿元超长期特别国债，2026年2500亿元以旧换新资金全部下达",
+      "date_start": "2026-09-30",
+      "date_end": "2026-09-30",
+      "release_date": "2026-09-30",
+      "organizer": "国家发展改革委、财政部",
+      "level": "ministry",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "国家发展改革委官网",
+        "url": "https://www.ndrc.gov.cn/xwdt/ztzl/tddgmsbgxhxfpyjhx/gzdt/202609/t20260930_1407946.html",
+        "date": "2026-09-30"
+      },
+      "status": "digested",
+      "topics": [
+        "domestic_demand"
+      ],
+      "note": "与2025-12-30首批625亿元提前批首尾呼应，标志着2026全年2500亿元消费品以旧换新超长期特别国债全部下达完毕。",
+      "decisions": [
+        {
+          "text": "下达第四批625亿元消费品以旧换新超长期特别国债，全年2500亿元全部下达；1—8月带动相关商品销售额1.55万亿元、补贴惠及2.08亿人次。",
+          "quote": "近日，国家发展改革委会同财政部，向地方下达了今年第四批625亿元超长期特别国债支持消费品以旧换新资金。至此，全年2500亿元消费品以旧换新资金已全部下达。1－8月，以旧换新相关商品销售额达到1.55万亿元，补贴惠及2.08亿人次。",
+          "quote_source": "https://www.ndrc.gov.cn/xwdt/ztzl/tddgmsbgxhxfpyjhx/gzdt/202609/t20260930_1407946.html",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 15
+              }
+            ],
+            "sector_ids": [
+              "commerce_life_services",
+              "light_food_consumer",
+              "nev_robotics"
+            ],
+            "canonical_ids": [
+              "resident_consumption_rate"
+            ],
+            "macro_ids": [
+              "retail_sales"
+            ]
+          },
+          "follow_ups": []
         }
       ]
     },
@@ -2529,6 +3216,8 @@
       "state": "acted",
       "evidence": {
         "event_ids": [
+          "evt-2025-4th-plenum",
+          "evt-2025-cewc",
           "evt-2026-two-sessions-gwr",
           "evt-2026-politburo-04",
           "evt-2026-politburo-07",
@@ -2547,7 +3236,8 @@
         "event_ids": [
           "evt-2025-ndrc-two-new-2026",
           "evt-2025-ndrc-budget-invest-rules",
-          "evt-2026-mof-mohurd-urban-renewal"
+          "evt-2026-mof-mohurd-urban-renewal",
+          "evt-2026-sc-expand-consumption"
         ],
         "macro_refs": []
       },
@@ -2562,7 +3252,9 @@
         "event_ids": [
           "evt-2025-ndrc-tradein-batch1",
           "evt-2026-ndrc-eq-batch1",
-          "evt-2026-mof-mohurd-urban-renewal"
+          "evt-2026-mof-mohurd-urban-renewal",
+          "evt-2026-ndrc-tradein-250b-complete",
+          "evt-2026-ndrc-liangchong-800b"
         ],
         "macro_refs": []
       },
@@ -2602,6 +3294,8 @@
       "state": "acted",
       "evidence": {
         "event_ids": [
+          "evt-2025-4th-plenum",
+          "evt-2025-cewc",
           "evt-2026-two-sessions-gwr",
           "evt-2026-politburo-04",
           "evt-2026-cewc"
@@ -2657,6 +3351,8 @@
       "state": "acted",
       "evidence": {
         "event_ids": [
+          "evt-2025-4th-plenum",
+          "evt-2025-cewc",
           "evt-2026-two-sessions-gwr",
           "evt-2026-politburo-04",
           "evt-2026-waic",
@@ -2707,6 +3403,8 @@
       "state": "acted",
       "evidence": {
         "event_ids": [
+          "evt-2025-4th-plenum",
+          "evt-2025-cewc",
           "evt-2026-two-sessions-gwr",
           "evt-2026-politburo-04",
           "evt-2026-cewc"
@@ -2736,6 +3434,8 @@
       "state": "acted",
       "evidence": {
         "event_ids": [
+          "evt-2025-4th-plenum",
+          "evt-2025-cewc",
           "evt-2026-two-sessions-gwr",
           "evt-2026-politburo-04",
           "evt-2026-politburo-07",
@@ -2766,6 +3466,8 @@
       "state": "acted",
       "evidence": {
         "event_ids": [
+          "evt-2025-4th-plenum",
+          "evt-2025-cewc",
           "evt-2026-two-sessions-gwr",
           "evt-2026-cewc"
         ],
@@ -2780,7 +3482,8 @@
       "state": "acted",
       "evidence": {
         "event_ids": [
-          "evt-2025-ndrc-two-new-2026"
+          "evt-2025-ndrc-two-new-2026",
+          "evt-2026-ndrc-new-energy-plan"
         ],
         "macro_refs": []
       },
@@ -2793,7 +3496,8 @@
       "state": "acted",
       "evidence": {
         "event_ids": [
-          "evt-2026-ndrc-eq-batch1"
+          "evt-2026-ndrc-eq-batch1",
+          "evt-2026-ndrc-liangchong-800b"
         ],
         "macro_refs": []
       },
@@ -2826,6 +3530,8 @@
       "state": "acted",
       "evidence": {
         "event_ids": [
+          "evt-2025-4th-plenum",
+          "evt-2025-cewc",
           "evt-2026-politburo-04",
           "evt-2026-politburo-07",
           "evt-2026-cewc"
@@ -2842,7 +3548,8 @@
       "evidence": {
         "event_ids": [
           "evt-2026-cnao-audit-2025",
-          "evt-2026-mof-mohurd-urban-renewal"
+          "evt-2026-mof-mohurd-urban-renewal",
+          "evt-2026-sc-urban-renewal-plan"
         ],
         "macro_refs": []
       },
@@ -2890,6 +3597,8 @@
       "state": "acted",
       "evidence": {
         "event_ids": [
+          "evt-2025-4th-plenum",
+          "evt-2025-cewc",
           "evt-2026-two-sessions-gwr",
           "evt-2026-politburo-07",
           "evt-2026-cewc"
@@ -2945,6 +3654,8 @@
       "state": "acted",
       "evidence": {
         "event_ids": [
+          "evt-2025-4th-plenum",
+          "evt-2025-cewc",
           "evt-2026-two-sessions-gwr",
           "evt-2026-lujiazui",
           "evt-2026-cewc"
@@ -2994,6 +3705,32 @@
       },
       "judged_at": "2026-12-15",
       "note": "1—9月货物进出口总额39.94万亿元（+18.8%）、1—11月增至49.80万亿元（+20.8%），9月末外储3.40万亿美元，第九届进博会意向成交854.5亿美元（+2.3%）。"
+    },
+    {
+      "topic_id": "tech_self_reliance",
+      "stage": "funding",
+      "state": "acted",
+      "judged_at": "2026-12-15",
+      "reason": "2026年全年8000亿元超长期特别国债“两重”项目清单全部下达，明确支持科技创新与重大科技设施等领域。",
+      "evidence": {
+        "event_ids": [
+          "evt-2026-ndrc-liangchong-800b"
+        ],
+        "macro_refs": []
+      }
+    },
+    {
+      "topic_id": "livelihood",
+      "stage": "funding",
+      "state": "acted",
+      "judged_at": "2026-12-15",
+      "reason": "2026年8000亿元“两重”特别国债项目清单明确覆盖高等教育提质升级、城市地下管网与重大水利等民生安全工程。",
+      "evidence": {
+        "event_ids": [
+          "evt-2026-ndrc-liangchong-800b"
+        ],
+        "macro_refs": []
+      }
     }
   ]
 }
