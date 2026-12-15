@@ -1,0 +1,766 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-12-15",
+  "topics": [
+    {
+      "id": "domestic_demand",
+      "label": "扩大内需",
+      "sector_ids": ["commerce_life_services", "light_food_consumer", "culture_tourism_silver", "urban_construction_re"],
+      "basis": [
+        {
+          "doc_id": 2,
+          "article_seq": 15,
+          "excerpt": "深入实施提振消费专项行动，增强居民消费能力，改善消费意愿"
+        },
+        {
+          "doc_id": 2,
+          "article_seq": 16,
+          "excerpt": "加快构建有效投资内生增长机制，保持投资合理增长，提高投资综合效益"
+        }
+      ],
+      "cewc_refs": ["evt-2026-cewc"],
+      "reviewed_at": "2026-12-15",
+      "status": "confirmed"
+    },
+    {
+      "id": "employment_first",
+      "label": "就业优先",
+      "sector_ids": ["commerce_life_services", "light_food_consumer", "finance_prof_services"],
+      "basis": [
+        {
+          "doc_id": 2,
+          "article_seq": 41,
+          "excerpt": "深入实施就业优先战略，坚持扩大就业容量和提升就业质量相结合"
+        }
+      ],
+      "cewc_refs": ["evt-2026-cewc"],
+      "reviewed_at": "2026-12-15",
+      "status": "confirmed"
+    },
+    {
+      "id": "ai_plus",
+      "label": "人工智能+",
+      "sector_ids": ["ai_compute_security", "ic_electronics", "nev_robotics"],
+      "basis": [
+        {
+          "doc_id": 2,
+          "article_seq": 13,
+          "excerpt": "全面实施“人工智能+”行动，加强人工智能同科技创新、产业发展"
+        }
+      ],
+      "cewc_refs": ["evt-2026-cewc"],
+      "reviewed_at": "2026-12-15",
+      "status": "confirmed"
+    },
+    {
+      "id": "tech_self_reliance",
+      "label": "科技自立自强",
+      "sector_ids": ["ic_electronics", "high_end_equip", "biomed_health", "frontier_future"],
+      "basis": [
+        {
+          "doc_id": 2,
+          "article_seq": 8,
+          "excerpt": "完善新型举国体制，推动产出更多标志性原创成果"
+        }
+      ],
+      "cewc_refs": ["evt-2026-cewc"],
+      "reviewed_at": "2026-12-15",
+      "status": "confirmed"
+    },
+    {
+      "id": "unified_market",
+      "label": "全国统一大市场",
+      "sector_ids": ["transport_logistics", "commerce_life_services", "finance_prof_services"],
+      "basis": [
+        {
+          "doc_id": 2,
+          "article_seq": 17,
+          "excerpt": "坚决破除阻碍全国统一大市场建设卡点堵点，破除地方保护和市场分割"
+        }
+      ],
+      "cewc_refs": ["evt-2026-cewc"],
+      "reviewed_at": "2026-12-15",
+      "status": "confirmed"
+    },
+    {
+      "id": "green_transition",
+      "label": "绿色低碳转型",
+      "sector_ids": ["green_circular_eco", "modern_energy", "nev_robotics", "basic_materials"],
+      "basis": [
+        {
+          "doc_id": 2,
+          "article_seq": 47,
+          "excerpt": "稳步实施地方碳考核、行业碳管控、企业碳管理、项目碳评价"
+        }
+      ],
+      "cewc_refs": ["evt-2026-cewc"],
+      "reviewed_at": "2026-12-15",
+      "status": "confirmed"
+    },
+    {
+      "id": "property_debt_risk",
+      "label": "房地产与地方债风险化解",
+      "sector_ids": ["urban_construction_re", "finance_prof_services"],
+      "basis": [
+        {
+          "doc_id": 2,
+          "article_seq": 44,
+          "excerpt": "加快构建房地产发展新模式，健全多主体供给、多渠道保障、租购并举的住房制度"
+        },
+        {
+          "doc_id": 2,
+          "article_seq": 52,
+          "excerpt": "聚焦系统重要性领域防范化解重大风险"
+        }
+      ],
+      "cewc_refs": ["evt-2026-cewc"],
+      "reviewed_at": "2026-12-15",
+      "status": "confirmed"
+    },
+    {
+      "id": "livelihood",
+      "label": "民生保障",
+      "sector_ids": ["biomed_health", "culture_tourism_silver", "modern_agri_forestry"],
+      "basis": [
+        {
+          "doc_id": 2,
+          "article_seq": 43,
+          "excerpt": "逐步提高城乡居民基础养老金，退休人员基本养老金调整向待遇较低群体倾斜"
+        }
+      ],
+      "cewc_refs": ["evt-2026-cewc"],
+      "reviewed_at": "2026-12-15",
+      "status": "confirmed"
+    },
+    {
+      "id": "opening_up",
+      "label": "高水平对外开放",
+      "sector_ids": ["marine_econ", "transport_logistics", "finance_prof_services"],
+      "basis": [
+        {
+          "doc_id": 2,
+          "article_seq": 21,
+          "excerpt": "对接国际高标准经贸规则扩大开放，促进国内国际规则、规制、管理、标准相通相容"
+        }
+      ],
+      "cewc_refs": ["evt-2026-cewc"],
+      "reviewed_at": "2026-12-15",
+      "status": "confirmed"
+    }
+  ],
+  "calendar": [
+    {
+      "id": "cal-cewc",
+      "title_tpl": "{year}年中央经济工作会议",
+      "layer": "A",
+      "type": "meeting",
+      "expected_months": [12],
+      "recurrence": "annual",
+      "note": "通常于12月上中旬召开，历年惯例，以当年官方发布为准。"
+    },
+    {
+      "id": "cal-npc-cppcc",
+      "title_tpl": "{year}年全国两会与政府工作报告",
+      "layer": "A",
+      "type": "meeting",
+      "expected_months": [3],
+      "recurrence": "annual",
+      "note": "通常于3月上中旬召开，同步审议年度计划与预算报告；历年惯例，以当年官方发布为准。"
+    },
+    {
+      "id": "cal-politburo-econ",
+      "title_tpl": "中共中央政治局经济形势分析会议（{year}）",
+      "layer": "A",
+      "type": "meeting",
+      "expected_months": [4, 7, 12],
+      "recurrence": "quarterly",
+      "note": "通常于4月、7月、12月专题研究当前经济形势；历年惯例，以当年官方发布为准。"
+    },
+    {
+      "id": "cal-pboc-mpc",
+      "title_tpl": "中国人民银行货币政策委员会季度例会（{year}）",
+      "layer": "A",
+      "type": "meeting",
+      "expected_months": [3, 6, 9, 12],
+      "recurrence": "quarterly",
+      "note": "通常每季末召开并发布新闻稿；历年惯例，以当年官方发布为准。"
+    },
+    {
+      "id": "cal-nbs-monthly",
+      "title_tpl": "{year}年月度国民经济运行与物价、金融数据",
+      "layer": "D",
+      "type": "data_release",
+      "expected_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "recurrence": "monthly",
+      "note": "CPI/PPI通常每月9—10日前后、国民经济运行每月15—17日前后、PMI月末发布；历年惯例，以当年官方发布为准。"
+    },
+    {
+      "id": "cal-nbs-gdp-q",
+      "title_tpl": "{year}年季度国内生产总值（GDP）初步核算与国民经济运行发布",
+      "layer": "D",
+      "type": "data_release",
+      "expected_months": [1, 4, 7, 10],
+      "recurrence": "quarterly",
+      "note": "通常于1月、4月、7月、10月中旬发布；历年惯例，以当年官方发布为准。"
+    },
+    {
+      "id": "cal-nbs-bulletin",
+      "title_tpl": "{year}年国民经济和社会发展统计公报",
+      "layer": "D",
+      "type": "data_release",
+      "expected_months": [2],
+      "recurrence": "annual",
+      "note": "通常于次年2月末发布；历年惯例，以当年官方发布为准。"
+    },
+    {
+      "id": "cal-cnao-audit",
+      "title_tpl": "审计署{year}年度中央预算执行和其他财政收支审计工作报告",
+      "layer": "B",
+      "type": "policy",
+      "expected_months": [6],
+      "recurrence": "annual",
+      "note": "通常于6月全国人大常委会期间发布；历年惯例，以当年官方发布为准。"
+    },
+    {
+      "id": "cal-waic",
+      "title_tpl": "{year}世界人工智能大会（WAIC）",
+      "layer": "E",
+      "type": "conference",
+      "expected_months": [7],
+      "recurrence": "annual",
+      "note": "通常于7月在上海举办；历年惯例，以当年官方发布为准。"
+    },
+    {
+      "id": "cal-ciie",
+      "title_tpl": "{year}年中国国际进口博览会（进博会）",
+      "layer": "E",
+      "type": "conference",
+      "expected_months": [11],
+      "recurrence": "annual",
+      "note": "通常于11月上旬在上海举办；历年惯例，以当年官方发布为准。"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-2026-cewc",
+      "layer": "A",
+      "type": "meeting",
+      "title": "2026年中央经济工作会议",
+      "date_start": "2026-12-09",
+      "date_end": "2026-12-10",
+      "release_date": "2026-12-10",
+      "organizer": "中共中央、国务院",
+      "level": "central",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "新华网《中央经济工作会议在北京举行 习近平发表重要讲话》",
+        "url": "https://www.news.cn/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+        "date": "2026-12-10"
+      },
+      "status": "digested",
+      "topics": [
+        "domestic_demand",
+        "employment_first",
+        "ai_plus",
+        "tech_self_reliance",
+        "unified_market",
+        "green_transition",
+        "property_debt_risk",
+        "livelihood",
+        "opening_up"
+      ],
+      "decisions": [
+        {
+          "text": "2027年经济工作总体要求：把实施扩大内需战略和就业优先战略摆在突出位置，实施积极有为的宏观政策（更加积极有效的财政政策与适度宽松的货币政策）。",
+          "quote": "把实施扩大内需战略和就业优先战略摆在突出位置，实施积极有为的宏观政策",
+          "quote_source": "https://www.news.cn/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+          "links": {
+            "plan_refs": [
+              {"doc_id": 2, "article_seq": 15},
+              {"doc_id": 2, "article_seq": 20},
+              {"doc_id": 2, "article_seq": 41}
+            ],
+            "sector_ids": ["commerce_life_services", "light_food_consumer", "finance_prof_services"],
+            "canonical_ids": ["gdp_growth", "resident_consumption_rate", "unemployment_rate"],
+            "macro_ids": ["gdp_growth", "retail_sales", "fai_growth", "urban_new_jobs", "unemployment_rate", "m2_growth"]
+          },
+          "follow_ups": []
+        },
+        {
+          "text": "激发内需潜力与重大工程支撑：优化消费品以旧换新政策，加快推进“十五五”规划109项重大工程项目和“六张网”规划建设。",
+          "quote": "优化消费品以旧换新政策，实施零售业创新提升工程，加快培育银发经济、体验消费、文旅康养、家政服务等消费增长点。加快推进“十五五”规划109项重大工程项目和“六张网”规划建设。",
+          "quote_source": "https://www.news.cn/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+          "links": {
+            "plan_refs": [
+              {"doc_id": 2, "article_seq": 15},
+              {"doc_id": 2, "article_seq": 16}
+            ],
+            "sector_ids": ["commerce_life_services", "culture_tourism_silver", "urban_construction_re", "transport_logistics"],
+            "canonical_ids": ["resident_consumption_rate"],
+            "macro_ids": ["retail_sales", "fai_growth"]
+          },
+          "follow_ups": []
+        },
+        {
+          "text": "推动经济转型发展与全国统一大市场：深入推进“人工智能+”行动，整治“内卷式”竞争，出台实施全国统一大市场建设“一个条例、三张清单”，控增量去库存稳住房地产市场。",
+          "quote": "深入推进“人工智能+”行动。深入整治“内卷式”竞争，坚持优质优价，强化优胜劣汰，有效解决大企业拖欠中小企业账款问题。出台实施全国统一大市场建设“一个条例、三张清单”。",
+          "quote_source": "https://www.news.cn/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+          "links": {
+            "plan_refs": [
+              {"doc_id": 2, "article_seq": 13},
+              {"doc_id": 2, "article_seq": 17},
+              {"doc_id": 2, "article_seq": 44}
+            ],
+            "sector_ids": ["ai_compute_security", "ic_electronics", "urban_construction_re"],
+            "canonical_ids": ["digital_core_gdp", "ai_agent_terminal_adoption"],
+            "macro_ids": ["software_rev", "re_invest_growth"]
+          },
+          "follow_ups": []
+        },
+        {
+          "text": "统筹发展和安全与绿色低碳转型：有序化解地方政府债务风险，建立完善人工智能治理和风险防范处置体系；稳步落实碳排放双控制度。",
+          "quote": "扎实有序化解地方政府债务风险，实施好一揽子化债方案，严肃查处违规新增隐性债务、虚假化债。",
+          "quote_source": "https://www.news.cn/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+          "links": {
+            "plan_refs": [
+              {"doc_id": 2, "article_seq": 47},
+              {"doc_id": 2, "article_seq": 52}
+            ],
+            "sector_ids": ["finance_prof_services", "green_circular_eco", "modern_energy"],
+            "canonical_ids": ["co2_per_gdp_drop", "non_fossil_share"],
+            "macro_ids": ["fiscal_rev", "clean_energy_share"]
+          },
+          "follow_ups": []
+        },
+        {
+          "text": "加强民生保障与高水平对外开放：提高劳动报酬和居民收入“两个比重”，适当提高城乡居民基础养老金和退休人员基本养老金；推进贸易投资一体化和绿色、数字贸易。",
+          "quote": "提高劳动报酬和居民收入“两个比重”。适当提高城乡居民基础养老金和退休人员基本养老金，年底前向几类困难群众发放一次性生活补助。",
+          "quote_source": "https://www.news.cn/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+          "links": {
+            "plan_refs": [
+              {"doc_id": 2, "article_seq": 21},
+              {"doc_id": 2, "article_seq": 42},
+              {"doc_id": 2, "article_seq": 43}
+            ],
+            "sector_ids": ["biomed_health", "culture_tourism_silver", "transport_logistics"],
+            "canonical_ids": ["income_growth", "trade_national_share", "digital_trade_volume"],
+            "macro_ids": ["disp_income", "trade_total"]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-waic",
+      "layer": "E",
+      "type": "conference",
+      "title": "2026世界人工智能大会暨人工智能全球治理高级别会议（WAIC 2026）",
+      "date_start": "2026-07-17",
+      "date_end": "2026-07-20",
+      "release_date": "2026-07-17",
+      "organizer": "外交部、上海市人民政府等主办方",
+      "level": "international_platform",
+      "region": "SH",
+      "doc_no": null,
+      "source": {
+        "name": "中华人民共和国外交部《2026世界人工智能大会暨人工智能全球治理高级别会议主席声明（全文）》",
+        "url": "https://www.mfa.gov.cn/zyxw/202607/t20260717_11984707.shtml",
+        "date": "2026-07-17"
+      },
+      "status": "digested",
+      "topics": ["ai_plus", "tech_self_reliance", "opening_up"],
+      "decisions": [
+        {
+          "text": "大会在上海举办，以“智能伙伴 共创未来”为主题并发布《主席声明》，提出坚持以人为本、智能向善、公平普惠、协同共治原则。",
+          "quote": "大会以“智能伙伴　共创未来”为主题，共同探讨如何促进全球人工智能向善普惠发展。",
+          "quote_source": "https://www.mfa.gov.cn/zyxw/202607/t20260717_11984707.shtml",
+          "links": {
+            "plan_refs": [{"doc_id": 2, "article_seq": 13}],
+            "sector_ids": ["ai_compute_security", "ic_electronics"],
+            "canonical_ids": ["digital_core_gdp", "ai_core_industry_rev", "ai_agent_terminal_adoption"],
+            "macro_ids": ["software_rev"]
+          },
+          "follow_ups": []
+        },
+        {
+          "text": "倡导培育企业主体、市场牵引、应用导向、科研基础与人才根本的人工智能创新生态，把能力建设国际合作置于全球治理突出位置。",
+          "quote": "我们倡导培育以企业为主体、以市场为牵引、以应用为导向、以科研为基础、以人才为根本的创新生态。",
+          "quote_source": "https://www.mfa.gov.cn/zyxw/202607/t20260717_11984707.shtml",
+          "links": {
+            "plan_refs": [
+              {"doc_id": 2, "article_seq": 12},
+              {"doc_id": 2, "article_seq": 13}
+            ],
+            "sector_ids": ["ai_compute_security", "nev_robotics"],
+            "canonical_ids": ["intelligent_compute_eflops", "ai_vertical_models"],
+            "macro_ids": ["rd_growth"]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-q1-macro",
+      "layer": "D",
+      "type": "data_release",
+      "title": "国家统计局发布2026年一季度国民经济运行与GDP初步核算数据",
+      "date_start": "2026-04-16",
+      "date_end": "2026-04-16",
+      "release_date": "2026-04-16",
+      "organizer": "国家统计局",
+      "level": "statistical",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "国家统计局《2026年一季度国民经济实现良好开局》",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202604/t20260416_1963330.html",
+        "date": "2026-04-16"
+      },
+      "status": "digested",
+      "topics": ["domestic_demand", "employment_first", "livelihood"],
+      "metrics": [
+        {"macro_id": "gdp_total", "region": "CN", "period": "2026Q1", "value": 334193, "unit": "亿元"},
+        {"macro_id": "gdp_growth", "region": "CN", "period": "2026Q1", "value": 5.0, "unit": "%"},
+        {"macro_id": "cpi_yoy", "region": "CN", "period": "2026Q1", "value": 0.9, "unit": "%"},
+        {"macro_id": "ppi_yoy", "region": "CN", "period": "2026Q1", "value": -0.6, "unit": "%"},
+        {"macro_id": "unemployment_rate", "region": "CN", "period": "2026Q1", "value": 5.3, "unit": "%"},
+        {"macro_id": "disp_income", "region": "CN", "period": "2026Q1", "value": 12782, "unit": "元"}
+      ],
+      "decisions": [
+        {
+          "text": "2026年一季度国内生产总值334,193亿元，按不变价格计算同比增长5.0%，实现“十五五”良好开局。",
+          "quote": "初步核算，一季度国内生产总值334193亿元，按不变价格计算，同比增长5.0%，比上年四季度加快0.5个百分点。",
+          "quote_source": "https://www.stats.gov.cn/sj/zxfb/202604/t20260416_1963330.html",
+          "links": {
+            "plan_refs": [{"doc_id": 2, "article_seq": 3}],
+            "sector_ids": ["high_end_equip", "commerce_life_services"],
+            "canonical_ids": ["gdp_growth", "unemployment_rate", "income_growth"],
+            "macro_ids": ["gdp_total", "gdp_growth", "cpi_yoy", "ppi_yoy", "unemployment_rate", "disp_income"]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-q2-macro",
+      "layer": "D",
+      "type": "data_release",
+      "title": "国家统计局发布2026年二季度和上半年GDP初步核算结果",
+      "date_start": "2026-07-16",
+      "date_end": "2026-07-16",
+      "release_date": "2026-07-16",
+      "organizer": "国家统计局",
+      "level": "statistical",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "国家统计局《2026年二季度和上半年国内生产总值初步核算结果》",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202607/t20260716_1964142.html",
+        "date": "2026-07-16"
+      },
+      "status": "digested",
+      "topics": ["domestic_demand", "employment_first"],
+      "metrics": [
+        {"macro_id": "gdp_total", "region": "CN", "period": "2026Q2", "value": 361511, "unit": "亿元"},
+        {"macro_id": "gdp_growth", "region": "CN", "period": "2026Q2", "value": 4.3, "unit": "%"},
+        {"macro_id": "cpi_yoy", "region": "CN", "period": "2026Q2", "value": 1.0, "unit": "%"},
+        {"macro_id": "ppi_yoy", "region": "CN", "period": "2026Q2", "value": 1.5, "unit": "%"},
+        {"macro_id": "unemployment_rate", "region": "CN", "period": "2026Q2", "value": 5.2, "unit": "%"},
+        {"macro_id": "disp_income", "region": "CN", "period": "2026Q2", "value": 22981, "unit": "元"}
+      ],
+      "decisions": [
+        {
+          "text": "2026年二季度GDP初步核算为361,511亿元，实际同比增长4.3%（上半年累计695,704亿元）。",
+          "quote": "经初步核算，我国2026年二季度和上半年GDP核算结果如下。",
+          "quote_source": "https://www.stats.gov.cn/sj/zxfb/202607/t20260716_1964142.html",
+          "links": {
+            "plan_refs": [{"doc_id": 2, "article_seq": 3}],
+            "sector_ids": ["commerce_life_services"],
+            "canonical_ids": ["gdp_growth", "unemployment_rate"],
+            "macro_ids": ["gdp_total", "gdp_growth", "cpi_yoy", "ppi_yoy", "unemployment_rate", "disp_income"]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-q3-macro",
+      "layer": "D",
+      "type": "data_release",
+      "title": "国家统计局发布2026年前三季度国民经济运行与GDP初步核算数据",
+      "date_start": "2026-10-19",
+      "date_end": "2026-10-19",
+      "release_date": "2026-10-19",
+      "organizer": "国家统计局",
+      "level": "statistical",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "国家统计局《2026年前三季度经济运行总体平稳高质量发展取得新成效》",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965618.html",
+        "date": "2026-10-19"
+      },
+      "status": "digested",
+      "topics": ["domestic_demand", "employment_first", "property_debt_risk", "opening_up", "livelihood"],
+      "metrics": [
+        {"macro_id": "gdp_total", "region": "CN", "period": "2026Q3", "value": 375367, "unit": "亿元"},
+        {"macro_id": "gdp_total", "region": "CN", "period": "2026Q1-Q3", "value": 1071071, "unit": "亿元"},
+        {"macro_id": "gdp_growth", "region": "CN", "period": "2026Q3", "value": 4.5, "unit": "%"},
+        {"macro_id": "gdp_growth", "region": "CN", "period": "2026Q1-Q3", "value": 4.6, "unit": "%"},
+        {"macro_id": "retail_sales", "region": "CN", "period": "2026Q1-Q3", "value": 370001, "unit": "亿元"},
+        {"macro_id": "fai_growth", "region": "CN", "period": "2026Q1-Q3", "value": -7.2, "unit": "%"},
+        {"macro_id": "re_invest_growth", "region": "CN", "period": "2026Q1-Q3", "value": -20.6, "unit": "%"},
+        {"macro_id": "cpi_yoy", "region": "CN", "period": "2026Q3", "value": 0.9, "unit": "%"},
+        {"macro_id": "ppi_yoy", "region": "CN", "period": "2026Q3", "value": 2.3, "unit": "%"},
+        {"macro_id": "unemployment_rate", "region": "CN", "period": "2026Q3", "value": 5.2, "unit": "%"}
+      ],
+      "decisions": [
+        {
+          "text": "2026年前三季度GDP为1,071,071亿元、同比增长4.6%（三季度单季增4.5%），出口拉动强劲但固定资产投资同比下降7.2%。",
+          "quote": "初步核算，前三季度国内生产总值1071071亿元，按不变价格计算，同比增长4.6%。",
+          "quote_source": "https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965618.html",
+          "links": {
+            "plan_refs": [
+              {"doc_id": 2, "article_seq": 3},
+              {"doc_id": 2, "article_seq": 16}
+            ],
+            "sector_ids": ["commerce_life_services", "urban_construction_re", "transport_logistics"],
+            "canonical_ids": ["gdp_growth", "unemployment_rate", "income_growth"],
+            "macro_ids": ["gdp_total", "gdp_growth", "retail_sales", "fai_growth", "re_invest_growth", "trade_total", "cpi_yoy", "ppi_yoy", "unemployment_rate"]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2025-ndrc-tradein-batch1",
+      "layer": "C",
+      "type": "funding",
+      "title": "国家发改委、财政部提前下达2026年第一批625亿元超长期特别国债支持消费品以旧换新资金计划",
+      "date_start": "2025-12-30",
+      "date_end": "2025-12-30",
+      "release_date": "2025-12-30",
+      "organizer": "国家发展改革委、财政部",
+      "level": "ministry",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "国家发展和改革委员会《2026年第一批625亿元超长期特别国债支持消费品以旧换新资金计划已提前下达》",
+        "url": "https://www.ndrc.gov.cn/xxgk/jd/jd/202512/t20251230_1402850.html",
+        "date": "2025-12-30"
+      },
+      "status": "digested",
+      "topics": ["domestic_demand"],
+      "decisions": [
+        {
+          "text": "向地方提前下达2026年第一批625亿元超长期特别国债资金，支持消费品以旧换新政策衔接实施。",
+          "quote": "近日，国家发展改革委会同财政部，已向地方提前下达2026年第一批625亿元超长期特别国债支持消费品以旧换新资金计划。",
+          "quote_source": "https://www.ndrc.gov.cn/xxgk/jd/jd/202512/t20251230_1402850.html",
+          "links": {
+            "plan_refs": [{"doc_id": 2, "article_seq": 15}],
+            "sector_ids": ["commerce_life_services", "light_food_consumer", "nev_robotics"],
+            "canonical_ids": ["resident_consumption_rate"],
+            "macro_ids": ["retail_sales", "nev_output"]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-ndrc-eq-batch1",
+      "layer": "C",
+      "type": "funding",
+      "title": "国家发改委下达2026年第一批936亿元超长期特别国债支持设备更新资金",
+      "date_start": "2026-01-22",
+      "date_end": "2026-01-22",
+      "release_date": "2026-01-22",
+      "organizer": "国家发展改革委",
+      "level": "ministry",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "国家发展和改革委员会《2026年第一批936亿元超长期特别国债支持设备更新资金已经下达》",
+        "url": "https://www.ndrc.gov.cn/fggz/202601/t20260122_1403385.html",
+        "date": "2026-01-22"
+      },
+      "status": "digested",
+      "topics": ["domestic_demand", "green_transition"],
+      "decisions": [
+        {
+          "text": "下达2026年第一批936亿元超长期特别国债支持设备更新资金，覆盖工业、能源电力、节能降碳环保等领域约4500个项目，带动总投资超4600亿元。",
+          "quote": "近日，2026年第一批936亿元超长期特别国债支持设备更新资金已经下达，支持工业、能源电力、教育、医疗、粮油加工、海关查验、住宅老旧电梯、节能降碳环保、回收循环利用等领域约4500个项目，带动总投资超过4600亿元",
+          "quote_source": "https://www.ndrc.gov.cn/fggz/202601/t20260122_1403385.html",
+          "links": {
+            "plan_refs": [
+              {"doc_id": 2, "article_seq": 16},
+              {"doc_id": 2, "article_seq": 50}
+            ],
+            "sector_ids": ["high_end_equip", "modern_energy", "green_circular_eco", "urban_construction_re"],
+            "canonical_ids": ["resource_productivity_gain", "ind_energy_per_va_drop"],
+            "macro_ids": ["fai_growth", "ind_va_growth"]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2024-gdp-revision",
+      "layer": "D",
+      "type": "revision",
+      "title": "国家统计局根据第五次全国经济普查结果修订2023年国内生产总值数据",
+      "date_start": "2024-12-27",
+      "date_end": "2024-12-27",
+      "release_date": "2024-12-27",
+      "organizer": "国家统计局",
+      "level": "statistical",
+      "region": "CN",
+      "doc_no": null,
+      "tags": ["baseline_revision"],
+      "source": {
+        "name": "国家统计局《关于修订2023年国内生产总值数据的公告》",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202412/t20241227_1957915.html",
+        "date": "2024-12-27"
+      },
+      "status": "digested",
+      "topics": ["domestic_demand"],
+      "decisions": [
+        {
+          "text": "依据第五次全国经济普查结果并同步实施城镇居民自有住房服务核算方法改革，2023年GDP修订为1,294,272亿元（比初步核算数增加33,690亿元，增幅2.7%），构成2024Q4起GDP核算基数。",
+          "quote": "依据我国国内生产总值（GDP）核算制度和第五次全国经济普查结果，并同步实施城镇居民自有住房服务核算方法改革，国家统计局对2023年国内生产总值初步核算数进行了修订。",
+          "quote_source": "https://www.stats.gov.cn/sj/zxfb/202412/t20241227_1957915.html",
+          "links": {
+            "plan_refs": [{"doc_id": 2, "article_seq": 3}],
+            "sector_ids": ["commerce_life_services", "urban_construction_re"],
+            "canonical_ids": ["gdp_scale"],
+            "macro_ids": ["gdp_total", "tertiary_share"]
+          },
+          "follow_ups": []
+        }
+      ]
+    }
+  ],
+  "loop_status": [
+    {
+      "topic_id": "domestic_demand",
+      "stage": "proposal",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2026-cewc"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "2026年中央经济工作会议把实施扩大内需战略摆在明年经济工作突出位置。"
+    },
+    {
+      "topic_id": "domestic_demand",
+      "stage": "funding",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2025-ndrc-tradein-batch1", "evt-2026-ndrc-eq-batch1"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "2026年第一批625亿元消费品以旧换新资金与936亿元设备更新超长期特别国债资金已下达。"
+    },
+    {
+      "topic_id": "employment_first",
+      "stage": "proposal",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2026-cewc"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "2026年中央经济工作会议明确强化就业优先政策并把就业优先战略摆在突出位置。"
+    },
+    {
+      "topic_id": "ai_plus",
+      "stage": "proposal",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2026-waic", "evt-2026-cewc"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "WAIC 2026发布主席声明并推进生态培育，2026中央经济工作会议部署深入推进“人工智能+”行动。"
+    },
+    {
+      "topic_id": "tech_self_reliance",
+      "stage": "proposal",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2026-cewc"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "2026年中央经济工作会议部署强化原始创新和关键核心技术攻关。"
+    },
+    {
+      "topic_id": "unified_market",
+      "stage": "proposal",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2026-cewc"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "2026年中央经济工作会议明确出台实施全国统一大市场建设“一个条例、三张清单”。"
+    },
+    {
+      "topic_id": "green_transition",
+      "stage": "proposal",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2026-cewc"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "2026年中央经济工作会议部署稳步落实碳排放双控制度，推进绿色低碳转型。"
+    },
+    {
+      "topic_id": "green_transition",
+      "stage": "funding",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2026-ndrc-eq-batch1"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "2026年第一批936亿元超长期特别国债设备更新资金涵盖能源电力、节能降碳环保及回收循环利用项目。"
+    },
+    {
+      "topic_id": "property_debt_risk",
+      "stage": "proposal",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2026-cewc"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "2026年中央经济工作会议部署控增量去库存稳住房地产市场及有序化解地方政府债务风险。"
+    },
+    {
+      "topic_id": "livelihood",
+      "stage": "proposal",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2026-cewc"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "2026年中央经济工作会议部署提高居民收入与劳动报酬比重及基础养老金。"
+    },
+    {
+      "topic_id": "opening_up",
+      "stage": "proposal",
+      "state": "acted",
+      "evidence": {
+        "event_ids": ["evt-2026-cewc"],
+        "macro_refs": []
+      },
+      "judged_at": "2026-12-15",
+      "note": "2026年中央经济工作会议部署扩大高水平自主开放与贸易投资一体化战略。"
+    }
+  ]
+}

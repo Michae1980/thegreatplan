@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thegreatplan/schema/events.v1.schema.json",
+  "title": "TheGreatPlan Policy Events & Dynamic Tracking Schema (v1)",
+  "description": "Schema contract for data/events.json covering policy events (layers A-E), cross-industry topics, routine calendar templates, and evidence-backed loop closure status. Note: plan_refs[].article_seq and topics[].basis[].article_seq map to data/plans.json docs[].articles[].num.",
+  "type": "object",
+  "required": [
+    "version",
+    "updated_at",
+    "topics",
+    "calendar",
+    "events",
+    "loop_status"
+  ],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "updated_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "sector_ids", "basis", "cewc_refs", "reviewed_at", "status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "label": { "type": "string", "minLength": 1 },
+          "sector_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "basis": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["doc_id", "article_seq", "excerpt"],
+              "properties": {
+                "doc_id": { "type": "integer", "minimum": 1 },
+                "article_seq": { "type": "integer", "minimum": 1, "description": "Maps to plans.json docs[].articles[].num" },
+                "excerpt": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "cewc_refs": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^evt-[a-z0-9-]+$" }
+          },
+          "reviewed_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "status": { "type": "string", "enum": ["draft", "confirmed"] }
+        }
+      }
+    },
+    "calendar": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title_tpl", "layer", "type", "expected_months", "recurrence", "note"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^cal-[a-z0-9-]+$" },
+          "title_tpl": { "type": "string", "minLength": 1 },
+          "layer": { "type": "string", "enum": ["A", "B", "C", "D", "E"] },
+          "type": {
+            "type": "string",
+            "enum": ["meeting", "conference", "policy", "law", "funding", "data_release", "revision"]
+          },
+          "expected_months": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "integer", "minimum": 1, "maximum": 12 }
+          },
+          "recurrence": { "type": "string", "enum": ["annual", "quarterly", "monthly"] },
+          "note": { "type": "string", "minLength": 1, "description": "Must contain '历年惯例，以当年官方发布为准'" }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "layer",
+          "type",
+          "title",
+          "date_start",
+          "organizer",
+          "level",
+          "region",
+          "source",
+          "status",
+          "topics",
+          "decisions"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^evt-[a-z0-9-]+$" },
+          "layer": { "type": "string", "enum": ["A", "B", "C", "D", "E"] },
+          "type": {
+            "type": "string",
+            "enum": ["meeting", "conference", "policy", "law", "funding", "data_release", "revision"]
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "date_start": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "date_end": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "release_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "organizer": { "type": "string", "minLength": 1 },
+          "level": {
+            "type": "string",
+            "enum": ["central", "ministry", "provincial", "international_platform", "statistical"]
+          },
+          "region": { "type": "string", "minLength": 2 },
+          "doc_no": { "type": ["string", "null"] },
+          "source": {
+            "type": "object",
+            "required": ["name", "url", "date"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "url": { "type": "string", "pattern": "^https?://" },
+              "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+            }
+          },
+          "status": { "type": "string", "enum": ["planned", "held", "digested"] },
+          "topics": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "metrics": {
+            "type": "array",
+            "description": "Headline monthly/quarterly values attached to data_release events without altering macro.json in P1.",
+            "items": {
+              "type": "object",
+              "required": ["macro_id", "region", "period", "value", "unit"],
+              "properties": {
+                "macro_id": { "type": "string", "minLength": 1 },
+                "region": { "type": "string", "minLength": 2 },
+                "period": { "type": "string", "minLength": 1 },
+                "value": { "type": "number" },
+                "unit": { "type": "string" }
+              }
+            }
+          },
+          "note": { "type": "string" },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "quote", "quote_source", "links", "follow_ups"],
+              "properties": {
+                "text": { "type": "string", "minLength": 1 },
+                "quote": { "type": ["string", "null"] },
+                "quote_source": { "type": ["string", "null"] },
+                "links": {
+                  "type": "object",
+                  "required": ["plan_refs", "sector_ids", "canonical_ids", "macro_ids"],
+                  "properties": {
+                    "plan_refs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["doc_id", "article_seq"],
+                        "properties": {
+                          "doc_id": { "type": "integer", "minimum": 1 },
+                          "article_seq": { "type": ["integer", "null"], "minimum": 1 }
+                        }
+                      }
+                    },
+                    "sector_ids": { "type": "array", "items": { "type": "string" } },
+                    "canonical_ids": { "type": "array", "items": { "type": "string" } },
+                    "macro_ids": { "type": "array", "items": { "type": "string" } }
+                  }
+                },
+                "follow_ups": {
+                  "type": "array",
+                  "items": { "type": "string", "pattern": "^evt-[a-z0-9-]+$" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "loop_status": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["topic_id", "stage", "state", "evidence", "judged_at", "note"],
+        "properties": {
+          "topic_id": { "type": "string", "minLength": 1 },
+          "stage": { "type": "string", "enum": ["proposal", "policy", "funding", "data"] },
+          "state": { "type": "string", "enum": ["none", "acted", "confirmed", "diverged"] },
+          "evidence": {
+            "type": "object",
+            "required": ["event_ids", "macro_refs"],
+            "properties": {
+              "event_ids": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^evt-[a-z0-9-]+$" }
+              },
+              "macro_refs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["macro_id", "region", "period", "value"],
+                  "properties": {
+                    "macro_id": { "type": "string", "minLength": 1 },
+                    "region": { "type": "string", "minLength": 2 },
+                    "period": { "type": "string", "minLength": 1 },
+                    "value": { "type": "number" }
+                  }
+                }
+              }
+            }
+          },
+          "judged_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "note": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>五年规划通 · 中国历次五年计划（规划）文件知识库</title>
-  <link rel="stylesheet" href="./assets/app.css?v=683a5c180b" />
+  <link rel="stylesheet" href="./assets/app.css?v=c8fbd1384d" />
 </head>
 <body>
   <svg id="uiIconSprite" style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -38,6 +38,7 @@
     <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
     <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 10h18L12 4 3 10ZM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="14" r="3.2"/></symbol>
     <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 11v2a1 1 0 0 0 1 1h2l6 4V6L7 10H5a1 1 0 0 0-1 1Z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8 4h8l-1 5 3 3v2H6v-2l3-3-1-5Z"/></symbol>
@@ -86,6 +87,7 @@
           <button type="button" class="home-enter-btn" onclick="openSectorsPage('sector')"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 重点行业</button>
           <button type="button" class="home-enter-btn" onclick="openIndicatorsPage('matrix')"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 量化指标分析</button>
           <button type="button" class="home-enter-btn" onclick="openMacroPage('trend')"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg> 宏观经济统计</button>
+          <button type="button" class="home-enter-btn" onclick="openEventsPage('timeline')"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg> 政策动态</button>
           <button type="button" class="home-enter-btn" onclick="enterWorkspace({viewMode:'graph',clearQuery:true})"><svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg> 关联图谱视图</button>
           <button type="button" class="home-enter-btn" id="homeLocalWsBtn" onclick="openLocalWorkspaceModal()"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 个人工作区 <span class="local-badge-cnt" id="homeLocalWsCnt" style="display:none">0</span></button>
         </div>
@@ -128,6 +130,7 @@
             <button type="button" class="toggle-btn nav-btn" id="sectorsNavBtn" onclick="toggleSectorsPage()" title="进入十五五重点行业全景分析区"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span class="btn-label">重点行业</span></button>
             <button type="button" class="toggle-btn nav-btn" id="indicatorsNavBtn" onclick="toggleIndicatorsPage()" title="进入独立量化指标对标与分解分析区"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg><span class="btn-label">量化指标</span></button>
             <button type="button" class="toggle-btn nav-btn" id="macroNavBtn" onclick="toggleMacroPage()" title="进入独立宏观经济年度统计与规划对标区"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg><span class="btn-label">宏观统计</span></button>
+            <button type="button" class="toggle-btn nav-btn" id="eventsNavBtn" onclick="toggleEventsPage()" title="进入政策动态与宏观事件追踪台"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span class="btn-label">政策动态</span></button>
           </nav>
           <span class="nav-sep ws-only" aria-hidden="true"></span>
           <button class="toggle-btn mobile-or-tablet-only ws-only" id="filterToggleBtn">筛选</button>
@@ -338,6 +341,10 @@
 
     <section class="sectors-view" id="sectorsView" aria-label="十五五重点行业全景分析区">
       <div class="ind-shell" id="sectorsShell"></div>
+    </section>
+
+    <section class="events-view" id="eventsView" aria-label="政策动态与宏观事件追踪台">
+      <div class="ind-shell" id="eventsShell"></div>
     </section>
 
     <section class="panorama-view" id="panoramaView" aria-label="规划发布图景展示台">
@@ -551,7 +558,7 @@
   <div class="local-toast" id="localToast" aria-live="polite"></div>
   <button type="button" class="scroll-top-fab" id="scrollTopFab" title="返回顶部" aria-label="返回顶部">↑</button>
 
-  <script src="./data/index.js?v=3101747fe3"></script>
+  <script src="./data/index.js?v=70047331f0"></script>
   <script>
     const DATA = window.THEGREATPLAN_INDEX;
     // 非首屏数据模块按需加载（首屏仅加载 index.js，进入对应视图再载入）
@@ -561,7 +568,9 @@
       supplements: "./data/supplements.js?v=c4c5587cdd",
       panorama: "./data/panorama.js?v=c6c8f7bab0",
       sectors: "./data/sectors.js?v=4a303fc460",
-      sectors_ui: "./data/sectors_ui.js?v=c1c71f3ddb"
+      sectors_ui: "./data/sectors_ui.js?v=c1c71f3ddb",
+      events: "./data/events.js?v=4a5d5e450c",
+      events_ui: "./data/events_ui.js?v=21eafd5222"
     };
     const _lazyPromises = {};
     let IND_DATA = window.THEGREATPLAN_INDICATORS || { canonical_metrics: [], records: [], decomposition_links: [], coverage_notes: [], cycle_comparisons: [], provincial_closures: [] };
@@ -585,6 +594,8 @@
       if (name === "panorama" && window.__panoramaLoaded) return Promise.resolve();
       if (name === "sectors" && window.THEGREATPLAN_SECTORS) return Promise.resolve();
       if (name === "sectors_ui" && typeof window.renderSectorsView === "function") return Promise.resolve();
+      if (name === "events" && window.THEGREATPLAN_EVENTS) return Promise.resolve();
+      if (name === "events_ui" && typeof window.renderEventsView === "function") return Promise.resolve();
       const url = LAZY_MODULE_URLS[name];
       if (!url) return Promise.resolve();
       _lazyPromises[name] = new Promise((resolve, reject) => {
@@ -741,6 +752,71 @@
         enterWorkspace({ clearQuery: false });
       } else {
         window.openSectorsPage("sector");
+      }
+    };
+    window.applyEventsOpts = function (tab, opts) {
+      if (typeof window.evState === "undefined") return;
+      const st = window.evState;
+      if (tab && ["timeline", "graph", "loop", "briefs"].includes(tab)) st.tab = tab;
+      if (!opts) return;
+      if (opts.topic) st.topic = opts.topic;
+      if (opts.sector) st.sector = opts.sector;
+      if (opts.region) st.region = opts.region;
+      if (opts.range && ["1m", "3m", "12m", "all"].includes(opts.range)) st.range = opts.range;
+      if (typeof opts.query === "string") st.query = opts.query;
+      if (opts.selectedEventId !== undefined) st.selectedEventId = String(opts.selectedEventId || "");
+    };
+    window.getEventsSearchParams = function (targetParams) {
+      const p = targetParams || new URLSearchParams();
+      p.set("mode", "events");
+      if (typeof window.evState === "undefined") return p;
+      const st = window.evState;
+      if (st.tab && st.tab !== "timeline") p.set("etab", st.tab);
+      if (st.topic && st.topic !== "all") p.set("etopic", st.topic);
+      if (st.sector && st.sector !== "all") p.set("esec", st.sector);
+      if (st.region && st.region !== "all") p.set("ereg", st.region);
+      if (st.range && st.range !== "12m") p.set("erange", st.range);
+      if (st.query && st.query.trim()) p.set("eq", st.query.trim());
+      if (st.selectedEventId) p.set("ev", st.selectedEventId);
+      return p;
+    };
+    window.openEventsPage = function (tab, opts) {
+      window.__pendingEventsOpts = { tab: tab || "timeline", opts: opts || {} };
+      state.pageMode = "events";
+      closeSearchSuggestions(); closeHomeSuggestions();
+      applyPageMode();
+      const shell = document.getElementById("eventsShell");
+      if (shell && !window.THEGREATPLAN_EVENTS) {
+        shell.innerHTML = `<div class="sec-empty">正在载入「政策动态与宏观事件」追踪库...</div>`;
+      }
+      window.__eventsLoading = true;
+      Promise.all([
+        ensureLazyModule("events"),
+        ensureLazyModule("events_ui")
+      ]).then(() => {
+        window.__eventsLoading = false;
+        if (state.pageMode !== "events") return;
+        if (window.__pendingEventsOpts) {
+          window.applyEventsOpts(window.__pendingEventsOpts.tab, window.__pendingEventsOpts.opts);
+          window.__pendingEventsOpts = null;
+        } else {
+          window.applyEventsOpts(tab, opts);
+        }
+        if (typeof window.syncStateToURL === "function") window.syncStateToURL();
+        if (typeof window.renderEventsView === "function") window.renderEventsView();
+      }).catch(() => {
+        window.__eventsLoading = false;
+        if (state.pageMode === "events" && shell && !window.THEGREATPLAN_EVENTS) {
+          shell.innerHTML = `<div class="sec-empty">政策动态数据加载失败，请刷新或重试。</div>`;
+        }
+      });
+    };
+    window.toggleEventsPage = function () {
+      if (state.pageMode === "events") {
+        if (window.__eventsLoading) return;
+        enterWorkspace({ clearQuery: false });
+      } else {
+        window.openEventsPage("timeline");
       }
     };
     window.jumpFromSector = function (docId, seq) {
@@ -4241,6 +4317,7 @@
       root.classList.toggle("page-macro", state.pageMode === "macro");
       root.classList.toggle("page-panorama", state.pageMode === "panorama");
       root.classList.toggle("page-sectors", state.pageMode === "sectors");
+      root.classList.toggle("page-events", state.pageMode === "events");
       root.classList.toggle("page-workspace", state.pageMode === "workspace");
       const wsBtn = document.getElementById("workspaceNavBtn");
       if (wsBtn) wsBtn.classList.toggle("active", state.pageMode === "workspace");
@@ -4252,6 +4329,8 @@
       if (panoBtn) panoBtn.classList.toggle("active", state.pageMode === "panorama");
       const secBtn = document.getElementById("sectorsNavBtn");
       if (secBtn) secBtn.classList.toggle("active", state.pageMode === "sectors");
+      const evBtn = document.getElementById("eventsNavBtn");
+      if (evBtn) evBtn.classList.toggle("active", state.pageMode === "events");
       syncStateToURL();
     }
     function toggleMoreMenu(ev) {
@@ -4353,6 +4432,31 @@
     }
     function captureSiteNavSnapshot() {
       if (state.pageMode === "home") return null;
+      if (state.pageMode === "events") {
+        if (window.__eventsLoading || !window.THEGREATPLAN_EVENTS || !window.evState) return null;
+        const st = window.evState;
+        const ed = window.THEGREATPLAN_EVENTS;
+        const tabLabels = { timeline: "时间轴", graph: "关联图谱", loop: "闭环看板", briefs: "简报存档" };
+        let label = tabLabels[st.tab] || "政策动态";
+        if (st.selectedEventId) {
+          const hitEv = (ed.events || []).find(x => x.id === st.selectedEventId);
+          if (hitEv) label = clipDockLabel(hitEv.title, 14);
+        } else if (st.topic && st.topic !== "all") {
+          const hitTp = (ed.topics || []).find(t => t.id === st.topic);
+          if (hitTp) label = clipDockLabel(`动态·${hitTp.label}`, 14);
+        }
+        return {
+          key: `ev:${st.tab}:${st.topic}:${st.sector}:${st.region}:${st.range}:${st.selectedEventId || ""}`,
+          modTag: "动态", label, module: "events", ts: Date.now(),
+          payload: {
+            pageMode: "events", tab: st.tab,
+            opts: {
+              topic: st.topic, sector: st.sector, region: st.region,
+              range: st.range, query: st.query, selectedEventId: st.selectedEventId
+            }
+          }
+        };
+      }
       if (state.pageMode === "sectors") {
         if (window.__sectorsLoading || !window.THEGREATPLAN_SECTORS || !window.secState) return null;
         const st = window.secState;
@@ -4483,7 +4587,9 @@
     function restoreSiteNavSnapshot(snap) {
       if (!snap || !snap.payload) return;
       const pl = snap.payload;
-      if (pl.pageMode === "sectors") {
+      if (pl.pageMode === "events") {
+        window.openEventsPage(pl.tab || "timeline", pl.opts || {});
+      } else if (pl.pageMode === "sectors") {
         window.openSectorsPage(pl.tab || "sector", pl.opts || {});
       } else if (pl.pageMode === "indicators") {
         openIndicatorsPage(pl.tab || "matrix", pl.opts || {});
@@ -4650,6 +4756,8 @@
         if (typeof panoState !== "undefined" && panoState.mode !== "2d") p.set("pmode", panoState.mode);
       } else if (state.pageMode === "sectors") {
         window.getSectorsSearchParams(p);
+      } else if (state.pageMode === "events") {
+        window.getEventsSearchParams(p);
       } else if (state.pageMode === "workspace") {
         if (state.topicFilter !== "15th") p.set("topic", state.topicFilter);
         if (state.frameworkFilter !== "all") p.set("fw", state.frameworkFilter);
@@ -5647,6 +5755,15 @@
       });
     } else if (p.get("mode") === "panorama") {
       openPanoramaPage(p.get("pmode") || "2d");
+    } else if (p.get("mode") === "events" || p.get("view") === "events") {
+      openEventsPage(p.get("etab") || p.get("tab") || "timeline", {
+        topic: p.get("etopic") || p.get("topic") || undefined,
+        sector: p.get("esec") || undefined,
+        region: p.get("ereg") || undefined,
+        range: p.get("erange") || p.get("range") || undefined,
+        query: p.get("eq") || undefined,
+        selectedEventId: p.get("ev") || undefined
+      });
     } else if (p.get("mode") === "sectors" || p.get("view") === "sectors") {
       openSectorsPage(p.get("stab") || "sector", {
         sectorId: p.get("sec") || undefined,

@@ -2,6 +2,7 @@
 """校验「五年规划通」(thegreatplan) 构建产物完整性、无悬空衔接、无隐私路径泄露。"""
 from __future__ import annotations
 
+import datetime
 import json
 import re
 from pathlib import Path
@@ -29,7 +30,7 @@ REQUIRED_MACRO_IND_KEYS = {
 
 def validate_source_schemas(errors: list[str]) -> dict[str, int]:
     """零依赖校验 schema/*.v1.schema.json 与 data/{plans,indicators,macro}.json 契约一致性。"""
-    for sname in ("plans.v1.schema.json", "indicators.v1.schema.json", "macro.v1.schema.json", "sectors.v2.schema.json"):
+    for sname in ("plans.v1.schema.json", "indicators.v1.schema.json", "macro.v1.schema.json", "sectors.v2.schema.json", "events.v1.schema.json"):
         sp = SCHEMA_DIR / sname
         if not sp.exists():
             errors.append(f"Missing schema file: schema/{sname}")
@@ -180,11 +181,286 @@ def validate_source_schemas(errors: list[str]) -> dict[str, int]:
     return stats
 
 
+def validate_events(
+    errors: list[str],
+    warnings: list[str],
+    events_path: Path | None = None,
+) -> dict[str, int]:
+    """零依赖校验 data/events.json 契约、四库关联解析、引文子串与闭环证据强制门禁。"""
+    stats = {"events": 0, "topics": 0, "calendar": 0, "loop_status": 0}
+    ev_file = events_path or (DATA_DIR / "events.json")
+    if not ev_file.exists():
+        errors.append("Missing source file: data/events.json")
+        return stats
+
+    try:
+        ev_data = json.loads(ev_file.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append(f"Invalid JSON in {ev_file.name}: {exc}")
+        return stats
+
+    for tk in ("version", "updated_at", "topics", "calendar", "events", "loop_status"):
+        if tk not in ev_data:
+            errors.append(f"data/events.json missing top key: {tk}")
+
+    date_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+    topic_id_re = re.compile(r"^[a-z][a-z0-9_]*$")
+    cal_id_re = re.compile(r"^cal-[a-z0-9-]+$")
+    evt_id_re = re.compile(r"^evt-[a-z0-9-]+$")
+    placeholder_re = re.compile(r"(待|XX|？|\?|TBD)", re.IGNORECASE)
+
+    def check_date(val: object, label: str) -> bool:
+        if not isinstance(val, str) or not date_re.match(val):
+            errors.append(f"data/events.json invalid date format at {label}: {val!r}")
+            return False
+        try:
+            datetime.date.fromisoformat(val)
+            return True
+        except ValueError:
+            errors.append(f"data/events.json invalid calendar date at {label}: {val!r}")
+            return False
+
+    if "updated_at" in ev_data:
+        check_date(ev_data.get("updated_at"), "updated_at")
+
+    # 加载关联权威库
+    plans = json.loads((DATA_DIR / "plans.json").read_text(encoding="utf-8"))
+    plan_articles_by_doc: dict[int, dict[int, str]] = {}
+    for d in plans.get("docs", []):
+        did = d.get("id")
+        if isinstance(did, int):
+            plan_articles_by_doc[did] = {
+                a["num"]: a.get("text", "")
+                for a in (d.get("articles") or [])
+                if isinstance(a, dict) and isinstance(a.get("num"), int)
+            }
+
+    ind = json.loads((DATA_DIR / "indicators.json").read_text(encoding="utf-8"))
+    canonical_ids = {m["id"] for m in ind.get("canonical_metrics", []) if isinstance(m, dict) and "id" in m}
+
+    macro = json.loads((DATA_DIR / "macro.json").read_text(encoding="utf-8"))
+    macro_ids = {m["id"] for m in macro.get("indicators", []) if isinstance(m, dict) and "id" in m}
+    macro_regions = {r["id"] for r in macro.get("regions", []) if isinstance(r, dict) and "id" in r}
+
+    tax = json.loads((DATA_DIR / "sectors_taxonomy.json").read_text(encoding="utf-8"))
+    sector_ids = {t["id"] for t in tax.get("taxonomy", []) if isinstance(t, dict) and "id" in t}
+
+    global_ids: set[str] = set()
+    valid_layers = {"A", "B", "C", "D", "E"}
+    valid_types = {"meeting", "conference", "policy", "law", "funding", "data_release", "revision"}
+    valid_levels = {"central", "ministry", "provincial", "international_platform", "statistical"}
+    valid_statuses = {"planned", "held", "digested"}
+    valid_recurrence = {"annual", "quarterly", "monthly"}
+    valid_stages = {"proposal", "policy", "funding", "data"}
+    valid_states = {"none", "acted", "confirmed", "diverged"}
+
+    # 1) topics
+    topics = ev_data.get("topics", [])
+    stats["topics"] = len(topics)
+    topic_ids: set[str] = set()
+    for idx, tp in enumerate(topics):
+        tid = tp.get("id")
+        if not isinstance(tid, str) or not topic_id_re.match(tid):
+            errors.append(f"data/events.json topics[{idx}] invalid id: {tid!r}")
+        elif tid in global_ids:
+            errors.append(f"data/events.json duplicate global id: {tid}")
+        else:
+            global_ids.add(tid)
+            topic_ids.add(tid)
+        if tp.get("status") not in {"draft", "confirmed"}:
+            errors.append(f"data/events.json topic {tid} invalid status: {tp.get('status')}")
+        if "reviewed_at" in tp:
+            check_date(tp.get("reviewed_at"), f"topics[{tid}].reviewed_at")
+        for sid in tp.get("sector_ids", []):
+            if sid not in sector_ids:
+                errors.append(f"data/events.json topic {tid} dangling sector_id: {sid}")
+        for b_idx, bs in enumerate(tp.get("basis", [])):
+            bdid = bs.get("doc_id")
+            bseq = bs.get("article_seq")
+            bexc = bs.get("excerpt", "")
+            if bdid not in plan_articles_by_doc:
+                errors.append(f"data/events.json topic {tid} basis[{b_idx}] dangling doc_id: {bdid}")
+            elif bseq not in plan_articles_by_doc[bdid]:
+                errors.append(f"data/events.json topic {tid} basis[{b_idx}] dangling article_seq {bseq} in doc {bdid}")
+            elif not isinstance(bexc, str) or not bexc or bexc not in plan_articles_by_doc[bdid][bseq]:
+                errors.append(f"data/events.json topic {tid} basis[{b_idx}] excerpt not a substring of doc {bdid} ch {bseq}")
+
+    # 2) calendar
+    calendar = ev_data.get("calendar", [])
+    stats["calendar"] = len(calendar)
+    for idx, cal in enumerate(calendar):
+        cid = cal.get("id")
+        if not isinstance(cid, str) or not cal_id_re.match(cid):
+            errors.append(f"data/events.json calendar[{idx}] invalid id: {cid!r}")
+        elif cid in global_ids:
+            errors.append(f"data/events.json duplicate global id: {cid}")
+        else:
+            global_ids.add(cid)
+        if cal.get("layer") not in valid_layers:
+            errors.append(f"data/events.json calendar {cid} invalid layer: {cal.get('layer')}")
+        if cal.get("type") not in valid_types:
+            errors.append(f"data/events.json calendar {cid} invalid type: {cal.get('type')}")
+        if cal.get("recurrence") not in valid_recurrence:
+            errors.append(f"data/events.json calendar {cid} invalid recurrence: {cal.get('recurrence')}")
+        months = cal.get("expected_months", [])
+        if not isinstance(months, list) or not months or any(not isinstance(m, int) or m < 1 or m > 12 for m in months):
+            errors.append(f"data/events.json calendar {cid} invalid expected_months: {months!r}")
+        note = cal.get("note", "")
+        if not isinstance(note, str) or "惯例" not in note:
+            errors.append(f"data/events.json calendar {cid} note must mention '惯例'")
+
+    # 3) events
+    events = ev_data.get("events", [])
+    stats["events"] = len(events)
+    event_ids: set[str] = set()
+    today_iso = datetime.date.today().isoformat()
+    req_event_keys = {
+        "id", "layer", "type", "title", "date_start", "organizer",
+        "level", "region", "source", "status", "topics", "decisions",
+    }
+    for idx, ev in enumerate(events):
+        eid = ev.get("id")
+        missing = req_event_keys - set(ev.keys())
+        if missing:
+            errors.append(f"data/events.json event {eid or idx} missing keys: {sorted(missing)}")
+        if not isinstance(eid, str) or not evt_id_re.match(eid):
+            errors.append(f"data/events.json events[{idx}] invalid id: {eid!r}")
+        elif eid in global_ids:
+            errors.append(f"data/events.json duplicate global id: {eid}")
+        else:
+            global_ids.add(eid)
+            event_ids.add(eid)
+
+        if ev.get("layer") not in valid_layers:
+            errors.append(f"data/events.json event {eid} invalid layer: {ev.get('layer')}")
+        if ev.get("type") not in valid_types:
+            errors.append(f"data/events.json event {eid} invalid type: {ev.get('type')}")
+        if ev.get("level") not in valid_levels:
+            errors.append(f"data/events.json event {eid} invalid level: {ev.get('level')}")
+        estatus = ev.get("status")
+        if estatus not in valid_statuses:
+            errors.append(f"data/events.json event {eid} invalid status: {estatus}")
+
+        ds = ev.get("date_start")
+        ds_ok = check_date(ds, f"events[{eid}].date_start")
+        de = ev.get("date_end")
+        if de is not None:
+            de_ok = check_date(de, f"events[{eid}].date_end")
+            if ds_ok and de_ok and de < ds:
+                errors.append(f"data/events.json event {eid} date_end ({de}) < date_start ({ds})")
+        rd = ev.get("release_date")
+        if rd is not None:
+            check_date(rd, f"events[{eid}].release_date")
+        if estatus == "planned" and ds_ok and ds < today_iso:
+            warnings.append(f"data/events.json planned event {eid} has date_start {ds} earlier than {today_iso}")
+
+        if ev.get("region") not in macro_regions:
+            errors.append(f"data/events.json event {eid} unknown region: {ev.get('region')}")
+
+        doc_no = ev.get("doc_no")
+        if isinstance(doc_no, str) and placeholder_re.search(doc_no):
+            errors.append(f"data/events.json event {eid} doc_no contains placeholder: {doc_no!r}")
+
+        src = ev.get("source")
+        if not isinstance(src, dict) or not {"name", "url", "date"}.issubset(src.keys()):
+            errors.append(f"data/events.json event {eid} invalid source object")
+        else:
+            if not isinstance(src.get("name"), str) or not src["name"].strip():
+                errors.append(f"data/events.json event {eid} source.name empty")
+            surl = src.get("url", "")
+            if not isinstance(surl, str) or not surl.startswith("http"):
+                errors.append(f"data/events.json event {eid} source.url must start with http: {surl!r}")
+            check_date(src.get("date"), f"events[{eid}].source.date")
+
+        for tid in ev.get("topics", []):
+            if tid not in topic_ids:
+                errors.append(f"data/events.json event {eid} dangling topic: {tid}")
+
+        for m_idx, mt in enumerate(ev.get("metrics", [])):
+            if mt.get("macro_id") not in macro_ids:
+                errors.append(f"data/events.json event {eid} metrics[{m_idx}] dangling macro_id: {mt.get('macro_id')}")
+            if mt.get("region") not in macro_regions:
+                errors.append(f"data/events.json event {eid} metrics[{m_idx}] unknown region: {mt.get('region')}")
+
+        for d_idx, dec in enumerate(ev.get("decisions", [])):
+            if estatus == "digested":
+                q = dec.get("quote")
+                if not isinstance(q, str) or not q.strip():
+                    errors.append(f"data/events.json digested event {eid} decisions[{d_idx}] missing non-empty quote")
+            links = dec.get("links", {})
+            for pr in links.get("plan_refs", []):
+                pdid = pr.get("doc_id")
+                pseq = pr.get("article_seq")
+                if pdid not in plan_articles_by_doc:
+                    errors.append(f"data/events.json event {eid} decisions[{d_idx}] dangling plan doc_id: {pdid}")
+                elif pseq is not None and pseq not in plan_articles_by_doc[pdid]:
+                    errors.append(f"data/events.json event {eid} decisions[{d_idx}] dangling article_seq {pseq} in doc {pdid}")
+            for sid in links.get("sector_ids", []):
+                if sid not in sector_ids:
+                    errors.append(f"data/events.json event {eid} decisions[{d_idx}] dangling sector_id: {sid}")
+            for cid in links.get("canonical_ids", []):
+                if cid not in canonical_ids:
+                    errors.append(f"data/events.json event {eid} decisions[{d_idx}] dangling canonical_id: {cid}")
+            for mid in links.get("macro_ids", []):
+                if mid not in macro_ids:
+                    errors.append(f"data/events.json event {eid} decisions[{d_idx}] dangling macro_id: {mid}")
+
+    # 二次遍历校验事件间交叉引用（topics.cewc_refs & decisions.follow_ups）
+    for tp in topics:
+        for ref_id in tp.get("cewc_refs", []):
+            if ref_id not in event_ids:
+                errors.append(f"data/events.json topic {tp.get('id')} dangling cewc_ref: {ref_id}")
+    for ev in events:
+        eid = ev.get("id")
+        for d_idx, dec in enumerate(ev.get("decisions", [])):
+            for fid in dec.get("follow_ups", []):
+                if fid not in event_ids:
+                    errors.append(f"data/events.json event {eid} decisions[{d_idx}] dangling follow_up: {fid}")
+
+    # 4) loop_status
+    loops = ev_data.get("loop_status", [])
+    stats["loop_status"] = len(loops)
+    seen_loop_keys: set[tuple[str, str]] = set()
+    for idx, lp in enumerate(loops):
+        tid = lp.get("topic_id")
+        stg = lp.get("stage")
+        stt = lp.get("state")
+        if tid not in topic_ids:
+            errors.append(f"data/events.json loop_status[{idx}] dangling topic_id: {tid}")
+        if stg not in valid_stages:
+            errors.append(f"data/events.json loop_status[{idx}] invalid stage: {stg}")
+        if stt not in valid_states:
+            errors.append(f"data/events.json loop_status[{idx}] invalid state: {stt}")
+        key = (str(tid), str(stg))
+        if key in seen_loop_keys:
+            errors.append(f"data/events.json duplicate loop_status (topic_id, stage): {key}")
+        else:
+            seen_loop_keys.add(key)
+        check_date(lp.get("judged_at"), f"loop_status[{tid}:{stg}].judged_at")
+
+        evd = lp.get("evidence", {})
+        ev_ids = evd.get("event_ids", []) if isinstance(evd, dict) else []
+        m_refs = evd.get("macro_refs", []) if isinstance(evd, dict) else []
+        if stt != "none" and not ev_ids and not m_refs:
+            errors.append(f"data/events.json loop_status[{tid}:{stg}] state={stt} requires non-empty evidence")
+        for ref_eid in ev_ids:
+            if ref_eid not in event_ids:
+                errors.append(f"data/events.json loop_status[{tid}:{stg}] dangling evidence event_id: {ref_eid}")
+        for m_idx, mr in enumerate(m_refs):
+            if mr.get("macro_id") not in macro_ids:
+                errors.append(f"data/events.json loop_status[{tid}:{stg}] macro_refs[{m_idx}] dangling macro_id: {mr.get('macro_id')}")
+            if mr.get("region") not in macro_regions:
+                errors.append(f"data/events.json loop_status[{tid}:{stg}] macro_refs[{m_idx}] unknown region: {mr.get('region')}")
+
+    return stats
+
+
 def main() -> None:
     errors: list[str] = []
     warnings: list[str] = []
 
     schema_stats = validate_source_schemas(errors)
+    events_stats = validate_events(errors, warnings)
 
     index_html = SITE / "index.html"
     index_js_path = SITE / "data" / "index.js"
@@ -555,6 +831,32 @@ def main() -> None:
         if "./assets/app.css" not in html_txt:
             errors.append("site/index.html does not load ./assets/app.css")
 
+    # 11c) 政策动态 P2a 产物与符号校验（events.js & events_ui.js）
+    ev_js_path = SITE / "data" / "events.js"
+    ev_ui_path = SITE / "data" / "events_ui.js"
+    if not ev_js_path.exists():
+        errors.append("Missing site/data/events.js")
+    else:
+        ev_js_txt = ev_js_path.read_text(encoding="utf-8")
+        if local_path_re.search(ev_js_txt):
+            errors.append("Privacy leak in site/data/events.js")
+        if "./data/events.js" not in html_txt:
+            errors.append("site/index.html does not load ./data/events.js")
+    if not ev_ui_path.exists():
+        errors.append("Missing site/data/events_ui.js")
+    else:
+        ev_ui_txt = ev_ui_path.read_text(encoding="utf-8")
+        if local_path_re.search(ev_ui_txt):
+            errors.append("Privacy leak in site/data/events_ui.js")
+        if "./data/events_ui.js" not in html_txt:
+            errors.append("site/index.html does not load ./data/events_ui.js")
+        for fn_sym in ("renderEventsView", "openEventDrawer", "copyEventCitation", "buildEventsShareURL"):
+            if fn_sym not in ev_ui_txt:
+                errors.append(f"site/data/events_ui.js missing P2a symbol: {fn_sym}")
+        for tpl_sym in ("eventsNavBtn", "eventsView", "toggleEventsPage", "getEventsSearchParams"):
+            if tpl_sym not in html_txt:
+                errors.append(f"site/index.html missing P2a symbol: {tpl_sym}")
+
     # 12) B2 性能预算门禁（单文件、索引与 data 目录体积）
     index_html_kb = round(index_html.stat().st_size / 1024, 1)
     index_js_kb = round(index_js_path.stat().st_size / 1024, 1)
@@ -588,6 +890,10 @@ def main() -> None:
         "schema_plans_docs": schema_stats["plans_docs"],
         "schema_indicator_records": schema_stats["indicators_records"],
         "schema_macro_indicators": schema_stats["macro_indicators"],
+        "events_records": events_stats["events"],
+        "events_topics": events_stats["topics"],
+        "events_calendar": events_stats["calendar"],
+        "events_loop_status": events_stats["loop_status"],
         "documents": len(docs),
         "connected": data["meta"]["connected_doc_count"],
         "articles": data["meta"]["article_count"],

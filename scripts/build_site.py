@@ -1130,6 +1130,52 @@ def main() -> None:
     if sec_ui_src.exists():
         shutil.copy2(sec_ui_src, data_out / "sectors_ui.js")
 
+    # ---------- 10c) 编译政策动态事件库 events.js 与独立前端引擎 events_ui.js ----------
+    ev_src = ROOT / "data" / "events.json"
+    ev_stats = {"events": 0, "kb": 0.0}
+    if ev_src.exists():
+        ev_raw = json.loads(ev_src.read_text(encoding="utf-8"))
+        tax_lookup: dict[str, str] = {}
+        tax_src = ROOT / "data" / "sectors_taxonomy.json"
+        if tax_src.exists():
+            tax_json = json.loads(tax_src.read_text(encoding="utf-8"))
+            for item in tax_json.get("taxonomy", []):
+                if isinstance(item, dict) and item.get("id"):
+                    tax_lookup[item["id"]] = item.get("short_name") or item.get("name") or item["id"]
+        canon_lookup: dict[str, str] = {}
+        if ind_src.exists():
+            ind_json = json.loads(ind_src.read_text(encoding="utf-8"))
+            for m in ind_json.get("canonical_metrics", []):
+                if isinstance(m, dict) and m.get("id"):
+                    canon_lookup[m["id"]] = m.get("name") or m["id"]
+        macro_lookup: dict[str, dict[str, str]] = {}
+        region_lookup: dict[str, str] = {}
+        if macro_src.exists():
+            macro_json = json.loads(macro_src.read_text(encoding="utf-8"))
+            for m in macro_json.get("indicators", []):
+                if isinstance(m, dict) and m.get("id"):
+                    macro_lookup[m["id"]] = {"name": m.get("name") or m["id"], "unit": m.get("unit") or ""}
+            for r in macro_json.get("regions", []):
+                if isinstance(r, dict) and r.get("id"):
+                    region_lookup[r["id"]] = r.get("name") or r["id"]
+        ev_payload = dict(ev_raw)
+        ev_payload["_lookups"] = {
+            "sectors": tax_lookup,
+            "canonical": canon_lookup,
+            "macro": macro_lookup,
+            "regions": region_lookup,
+        }
+        ev_js = "window.THEGREATPLAN_EVENTS=" + json.dumps(ev_payload, ensure_ascii=False, separators=(",", ":")) + ";"
+        (data_out / "events.js").write_text(ev_js, encoding="utf-8")
+        ev_stats = {
+            "events": len(ev_raw.get("events", [])),
+            "kb": round(len(ev_js.encode("utf-8")) / 1024, 1),
+        }
+
+    ev_ui_src = ROOT / "prototype" / "events.js"
+    if ev_ui_src.exists():
+        shutil.copy2(ev_ui_src, data_out / "events_ui.js")
+
     pano_src = ROOT / "prototype" / "panorama.js"
     if pano_src.exists():
         shutil.copy2(pano_src, data_out / "panorama.js")
@@ -1158,7 +1204,7 @@ def main() -> None:
             css_url = f"./assets/app.css?v={css_ver}"
             html_txt = html_txt.replace('"./assets/app.css"', f'"{css_url}"')
             shell_assets.append(css_url)
-        for fn in ("index.js", "indicators.js", "macro.js", "supplements.js", "panorama.js", "sectors.js", "sectors_ui.js"):
+        for fn in ("index.js", "indicators.js", "macro.js", "supplements.js", "panorama.js", "sectors.js", "sectors_ui.js", "events.js", "events_ui.js"):
             fp = data_out / fn
             ver = content_ver(fp.read_text(encoding="utf-8")) if fp.exists() else "0"
             url = f"./data/{fn}?v={ver}"
@@ -1195,6 +1241,8 @@ def main() -> None:
         "sectors_projects": sec_stats["projects"],
         "sectors_evolution_regions": sec_stats["evolution_regions"],
         "sectors_js_kb": sec_stats["kb"],
+        "events_records": ev_stats["events"],
+        "events_js_kb": ev_stats["kb"],
     }
     print(json.dumps(stats, ensure_ascii=False, indent=2))
 
