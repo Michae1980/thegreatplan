@@ -2755,7 +2755,6 @@
               <button type="button" class="sec-pop-item" onclick="copySectorsShareLink(this)"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg> 复制当前视图直链</button>
             </div>
           </details>
-          <button type="button" class="sec-act-btn" onclick="enterWorkspace({clearQuery:false})"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 工作台</button>
         </div>
       </div>
       <div class="sec-nav-bar">

@@ -53,14 +53,13 @@
       <div class="home-main">
         <div class="home-header">
           <h1>五年规划通</h1>
-          <p class="home-hero-sub" id="homeHeroSub">中国的五年规划是国家每五年制定一次的国民经济和社会发展中长期战略蓝图，用以明确阶段性发展方向、核心目标与重大任务。</p>
+          <p class="home-hero-sub" id="homeHeroSub">中国历次五年规划离线知识库</p>
+          <div class="home-meta-line" id="homeStatsBar" aria-label="知识库规模概览"></div>
         </div>
-
-        <div class="home-news-stage" id="homeRadialStage" aria-label="规划进程动态滚动播报"></div>
 
         <div class="home-search-wrap" id="homeSearchWrap" role="search">
           <div class="home-search-box">
-            <input class="home-search-input" id="homeSearchInput" type="search" autocomplete="off" placeholder="检索规划文件、领域板块或章条（如 十五五 现代化产业体系 / 粤港澳大湾区 / 碳达峰）..." />
+            <input class="home-search-input" id="homeSearchInput" type="search" autocomplete="off" placeholder="检索规划文件、地区或章条（如 十五五 现代化产业体系 / 粤港澳大湾区）" />
             <button class="search-clear-btn" id="homeSearchClearBtn" type="button" title="清空搜索" style="display:none;margin-right:6px;">×</button>
             <select class="home-search-scope" id="homeSearchScope" aria-label="检索文件层级范围">
               <option value="all">全库</option>
@@ -78,21 +77,71 @@
 
         <div class="home-hot-row" id="homeHotRow"></div>
 
-        <div class="home-stats-bar" id="homeStatsBar" aria-label="知识库规模概览"></div>
-        <div class="home-cycle-rail" id="homeCycleRail" aria-label="历次五年规划期次直达"></div>
+        <div class="home-bento-grid" aria-label="核心功能入口">
+          <div class="home-task-card is-primary" role="button" tabindex="0" onclick="enterWorkspace({clearQuery:true})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();enterWorkspace({clearQuery:true});}">
+            <div class="home-task-head">
+              <span class="home-task-ico"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span>
+              <span class="home-task-title">规划文库</span>
+            </div>
+            <p class="home-task-desc">全文检索、台账对照、关联图谱与发布图景</p>
+            <div class="home-task-links">
+              <button type="button" class="home-task-link" onclick="event.stopPropagation();openPanoramaPage('2d')">发布图景 ↗</button>
+              <button type="button" class="home-task-link" onclick="event.stopPropagation();enterWorkspace({viewMode:'graph',clearQuery:true})">关联图谱 ↗</button>
+            </div>
+          </div>
 
-        <div class="home-enter-row">
-          <button type="button" class="home-enter-btn primary" onclick="enterWorkspace({clearQuery:true})">进入完整工作台 →</button>
-          <button type="button" class="home-enter-btn" onclick="openPanoramaPage('2d')"><svg class="ico" aria-hidden="true"><use href="#i-panorama"/></svg> 发布图景</button>
-          <button type="button" class="home-enter-btn" onclick="openSectorsPage('sector')"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 重点行业</button>
-          <button type="button" class="home-enter-btn" onclick="openIndicatorsPage('matrix')"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 量化指标分析</button>
-          <button type="button" class="home-enter-btn" onclick="openMacroPage('trend')"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg> 宏观经济统计</button>
-          <button type="button" class="home-enter-btn" onclick="openEventsPage('timeline')"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg> 政策动态</button>
-          <button type="button" class="home-enter-btn" onclick="enterWorkspace({viewMode:'graph',clearQuery:true})"><svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg> 关联图谱视图</button>
-          <button type="button" class="home-enter-btn" id="homeLocalWsBtn" onclick="openLocalWorkspaceModal()"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 个人工作区 <span class="local-badge-cnt" id="homeLocalWsCnt" style="display:none">0</span></button>
+          <div class="home-task-card" role="button" tabindex="0" onclick="openSectorsPage('sector')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSectorsPage('sector');}">
+            <div class="home-task-head">
+              <span class="home-task-ico"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></span>
+              <span class="home-task-title">重点行业</span>
+            </div>
+            <p class="home-task-desc">18 主行业 × 31 省热力对比、专栏工程与演进</p>
+            <div class="home-task-links">
+              <button type="button" class="home-task-link" onclick="event.stopPropagation();openSectorsPage('province')">双省对比 ↗</button>
+              <button type="button" class="home-task-link" onclick="event.stopPropagation();openSectorsPage('crosscut')">专栏工程 ↗</button>
+            </div>
+          </div>
+
+          <div class="home-task-card" role="button" tabindex="0" onclick="openIndicatorsPage('matrix')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openIndicatorsPage('matrix');}">
+            <div class="home-task-head">
+              <span class="home-task-ico"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg></span>
+              <span class="home-task-title">指标与宏观</span>
+            </div>
+            <p class="home-task-desc">量化指标央地对标、十四五闭环与年度/季度宏观</p>
+            <div class="home-task-links">
+              <button type="button" class="home-task-link" onclick="event.stopPropagation();openIndicatorsPage('matrix')">量化指标 ↗</button>
+              <button type="button" class="home-task-link" onclick="event.stopPropagation();openMacroPage('trend')">宏观统计 ↗</button>
+            </div>
+          </div>
+
+          <div class="home-task-card" role="button" tabindex="0" onclick="openEventsPage('timeline')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEventsPage('timeline');}">
+            <div class="home-task-head">
+              <span class="home-task-ico"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+              <span class="home-task-title">政策动态</span>
+            </div>
+            <p class="home-task-desc">A–E 五层官方事件时间轴、决策图谱与季度简报</p>
+            <div class="home-task-links">
+              <button type="button" class="home-task-link" onclick="event.stopPropagation();openEventsPage('loop')">闭环看板 ↗</button>
+              <button type="button" class="home-task-link" onclick="event.stopPropagation();openEventsPage('briefs')">季度简报 ↗</button>
+            </div>
+          </div>
         </div>
 
-        <div class="home-map-wrap" id="homeProvMap" aria-label="全国31省区市规划收录覆盖热度图"></div>
+        <div class="home-quick-strip">
+          <div class="home-quick-left">
+            <span class="home-quick-lbl">期次直达</span>
+            <div class="home-cycle-rail" id="homeCycleRail" aria-label="历次五年规划期次直达"></div>
+          </div>
+          <button type="button" class="home-local-link" id="homeLocalWsBtn" onclick="openLocalWorkspaceModal()"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-box"/></svg> 个人工作区 <span class="local-badge-cnt" id="homeLocalWsCnt" style="display:none">0</span></button>
+        </div>
+
+        <div class="home-lower-grid">
+          <div class="home-news-stage" id="homeRadialStage" aria-label="最新动态速览"></div>
+          <div class="home-side-col">
+            <div class="home-coverage-card" id="homeCoverageCard" aria-label="十五五收录概览"></div>
+            <div class="home-map-wrap" id="homeProvMap" aria-label="全国31省区市规划收录覆盖热度图"></div>
+          </div>
+        </div>
 
         <footer class="home-footer">
           <span id="homeFooterMeta">支持离线使用 · 仅供参考</span>
@@ -114,30 +163,30 @@
           </div>
         </div>
 
-        <div class="hero-search" id="heroSearchWrap" role="search">
+        <div class="hero-search ws-only" id="heroSearchWrap" role="search">
           <span class="hero-search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
           <input class="hero-search-input" id="searchInput" type="search" autocomplete="off" placeholder="检索名称、文号、地区或正文…" />
           <button class="search-clear-btn" id="searchClearBtn" type="button" title="清空搜索" style="display:none">×</button>
           <span class="ft-badge" id="ftBadge" title="聚焦搜索框自动按当前领域载入正文分片">正文按需索引</span>
+          <kbd class="search-kbd" aria-hidden="true">⌘K</kbd>
           <div class="search-suggest-pop" id="searchSuggestPop" role="listbox" aria-label="模糊检索建议"></div>
         </div>
 
         <div class="device-controls">
           <nav class="main-nav" aria-label="主导航">
-            <button type="button" class="toggle-btn nav-btn" onclick="openHomePage()" title="返回概览主页"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span class="btn-label">主页</span></button>
-            <button type="button" class="toggle-btn nav-btn" id="workspaceNavBtn" onclick="enterWorkspace({clearQuery:false})" title="规划阅读工作台"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="btn-label">工作台</span></button>
-            <button type="button" class="toggle-btn nav-btn" id="panoramaNavBtn" onclick="togglePanoramaPage()" title="进入独立规划发布图景展示台（无限长卷 / 规划星图）"><svg class="ico" aria-hidden="true"><use href="#i-panorama"/></svg><span class="btn-label">发布图景</span></button>
+            <button type="button" class="toggle-btn nav-btn" id="workspaceNavBtn" onclick="enterWorkspace({clearQuery:false})" title="规划文库（列表 / 台账 / 图谱 / 发布图景）"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="btn-label">规划文库</span></button>
             <button type="button" class="toggle-btn nav-btn" id="sectorsNavBtn" onclick="toggleSectorsPage()" title="进入十五五重点行业全景分析区"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span class="btn-label">重点行业</span></button>
-            <button type="button" class="toggle-btn nav-btn" id="indicatorsNavBtn" onclick="toggleIndicatorsPage()" title="进入独立量化指标对标与分解分析区"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg><span class="btn-label">量化指标</span></button>
-            <button type="button" class="toggle-btn nav-btn" id="macroNavBtn" onclick="toggleMacroPage()" title="进入独立宏观经济年度统计与规划对标区"><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg><span class="btn-label">宏观统计</span></button>
+            <button type="button" class="toggle-btn nav-btn" id="dataNavBtn" onclick="openDataHub()" title="量化指标与宏观经济统计"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg><span class="btn-label">指标与宏观</span></button>
             <button type="button" class="toggle-btn nav-btn" id="eventsNavBtn" onclick="toggleEventsPage()" title="进入政策动态与宏观事件追踪台"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span class="btn-label">政策动态</span></button>
           </nav>
+          <button type="button" class="toggle-btn cmd-search-btn non-ws-only" id="cmdSearchBtn" onclick="openQuickSearchModal()" title="全局检索规划文件（⌘K / Ctrl+K）"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="btn-label">检索</span><kbd class="search-kbd">⌘K</kbd></button>
           <span class="nav-sep ws-only" aria-hidden="true"></span>
           <button class="toggle-btn mobile-or-tablet-only ws-only" id="filterToggleBtn">筛选</button>
           <button class="toggle-btn desktop-or-tablet-only ws-only active" id="drawerToggleBtn">◧ 收起原文</button>
           <div class="more-menu" id="moreMenu">
-            <button class="toggle-btn" id="moreMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" title="更多：新增、本地工作区、合规说明" onclick="toggleMoreMenu(event)">⋯<span class="btn-label">更多</span></button>
+            <button class="toggle-btn" id="moreMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" title="更多：固定页面、新增、本地工作区、合规说明" onclick="toggleMoreMenu(event)">⋯<span class="btn-label">更多</span></button>
             <div class="more-pop" id="moreMenuPop" role="menu">
+              <button class="more-item" role="menuitem" id="morePinPageBtn" onclick="closeMoreMenu(); toggleSiteNavPin()"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> <span>固定当前页到暂留栏</span></button>
               <button class="more-item" role="menuitem" id="localAddBtn" onclick="closeMoreMenu(); openLocalEditorModal(null)" title="新增仅保存在本机的自定义规划或研究文件">＋ 新增本地文件</button>
               <button class="more-item" role="menuitem" id="localWsBtn" onclick="closeMoreMenu(); openLocalWorkspaceModal()" title="管理本地修订、新增规划与 JSON 补丁包"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg> 个人工作区<span class="local-badge-cnt" id="localWsCnt" style="display:none">0</span></button>
               <button class="more-item" role="menuitem" id="themeToggleBtn" onclick="toggleTheme()" title="切换浅色 / 深色主题"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg> 切换深色模式</button>
@@ -159,9 +208,12 @@
       <div class="filterbar">
         <div class="filterbar-left">
           <div class="framework-tabs" id="frameworkTabs" role="tablist" aria-label="按文件层级切换"></div>
-          <div class="domain-pills" id="domainPills" role="group" aria-label="按领域板块筛选"></div>
         </div>
         <div class="filter-selects">
+          <div class="select-field" id="domainField">
+            <label for="domainSelect">领域</label>
+            <select id="domainSelect"></select>
+          </div>
           <div class="select-field" id="topicField">
             <label for="topicSelect">期次</label>
             <select id="topicSelect"></select>
@@ -193,6 +245,7 @@
               <button class="mode-switch-btn active" id="listModeBtn"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 卡片列表</button>
               <button class="mode-switch-btn" id="tableModeBtn"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg> 台账表格</button>
               <button class="mode-switch-btn" id="graphModeBtn"><svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg> 聚焦图谱</button>
+              <button class="mode-switch-btn" id="panoramaModeBtn" type="button" onclick="openPanoramaPage('2d')" title="切换规划发布图景（无限长卷 / 规划星图）"><svg class="ico" aria-hidden="true"><use href="#i-panorama"/></svg> 发布图景</button>
             </div>
             <span class="view-badge" id="viewBadge"></span>
             <button class="toggle-btn" id="focusOnlyBtn" style="display:none"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg> 全库结构矩阵</button>
@@ -262,14 +315,10 @@
             <button class="drawer-tab" data-tab="relations">关联网络与依据分级</button>
           </div>
           <span style="display:inline-flex;gap:6px;align-items:center;">
+            <button type="button" class="mini-btn primary" id="comparePrevBtn" onclick="checkRelationWithPrevDoc()" style="display:none;margin-bottom:5px;" title="查与上份浏览文档的衔接路径">⇄ 查上份关联</button>
             <button class="toggle-btn desktop-or-tablet-only" id="readerExpandBtn" style="margin-bottom:5px;" title="全屏专注阅读原文">⤢ 专注阅读</button>
             <button class="toggle-btn drawer-close-btn" id="drawerCloseBtn" style="margin-bottom:5px;" title="关闭原文浮层（Esc）" onclick="setDrawerOpen(false)">✕ 关闭</button>
           </span>
-        </div>
-        <div class="drawer-history-bar">
-          <button type="button" class="mini-btn" id="navBackBtn" onclick="goBackDoc()" disabled>← 返回</button>
-          <select class="history-select" id="recentDocsSelect" onchange="jumpToRecentDoc(this.value)"><option value="">最近浏览（0 份）</option></select>
-          <button type="button" class="mini-btn primary" id="comparePrevBtn" onclick="checkRelationWithPrevDoc()" style="display:none">⇄ 查与上份关联</button>
         </div>
         <div class="drawer-body" id="drawerBody"></div>
         <div class="drawer-footer">
@@ -293,8 +342,9 @@
             <h2><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 十五五量化指标分析区</h2>
             <p class="ind-head-sub" id="indHeadSub">独立结构化指标库 · 支持单计划台账、国家—地方一致性对标、整体—专项指标分解追踪</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 返回规划阅读工作台</button>
+          <div class="data-hub-switch" role="tablist" aria-label="切换量化指标与宏观统计">
+            <button type="button" class="data-hub-btn active" aria-selected="true"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-bar"/></svg> 量化指标</button>
+            <button type="button" class="data-hub-btn" aria-selected="false" onclick="openMacroPage(macroState.tab || 'trend')"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-trend-down"/></svg> 宏观统计</button>
           </div>
         </div>
         <div class="ind-kpis" id="indKpis"></div>
@@ -319,9 +369,9 @@
             <h2><svg class="ico" aria-hidden="true"><use href="#i-trend-down"/></svg> 宏观经济统计区（年度 / 季度）</h2>
             <p class="ind-head-sub" id="macroHeadSub">国家统计局及部委官方宽口径统计库（规划覆盖 2000—至今）· 支持年度/季度双频切换与历次五年规划区间对标</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="toggle-btn" onclick="openIndicatorsPage('evolution')"><svg class="ico" aria-hidden="true"><use href="#i-bar"/></svg> 切换量化指标分析</button>
-            <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 返回规划阅读工作台</button>
+          <div class="data-hub-switch" role="tablist" aria-label="切换量化指标与宏观统计">
+            <button type="button" class="data-hub-btn" aria-selected="false" onclick="openIndicatorsPage(indState.tab || 'matrix')"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-bar"/></svg> 量化指标</button>
+            <button type="button" class="data-hub-btn active" aria-selected="true"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-trend-down"/></svg> 宏观统计</button>
           </div>
         </div>
         <div class="ind-kpis" id="macroKpis"></div>
@@ -350,6 +400,7 @@
     <section class="panorama-view" id="panoramaView" aria-label="规划发布图景展示台">
       <div class="pano-toolbar">
         <div class="pano-mode-tabs" id="panoModeTabs" role="tablist" aria-label="切换展示空间视图">
+          <button type="button" class="pano-mode-btn" onclick="enterWorkspace({clearQuery:false})" title="返回规划文库列表/台账/图谱">← 列表/图谱</button>
           <button type="button" class="pano-mode-btn active" data-pmode="2d" onclick="setPanoMode('2d')"><svg class="ico" aria-hidden="true"><use href="#i-scroll"/></svg> 无限长卷</button>
           <button type="button" class="pano-mode-btn" data-pmode="3d" onclick="setPanoMode('3d')"><svg class="ico" aria-hidden="true"><use href="#i-panorama"/></svg> 规划星图</button>
         </div>
@@ -375,7 +426,6 @@
           <input type="search" id="panoSearchInput" placeholder="高亮检索规划..." oninput="setPanoQuery(this.value)" />
           <button type="button" class="toggle-btn" onclick="resetPanoCamera()" title="重置视角到默认全景">⟲ 重置视角</button>
           <button type="button" class="toggle-btn" onclick="exportPanoPNG()" title="导出当前视图为高清PNG图片"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg> 导出图</button>
-          <button type="button" class="toggle-btn" onclick="enterWorkspace({clearQuery:false})"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> 返回工作台</button>
         </div>
       </div>
       <div class="pano-stage">
@@ -409,6 +459,17 @@
       <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;"><strong>收录范围：</strong>历次五年计划（规划）的国家与地方文件，覆盖中央建议、国家纲要、国家专项规划、省级建议、省级纲要与省级专项规划六个层级；当前测试数据以“十五五”（2026—2030）期次为主，另附十四五对照基座与2020—2025年国家宏观统计测试集。</p>
       <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;"><strong>主要来源：</strong>中国政府网（gov.cn）、国家发展改革委、国家统计局年度统计公报、各省人民政府门户网站及新华社受权发布文本；个别扫描版文件无法提取全文的，在详情页标注“档案待补”。</p>
       <p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;"><strong>标准引用格式：</strong><code>《规划文件名称》（文号）章节名</code>，每条章条右侧均提供一键复制按钮。</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="quickSearchModal" role="dialog" aria-modal="true" aria-label="全库快捷检索" onclick="if(event.target===this)closeQuickSearchModal()">
+    <div class="modal-card qsearch-card">
+      <div class="qsearch-input-row">
+        <span class="qsearch-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
+        <input class="qsearch-input" id="quickSearchInput" type="search" autocomplete="off" placeholder="检索规划名称、文号、地区或关键词…（Enter 进入文库检索）" />
+        <button type="button" class="mini-btn" onclick="closeQuickSearchModal()">Esc</button>
+      </div>
+      <div class="qsearch-body" id="quickSearchList"></div>
     </div>
   </div>
 
@@ -1456,14 +1517,18 @@
           }).join("");
       }
       const all = filterByFramework(byCycle);
-      const pillsEl = document.getElementById("domainPills");
+      const domSel = document.getElementById("domainSelect");
       const domItems = [{ id: "all", label: "全部领域", cnt: all.length }];
       DATA.taxonomy.domains.forEach(item => {
         const cnt = all.filter(d => docMatchesDomain(d, item.id)).length;
         if (cnt > 0) domItems.push({ id: item.id, label: item.short || item.label, cnt });
       });
       if (!domItems.some(x => x.id === state.domainFilter)) state.domainFilter = "all";
-      pillsEl.innerHTML = domItems.map(item => `<button type="button" class="domain-pill ${state.domainFilter === item.id ? "active" : ""}" onclick="setDomainFilter('${item.id}')"><span>${escapeHTML(item.label)}</span><span class="domain-pill-cnt">${item.cnt}</span></button>`).join("");
+      if (domSel) {
+        domSel.innerHTML = domItems.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.label)}（${item.cnt}）</option>`).join("");
+        domSel.value = state.domainFilter;
+      }
+      document.getElementById("domainField")?.classList.toggle("active-filter", state.domainFilter !== "all");
 
       const topSel = document.getElementById("topicSelect");
       topSel.innerHTML = "";
@@ -3044,10 +3109,10 @@
     }
     function renderNavHistoryBar() {
       const backBtn = document.getElementById("navBackBtn"), sel = document.getElementById("recentDocsSelect"), cmp = document.getElementById("comparePrevBtn");
-      backBtn.disabled = !(state.navIndex > 0 && docById[state.navHistory[state.navIndex - 1]]);
+      if (backBtn) backBtn.disabled = !(state.navIndex > 0 && docById[state.navHistory[state.navIndex - 1]]);
       const recent = state.recentDocIds.filter(id => docById[id]);
-      sel.innerHTML = `<option value="">最近浏览（${recent.length} 份）</option>` + recent.map((id, i) => `<option value="${id}">${i + 1}. ${id === state.selectedDocId ? "[当前] " : ""}${escapeHTML(docById[id].display_title || docById[id].title)}</option>`).join("");
-      cmp.style.display = recent.length > 1 ? "inline-flex" : "none";
+      if (sel) sel.innerHTML = `<option value="">最近浏览（${recent.length} 份）</option>` + recent.map((id, i) => `<option value="${id}">${i + 1}. ${id === state.selectedDocId ? "[当前] " : ""}${escapeHTML(docById[id].display_title || docById[id].title)}</option>`).join("");
+      if (cmp) cmp.style.display = recent.length > 1 ? "inline-flex" : "none";
     }
     function goBackDoc() { if (state.navIndex <= 0) return; state.navIndex--; const id = state.navHistory[state.navIndex]; state.selectedDocId = id; recordDocVisit(id, { fromBack: true, keepRecentOrder: true }); updateView(state.viewMode === "graph", { keepSelected: true }); }
     function jumpToRecentDoc(v) { const id = Number(v); if (id && docById[id]) jumpToDoc(id); }
@@ -3119,8 +3184,14 @@
         || DATA.documents.find(d => (d.display_title || "").toLowerCase().includes(q) || (d.title || "").toLowerCase().includes(q))
         || null;
     }
+    function matchHomeNewsCat(item, cat) {
+      if (cat === "all") return true;
+      if (cat === "policy_ev") return item.category === "meeting" || item.category === "policy_action" || item.category === "planned_ev";
+      if (cat === "plan_prog") return item.category === "enacted" || item.category === "upcoming" || item.category === "policy";
+      return item.category === cat;
+    }
     function openHomeNewsItem(idx) {
-      const list = (DATA.home_news || []).filter(x => homeNewsCategory === "all" || x.category === homeNewsCategory);
+      const list = (DATA.home_news || []).filter(x => matchHomeNewsCat(x, homeNewsCategory)).slice(0, 5);
       const it = list[idx]; if (!it) return;
       if (it.event_id) { openEventsPage("timeline", { selectedEventId: it.event_id }); return; }
       if (it.doc_query) { const t = resolveNewsTargetDoc(it.doc_query); if (t) { enterWorkspace({ docId: t.id, clearQuery: true }); return; } }
@@ -3133,8 +3204,8 @@
     }
     function renderHomeNewsTicker(cat = "all") {
       const track = document.getElementById("homeNewsTrack"); if (!track) return;
-      const list = (DATA.home_news || []).filter(x => cat === "all" || x.category === cat);
-      if (!list.length) { track.style.animation = "none"; track.innerHTML = `<div style="padding:24px;text-align:center;font-size:12px;color:var(--ink-muted);">暂无该分类动态</div>`; return; }
+      const list = (DATA.home_news || []).filter(x => matchHomeNewsCat(x, cat)).slice(0, 5);
+      if (!list.length) { track.innerHTML = `<div style="padding:20px;text-align:center;font-size:12px;color:var(--ink-muted);">暂无该分类动态</div>`; return; }
       const tagClsMap = {
         enacted: "news-tag-enacted",
         upcoming: "news-tag-upcoming",
@@ -3143,36 +3214,32 @@
         planned_ev: "news-tag-planned",
         policy: "news-tag-policy"
       };
-      const once = list.map((it, i) => {
+      track.innerHTML = list.map((it, i) => {
         const isEv = Boolean(it.event_id);
         const isDoc = Boolean(it.doc_query && resolveNewsTargetDoc(it.doc_query));
         const tagCls = tagClsMap[it.category] || "news-tag-policy";
-        const actionTxt = isEv ? "动态直达 →" : (isDoc ? "站内直达 →" : "官方原文 ↗");
-        return `<button type="button" class="news-item" onclick="openHomeNewsItem(${i})"><div class="news-item-top"><span class="news-item-meta"><span class="news-tag ${tagCls}">${escapeHTML(it.tag)}</span><span>${escapeHTML(it.source)} · ${escapeHTML(it.date)}</span></span><span style="color:var(--primary);font-weight:600;flex-shrink:0;">${actionTxt}</span></div><div class="news-item-title">${escapeHTML(it.title)}</div><div class="news-item-sum">${escapeHTML(it.summary)}</div></button>`;
+        const actionTxt = isEv ? "动态 →" : (isDoc ? "全文 →" : "来源 ↗");
+        return `<button type="button" class="news-item" onclick="openHomeNewsItem(${i})"><div class="news-item-top"><span class="news-item-meta"><span class="news-tag ${tagCls}">${escapeHTML(it.tag)}</span><span>${escapeHTML(it.date)}</span></span><span style="color:var(--primary);font-weight:600;flex-shrink:0;">${actionTxt}</span></div><div class="news-item-title">${escapeHTML(it.title)}</div></button>`;
       }).join("");
-      track.innerHTML = once + once;
-      track.style.setProperty("--ticker-dur", `${Math.max(18, list.length * 4.2)}s`);
-      track.style.animation = "none"; void track.offsetHeight; track.style.animation = "";
     }
 
     function renderHomePage() {
       const stage = document.getElementById("homeRadialStage"); if (!stage) return;
 
-      stage.innerHTML = `<div class="orbit-news-hub" aria-label="规划进程动态滚动播报">
+      stage.innerHTML = `<div class="orbit-news-hub" aria-label="最新动态速览">
         <div class="news-hub-head">
-          <span class="news-hub-title"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg> 十五五规划进程动态</span>
+          <span class="news-hub-title"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg> 最新动态</span>
           <div class="news-hub-tabs" id="homeNewsTabs">
             <button type="button" class="news-tab-btn active" data-cat="all" onclick="setHomeNewsFilter('all')">全部</button>
-            <button type="button" class="news-tab-btn" data-cat="enacted" onclick="setHomeNewsFilter('enacted')">规划进程</button>
-            <button type="button" class="news-tab-btn" data-cat="meeting" onclick="setHomeNewsFilter('meeting')">会议决定</button>
-            <button type="button" class="news-tab-btn" data-cat="policy_action" onclick="setHomeNewsFilter('policy_action')">政策落地</button>
-            <button type="button" class="news-tab-btn" data-cat="planned_ev" onclick="setHomeNewsFilter('planned_ev')">即将发布</button>
-            <button type="button" class="news-tab-btn" data-cat="upcoming" onclick="setHomeNewsFilter('upcoming')">待补充档案</button>
-            <button type="button" class="news-tab-btn" data-cat="policy" onclick="setHomeNewsFilter('policy')">官方来源</button>
+            <button type="button" class="news-tab-btn" data-cat="policy_ev" onclick="setHomeNewsFilter('policy_ev')">政策动态</button>
+            <button type="button" class="news-tab-btn" data-cat="plan_prog" onclick="setHomeNewsFilter('plan_prog')">规划进程</button>
           </div>
         </div>
-        <div class="news-ticker-viewport"><div class="news-ticker-track" id="homeNewsTrack"></div></div>
-        <div class="news-hub-foot"><span>悬停暂停 · 点击直达站内文件或官方平台</span><button type="button" class="news-hub-foot-btn" onclick="enterWorkspace({topic:'15th',clearQuery:true})">浏览十五五主线 →</button></div>
+        <div class="news-list-static" id="homeNewsTrack"></div>
+        <div class="news-hub-foot">
+          <button type="button" class="news-hub-foot-btn" onclick="openEventsPage('timeline')">全部政策动态 →</button>
+          <button type="button" class="news-hub-foot-btn" onclick="enterWorkspace({topic:'15th',clearQuery:true})">十五五主线 →</button>
+        </div>
       </div>`;
       renderHomeNewsTicker("all");
 
@@ -3185,7 +3252,7 @@
         const artCnt = DATA.meta.article_count || 0;
         const linkCnt = DATA.meta.doc_link_count || 0;
         const cycCnt = new Set(DATA.documents.map(d => d.topic_id)).size;
-        sb.innerHTML = `<span class="home-stat-item"><strong>${docCnt}</strong>件规划文件</span><span style="color:var(--border-strong)">·</span><span class="home-stat-item"><strong>${artCnt.toLocaleString("en-US")}</strong>条章目</span><span style="color:var(--border-strong)">·</span><span class="home-stat-item"><strong>${linkCnt}</strong>条衔接关系</span><span style="color:var(--border-strong)">·</span><span class="home-stat-item"><strong>${cycCnt}</strong>个规划期次</span>`;
+        sb.innerHTML = `<span class="home-stat-item"><strong>${docCnt}</strong> 件规划</span><span class="home-meta-dot">·</span><span class="home-stat-item"><strong>${artCnt.toLocaleString("en-US")}</strong> 条章目</span><span class="home-meta-dot">·</span><span class="home-stat-item"><strong>${linkCnt}</strong> 条衔接</span><span class="home-meta-dot">·</span><span class="home-stat-item"><strong>${cycCnt}</strong> 个期次</span>`;
       }
       const cr = document.getElementById("homeCycleRail");
       if (cr) {
@@ -3196,6 +3263,19 @@
           const lbl = TOPIC_LABELS[id] || id;
           return `<button type="button" class="home-cycle-node${id === "15th" ? " latest" : ""}" onclick="enterWorkspace({topic:'${id}',clearQuery:true})">${escapeHTML(lbl)} <span class="home-cycle-cnt">${cntByCyc[id]}</span></button>`;
         }).join("");
+      }
+      const covEl = document.getElementById("homeCoverageCard");
+      if (covEl) {
+        const docs15 = DATA.documents.filter(d => d.topic_id === "15th");
+        const natCnt = docs15.filter(d => d.framework === "central_advice" || d.framework === "national_outline" || d.framework === "national_special").length;
+        const provOutlineRegs = new Set(docs15.filter(d => d.framework === "provincial_outline" && d.region).map(d => d.region)).size;
+        const provSpecRegs = new Set(docs15.filter(d => d.framework === "provincial_special" && d.region).map(d => d.region)).size;
+        covEl.innerHTML = `<div class="home-cov-head"><span>十五五收录速览</span><span class="home-cov-sub">点击筛选</span></div>
+          <div class="home-cov-grid">
+            <button type="button" class="home-cov-item" onclick="enterWorkspace({topic:'15th',fw:'national_special',domain:'all',clearQuery:true})"><strong>${natCnt}</strong><span>国家层面文件</span></button>
+            <button type="button" class="home-cov-item" onclick="enterWorkspace({topic:'15th',fw:'provincial_outline',domain:'all',clearQuery:true})"><strong>${provOutlineRegs}/31</strong><span>省级纲要覆盖</span></button>
+            <button type="button" class="home-cov-item" onclick="enterWorkspace({topic:'15th',fw:'provincial_special',domain:'all',clearQuery:true})"><strong>${provSpecRegs}/31</strong><span>省级专项省区</span></button>
+          </div>`;
       }
       renderHomeProvinceMap();
       document.getElementById("homeFooterMeta").textContent = `最近构建 ${DATA.meta.built_at || ""} · 支持离线使用 · 仅供参考，正式引用以官方发布文本为准`;
@@ -3250,7 +3330,7 @@
         const tip = `${reg}：${st.total} 件规划（${st.cycles.map(c => TOPIC_LABELS[c] || c).join("/")}）`;
         return `<button type="button" class="prov-tile ${tier}" style="grid-column:${col + 1};grid-row:${row + 1};" title="${escapeHTML(tip)}" onmouseenter="updateHomeMapStatus('${reg}')" onfocus="updateHomeMapStatus('${reg}')" onclick="openProvinceFromHome('${reg}')"><span class="prov-tile-name">${escapeHTML(reg.length > 2 ? abbr : reg)}</span><span class="prov-tile-cnt">${st.total}</span></button>`;
       }).join("");
-      wrap.innerHTML = `<details class="home-map-card" open>
+      wrap.innerHTML = `<details class="home-map-card">
         <summary>
           <span class="home-map-title"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg> 全国 31 省区市规划覆盖热度图</span>
           <span class="home-map-badges">
@@ -3335,7 +3415,15 @@
         }, 60);
       }
     }
+    let lastDataMode = "indicators";
+    function openDataHub() {
+      if (state.pageMode === "indicators" || state.pageMode === "macro") return;
+      if (lastDataMode === "macro") openMacroPage(macroState.tab || "trend");
+      else openIndicatorsPage(indState.tab || "matrix");
+    }
+    window.openDataHub = openDataHub;
     function openIndicatorsPage(tab, opts) {
+      lastDataMode = "indicators";
       if (tab) indState.tab = tab;
       if (!opts || !opts.canonicalId) indState.focusCanonId = "";
       state.pageMode = "indicators";
@@ -3888,6 +3976,7 @@
       }
     }
     function openMacroPage(tab, opts) {
+      lastDataMode = "macro";
       if (tab) macroState.tab = tab;
       state.pageMode = "macro";
       closeSearchSuggestions(); closeHomeSuggestions();
@@ -4498,13 +4587,9 @@
       root.classList.toggle("page-events", state.pageMode === "events");
       root.classList.toggle("page-workspace", state.pageMode === "workspace");
       const wsBtn = document.getElementById("workspaceNavBtn");
-      if (wsBtn) wsBtn.classList.toggle("active", state.pageMode === "workspace");
-      const indBtn = document.getElementById("indicatorsNavBtn");
-      if (indBtn) indBtn.classList.toggle("active", state.pageMode === "indicators");
-      const macBtn = document.getElementById("macroNavBtn");
-      if (macBtn) macBtn.classList.toggle("active", state.pageMode === "macro");
-      const panoBtn = document.getElementById("panoramaNavBtn");
-      if (panoBtn) panoBtn.classList.toggle("active", state.pageMode === "panorama");
+      if (wsBtn) wsBtn.classList.toggle("active", state.pageMode === "workspace" || state.pageMode === "panorama");
+      const dataBtn = document.getElementById("dataNavBtn");
+      if (dataBtn) dataBtn.classList.toggle("active", state.pageMode === "indicators" || state.pageMode === "macro");
       const secBtn = document.getElementById("sectorsNavBtn");
       if (secBtn) secBtn.classList.toggle("active", state.pageMode === "sectors");
       const evBtn = document.getElementById("eventsNavBtn");
@@ -4586,6 +4671,72 @@
       const fw = document.getElementById("homeSearchScope").value;
       enterWorkspace({ fw, domain: "all", query: q, viewMode: "list" });
     }
+
+    let qsItems = [];
+    let qsActiveIdx = -1;
+    function openQuickSearchModal() {
+      const modal = document.getElementById("quickSearchModal");
+      const inp = document.getElementById("quickSearchInput");
+      if (!modal || !inp) return;
+      closeMoreMenu();
+      modal.classList.add("open");
+      inp.value = "";
+      renderQuickSearchResults("");
+      setTimeout(() => inp.focus(), 20);
+    }
+    function closeQuickSearchModal() {
+      const modal = document.getElementById("quickSearchModal");
+      if (modal) modal.classList.remove("open");
+      qsActiveIdx = -1;
+    }
+    function pickQuickSearchDoc(id) {
+      const inp = document.getElementById("quickSearchInput");
+      const q = inp ? inp.value.trim() : "";
+      closeQuickSearchModal();
+      enterWorkspace({ docId: id, query: q, viewMode: "list" });
+    }
+    function submitQuickSearch() {
+      const inp = document.getElementById("quickSearchInput");
+      const q = inp ? inp.value.trim() : "";
+      if (qsActiveIdx >= 0 && qsItems[qsActiveIdx]) {
+        pickQuickSearchDoc(qsItems[qsActiveIdx].doc.id);
+        return;
+      }
+      closeQuickSearchModal();
+      enterWorkspace({ fw: "all", domain: "all", query: q, viewMode: "list" });
+    }
+    function renderQuickSearchResults(q) {
+      const box = document.getElementById("quickSearchList");
+      if (!box) return;
+      const query = String(q || "").trim();
+      if (!query) {
+        qsItems = []; qsActiveIdx = -1;
+        box.innerHTML = `<div class="qsearch-shortcuts">
+          <div class="qsearch-sec-lbl">快速直达</div>
+          <button type="button" class="qsearch-item" onclick="closeQuickSearchModal();enterWorkspace({clearQuery:true})"><span>规划文库（列表 / 台账 / 图谱）</span><span class="suggest-reason">文库</span></button>
+          <button type="button" class="qsearch-item" onclick="closeQuickSearchModal();openPanoramaPage('2d')"><span>发布图景（无限长卷 / 规划星图）</span><span class="suggest-reason">图景</span></button>
+          <button type="button" class="qsearch-item" onclick="closeQuickSearchModal();openSectorsPage('sector')"><span>十五五重点行业分析台</span><span class="suggest-reason">行业</span></button>
+          <button type="button" class="qsearch-item" onclick="closeQuickSearchModal();openIndicatorsPage('matrix')"><span>量化指标央地对标</span><span class="suggest-reason">指标</span></button>
+          <button type="button" class="qsearch-item" onclick="closeQuickSearchModal();openMacroPage('trend')"><span>宏观经济统计趋势</span><span class="suggest-reason">宏观</span></button>
+          <button type="button" class="qsearch-item" onclick="closeQuickSearchModal();openEventsPage('timeline')"><span>政策动态时间轴</span><span class="suggest-reason">动态</span></button>
+        </div>`;
+        return;
+      }
+      const { items, total } = computeFuzzySuggestions(query, 8, true);
+      qsItems = items; qsActiveIdx = -1;
+      if (!items.length) {
+        box.innerHTML = `<div class="suggest-foot"><span>未命中标题，按 Enter 进入规划文库执行全文检索。</span></div>`;
+        return;
+      }
+      box.innerHTML = items.map((it, i) => `<div class="qsearch-item${i === qsActiveIdx ? " active" : ""}" data-qs-idx="${i}" onclick="pickQuickSearchDoc(${it.doc.id})">
+        <div class="suggest-item-top"><span class="suggest-item-title">${highlightText(it.doc.title, query)}</span><span class="suggest-item-tags">${renderFrameworkBadge(it.doc)}<span class="suggest-reason ${it.reasonCls}">${escapeHTML(it.reason)}</span></span></div>
+        <div class="suggest-item-sub">${highlightText(it.snippet, query)}</div>
+      </div>`).join("") + `<div class="suggest-foot"><span>前 ${items.length} 条联想（共 ${total} 部相关）</span><button type="button" class="mini-btn primary" onclick="submitQuickSearch()">进入文库查看全部 →</button></div>`;
+    }
+    window.openQuickSearchModal = openQuickSearchModal;
+    window.closeQuickSearchModal = closeQuickSearchModal;
+    window.pickQuickSearchDoc = pickQuickSearchDoc;
+    window.submitQuickSearch = submitQuickSearch;
 
     /* ─── 全站返回栈 + 最近打开 / 固定页面暂留栏 ─── */
     const SITE_DOCK_PINNED_KEY = "tgp_dock_pinned_v1";
@@ -4873,19 +5024,23 @@
     window.clearSiteNavRecent = clearSiteNavRecent;
 
     function renderSiteNavDock() {
+      const dockEl = document.getElementById("siteNavDock");
       const backBtn = document.getElementById("dockBackBtn");
       const pinBtn = document.getElementById("dockPinBtn");
+      const morePinLbl = document.querySelector("#morePinPageBtn span");
       const rail = document.getElementById("dockRail");
       const clearBtn = document.getElementById("dockClearRecentBtn");
       if (!rail) return;
       const cur = captureSiteNavSnapshot();
       const curKey = cur ? cur.key : "";
       const prev = siteNavStack.length > 1 ? siteNavStack[siteNavStack.length - 2] : null;
+      if (dockEl) dockEl.classList.toggle("is-empty-hidden", siteNavPinned.length === 0 && siteNavStack.length <= 1);
       if (backBtn) {
         backBtn.disabled = !prev;
         backBtn.title = prev ? `返回上一页：${prev.modTag}·${prev.label}` : "暂无上一浏览页面";
       }
       const isPinned = Boolean(curKey && siteNavPinned.some(x => x.key === curKey));
+      if (morePinLbl) morePinLbl.textContent = isPinned ? "取消固定当前页" : "固定当前页到暂留栏";
       if (pinBtn) {
         pinBtn.classList.toggle("is-pinned", isPinned);
         pinBtn.disabled = !curKey;
@@ -4980,10 +5135,52 @@
       hClr.onclick = () => { hInp.value = ""; hClr.style.display = "none"; closeHomeSuggestions(); };
       document.getElementById("homeSearchBtn").onclick = () => submitHomeSearch();
 
+      const domSelEl = document.getElementById("domainSelect");
+      if (domSelEl) domSelEl.onchange = e => setDomainFilter(e.target.value);
       document.getElementById("topicSelect").onchange = e => { state.topicFilter = e.target.value; syncCascadingDropdowns(); updateView(false); };
       document.getElementById("statusSelect").onchange = e => { state.statusFilter = e.target.value; updateView(false); };
       document.getElementById("sortSelect").onchange = e => { state.sortMode = e.target.value; updateView(false); };
       document.getElementById("resetBtn").onclick = () => { state.frameworkFilter = "all"; state.domainFilter = "all"; state.topicFilter = "15th"; state.statusFilter = "all"; state.sortMode = "taxonomy"; state.searchQuery = ""; sInp.value = ""; sClr.style.display = "none"; syncCascadingDropdowns(); updateView(false); };
+
+      const qsInp = document.getElementById("quickSearchInput");
+      let qsTmr = null;
+      if (qsInp) {
+        qsInp.oninput = e => {
+          const v = e.target.value;
+          clearTimeout(qsTmr);
+          qsTmr = setTimeout(() => renderQuickSearchResults(v), 80);
+        };
+        qsInp.onkeydown = e => {
+          if (e.key === "Escape") { e.preventDefault(); closeQuickSearchModal(); }
+          else if (e.key === "Enter") { e.preventDefault(); submitQuickSearch(); }
+          else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            if (!qsItems.length) return;
+            e.preventDefault();
+            qsActiveIdx = e.key === "ArrowDown"
+              ? (qsActiveIdx + 1) % qsItems.length
+              : (qsActiveIdx <= 0 ? qsItems.length - 1 : qsActiveIdx - 1);
+            document.querySelectorAll("#quickSearchList [data-qs-idx]").forEach(el => {
+              el.classList.toggle("active", Number(el.dataset.qsIdx) === qsActiveIdx);
+            });
+          }
+        };
+      }
+      document.addEventListener("keydown", ev => {
+        if ((ev.metaKey || ev.ctrlKey) && String(ev.key || "").toLowerCase() === "k") {
+          ev.preventDefault();
+          if (state.pageMode === "workspace") { sInp.focus(); sInp.select(); }
+          else if (state.pageMode === "home") { hInp.focus(); hInp.select(); }
+          else {
+            const qm = document.getElementById("quickSearchModal");
+            if (qm && qm.classList.contains("open")) closeQuickSearchModal();
+            else openQuickSearchModal();
+          }
+          return;
+        }
+        if (ev.key === "Escape" && document.getElementById("quickSearchModal")?.classList.contains("open")) {
+          closeQuickSearchModal();
+        }
+      });
 
       document.getElementById("listModeBtn").onclick = () => { state.viewMode = "list"; setReaderExpanded(false); applySplitRatio(); updateView(false); };
       document.getElementById("tableModeBtn").onclick = () => { state.viewMode = "table"; setReaderExpanded(false); applySplitRatio(); updateView(false); };
