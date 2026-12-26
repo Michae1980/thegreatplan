@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "thegreatplan": {
+      "command": "{{TGP_PYTHON}}",
+      "args": ["{{TGP_MCP_SERVER}}"],
+      "env": {
+        "TGP_DB_READONLY": "true"
+      }
+    }
+  }
+}

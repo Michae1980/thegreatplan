@@ -5,3 +5,5 @@ __pycache__/
 data/raw/
 AI_HANDOFF.md
 project-docs/
+.venv/
+mcp/data/*.db

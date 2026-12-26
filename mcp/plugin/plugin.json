@@ -1,0 +1,11 @@
+{
+  "name": "thegreatplan",
+  "displayName": "五年规划通 · TheGreatPlan",
+  "version": "0.1.0",
+  "description": "Local read-only MCP server and research skill for Chinese Five-Year Plans: 257 plan documents (7,619 articles), 15th FYP 18-sector × 31-province matrix (LQ, fiscal capacity, L-N1–N3), 895 policy columns, 899 major projects, 32-region advice-to-outline evolution, 635 quantitative indicators & 14th FYP closures, 15-region macro series, and A–E policy event tracking with built-in caliber redlines.",
+  "suggestedPrompts": [
+    "穿透「人工智能+」从二十届四中全会到十五五纲要、部委细则、资金落地与 2026 宏观数据的五列传导链，并列出 9 议题闭环状态与原文引语",
+    "对比广东与浙江在十五五 18 个重点行业上的省内占比、政策超配倍数（LQ）、财力承载与国家点名/牌照差异，聚焦智能网联新能源汽车与机器人并附专栏与重大工程依据",
+    "梳理「现代能源、新型电力与储能氢能」在 31 省的核心支柱（P1）与头部财力（T1/T2）象限分布，汇总相关量化目标、央地分解链及十四五兑现情况"
+  ]
+}

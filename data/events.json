@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-26",
   "topics": [
     {
       "id": "domestic_demand",
@@ -3207,6 +3207,449 @@
           "follow_ups": []
         }
       ]
+    },
+    {
+      "id": "evt-2026-politburo-dec",
+      "layer": "A",
+      "type": "meeting",
+      "title": "2026年12月中共中央政治局会议研究部署2027年经济工作",
+      "date_start": "2026-12-07",
+      "date_end": "2026-12-07",
+      "release_date": "2026-12-07",
+      "organizer": "中共中央政治局",
+      "level": "central",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "共产党员网（新华社通稿）",
+        "url": "https://www.12371.cn/",
+        "date": "2026-12-07"
+      },
+      "status": "digested",
+      "topics": [
+        "domestic_demand",
+        "employment_first",
+        "tech_self_reliance",
+        "unified_market",
+        "property_debt_risk",
+        "livelihood"
+      ],
+      "note": "总结2026年“十五五”开局之年经济工作，为随后12月9—10日中央经济工作会议定调。",
+      "decisions": [
+        {
+          "text": "分析研究2027年经济工作，确认2026年实现“十五五”良好开局，强调正视供强需弱、结构分化、外部冲击等挑战，实施积极有为的宏观政策并因地制宜发展新质生产力。",
+          "quote": "实现“十五五”良好开局；正视供强需弱、结构分化、外部冲击等困难和挑战",
+          "quote_source": "https://www.12371.cn/",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 2
+              }
+            ],
+            "sector_ids": [
+              "commerce_life_services",
+              "ai_compute_security",
+              "high_end_equip"
+            ],
+            "canonical_ids": [
+              "gdp_growth"
+            ],
+            "macro_ids": [
+              "gdp_growth",
+              "fai_growth",
+              "retail_sales"
+            ]
+          },
+          "follow_ups": [
+            "evt-2026-cewc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-pboc-mpc-q4",
+      "layer": "A",
+      "type": "meeting",
+      "title": "中国人民银行货币政策委员会2026年第四季度（总第115次）例会",
+      "date_start": "2026-12-19",
+      "date_end": "2026-12-19",
+      "release_date": "2026-12-25",
+      "organizer": "中国人民银行货币政策委员会",
+      "level": "central",
+      "region": "CN",
+      "doc_no": null,
+      "source": {
+        "name": "中国经济网（转载央行通稿）",
+        "url": "https://www.ce.cn/",
+        "date": "2026-12-25"
+      },
+      "status": "digested",
+      "topics": [
+        "domestic_demand",
+        "tech_self_reliance",
+        "property_debt_risk",
+        "opening_up"
+      ],
+      "note": "2026年最后一次货币政策委员会例会（12月19日召开，12月25日发布通稿）；12月21日LPR维持1年期3.00%、5年期以上3.50%不变（连续19个月按兵不动）。",
+      "decisions": [
+        {
+          "text": "继续实施适度宽松的货币政策，综合运用多种工具保持流动性充裕与社会综合融资成本低位运行，完善资本市场稳市机制并从宏观审慎角度评估债市非理性交易行为。",
+          "quote": "完善资本市场稳市机制，提供充足流动性保障；加强对科技创新、“六张网”建设、民营和中小微企业、服务消费等重点领域的金融支持",
+          "quote_source": "https://www.ce.cn/",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 20
+              }
+            ],
+            "sector_ids": [
+              "finance_prof_services",
+              "commerce_life_services"
+            ],
+            "canonical_ids": [],
+            "macro_ids": [
+              "m2_growth",
+              "fx_reserves"
+            ]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-fomc-oct",
+      "layer": "E",
+      "type": "meeting",
+      "title": "美联储 FOMC 2026年10月议息决议（维持联邦基金利率于3.75%–4.00%）",
+      "date_start": "2026-10-27",
+      "date_end": "2026-10-28",
+      "release_date": "2026-10-28",
+      "organizer": "美联储联邦公开市场委员会（Federal Open Market Committee）",
+      "level": "international_platform",
+      "region": "GLOBAL",
+      "doc_no": null,
+      "source": {
+        "name": "Board of Governors of the Federal Reserve System",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "date": "2026-10-28"
+      },
+      "status": "digested",
+      "topics": [],
+      "tags": [
+        "external_shock"
+      ],
+      "note": "仅作外部环境与冲击窄带展示（GLOBAL），不纳入国内政策闭环判定与主页国内播报。2票反对（Beth Hammack与Lisa Cook）倾向加息25bp。",
+      "decisions": [
+        {
+          "text": "美联储FOMC投票维持联邦基金利率目标区间在3.75%–4.00%，以进一步收集信息评估后续通胀与增长路径，随后在12月会议加息25bp。",
+          "quote": "accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return to the Committee's 2 percent goal.",
+          "quote_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 1
+              }
+            ],
+            "sector_ids": [
+              "finance_prof_services"
+            ],
+            "canonical_ids": [],
+            "macro_ids": [
+              "fx_reserves"
+            ]
+          },
+          "follow_ups": [
+            "evt-2026-fomc-dec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-js-green-plan",
+      "layer": "B",
+      "type": "policy",
+      "title": "《江苏省“十五五”加快经济社会发展全面绿色转型规划》印发",
+      "date_start": "2026-11-26",
+      "date_end": "2026-11-26",
+      "release_date": "2026-11-26",
+      "organizer": "江苏省人民政府",
+      "level": "provincial",
+      "region": "JS",
+      "doc_no": null,
+      "source": {
+        "name": "国际能源网（省级“十五五”专项规划跟踪）",
+        "url": "https://www.in-en.com/",
+        "date": "2026-11-26"
+      },
+      "status": "digested",
+      "topics": [
+        "green_transition"
+      ],
+      "note": "2026Q4省级新发布“十五五”专项规划抽查候选（双库评估）。",
+      "decisions": [
+        {
+          "text": "明确到2030年江苏风电、光伏装机达1.98亿千瓦以上，新型储能和抽水蓄能不低于2500万千瓦，全面推进建筑与产业绿色低碳转型。",
+          "quote": "到2030年风电、光伏装机达1.98亿千瓦以上，新型储能和抽水蓄能不低于2500万千瓦",
+          "quote_source": "https://www.in-en.com/",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 19,
+                "article_seq": 1
+              }
+            ],
+            "sector_ids": [
+              "modern_energy"
+            ],
+            "canonical_ids": [
+              "non_fossil_share"
+            ],
+            "macro_ids": [
+              "clean_energy_share"
+            ]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-js-digital-plan",
+      "layer": "B",
+      "type": "policy",
+      "title": "《数字江苏建设“十五五”规划》印发",
+      "date_start": "2026-10-28",
+      "date_end": "2026-10-28",
+      "release_date": "2026-10-28",
+      "organizer": "江苏省人民政府",
+      "level": "provincial",
+      "region": "JS",
+      "doc_no": null,
+      "source": {
+        "name": "江苏政务网",
+        "url": "https://www.jswx.gov.cn/",
+        "date": "2026-10-28"
+      },
+      "status": "digested",
+      "topics": [
+        "ai_plus",
+        "tech_self_reliance"
+      ],
+      "note": "2026Q4省级新发布“十五五”专项规划抽查候选（双库评估）。",
+      "decisions": [
+        {
+          "text": "聚焦全域数智化，以数据要素和人工智能为双引擎，部署制造业“智改数转网联”及“人工智能+制造”专项行动。",
+          "quote": "以数据要素和人工智能为双引擎，部署制造业“智改数转网联”及“人工智能＋制造”专项行动",
+          "quote_source": "https://www.jswx.gov.cn/",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 2
+              }
+            ],
+            "sector_ids": [
+              "ai_compute_security"
+            ],
+            "canonical_ids": [],
+            "macro_ids": []
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-gd-digital-plan",
+      "layer": "B",
+      "type": "policy",
+      "title": "《数字广东建设“十五五”规划》印发",
+      "date_start": "2026-10-31",
+      "date_end": "2026-10-31",
+      "release_date": "2026-11-01",
+      "organizer": "广东省人民政府",
+      "level": "provincial",
+      "region": "GD",
+      "doc_no": null,
+      "source": {
+        "name": "深圳市南山区人民政府网（转载）",
+        "url": "https://www.szns.gov.cn/",
+        "date": "2026-11-01"
+      },
+      "status": "digested",
+      "topics": [
+        "ai_plus",
+        "tech_self_reliance"
+      ],
+      "note": "2026Q4省级新发布“十五五”专项规划抽查候选（双库评估）。",
+      "decisions": [
+        {
+          "text": "明确力争到2030年将数字广东升级跃迁为“数智广东”，在数据要素市场化及智能网联汽车、低空产品等数字产业集群作出系统部署。",
+          "quote": "力争到2030年将数字广东升级跃迁为“数智广东”",
+          "quote_source": "https://www.szns.gov.cn/",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 2
+              }
+            ],
+            "sector_ids": [
+              "ai_compute_security"
+            ],
+            "canonical_ids": [],
+            "macro_ids": []
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-sd-urban-renewal-plan",
+      "layer": "B",
+      "type": "policy",
+      "title": "《山东省城市更新“十五五”规划》印发",
+      "date_start": "2026-10-12",
+      "date_end": "2026-10-12",
+      "release_date": "2026-10-12",
+      "organizer": "山东省人民政府",
+      "level": "provincial",
+      "region": "SD",
+      "doc_no": null,
+      "source": {
+        "name": "山东省人民政府网（专项规划跟踪）",
+        "url": "https://www.shandong.gov.cn/",
+        "date": "2026-10-12"
+      },
+      "status": "digested",
+      "topics": [
+        "domestic_demand",
+        "property_debt_risk",
+        "livelihood"
+      ],
+      "note": "2026Q4省级新发布“十五五”专项规划抽查候选（双库评估），衔接国家《城市更新“十五五”规划》（doc_id 14）。",
+      "decisions": [
+        {
+          "text": "聚焦存量提质增效与内涵式发展，对“两圈联动、三核引领”的城市空间格局及人居环境改善提出路线图。",
+          "quote": "两圈联动、三核引领",
+          "quote_source": "https://www.shandong.gov.cn/",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 14,
+                "article_seq": 1
+              }
+            ],
+            "sector_ids": [
+              "urban_construction_re"
+            ],
+            "canonical_ids": [
+              "urbanization_rate"
+            ],
+            "macro_ids": [
+              "urbanization_rate"
+            ]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-sd-beautiful-plan",
+      "layer": "B",
+      "type": "policy",
+      "title": "《美丽山东建设“十五五”规划》印发",
+      "date_start": "2026-10-09",
+      "date_end": "2026-10-09",
+      "release_date": "2026-10-09",
+      "organizer": "山东省人民政府",
+      "level": "provincial",
+      "region": "SD",
+      "doc_no": null,
+      "source": {
+        "name": "山东省人民政府网（专项规划跟踪）",
+        "url": "https://www.shandong.gov.cn/",
+        "date": "2026-10-09"
+      },
+      "status": "digested",
+      "topics": [
+        "green_transition"
+      ],
+      "note": "2026Q4省级新发布“十五五”专项规划抽查候选（双库评估）；同期山东还密集出台生物制造、智能网联新能源汽车、新一代信息技术等行动计划。",
+      "decisions": [
+        {
+          "text": "以碳达峰碳中和为牵引，协同推进降碳、减污、扩绿、增长，构建美丽中国省域先行区。",
+          "quote": "协同推进降碳、减污、扩绿、增长，构建美丽中国省域先行区",
+          "quote_source": "https://www.shandong.gov.cn/",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 2,
+                "article_seq": 2
+              }
+            ],
+            "sector_ids": [
+              "modern_energy"
+            ],
+            "canonical_ids": [
+              "non_fossil_share"
+            ],
+            "macro_ids": [
+              "clean_energy_share"
+            ]
+          },
+          "follow_ups": []
+        }
+      ]
+    },
+    {
+      "id": "evt-2026-zj-new-energy-plan",
+      "layer": "B",
+      "type": "policy",
+      "title": "《浙江省新型能源体系建设“十五五”规划》发布",
+      "date_start": "2026-10-09",
+      "date_end": "2026-10-09",
+      "release_date": "2026-10-09",
+      "organizer": "浙江省发展和改革委员会、浙江省能源局",
+      "level": "provincial",
+      "region": "ZJ",
+      "doc_no": null,
+      "source": {
+        "name": "国际能源网（省级“十五五”专项规划跟踪）",
+        "url": "https://www.in-en.com/",
+        "date": "2026-10-09"
+      },
+      "status": "digested",
+      "topics": [
+        "green_transition"
+      ],
+      "note": "2026Q4省级新发布“十五五”专项规划抽查候选（双库评估），衔接国家《新型能源体系建设“十五五”规划》（doc_id 19）。",
+      "decisions": [
+        {
+          "text": "明确到2030年抽水蓄能和新型储能总装机达到3500万千瓦（其中电网侧独立新型储能达400万千瓦），虚拟电厂最大调节能力超400万千瓦。",
+          "quote": "到2030年抽水蓄能和新型储能总装机达到3500万千瓦，虚拟电厂最大调节能力超400万千瓦",
+          "quote_source": "https://www.in-en.com/",
+          "links": {
+            "plan_refs": [
+              {
+                "doc_id": 19,
+                "article_seq": 1
+              }
+            ],
+            "sector_ids": [
+              "modern_energy"
+            ],
+            "canonical_ids": [
+              "non_fossil_share"
+            ],
+            "macro_ids": [
+              "clean_energy_share"
+            ]
+          },
+          "follow_ups": []
+        }
+      ]
     }
   ],
   "loop_status": [
@@ -3265,27 +3708,8 @@
       "topic_id": "domestic_demand",
       "stage": "data",
       "state": "diverged",
-      "evidence": {
-        "event_ids": [
-          "evt-2026-q3-macro",
-          "evt-2026-11-macro"
-        ],
-        "macro_refs": [
-          {
-            "macro_id": "fai_growth",
-            "region": "CN",
-            "period": "2026Q1-Q3",
-            "value": -7.2
-          },
-          {
-            "macro_id": "retail_sales",
-            "region": "CN",
-            "period": "2026Q1-Q3",
-            "value": 370001
-          }
-        ]
-      },
-      "judged_at": "2026-12-15",
+      "evidence": "1—9月全国固定资产投资同比下降7.2%、1—11月降幅扩大至8.9%（民间投资下降12.1%），1—11月社零仅增长1.0%，政策发力与实物量修复存在阶段性背离。",
+      "judged_at": "2026-12-26",
       "note": "1—9月全国固定资产投资同比下降7.2%、1—11月降幅扩大至8.9%，1—11月社零仅增长1.0%，政策发力与实物量修复存在阶段性背离。"
     },
     {
@@ -3574,21 +3998,8 @@
       "topic_id": "property_debt_risk",
       "stage": "data",
       "state": "diverged",
-      "evidence": {
-        "event_ids": [
-          "evt-2026-q3-macro",
-          "evt-2026-11-macro"
-        ],
-        "macro_refs": [
-          {
-            "macro_id": "re_invest_growth",
-            "region": "CN",
-            "period": "2026Q1-Q3",
-            "value": -20.6
-          }
-        ]
-      },
-      "judged_at": "2026-12-15",
+      "evidence": "2026年1—11月全国房地产开发投资60,761亿元、同比下降22.1%（住宅下降21.9%），新建商品房销售面积下降14.6%、销售额下降14.7%，房企到位资金下降22.5%，行业仍处深度去库存调整中。",
+      "judged_at": "2026-12-26",
       "note": "2026年1—9月房地产开发投资同比下降20.6%，拖累整体固投增速，房地产业仍在深度去库存调整中。"
     },
     {
