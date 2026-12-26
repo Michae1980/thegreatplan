@@ -4,11 +4,11 @@
 //   带 ?v= 的数据与分片     缓存优先（版本号=内容哈希，内容不变即永久命中）
 //   其余同源静态资源       先返回缓存、后台更新（stale-while-revalidate）
 //   图片                   缓存优先，最多保留 IMG_LIMIT 张
-const SHELL = "tgp-shell-830e25029c";
+const SHELL = "tgp-shell-f179cb98e5";
 const DATA = "tgp-data-v1";
 const IMG = "tgp-img-v1";
 const IMG_LIMIT = 160;
-const PRECACHE = ["./", "./index.html", "./assets/app.css?v=daad040e15", "./data/index.js?v=75de289381", "./data/indicators.js?v=077a8e9f3e", "./data/macro.js?v=58a967ee33", "./data/supplements.js?v=c4c5587cdd", "./data/panorama.js?v=c6c8f7bab0", "./data/sectors.js?v=4a303fc460", "./data/sectors_ui.js?v=7b481abd3f", "./data/events.js?v=e9c7f3a249", "./data/events_ui.js?v=479e919c70", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const PRECACHE = ["./", "./index.html", "./assets/app.css?v=d9755ffb9e", "./data/index.js?v=62c5882c55", "./data/indicators.js?v=077a8e9f3e", "./data/macro.js?v=561b74a4ca", "./data/supplements.js?v=c4c5587cdd", "./data/panorama.js?v=c6c8f7bab0", "./data/sectors.js?v=4a303fc460", "./data/sectors_ui.js?v=7b481abd3f", "./data/events.js?v=52a4c1edfa", "./data/events_ui.js?v=479e919c70", "./assets/bg-dark.webp", "./assets/bg-light.webp", "./assets/brand-mark.png", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 const KEEP = new Set([SHELL, DATA, IMG]);
 
 self.addEventListener("install", e => {

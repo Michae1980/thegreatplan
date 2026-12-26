@@ -938,6 +938,41 @@ def main() -> None:
         if marker not in html_txt:
             errors.append(f"Missing {desc} ({marker}) in site/index.html")
 
+    # 14) UI 去 AI 味与克制设计门禁（离线视觉资产、收敛字号、去粗左边框、打印隐藏背景与零装饰表情）
+    ui_errs: list[str] = []
+    for asset_name in ("bg-light.webp", "bg-dark.webp", "brand-mark.png"):
+        if not (SITE / "assets" / asset_name).exists():
+            ui_errs.append(f"Missing offline visual asset: site/assets/{asset_name}")
+    app_css_path = SITE / "assets" / "app.css"
+    css_txt = app_css_path.read_text(encoding="utf-8") if app_css_path.exists() else ""
+    if "--fs-base:" not in css_txt:
+        ui_errs.append("app.css missing --fs-* typography tokens")
+    if "body::before" not in css_txt:
+        ui_errs.append("app.css missing body::before full-viewport backdrop")
+    if "@media print" not in css_txt:
+        ui_errs.append("app.css missing @media print backdrop hiding rule")
+    if "nth-child(even)" not in css_txt:
+        ui_errs.append("app.css missing soft table zebra striping nth-child(even)")
+    if "overflow-x: auto" not in css_txt and "overflow-x:auto" not in css_txt:
+        ui_errs.append("app.css missing overflow-x: auto for wide tables")
+    css_no_root = re.sub(r":root\s*\{[^}]*\}", "", css_txt, count=1, flags=re.S)
+    raw_fs = re.findall(r"font-size\s*:\s*\d+(?:\.\d+)?px", css_no_root)
+    if raw_fs:
+        ui_errs.append(f"app.css contains raw px font-size outside :root: {raw_fs[:6]}")
+    thick_bl = re.findall(r"border-left(?:-width)?\s*:\s*[3-9](?:\.\d+)?px", css_txt)
+    if thick_bl:
+        ui_errs.append(f"app.css contains thick border-left >= 3px: {thick_bl[:6]}")
+    html_no_js = re.sub(r"<script.*?</script>", "", html_txt, flags=re.S)
+    if "brand-mark.png" not in html_no_js:
+        ui_errs.append("index.html missing brand-mark.png emblem/favicon")
+    bad_emojis = [em for em in ("⚡", "📥", "🔥", "✨", "🚀", "🎯", "💡", "📊") if em in html_no_js]
+    if bad_emojis:
+        ui_errs.append(f"index.html contains decorative emojis: {bad_emojis}")
+    if "animate-pulse" in html_txt:
+        ui_errs.append("index.html contains animate-pulse")
+    for ue in ui_errs:
+        errors.append(f"[UI] {ue}")
+
     report = {
         "site_dir": "site/",
         "schema_plans_docs": schema_stats["plans_docs"],
@@ -981,6 +1016,7 @@ def main() -> None:
         "empty_articles": empty_articles,
         "pua_hits": pua_hits,
         "privacy_leaks": privacy_leaks,
+        "ui_anti_slop": "PASS" if not ui_errs else "FAIL",
         "errors": len(errors),
         "warnings": len(warnings),
     }

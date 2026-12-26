@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="五年规划通" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" href="./assets/brand-mark.png" />
   <title>五年规划通 · 中国历次五年计划（规划）文件知识库</title>
-  <link rel="stylesheet" href="./assets/app.css?v=daad040e15" />
+  <link rel="stylesheet" href="./assets/app.css?v=d9755ffb9e" />
 </head>
 <body>
   <svg id="uiIconSprite" style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -156,7 +156,7 @@
     <header class="topbar">
       <div class="topbar-main">
         <div class="brand brand-clickable" onclick="openHomePage()" title="返回主页">
-          <div class="brand-badge">规</div>
+          <img src="./assets/brand-mark.png" alt="五年规划通" class="brand-mark" width="34" height="34" />
           <div>
             <div class="brand-title">五年规划通</div>
             <div class="brand-sub" id="statsSubtitle">正在加载规划结构化索引...</div>
@@ -561,8 +561,8 @@
           <div class="local-section-head">
             <h4><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 正文章条 <span id="leArtCountHint" style="font-weight:400; color:var(--ink-muted); font-size:12px;"></span></h4>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="mini-btn" id="leLoadOfficialArtsBtn" style="display:none;" onclick="loadOfficialArticlesIntoEditor()">📥 载入官方章条以编辑</button>
-              <button type="button" class="mini-btn" onclick="toggleBulkArticleParser()">⚡ 批量粘贴拆章</button>
+              <button type="button" class="mini-btn" id="leLoadOfficialArtsBtn" style="display:none;" onclick="loadOfficialArticlesIntoEditor()">载入官方章条以编辑</button>
+              <button type="button" class="mini-btn" onclick="toggleBulkArticleParser()">批量粘贴拆章</button>
               <button type="button" class="mini-btn primary" onclick="addEditorArticleRow()">＋ 添加章条</button>
             </div>
           </div>
@@ -619,18 +619,18 @@
   <div class="local-toast" id="localToast" aria-live="polite"></div>
   <button type="button" class="scroll-top-fab" id="scrollTopFab" title="返回顶部" aria-label="返回顶部">↑</button>
 
-  <script src="./data/index.js?v=75de289381"></script>
+  <script src="./data/index.js?v=62c5882c55"></script>
   <script>
     const DATA = window.THEGREATPLAN_INDEX;
     // 非首屏数据模块按需加载（首屏仅加载 index.js，进入对应视图再载入）
     const LAZY_MODULE_URLS = {
       indicators: "./data/indicators.js?v=077a8e9f3e",
-      macro: "./data/macro.js?v=58a967ee33",
+      macro: "./data/macro.js?v=561b74a4ca",
       supplements: "./data/supplements.js?v=c4c5587cdd",
       panorama: "./data/panorama.js?v=c6c8f7bab0",
       sectors: "./data/sectors.js?v=4a303fc460",
       sectors_ui: "./data/sectors_ui.js?v=7b481abd3f",
-      events: "./data/events.js?v=e9c7f3a249",
+      events: "./data/events.js?v=52a4c1edfa",
       events_ui: "./data/events_ui.js?v=479e919c70"
     };
     const _lazyPromises = {};
@@ -5763,7 +5763,7 @@
             if (arts.length) arts.forEach(a => addEditorArticleRow(a));
             else {
               artsNote.style.display = "block";
-              artsNote.textContent = "当前官方原件无结构化章条，可直接点击「＋ 添加章条」或「⚡ 批量粘贴拆章」补录。";
+              artsNote.textContent = "当前官方原件无结构化章条，可直接点击「＋ 添加章条」或「批量粘贴拆章」补录。";
             }
             updateEditorArtCountHint();
           });
@@ -5771,7 +5771,7 @@
           localEditorState.articlesLoaded = false;
           loadBtn.style.display = "inline-flex";
           artsNote.style.display = "block";
-          artsNote.textContent = `该官方文件包含 ${d.article_count} 章正文。仅修订文号/元数据/衔接时无需展开；如需修订正文，请点击上方「📥 载入官方章条以编辑」。`;
+          artsNote.textContent = `该官方文件包含 ${d.article_count} 章正文。仅修订文号/元数据/衔接时无需展开；如需修订正文，请点击上方「载入官方章条以编辑」。`;
           updateEditorArtCountHint();
         }
       }

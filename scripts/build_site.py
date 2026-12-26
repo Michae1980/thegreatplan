@@ -1298,6 +1298,15 @@ def main() -> None:
         app_css_dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(app_css_src, app_css_dst)
 
+    proto_assets_src = ROOT / "prototype" / "assets"
+    visual_precache: list[str] = []
+    if proto_assets_src.exists():
+        (SITE / "assets").mkdir(parents=True, exist_ok=True)
+        for sf in sorted(proto_assets_src.glob("*")):
+            if sf.is_file():
+                shutil.copy2(sf, SITE / "assets" / sf.name)
+                visual_precache.append(f"./assets/{sf.name}")
+
     shell_assets: list[str] = []
     if TEMPLATE.exists():
         html_txt = TEMPLATE.read_text(encoding="utf-8")
@@ -1314,7 +1323,7 @@ def main() -> None:
             shell_assets.append(url)
         (SITE / "index.html").write_text(html_txt, encoding="utf-8")
     shell_ver = content_ver("|".join(shell_assets) + (SITE / "index.html").read_text(encoding="utf-8"))
-    build_pwa_assets(shell_ver, ["./", "./index.html", *shell_assets, "./icon.svg", "./icon-192.png", "./icon-512.png"])
+    build_pwa_assets(shell_ver, ["./", "./index.html", *shell_assets, *visual_precache, "./icon.svg", "./icon-192.png", "./icon-512.png"])
 
     stats = {
         "site_dir": "site/",
